@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Client Portal — SatyaDigi Forensics</title>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#060b18;
+  --glass:rgba(255,255,255,0.06);
+  --glass2:rgba(255,255,255,0.10);
+  --glass3:rgba(255,255,255,0.14);
+  --border:rgba(255,255,255,0.10);
+  --border2:rgba(255,255,255,0.18);
+  --text:#ffffff;
+  --text2:rgba(255,255,255,0.80);
+  --text3:rgba(255,255,255,0.55);
+  --dim:rgba(255,255,255,0.30);
+  --aurora-teal:#00d4b8;
+  --aurora-blue:#4a9eff;
+  --aurora-violet:#a855f7;
+  --aurora-green:#34d399;
+  --critical:#f87171;
+  --critical-bg:rgba(248,113,113,0.12);
+  --high:#fb923c;
+  --high-bg:rgba(251,146,60,0.12);
+  --medium:#facc15;
+  --medium-bg:rgba(250,204,21,0.10);
+  --low:#34d399;
+  --low-bg:rgba(52,211,153,0.10);
+  --resolved:#a855f7;
+  --resolved-bg:rgba(168,85,247,0.12);
+  --mono:'DM Mono',monospace;
+  --serif:'EB Garamond',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6;overflow-x:hidden;min-height:100vh;}
+
+/* ── AURORA BACKGROUND ── */
+.aurora-bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;}
+.aurora-orb{position:absolute;border-radius:50%;filter:blur(120px);animation:drift 20s ease-in-out infinite;}
+.orb-1{width:700px;height:700px;background:radial-gradient(circle,rgba(0,212,184,0.18) 0%,transparent 70%);top:-200px;left:-150px;animation-delay:0s;}
+.orb-2{width:600px;height:600px;background:radial-gradient(circle,rgba(168,85,247,0.15) 0%,transparent 70%);top:30%;right:-100px;animation-delay:-7s;}
+.orb-3{width:500px;height:500px;background:radial-gradient(circle,rgba(74,158,255,0.12) 0%,transparent 70%);bottom:-100px;left:30%;animation-delay:-14s;}
+.orb-4{width:400px;height:400px;background:radial-gradient(circle,rgba(52,211,153,0.08) 0%,transparent 70%);top:60%;left:10%;animation-delay:-5s;}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(40px,-30px) scale(1.05);}66%{transform:translate(-30px,40px) scale(0.95);}}
+
+/* ── GLASS UTIL ── */
+.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:12px;}
+.glass-strong{background:var(--glass2);border:1px solid var(--border2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+#login-screen .aurora-bg{position:fixed;}
+.login-box{position:relative;z-index:1;width:400px;padding:48px;text-align:center;}
+.login-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:40px;}
+.login-logo-name{font-family:var(--mono);font-size:16px;letter-spacing:4px;color:var(--text);}
+.login-title{font-size:22px;color:var(--text);margin-bottom:8px;letter-spacing:2px;text-transform:uppercase;}
+.login-sub{font-size:12px;color:var(--text3);margin-bottom:40px;line-height:1.6;}
+.login-field{margin-bottom:16px;text-align:left;}
+.login-label{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.login-input{width:100%;background:rgba(255,255,255,0.07);border:1px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:13px;padding:12px 16px;border-radius:8px;outline:none;transition:border-color 0.2s;}
+.login-input:focus{border-color:var(--aurora-teal);background:rgba(255,255,255,0.10);}
+.login-input::placeholder{color:var(--dim);}
+.login-btn{width:100%;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;padding:14px;border-radius:8px;cursor:pointer;margin-top:8px;transition:opacity 0.2s;font-weight:500;}
+.login-btn:hover{opacity:0.88;}
+.login-err{color:var(--critical);font-size:11px;margin-top:12px;display:none;}
+.login-privacy{font-size:10px;color:var(--dim);margin-top:20px;line-height:1.6;}
+.login-note{font-size:11px;color:var(--text3);line-height:1.6;margin-bottom:20px;text-align:left;}
+.login-back-link{display:inline-block;margin-top:14px;font-size:10px;color:var(--aurora-teal);cursor:pointer;}
+
+/* ── APP ── */
+#app{display:none;position:relative;z-index:1;min-height:100vh;}
+
+/* ── NAV ── */
+.app-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(6,11,24,0.80);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo-wrap{display:flex;align-items:center;gap:10px;}
+.nav-brand{font-size:12px;letter-spacing:3px;color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-client-name{font-size:11px;letter-spacing:1px;color:var(--text3);}
+.nav-client-badge{background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;font-weight:500;}
+.nav-logout{background:none;border:1px solid var(--border2);color:var(--text3);font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all 0.2s;}
+.nav-logout:hover{border-color:var(--aurora-teal);color:var(--aurora-teal);}
+
+/* ── SIDEBAR ── */
+.app-layout{display:flex;padding-top:64px;min-height:100vh;}
+.sidebar{width:220px;flex-shrink:0;background:rgba(6,11,24,0.60);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--border);padding:28px 0;position:fixed;top:64px;bottom:0;overflow-y:auto;}
+.sidebar-section{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);padding:0 20px;margin:20px 0 8px;}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;color:var(--text3);cursor:pointer;transition:all 0.2s;border-left:2px solid transparent;font-size:12px;letter-spacing:0.5px;}
+.sidebar-item:hover{background:rgba(255,255,255,0.04);color:var(--text2);}
+.sidebar-item.active{background:rgba(0,212,184,0.08);color:var(--aurora-teal);border-left-color:var(--aurora-teal);}
+.sidebar-item svg{width:16px;height:16px;flex-shrink:0;}
+.sidebar-divider{height:1px;background:var(--border);margin:12px 20px;}
+
+/* ── MAIN CONTENT ── */
+.main-content{margin-left:220px;padding:32px;min-height:calc(100vh - 64px);}
+.view{display:none;}
+.view.active{display:block;}
+.view-title{font-size:22px;color:var(--text);margin-bottom:8px;letter-spacing:2px;text-transform:uppercase;}
+.view-sub{font-size:12px;color:var(--text3);margin-bottom:32px;line-height:1.6;}
+
+/* ── DASHBOARD ── */
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.dash-card{padding:24px 20px;text-align:center;}
+.dash-num{font-size:36px;color:var(--aurora-teal);line-height:1;margin-bottom:6px;}
+.dash-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);}
+.dash-num.amber{color:var(--aurora-blue);}
+.dash-num.violet{color:var(--aurora-violet);}
+.dash-num.green{color:var(--aurora-green);}
+
+/* ── AUDIT LIST ── */
+.audit-list{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.audit-row{padding:20px 24px;display:flex;align-items:center;gap:20px;cursor:pointer;transition:border-color 0.2s;}
+.audit-row:hover{border-color:var(--aurora-teal);}
+.audit-status-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.status-scheduled{background:var(--medium);}
+.status-active{background:var(--aurora-teal);box-shadow:0 0 8px rgba(0,212,184,0.4);}
+.status-delivered{background:var(--aurora-violet);}
+.status-completed{background:var(--low);}
+.audit-name{flex:1;font-size:14px;color:var(--text);}
+.audit-plan{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+.audit-date{font-size:11px;color:var(--text3);}
+.audit-badge{font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
+.badge-scheduled{background:var(--medium-bg);color:var(--medium);}
+.badge-active{background:rgba(0,212,184,0.12);color:var(--aurora-teal);}
+.badge-delivered{background:var(--resolved-bg);color:var(--aurora-violet);}
+.badge-completed{background:var(--low-bg);color:var(--low);}
+
+/* ── FINDINGS LIST ── */
+.findings-list{display:flex;flex-direction:column;gap:10px;}
+.finding-card{padding:20px 24px;}
+.finding-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.severity-badge{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:4px;}
+.sev-critical{background:var(--critical-bg);color:var(--critical);}
+.sev-high{background:var(--high-bg);color:var(--high);}
+.sev-medium{background:var(--medium-bg);color:var(--medium);}
+.sev-low{background:var(--low-bg);color:var(--low);}
+.sev-resolved{background:var(--resolved-bg);color:var(--resolved);}
+.finding-title{font-size:15px;color:var(--text);flex:1;}
+.finding-account{font-size:11px;color:var(--text3);}
+.finding-body{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:12px;}
+.finding-rec{font-size:12px;color:var(--aurora-teal);line-height:1.6;padding:10px 14px;background:rgba(0,212,184,0.06);border:1px solid rgba(0,212,184,0.15);border-radius:6px;margin-bottom:12px;}
+.finding-rec-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal);margin-bottom:4px;}
+.finding-status{font-size:10px;letter-spacing:1px;color:var(--text3);display:flex;align-items:center;gap:6px;}
+
+/* ── COMMENTS ── */
+.comments-section{margin-top:16px;border-top:1px solid var(--border);padding-top:16px;}
+.comments-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px;}
+.comment{display:flex;gap:12px;margin-bottom:12px;}
+.comment-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.avatar-satyadigi{background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-weight:500;}
+.avatar-client{background:rgba(168,85,247,0.25);color:var(--aurora-violet);}
+.comment-body{flex:1;}
+.comment-author{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.comment-text{font-size:13px;color:var(--text2);line-height:1.6;}
+.comment-time{font-size:10px;color:var(--dim);margin-top:3px;}
+
+/* ── REPORT ── */
+.report-card{padding:32px;}
+.report-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+.report-title-main{font-size:24px;color:var(--text);margin-bottom:6px;letter-spacing:2px;text-transform:uppercase;}
+.report-meta{font-size:11px;color:var(--text3);line-height:1.8;}
+.risk-score{text-align:center;padding:24px 32px;}
+.risk-ring{width:80px;height:80px;border-radius:50%;border:3px solid;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:26px;font-weight:300;}
+.risk-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.ring-critical{border-color:var(--critical);color:var(--critical);}
+.ring-high{border-color:var(--high);color:var(--high);}
+.ring-medium{border-color:var(--medium);color:var(--medium);}
+.ring-low{border-color:var(--low);color:var(--low);}
+.report-section{margin-bottom:32px;}
+.report-section-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(0,212,184,0.15);}
+.report-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.report-stat{padding:16px 18px;text-align:center;}
+.report-stat-num{font-size:28px;color:var(--text);line-height:1;}
+.report-stat-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-top:4px;}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.report-row:last-child{border-bottom:none;}
+.report-row-key{color:var(--text2);}
+.report-row-val{color:var(--text);font-size:11px;letter-spacing:0.5px;}
+.pass{color:var(--low);}
+.fail{color:var(--critical);}
+.report-action-list{display:flex;flex-direction:column;gap:8px;}
+.action-item{padding:12px 16px;display:flex;align-items:flex-start;gap:12px;border-radius:8px;}
+.action-urgent{background:var(--critical-bg);border:1px solid rgba(248,113,113,0.20);}
+.action-soon{background:var(--high-bg);border:1px solid rgba(251,146,60,0.20);}
+.action-later{background:var(--low-bg);border:1px solid rgba(52,211,153,0.15);}
+.action-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;flex-shrink:0;padding:2px 8px;border-radius:3px;margin-top:1px;}
+.action-urgent .action-label{background:var(--critical);color:#fff;}
+.action-soon .action-label{background:var(--high);color:#fff;}
+.action-later .action-label{background:var(--low);color:#060b18;}
+.action-text{font-size:13px;color:var(--text2);line-height:1.6;}
+.dpdpa-check-list{display:flex;flex-direction:column;gap:6px;}
+.dpdpa-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:6px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:13px;}
+.dpdpa-key{color:var(--text2);}
+.dpdpa-val-pass{color:var(--low);font-size:11px;letter-spacing:0.5px;}
+.dpdpa-val-fail{color:var(--critical);font-size:11px;letter-spacing:0.5px;}
+.dpdpa-val-warn{color:var(--medium);font-size:11px;letter-spacing:0.5px;}
+.download-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;transition:opacity 0.2s;margin-top:24px;font-weight:500;}
+.download-btn:hover{opacity:0.88;}
+
+/* ── SECTION HEADER ── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.section-hdr-title{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);}
+.section-hdr-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:64px 32px;}
+.empty-icon{font-size:40px;margin-bottom:16px;opacity:0.3;}
+.empty-title{font-size:14px;color:var(--text2);margin-bottom:8px;letter-spacing:1px;}
+.empty-body{font-size:12px;color:var(--text3);line-height:1.6;}
+.team-card{padding:20px 24px;}
+.team-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px;}
+.team-card-name{font-size:14px;color:var(--text);}
+.team-card-meta{font-size:11px;color:var(--text3);line-height:1.7;}
+.team-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.mini-btn{background:none;border:1px solid var(--border2);color:var(--text3);font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 12px;border-radius:6px;cursor:pointer;}
+.mini-btn:hover{border-color:var(--aurora-teal);color:var(--aurora-teal);}
+.mini-btn.danger:hover{border-color:var(--critical);color:var(--critical);}
+.team-form{padding:24px;margin-bottom:20px;}
+.team-form-grid{display:grid;grid-template-columns:1fr 1fr 160px;gap:12px;align-items:end;}
+.invite-output{display:none;padding:14px 16px;margin-bottom:16px;background:rgba(0,212,184,0.07);border:1px solid rgba(0,212,184,0.18);border-radius:10px;}
+.invite-output.active{display:block;}
+.invite-output-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal);margin-bottom:8px;}
+.invite-output-link{font-size:11px;color:var(--text2);word-break:break-all;}
+.profile-form{margin-top:24px;padding-top:20px;border-top:1px solid var(--border);}
+.profile-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:12px 14px;border-radius:8px;outline:none;}
+.profile-input:focus{border-color:var(--aurora-teal);}
+.profile-help{font-size:11px;color:var(--text3);line-height:1.6;margin-top:10px;}
+.role-admin-only{display:none;}
+
+/* ── AURORA BADGE ── */
+.aurora-badge{background:linear-gradient(135deg,rgba(0,212,184,0.15),rgba(74,158,255,0.15));border:1px solid rgba(0,212,184,0.25);color:var(--aurora-teal);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
+
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .main-content{margin-left:0;}
+  .dash-grid{grid-template-columns:1fr 1fr;}
+  .report-stat-grid{grid-template-columns:1fr 1fr;}
+  .team-form-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora-bg">
+  <div class="aurora-orb orb-1"></div>
+  <div class="aurora-orb orb-2"></div>
+  <div class="aurora-orb orb-3"></div>
+  <div class="aurora-orb orb-4"></div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="aurora-bg">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="login-box glass-strong">
+    <div class="login-logo">
+      <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="17" stroke="rgba(0,212,184,0.8)" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="10" stroke="rgba(74,158,255,0.5)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="4" fill="rgba(0,212,184,0.9)"/>
+        <line x1="20" y1="1" x2="20" y2="6" stroke="rgba(0,212,184,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="34" x2="20" y2="39" stroke="rgba(0,212,184,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="1" y1="20" x2="6" y2="20" stroke="rgba(0,212,184,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="34" y1="20" x2="39" y2="20" stroke="rgba(0,212,184,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="login-logo-name">SATYADIGI</span>
+    </div>
+    <div id="login-form">
+      <div class="login-title">Client Portal</div>
+      <div class="login-sub">Authorised access only. Each account is isolated to your organisation. Contact info@satyadigi.com if you need access.</div>
+      <div class="login-field">
+        <label class="login-label">Email address</label>
+        <input type="email" id="l-email" class="login-input" placeholder="you@company.com" autocomplete="email"/>
+      </div>
+      <div class="login-field">
+        <label class="login-label">Password</label>
+        <input type="password" id="l-pass" class="login-input" placeholder="Your password" autocomplete="current-password"/>
+      </div>
+      <button class="login-btn" onclick="doLogin()">Sign In &rarr;</button>
+      <div class="login-err" id="login-err">Invalid credentials. Please try again or contact info@satyadigi.com</div>
+    </div>
+    <div id="invite-form" style="display:none">
+      <div class="login-title">Set Your Password</div>
+      <div class="login-sub">This invite activates your organisation-specific portal access.</div>
+      <div class="login-note" id="invite-note"></div>
+      <div class="login-field">
+        <label class="login-label">Create password</label>
+        <input type="password" id="invite-pass" class="login-input" placeholder="Minimum 10 characters" autocomplete="new-password"/>
+      </div>
+      <div class="login-field">
+        <label class="login-label">Confirm password</label>
+        <input type="password" id="invite-pass-confirm" class="login-input" placeholder="Repeat your password" autocomplete="new-password"/>
+      </div>
+      <button class="login-btn" onclick="activateInvite()">Activate Access &rarr;</button>
+      <div class="login-err" id="invite-err">This invite link is invalid or has expired.</div>
+      <span class="login-back-link" onclick="showLoginForm()">Back to sign in</span>
+    </div>
+    <div class="login-privacy">&#128274; Your session is encrypted. We never share your data with third parties. All access is logged for security.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- NAV -->
+  <nav class="app-nav">
+    <div class="nav-logo-wrap">
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="17" stroke="rgba(0,212,184,0.7)" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="10" stroke="rgba(74,158,255,0.4)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="4" fill="rgba(0,212,184,0.8)"/>
+        <line x1="20" y1="1" x2="20" y2="6" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="34" x2="20" y2="39" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="1" y1="20" x2="6" y2="20" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="34" y1="20" x2="39" y2="20" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand">SATYADIGI CLIENT PORTAL</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-client-name" id="nav-client-name"></span>
+      <span class="nav-client-badge" id="nav-client-plan"></span>
+      <button class="nav-logout" onclick="doLogout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">Navigation</div>
+      <div class="sidebar-item active" onclick="showView('dashboard',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        Dashboard
+      </div>
+      <div class="sidebar-item" onclick="showView('audits',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12M2 6h12M2 9h8"/><circle cx="13" cy="11" r="3"/><path d="M15 13l1 1"/></svg>
+        My Audits
+      </div>
+      <div class="sidebar-item" onclick="showView('findings',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4l3 2"/><circle cx="8" cy="8" r="6"/></svg>
+        Findings
+      </div>
+      <div class="sidebar-item" onclick="showView('reports',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3M5 7h6M5 10h4"/></svg>
+        Reports
+      </div>
+      <div class="sidebar-item role-admin-only" id="nav-team" onclick="showView('team',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="6" r="2.5"/><circle cx="11" cy="5" r="2"/><path d="M1.5 13c0-2.7 2.3-4.5 5-4.5s5 1.8 5 4.5"/><path d="M9.5 12c.3-1.8 1.9-3 3.9-3 1 0 1.9.3 2.6.9"/></svg>
+        Team
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">Account</div>
+      <div class="sidebar-item" onclick="showView('profile',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+        Profile
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="main-content">
+
+      <!-- DASHBOARD VIEW -->
+      <div class="view active" id="view-dashboard">
+        <div class="view-title">Dashboard</div>
+        <div class="view-sub" id="dash-greeting"></div>
+        <div class="dash-grid">
+          <div class="dash-card glass"><div class="dash-num" id="d-total-audits">—</div><div class="dash-label">Total Audits</div></div>
+          <div class="dash-card glass"><div class="dash-num amber" id="d-open-findings">—</div><div class="dash-label">Open Findings</div></div>
+          <div class="dash-card glass"><div class="dash-num violet" id="d-resolved">—</div><div class="dash-label">Resolved</div></div>
+          <div class="dash-card glass"><div class="dash-num green" id="d-next-review">—</div><div class="dash-label">Days to Review</div></div>
+        </div>
+        <div class="section-header">
+          <div><div class="section-hdr-title">Recent Audits</div></div>
+        </div>
+        <div class="audit-list" id="dash-audits"></div>
+        <div class="section-header">
+          <div><div class="section-hdr-title">Open Findings</div><div class="section-hdr-sub">Requiring your attention</div></div>
+        </div>
+        <div class="findings-list" id="dash-findings"></div>
+      </div>
+
+      <!-- AUDITS VIEW -->
+      <div class="view" id="view-audits">
+        <div class="view-title">My Audits</div>
+        <div class="view-sub">All audits associated with your account. Click any audit to see findings and comments.</div>
+        <div class="audit-list" id="all-audits-list"></div>
+      </div>
+
+      <!-- FINDINGS VIEW -->
+      <div class="view" id="view-findings">
+        <div class="view-title">Findings</div>
+        <div class="view-sub">All findings across your audits. Sorted by severity. Resolved findings are shown at the bottom.</div>
+        <div class="findings-list" id="all-findings-list"></div>
+      </div>
+
+      <!-- REPORTS VIEW -->
+      <div class="view" id="view-reports">
+        <div class="view-title">Reports</div>
+        <div class="view-sub">Your delivered audit reports. Available for download and online review.</div>
+        <div id="reports-list"></div>
+      </div>
+
+      <div class="view" id="view-team">
+        <div class="view-title">Team</div>
+        <div class="view-sub">Manage authorised users for your organisation. Owners and admins only.</div>
+        <div id="invite-output" class="invite-output">
+          <div class="invite-output-title">Invite Link</div>
+          <div class="invite-output-link" id="invite-output-link"></div>
+          <div style="margin-top:10px">
+            <button class="mini-btn" onclick="copyInviteLink()">Copy Invite Link</button>
+          </div>
+        </div>
+        <div class="glass-strong team-form">
+          <div class="section-header" style="margin-bottom:16px">
+            <div><div class="section-hdr-title">Invite Team Member</div></div>
+          </div>
+          <div class="team-form-grid">
+            <div>
+              <label class="login-label">Full name</label>
+              <input id="team-name" class="profile-input" placeholder="Name"/>
+            </div>
+            <div>
+              <label class="login-label">Email address</label>
+              <input id="team-email" class="profile-input" type="email" placeholder="user@company.com"/>
+            </div>
+            <div>
+              <label class="login-label">Role</label>
+              <select id="team-role" class="profile-input">
+                <option value="admin">Admin</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="login-btn" style="max-width:240px" onclick="createTeamUser()">Create User + Invite</button>
+          </div>
+        </div>
+        <div class="findings-list" id="team-list"></div>
+      </div>
+
+      <!-- PROFILE VIEW -->
+      <div class="view" id="view-profile">
+        <div class="view-title">Profile</div>
+        <div class="view-sub">Your account details. Contact info@satyadigi.com to update your information.</div>
+        <div class="glass-strong" style="padding:32px;max-width:500px" id="profile-card"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+let AUTH_TOKEN = sessionStorage.getItem('sd_client_token') || '';
+let CLIENT = null;
+let CURRENT_USER = null;
+let CLIENT_DATA = null;
+let PORTAL_USERS = [];
+let CURRENT_INVITE = '';
+let ACTIVE_INVITE_TOKEN = '';
+
+const severityOrder = { critical: 0, high: 1, medium: 2, low: 3, resolved: 99 };
+
+async function authFetch(url, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (AUTH_TOKEN) headers.Authorization = `Bearer ${AUTH_TOKEN}`;
+  if (!(options.body instanceof FormData)) headers['Content-Type'] = headers['Content-Type'] || 'application/json';
+  const response = await fetch(url, { ...options, headers });
+  const data = await response.json().catch(() => ({}));
+  if (response.status === 401 || response.status === 403) {
+    if (AUTH_TOKEN) doLogout(false);
+    throw new Error(data.error || 'Your session has expired. Please sign in again.');
+  }
+  if (!response.ok || data.success === false) throw new Error(data.error || 'Request failed.');
+  return data;
+}
+
+function setError(id, message) {
+  const el = document.getElementById(id);
+  el.textContent = message;
+  el.style.display = message ? 'block' : 'none';
+}
+
+function showLoginForm() {
+  document.getElementById('login-form').style.display = 'block';
+  document.getElementById('invite-form').style.display = 'none';
+  setError('invite-err', '');
+}
+
+function showInviteForm(invite) {
+  document.getElementById('login-form').style.display = 'none';
+  document.getElementById('invite-form').style.display = 'block';
+  document.getElementById('invite-note').innerHTML = `
+    <strong>${invite.name}</strong><br/>
+    ${invite.email}<br/>
+    ${invite.org ? `${invite.org}<br/>` : ''}
+    Role: ${invite.role}
+  `;
+}
+
+async function loadInviteFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('invite');
+  if (!token) return false;
+  ACTIVE_INVITE_TOKEN = token;
+  try {
+    const data = await fetch('/.netlify/functions/client-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'validate_invite', token }),
+    }).then((res) => res.json());
+    if (!data.success) {
+      setError('invite-err', data.error || 'This invite link is invalid or has expired.');
+      showInviteForm({ name: 'Invite expired', email: '', org: '', role: '' });
+      return true;
+    }
+    showInviteForm(data.invite);
+    return true;
+  } catch (error) {
+    setError('invite-err', 'We could not validate this invite right now.');
+    showInviteForm({ name: 'Invite unavailable', email: '', org: '', role: '' });
+    return true;
+  }
+}
+
+async function activateInvite() {
+  const password = document.getElementById('invite-pass').value;
+  const confirm = document.getElementById('invite-pass-confirm').value;
+  setError('invite-err', '');
+  if (!ACTIVE_INVITE_TOKEN) {
+    setError('invite-err', 'Invite token missing.');
+    return;
+  }
+  if (password.length < 10) {
+    setError('invite-err', 'Password must be at least 10 characters.');
+    return;
+  }
+  if (password !== confirm) {
+    setError('invite-err', 'Passwords do not match.');
+    return;
+  }
+  try {
+    const data = await fetch('/.netlify/functions/client-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'activate', token: ACTIVE_INVITE_TOKEN, password }),
+    }).then((res) => res.json());
+    if (!data.success) throw new Error(data.error || 'Unable to activate this invite.');
+    AUTH_TOKEN = data.token;
+    sessionStorage.setItem('sd_client_token', AUTH_TOKEN);
+    history.replaceState({}, '', '/client.html');
+    await bootstrapPortal();
+  } catch (error) {
+    setError('invite-err', error.message);
+  }
+}
+
+async function doLogin() {
+  const email = document.getElementById('l-email').value.trim().toLowerCase();
+  const pass = document.getElementById('l-pass').value;
+  setError('login-err', '');
+  if (!email || !pass) {
+    setError('login-err', 'Please enter your email and password.');
+    return;
+  }
+  try {
+    const data = await fetch('/.netlify/functions/client-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass }),
+    }).then((res) => res.json());
+    if (!data.success) throw new Error(data.error || 'Invalid credentials.');
+    AUTH_TOKEN = data.token;
+    sessionStorage.setItem('sd_client_token', AUTH_TOKEN);
+    await bootstrapPortal();
+  } catch (error) {
+    setError('login-err', error.message);
+  }
+}
+
+async function bootstrapPortal() {
+  const data = await authFetch('/.netlify/functions/client-portal?action=bootstrap');
+  CURRENT_USER = data.user;
+  CLIENT = { ...data.client, plan: data.data.audits[0]?.plan || 'Client Portal' };
+  CLIENT_DATA = data.data;
+  PORTAL_USERS = data.portal_users || [];
+  loadApp();
+}
+
+function doLogout(showLogin = true) {
+  AUTH_TOKEN = '';
+  CLIENT = null;
+  CURRENT_USER = null;
+  CLIENT_DATA = null;
+  PORTAL_USERS = [];
+  CURRENT_INVITE = '';
+  ACTIVE_INVITE_TOKEN = '';
+  sessionStorage.removeItem('sd_client_token');
+  if (!showLogin) return;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('l-email').value = '';
+  document.getElementById('l-pass').value = '';
+  document.getElementById('invite-pass').value = '';
+  document.getElementById('invite-pass-confirm').value = '';
+  showLoginForm();
+  history.replaceState({}, '', '/client.html');
+}
+
+function loadApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('nav-client-name').textContent = `${CURRENT_USER.name} — ${CLIENT.org || CLIENT.name}`;
+  document.getElementById('nav-client-plan').textContent = CURRENT_USER.role;
+  const isAdmin = CURRENT_USER.role === 'owner' || CURRENT_USER.role === 'admin';
+  document.querySelectorAll('.role-admin-only').forEach((el) => {
+    el.style.display = isAdmin ? 'flex' : 'none';
+  });
+  loadDashboard();
+  loadAudits();
+  loadFindings();
+  loadReports();
+  loadProfile();
+  if (isAdmin) loadTeam();
+  showView('dashboard', document.querySelector(`.sidebar-item[onclick*="'dashboard'"]`));
+}
+
+function loadDashboard() {
+  const d = CLIENT_DATA;
+  document.getElementById('dash-greeting').textContent = `Welcome back, ${CURRENT_USER.name.split(' ')[0]}. Here is your security overview for ${CLIENT.org || CLIENT.name}.`;
+  const openFindings = d.findings.filter((f) => f.status === 'open').length;
+  const resolved = d.findings.filter((f) => f.status === 'resolved').length;
+  document.getElementById('d-total-audits').textContent = d.audits.length;
+  document.getElementById('d-open-findings').textContent = openFindings;
+  document.getElementById('d-resolved').textContent = resolved;
+  document.getElementById('d-next-review').textContent = d.next_review ?? '—';
+  document.getElementById('dash-audits').innerHTML = d.audits.slice(0, 3).map((a) => auditRowHTML(a)).join('');
+  const open = d.findings.filter((f) => f.status === 'open').slice(0, 3);
+  document.getElementById('dash-findings').innerHTML = open.length
+    ? open.map((f) => findingCardHTML(f)).join('')
+    : emptyState('No open findings', 'All findings have been resolved.');
+}
+
+function loadAudits() {
+  document.getElementById('all-audits-list').innerHTML = CLIENT_DATA.audits.length
+    ? CLIENT_DATA.audits.map((a) => auditRowHTML(a)).join('')
+    : emptyState('No audits yet', 'Your audits will appear here once SatyaDigi schedules your engagement.');
+}
+
+function loadFindings() {
+  const sorted = [...CLIENT_DATA.findings].sort((a, b) => {
+    if (a.status === 'resolved' && b.status !== 'resolved') return 1;
+    if (b.status === 'resolved' && a.status !== 'resolved') return -1;
+    return (severityOrder[a.severity] ?? 99) - (severityOrder[b.severity] ?? 99);
+  });
+  document.getElementById('all-findings-list').innerHTML = sorted.length
+    ? sorted.map((f) => findingCardHTML(f)).join('')
+    : emptyState('No findings yet', 'Findings will appear here after SatyaDigi documents them.');
+}
+
+function loadReports() {
+  const delivered = CLIENT_DATA.audits.filter((a) => a.status === 'delivered' || a.status === 'completed');
+  const el = document.getElementById('reports-list');
+  el.innerHTML = delivered.length
+    ? delivered.map((a) => reportCardHTML(a)).join('')
+    : emptyState('No reports yet', 'Your reports will appear here once your audit is complete.');
+}
+
+function loadProfile() {
+  document.getElementById('profile-card').innerHTML = `
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal);margin-bottom:20px">Account Details</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      ${profileRow('Name', CURRENT_USER.name)}
+      ${profileRow('Organisation', CLIENT.org || CLIENT.name)}
+      ${profileRow('Email', CURRENT_USER.email)}
+      ${profileRow('Phone', CLIENT.phone || '—')}
+      ${profileRow('City', CLIENT.city || '—')}
+      ${profileRow('Role', CURRENT_USER.role)}
+    </div>
+    <div style="margin-top:24px;padding:14px 16px;background:rgba(0,212,184,0.06);border:1px solid rgba(0,212,184,0.15);border-radius:8px;font-size:12px;color:var(--text3);line-height:1.6">
+      To update organisation details, contact <a href="mailto:info@satyadigi.com" style="color:var(--aurora-teal)">info@satyadigi.com</a>. Each account is isolated to your organisation only.
+    </div>
+    <div class="profile-form">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal);margin-bottom:16px">Change Password</div>
+      <div style="display:grid;gap:12px">
+        <input id="cp-current" class="profile-input" type="password" placeholder="Current password" autocomplete="current-password"/>
+        <input id="cp-new" class="profile-input" type="password" placeholder="New password" autocomplete="new-password"/>
+      </div>
+      <div style="margin-top:12px">
+        <button class="mini-btn" onclick="changePassword()">Update Password</button>
+      </div>
+      <div id="cp-help" class="profile-help"></div>
+    </div>`;
+}
+
+function loadTeam() {
+  document.getElementById('team-list').innerHTML = PORTAL_USERS.length
+    ? PORTAL_USERS.map((user) => teamCardHTML(user)).join('')
+    : emptyState('No team members yet', 'Invite team members so they can access only your organisation’s portal.');
+}
+
+function teamCardHTML(user) {
+  const canManage = CURRENT_USER.role === 'owner' || (CURRENT_USER.role === 'admin' && user.role !== 'owner');
+  const statusClass = user.status === 'active' ? 'sev-low' : user.status === 'disabled' ? 'sev-critical' : 'sev-medium';
+  const roleOptions = CURRENT_USER.role === 'owner'
+    ? ['admin', 'viewer']
+    : ['admin', 'viewer'];
+  return `<div class="team-card glass">
+    <div class="team-card-head">
+      <div>
+        <div class="team-card-name">${user.name}</div>
+        <div class="team-card-meta">${user.email}<br/>Last login: ${user.last_login_at ? formatDateTime(user.last_login_at) : 'Never'}</div>
+      </div>
+      <span class="severity-badge ${statusClass}">${user.status}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-key">Role</span>
+      <span class="detail-val">
+        ${user.role === 'owner' ? 'owner' : `<select class="profile-input" style="width:120px;padding:8px 10px" ${!canManage ? 'disabled' : ''} onchange="updateTeamRole(${user.id}, this.value)">${roleOptions.map((role) => `<option value="${role}" ${user.role === role ? 'selected' : ''}>${role}</option>`).join('')}</select>`}
+      </span>
+    </div>
+    <div class="team-card-actions">
+      ${canManage ? `<button class="mini-btn" onclick="resetTeamInvite(${user.id})">Reset Invite</button>` : ''}
+      ${canManage && user.id !== CURRENT_USER.id ? `<button class="mini-btn danger" onclick="toggleTeamStatus(${user.id}, '${user.status === 'disabled' ? 'active' : 'disabled'}')">${user.status === 'disabled' ? 'Activate' : 'Disable'}</button>` : ''}
+    </div>
+  </div>`;
+}
+
+async function createTeamUser() {
+  const full_name = document.getElementById('team-name').value.trim();
+  const email = document.getElementById('team-email').value.trim();
+  const role = document.getElementById('team-role').value;
+  if (!full_name || !email) {
+    alert('Full name and email are required.');
+    return;
+  }
+  try {
+    const data = await authFetch('/.netlify/functions/client-portal', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'create_user', full_name, email, role }),
+    });
+    PORTAL_USERS.push(data.user);
+    document.getElementById('team-name').value = '';
+    document.getElementById('team-email').value = '';
+    CURRENT_INVITE = data.invite_url;
+    renderInviteOutput();
+    loadTeam();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function updateTeamRole(userId, role) {
+  try {
+    await authFetch('/.netlify/functions/client-portal', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'update_user_role', user_id: userId, role }),
+    });
+    const user = PORTAL_USERS.find((entry) => entry.id === userId);
+    if (user) user.role = role;
+    loadTeam();
+  } catch (error) {
+    alert(error.message);
+    loadTeam();
+  }
+}
+
+async function toggleTeamStatus(userId, status) {
+  try {
+    await authFetch('/.netlify/functions/client-portal', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'toggle_user_status', user_id: userId, status }),
+    });
+    const user = PORTAL_USERS.find((entry) => entry.id === userId);
+    if (user) user.status = status;
+    loadTeam();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function resetTeamInvite(userId) {
+  try {
+    const data = await authFetch('/.netlify/functions/client-portal', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'reset_user_invite', user_id: userId }),
+    });
+    const user = PORTAL_USERS.find((entry) => entry.id === userId);
+    if (user) user.status = 'invited';
+    CURRENT_INVITE = data.invite_url;
+    renderInviteOutput();
+    loadTeam();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+function renderInviteOutput() {
+  const wrap = document.getElementById('invite-output');
+  if (!CURRENT_INVITE) {
+    wrap.classList.remove('active');
+    document.getElementById('invite-output-link').textContent = '';
+    return;
+  }
+  document.getElementById('invite-output-link').textContent = CURRENT_INVITE;
+  wrap.classList.add('active');
+}
+
+async function copyInviteLink() {
+  if (!CURRENT_INVITE) return;
+  try {
+    await navigator.clipboard.writeText(CURRENT_INVITE);
+    alert('Invite link copied.');
+  } catch {
+    alert(CURRENT_INVITE);
+  }
+}
+
+async function changePassword() {
+  const current_password = document.getElementById('cp-current').value;
+  const new_password = document.getElementById('cp-new').value;
+  const help = document.getElementById('cp-help');
+  help.textContent = '';
+  if (!current_password || !new_password) {
+    help.textContent = 'Enter your current and new password.';
+    return;
+  }
+  try {
+    const data = await authFetch('/.netlify/functions/client-portal', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'change_password', current_password, new_password }),
+    });
+    AUTH_TOKEN = data.token;
+    sessionStorage.setItem('sd_client_token', AUTH_TOKEN);
+    document.getElementById('cp-current').value = '';
+    document.getElementById('cp-new').value = '';
+    help.textContent = 'Password updated successfully.';
+  } catch (error) {
+    help.textContent = error.message;
+  }
+}
+
+function profileRow(key, value) {
+  return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">${key}</span><span style="color:var(--text)">${value}</span></div>`;
+}
+
+function auditRowHTML(a) {
+  const statusClass = { scheduled: 'badge-scheduled', active: 'badge-active', delivered: 'badge-delivered', completed: 'badge-completed' }[a.status] || '';
+  const dotClass = { scheduled: 'status-scheduled', active: 'status-active', delivered: 'status-delivered', completed: 'status-completed' }[a.status] || '';
+  return `<div class="audit-row glass" onclick="showView('findings', null)">
+    <div class="audit-status-dot ${dotClass}"></div>
+    <div style="flex:1">
+      <div class="audit-name">${a.name}</div>
+      <div class="audit-plan">${a.plan}</div>
+    </div>
+    <div class="audit-date">${a.date || '—'}</div>
+    ${a.risk ? `<span class="severity-badge sev-${String(a.risk).toLowerCase()}">${a.risk} risk</span>` : ''}
+    <span class="audit-badge ${statusClass}">${a.status}</span>
+  </div>`;
+}
+
+function findingCardHTML(f) {
+  const sevClass = f.status === 'resolved' ? 'sev-resolved' : `sev-${f.severity}`;
+  const sevLabel = f.status === 'resolved' ? 'Resolved' : f.severity.charAt(0).toUpperCase() + f.severity.slice(1);
+  const comments = (f.comments || []).map((c) => `
+    <div class="comment">
+      <div class="comment-avatar ${c.type === 'satyadigi' ? 'avatar-satyadigi' : 'avatar-client'}">${c.type === 'satyadigi' ? 'SD' : c.author.split(' ').map((w) => w[0]).join('').slice(0, 2)}</div>
+      <div class="comment-body">
+        <div class="comment-author">${c.author}</div>
+        <div class="comment-text">${c.text}</div>
+        <div class="comment-time">${c.time}</div>
+      </div>
+    </div>`).join('');
+  return `<div class="finding-card glass">
+    <div class="finding-header">
+      <span class="severity-badge ${sevClass}">${sevLabel}</span>
+      <div class="finding-title">${f.title}</div>
+      <div class="finding-account">${f.account}</div>
+    </div>
+    <div class="finding-body">${f.body}</div>
+    <div class="finding-rec"><div class="finding-rec-label">SatyaDigi Recommendation</div>${f.recommendation}</div>
+    ${comments ? `<div class="comments-section"><div class="comments-label">Comments from SatyaDigi</div>${comments}</div>` : ''}
+  </div>`;
+}
+
+function reportCardHTML(a) {
+  const findings = CLIENT_DATA.findings.filter((f) => f.audit_id === a.id);
+  const critical = findings.filter((f) => f.severity === 'critical').length;
+  const high = findings.filter((f) => f.severity === 'high').length;
+  const resolved = findings.filter((f) => f.status === 'resolved').length;
+  const riskColor = critical ? 'ring-critical' : high ? 'ring-high' : findings.some((f) => f.severity === 'medium') ? 'ring-medium' : 'ring-low';
+  const riskLabel = critical ? 'HIGH' : high ? 'HIGH' : findings.some((f) => f.severity === 'medium') ? 'MED' : 'LOW';
+  return `<div class="report-card glass" style="margin-bottom:24px">
+    <div class="report-header">
+      <div>
+        <div class="report-title-main">${a.name}</div>
+        <div class="report-meta">
+          ${CLIENT.org || CLIENT.name}<br/>
+          Audit date: ${a.date || '—'} &nbsp;&middot;&nbsp; Accounts audited: ${a.accounts || 0}<br/>
+          Auditor: SatyaDigi Forensics Limited &nbsp;&middot;&nbsp; Ref: ${String(a.id).toUpperCase()}
+        </div>
+      </div>
+      <div class="risk-score glass">
+        <div class="risk-ring ${riskColor}">${riskLabel}</div>
+        <div class="risk-label">Overall Risk</div>
+      </div>
+    </div>
+    <div class="report-section">
+      <div class="report-section-title">Findings Summary</div>
+      <div class="report-stat-grid">
+        <div class="report-stat glass"><div class="report-stat-num">${findings.length}</div><div class="report-stat-label">Total findings</div></div>
+        <div class="report-stat glass"><div class="report-stat-num" style="color:var(--critical)">${critical + high}</div><div class="report-stat-label">Critical / High</div></div>
+        <div class="report-stat glass"><div class="report-stat-num" style="color:var(--low)">${resolved}</div><div class="report-stat-label">Resolved</div></div>
+      </div>
+    </div>
+    <div class="report-section">
+      <div class="report-section-title">Email Infrastructure</div>
+      <div class="dpdpa-check-list">
+        <div class="dpdpa-row"><span class="dpdpa-key">SPF Record</span><span class="dpdpa-val-fail">&#10007; Review required</span></div>
+        <div class="dpdpa-row"><span class="dpdpa-key">DKIM Signature</span><span class="dpdpa-val-pass">&#10003; Reviewed during audit</span></div>
+        <div class="dpdpa-row"><span class="dpdpa-key">DMARC Policy</span><span class="dpdpa-val-fail">&#10007; Review required</span></div>
+      </div>
+    </div>
+    <div class="report-section">
+      <div class="report-section-title">DPDPA 2023 Safeguards Assessment</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.6">This summary reflects the controls and findings recorded during your audit. Use the findings list above for specific remediation items.</div>
+      <div class="dpdpa-check-list">
+        <div class="dpdpa-row"><span class="dpdpa-key">Access controls</span><span class="dpdpa-val-warn">&#9888; See open findings</span></div>
+        <div class="dpdpa-row"><span class="dpdpa-key">2FA on data-holding accounts</span><span class="dpdpa-val-warn">&#9888; See open findings</span></div>
+        <div class="dpdpa-row"><span class="dpdpa-key">Retention / response documentation</span><span class="dpdpa-val-warn">&#9888; Review report details</span></div>
+      </div>
+    </div>
+    <button class="download-btn" onclick="downloadReport('${a.id}')">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2v7M4 7l3 3 3-3M2 11h10"/></svg>
+      Download PDF Report
+    </button>
+  </div>`;
+}
+
+function emptyState(title, body) {
+  return `<div class="empty-state"><div class="empty-icon">&#128274;</div><div class="empty-title">${title}</div><div class="empty-body">${body}</div></div>`;
+}
+
+function showView(id, el) {
+  document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach((item) => item.classList.remove('active'));
+  document.getElementById(`view-${id}`).classList.add('active');
+  if (el) {
+    el.classList.add('active');
+  } else {
+    const match = document.querySelector(`.sidebar-item[onclick*="'${id}'"]`);
+    if (match) match.classList.add('active');
+  }
+}
+
+function formatDateTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date);
+}
+
+function downloadReport(auditId) {
+  const audit = CLIENT_DATA.audits.find((entry) => entry.id === auditId);
+  if (audit?.report_file_ref && /^https?:\/\//i.test(audit.report_file_ref)) {
+    window.open(audit.report_file_ref, '_blank', 'noopener');
+    return;
+  }
+  alert('Your report reference is recorded, but a downloadable file is not linked yet. Please contact SatyaDigi for the PDF copy.');
+}
+
+document.getElementById('l-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('invite-pass-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter') activateInvite(); });
+
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const inviteMode = await loadInviteFromUrl();
+    if (inviteMode) return;
+    showLoginForm();
+    if (AUTH_TOKEN) await bootstrapPortal();
+  } catch (error) {
+    setError('login-err', error.message);
+    doLogout();
+  }
+});
+</script>
+</body>
+</html>

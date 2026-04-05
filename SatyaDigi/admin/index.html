@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SatyaDigi — Case Management Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#e8f4ff; --bg2:#d4eaf9; --bg3:#c0dff5; --bg4:#eef7ff;
+  --card:#ffffff;
+  --border:rgba(37,99,235,0.12); --border2:rgba(37,99,235,0.22);
+  --text:#0f1f3d; --text2:#374151; --text3:#6b7280;
+  --accent:#2563eb; --accent2:rgba(37,99,235,0.08);
+  --amber:#D4A020; --amber-bg:rgba(212,160,32,0.08);
+  --new:#059669; --new-bg:rgba(5,150,105,0.08);
+  --progress:#2563eb; --progress-bg:rgba(37,99,235,0.08);
+  --resolved:#7c3aed; --resolved-bg:rgba(124,58,237,0.08);
+  --critical:#dc2626; --critical-bg:rgba(220,38,38,0.08);
+  --muted:#6b7280; --dim:rgba(15,31,61,0.15); --faint:rgba(37,99,235,0.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body { background:var(--bg); color:var(--text); font-family:var(--mono),monospace; font-size:13px; margin:0; padding:0; }
+
+/* ── LOGIN ── */
+#login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:1000;}
+.login-wrap{width:360px;text-align:center;}
+.login-logo{margin:0 auto 32px;display:block;}
+.login-title{font-size:22px;font-weight:400;letter-spacing:4px;margin-bottom:6px;}
+.login-sub{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:36px;}
+.login-input{width:100%;background:rgba(255,255,255,0.60);border:1px solid #333;color:var(--text);font-family:var(--mono);font-size:16px;padding:14px;text-align:center;letter-spacing:6px;outline:none;transition:border .2s;margin-bottom:12px;}
+.login-input:focus{border-color:var(--text3);}
+.login-btn{width:100%;background:var(--ivory);color:var(--bg);border:none;padding:13px;font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.login-btn:hover{background:var(--ivory2);}
+.login-err{font-family:var(--mono);font-size:10px;color:#c05050;margin-top:10px;display:none;}
+
+/* ── LAYOUT ── */
+#app{display:none;height:100vh;flex-direction:column;}
+.topbar{height:52px;background:rgba(255,255,255,0.85);border-bottom:1px solid #222;display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;}
+.topbar-brand{font-family:var(--serif);font-size:16px;letter-spacing:4px;font-weight:400;margin-right:auto;}
+.topbar-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--bg);background:var(--ivory3);padding:2px 7px;text-transform:uppercase;}
+.topbar-btn{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;cursor:pointer;background:none;border:none;padding:6px 10px;transition:color .2s;}
+.topbar-btn:hover,.topbar-btn.active{color:var(--text);}
+.topbar-btn.active{border-bottom:1px solid var(--ivory3);}
+.topbar-logout{color:var(--dim);margin-left:8px;}
+
+.main-area{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:rgba(255,255,255,0.85);border-right:1px solid #1e1e1e;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.sidebar-section{padding:16px 0 8px;}
+.sidebar-label{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;padding:0 16px 8px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent;}
+.nav-item:hover{background:rgba(255,255,255,0.60);}
+.nav-item.active{background:rgba(255,255,255,0.60);border-left-color:var(--text3);}
+.nav-item-icon{width:14px;height:14px;opacity:0.5;flex-shrink:0;}
+.nav-item.active .nav-item-icon{opacity:1;}
+.nav-item-label{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--text3);}
+.nav-item.active .nav-item-label{color:var(--text);}
+.nav-badge{margin-left:auto;font-family:var(--mono);font-size:9px;background:var(--new-bg);color:var(--new);padding:1px 6px;border-radius:2px;}
+.nav-badge.urgent{background:var(--critical-bg);color:var(--critical);}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:24px;}
+.page-view{display:none;}
+.page-view.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PAGE HEADER ── */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;}
+.page-title{font-size:28px;font-weight:400;margin-bottom:4px;}
+.page-sub{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:#1e1e1e;border:1px solid #1e1e1e;margin-bottom:24px;}
+.stat-card{background:rgba(255,255,255,0.85);padding:18px 20px;}
+.stat-num{font-size:32px;font-weight:400;line-height:1;margin-bottom:6px;}
+.stat-lbl{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
+.stat-card.s-new .stat-num{color:var(--new);}
+.stat-card.s-prog .stat-num{color:var(--progress);}
+.stat-card.s-res .stat-num{color:var(--resolved);}
+.stat-card.s-crit .stat-num{color:var(--critical);}
+.stat-card.s-rev .stat-num{color:var(--text3);}
+
+/* ── BUTTONS ── */
+.btn{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;cursor:pointer;border:1px solid #333;background:none;color:var(--text3);transition:all .2s;}
+.btn:hover{border-color:var(--text3);color:var(--text);}
+.btn-primary { background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border-radius:6px; transition:opacity 0.2s; }
+.btn-primary:hover{background:var(--ivory2);color:var(--bg);}
+.btn-sm{padding:5px 12px;font-size:8px;}
+.btn-danger{color:var(--critical);border-color:var(--critical-bg);}
+.btn-danger:hover{border-color:var(--critical);}
+
+/* ── FILTERS BAR ── */
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap;}
+.filter-tab{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;cursor:pointer;border:1px solid #2a2a2a;background:none;color:var(--dim);transition:all .2s;}
+.filter-tab:hover,.filter-tab.active{border-color:var(--text3);color:var(--text);}
+.search-box{background:rgba(255,255,255,0.60);border:1px solid #2a2a2a;color:var(--text);font-family:var(--mono);font-size:11px;padding:7px 12px;outline:none;width:220px;transition:border .2s;}
+.search-box:focus{border-color:var(--text3);}
+.search-box::placeholder{color:var(--dim);}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{font-family:var(--mono);font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 14px;background:rgba(255,255,255,0.60);border-bottom:1px solid #222;}
+.data-table td{padding:13px 14px;border-bottom:1px solid #1e1e1e;vertical-align:middle;}
+.data-table tr{cursor:pointer;transition:background .15s;}
+.data-table tr:hover td{background:rgba(255,255,255,0.60);}
+.data-table .primary{font-weight:500;color:var(--text);font-size:15px;}
+.data-table .secondary{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px;}
+.data-table .tertiary{font-family:var(--serif);font-size:13px;color:var(--dim);font-style:italic;margin-top:1px;}
+
+/* ── BADGES ── */
+.badge{font-family:var(--mono);font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;display:inline-block;border:1px solid;}
+.badge-new{color:var(--new);border-color:var(--new);background:var(--new-bg);}
+.badge-contacted{color:#7a9a5a;border-color:#1a2810;background:#111a08;}
+.badge-qualified{color:#9a7a4a;border-color:#221808;background:#160f04;}
+.badge-converted{color:var(--resolved);border-color:var(--resolved);background:var(--resolved-bg);}
+.badge-intake{color:#8a7a9a;border-color:#1a1222;background:#100a18;}
+.badge-evidence_collection{color:#6a8a9a;border-color:#0a1822;background:#061018;}
+.badge-acquisition{color:#4a8a9a;border-color:#081820;background:#041018;}
+.badge-analysis{color:var(--progress);border-color:var(--progress);background:var(--progress-bg);}
+.badge-report_drafting{color:#9a6a4a;border-color:#221008;background:#160804;}
+.badge-review{color:#8a9a4a;border-color:#181e08;background:#0e1404;}
+.badge-delivered{color:#4a9a7a;border-color:#0a2018;background:#061410;}
+.badge-closed{color:var(--resolved);border-color:var(--resolved);background:var(--resolved-bg);}
+.badge-on_hold{color:var(--dim);border-color:#2a2520;background:#1a1510;}
+.badge-critical{color:var(--critical);border-color:var(--critical);background:var(--critical-bg);}
+.badge-high{color:var(--high);border-color:var(--high);background:var(--high-bg);}
+.badge-normal{color:var(--text3);border-color:#2a2a2a;background:rgba(255,255,255,0.60);}
+.badge-paid{color:var(--new);border-color:var(--new-bg);background:var(--new-bg);}
+.badge-unpaid{color:var(--critical);border-color:var(--critical-bg);background:var(--critical-bg);}
+.badge-partial{color:var(--progress);border-color:var(--progress-bg);background:var(--progress-bg);}
+
+/* ── CASE MILESTONE TRACK ── */
+.milestone-track{display:flex;align-items:center;gap:0;margin:20px 0;overflow-x:auto;padding-bottom:4px;}
+.milestone{display:flex;flex-direction:column;align-items:center;min-width:90px;}
+.milestone-dot{width:28px;height:28px;border-radius:50%;border:2px solid #333;background:rgba(255,255,255,0.60);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:all .2s;cursor:pointer;}
+.milestone-dot.done{background:var(--new);border-color:var(--new);}
+.milestone-dot.active{background:var(--progress);border-color:var(--progress);box-shadow:0 0 0 4px rgba(154,138,58,0.2);}
+.milestone-dot.done svg,.milestone-dot.active svg{display:block;}
+.milestone-dot svg{display:none;width:12px;height:12px;}
+.milestone-line{height:2px;flex:1;background:#222;min-width:24px;}
+.milestone-line.done{background:var(--new);}
+.milestone-label{font-family:var(--mono);font-size:8px;letter-spacing:1px;color:var(--dim);text-transform:uppercase;margin-top:8px;text-align:center;max-width:80px;line-height:1.4;}
+.milestone-label.done{color:var(--new);}
+.milestone-label.active{color:var(--progress);}
+
+/* ── DETAIL PANEL ── */
+.detail-panel{position:fixed;top:0;right:0;bottom:0;width:520px;background:rgba(255,255,255,0.85);border-left:1px solid #222;z-index:200;overflow-y:auto;display:none;}
+.detail-panel.open{display:block;animation:slideIn .25s ease;}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.panel-head{padding:20px 24px;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:rgba(255,255,255,0.85);z-index:1;display:flex;justify-content:space-between;align-items:flex-start;}
+.panel-ref{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--text3);margin-bottom:4px;}
+.panel-title{font-size:20px;font-weight:400;max-width:360px;}
+.panel-close{background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;padding:4px;line-height:1;font-family:var(--mono);}
+.panel-close:hover{color:var(--text);}
+.panel-body{padding:20px 24px;}
+.panel-tabs{display:flex;gap:0;border-bottom:1px solid #1e1e1e;margin-bottom:20px;}
+.panel-tab{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;}
+.panel-tab.active{color:var(--text3);border-bottom-color:var(--text3);}
+.panel-tab-content{display:none;}
+.panel-tab-content.active{display:block;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199;}
+.overlay.open{display:block;}
+
+/* ── FIELD GROUPS ── */
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.field-group{margin-bottom:14px;}
+.field-label{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:5px;}
+.field-value{font-size:15px;color:var(--text);line-height:1.6;}
+.field-value.mono{font-family:var(--mono);font-size:11px;color:var(--text3);}
+.field-value a{color:var(--text3);}
+.field-input{width:100%;background:rgba(255,255,255,0.60);border:1px solid #333;color:var(--text);font-family:var(--serif);font-size:14px;padding:9px 12px;outline:none;transition:border .2s;resize:vertical;}
+.field-input:focus{border-color:var(--text3);}
+.field-select{width:100%;background:rgba(255,255,255,0.60);border:1px solid #333;color:var(--text);font-family:var(--mono);font-size:11px;padding:9px 12px;outline:none;-webkit-appearance:none;cursor:pointer;}
+.field-select:focus{border-color:var(--text3);}
+
+/* ── NOTES ── */
+.note-item{padding:14px;border-left:2px solid #2a2a2a;margin-bottom:12px;background:rgba(255,255,255,0.60);}
+.note-item.system{border-left-color:var(--dim);}
+.note-meta{font-family:var(--mono);font-size:9px;color:var(--dim);margin-bottom:6px;}
+.note-body{font-size:14px;color:var(--text3);line-height:1.7;}
+.note-form{margin-top:16px;}
+.note-input{width:100%;background:rgba(255,255,255,0.60);border:1px solid #333;color:var(--text);font-family:var(--serif);font-size:14px;padding:10px 12px;outline:none;min-height:80px;resize:vertical;transition:border .2s;}
+.note-input:focus{border-color:var(--text3);}
+
+/* ── EXHIBITS ── */
+.exhibit-card{background:rgba(255,255,255,0.60);border:1px solid #222;padding:14px 16px;margin-bottom:10px;}
+.exhibit-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.exhibit-ref{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--text3);}
+.exhibit-type{font-size:15px;font-weight:500;color:var(--text);}
+.exhibit-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
+.exhibit-field{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.exhibit-field span{color:var(--text3);}
+
+/* ── TASKS ── */
+.task-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid #1a1a1a;cursor:pointer;transition:background .15s;}
+.task-item:hover{background:rgba(255,255,255,0.60);}
+.task-check{width:16px;height:16px;border:1px solid #444;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.task-check.done{background:var(--new);border-color:var(--new);}
+.task-title{font-size:14px;color:var(--text);margin-bottom:3px;}
+.task-title.done{text-decoration:line-through;color:var(--dim);}
+.task-meta{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.task-due-overdue{color:var(--critical);}
+
+/* ── INVOICE BLOCK ── */
+.invoice-block{background:rgba(255,255,255,0.60);border:1px solid #222;padding:20px;}
+.invoice-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e1e1e;font-size:14px;}
+.invoice-line:last-child{border-bottom:none;}
+.invoice-total{font-size:18px;font-weight:500;padding-top:12px;}
+.invoice-paid{color:var(--new);}
+.invoice-due{color:var(--critical);}
+
+/* ── TIMELINE ── */
+.timeline-item{display:flex;gap:14px;margin-bottom:16px;}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex-shrink:0;margin-top:5px;}
+.tl-dot.tl-new{background:var(--new);}
+.tl-dot.tl-change{background:var(--progress);}
+.tl-dot.tl-note{background:var(--resolved);}
+.tl-line{width:1px;background:#222;position:absolute;left:3px;top:14px;bottom:0;}
+.tl-content{flex:1;}
+.tl-action{font-size:14px;color:var(--text3);}
+.tl-meta{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:3px;}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:60px 20px;color:var(--dim);font-style:italic;}
+.loading{text-align:center;padding:40px;font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;}
+
+/* ── FORM MODAL ── */
+.modal-wrap{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);align-items:center;justify-content:center;}
+.modal-wrap.open{display:flex;}
+.modal{background:rgba(255,255,255,0.85);border:1px solid #333;width:560px;max-height:80vh;overflow-y:auto;}
+.modal-head{padding:20px 24px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(255,255,255,0.85);}
+.modal-title{font-size:20px;font-weight:400;}
+.modal-body{padding:24px;}
+.modal-foot{padding:16px 24px;border-top:1px solid #222;display:flex;justify-content:flex-end;gap:10px;}
+
+/* ── REVENUE CHART ── */
+.rev-bars{display:flex;gap:8px;align-items:flex-end;height:100px;margin-top:12px;}
+.rev-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.rev-bar{width:100%;background:var(--bg4);position:relative;overflow:hidden;min-height:4px;}
+.rev-bar-fill{position:absolute;bottom:0;left:0;right:0;background:var(--ivory3);transition:height .6s ease;}
+.rev-bar-lbl{font-family:var(--mono);font-size:8px;color:var(--dim);text-align:center;}
+.rev-bar-val{font-family:var(--mono);font-size:9px;color:var(--text3);text-align:center;}
+
+  /* ── MILESTONE CHECKLIST MODAL ── */
+  .mc-modal-wrap{display:none;position:absolute;inset:0;z-index:400;background:rgba(0,0,0,.65);align-items:center;justify-content:center;min-height:500px;}
+  .mc-modal-wrap.open{display:flex;}
+  .mc-modal{background:rgba(255,255,255,0.85);border:1px solid #333;width:520px;max-height:85vh;overflow-y:auto;border-radius:4px;}
+  .mc-head{padding:20px 24px 14px;border-bottom:1px solid #222;position:sticky;top:0;background:rgba(255,255,255,0.85);z-index:1;}
+  .mc-milestone-num{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:4px;}
+  .mc-title{font-size:20px;font-weight:400;color:var(--text);}
+  .mc-gate{display:inline-block;font-family:var(--mono);font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;margin-top:6px;}
+  .mc-gate.hard{color:var(--critical);border:1px solid var(--critical-bg);background:var(--critical-bg);}
+  .mc-gate.soft{color:var(--resolved);border:1px solid var(--resolved-bg);background:var(--resolved-bg);}
+  .mc-body{padding:16px 24px 20px;}
+  .mc-sub{font-size:13px;color:var(--text3);font-style:italic;margin-bottom:16px;line-height:1.6;}
+  .mc-section{margin-bottom:14px;}
+  .mc-section-label{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;}
+  .mc-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-bottom:1px solid #1a1a1a;cursor:pointer;transition:background .15s;}
+  .mc-item:last-child{border-bottom:none;}
+  .mc-item:hover{background:rgba(255,255,255,0.60);}
+  .mc-item.checked{background:var(--new-bg);}
+  .mc-checkbox{width:16px;height:16px;border:1px solid #444;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+  .mc-item.checked .mc-checkbox{background:var(--new);border-color:var(--new);}
+  .mc-item-content{flex:1;}
+  .mc-item-text{font-size:13px;color:var(--text);margin-bottom:2px;}
+  .mc-item.checked .mc-item-text{color:var(--new);}
+  .mc-item-sub{font-family:var(--mono);font-size:9px;color:var(--dim);}
+  .mc-item-badge{font-family:var(--mono);font-size:8px;padding:1px 6px;margin-left:6px;text-transform:uppercase;}
+  .mc-item-badge.required{color:var(--critical);background:var(--critical-bg);}
+  .mc-item-badge.recommended{color:var(--resolved);background:var(--resolved-bg);}
+  .mc-item-badge.override{color:var(--progress);background:var(--progress-bg);}
+  .mc-note{padding:12px;margin:12px 0 0;border-left:2px solid #333;background:rgba(255,255,255,0.60);font-size:12px;color:var(--text3);font-style:italic;line-height:1.6;}
+  .mc-note.warn{border-left-color:var(--critical);}
+  .mc-override-reason{margin-top:12px;display:none;}
+  .mc-override-reason.show{display:block;}
+  .mc-override-input{width:100%;background:rgba(255,255,255,0.60);border:1px solid #444;color:var(--text);font-family:var(--serif);font-size:13px;padding:8px 12px;outline:none;resize:none;min-height:60px;}
+  .mc-override-input:focus{border-color:var(--text3);}
+  .mc-foot{padding:14px 24px;border-top:1px solid #222;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;bottom:0;background:rgba(255,255,255,0.85);}
+  .mc-progress{font-family:var(--mono);font-size:10px;color:var(--text3);}
+  .mc-progress span{color:var(--text);}
+  .mc-btn-cancel{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;cursor:pointer;border:1px solid #333;background:none;color:var(--text3);transition:all .2s;}
+  .mc-btn-cancel:hover{color:var(--text);border-color:var(--text3);}
+  .mc-btn-advance{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;cursor:pointer;border:none;transition:all .2s;}
+  .mc-btn-advance.ready{background:var(--ivory);color:var(--bg);}
+  .mc-btn-advance.ready:hover{background:var(--ivory2);}
+  .mc-btn-advance.override-mode{background:var(--progress-bg);color:var(--progress);border:1px solid var(--progress);}
+  .mc-btn-advance:disabled{background:rgba(255,255,255,0.60);color:var(--dim);cursor:not-allowed;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-wrap">
+    <svg class="login-logo" width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <circle cx="28" cy="28" r="26" stroke="#faf6ee" stroke-width="1.5"/>
+      <circle cx="28" cy="28" r="16" stroke="#c8bfa8" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="6" fill="#faf6ee"/>
+      <line x1="28" y1="1" x2="28" y2="9" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="28" y1="47" x2="28" y2="55" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="1" y1="28" x2="9" y2="28" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="47" y1="28" x2="55" y2="28" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="login-title">SATYADIGI</div>
+    <div class="login-sub">Case Management Portal</div>
+    <input class="login-input" type="password" id="pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="login-btn" onclick="doLogin()">Enter Portal</button>
+    <div class="login-err" id="login-err">Incorrect password</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;height:100vh;flex-direction:column;">
+  <div class="topbar">
+    <div class="topbar-brand">SATYADIGI</div>
+    <span class="topbar-badge">Admin</span>
+    <button class="topbar-btn" onclick="refresh()">Refresh</button>
+    <button class="topbar-btn topbar-logout" onclick="doLogout()">Log Out</button>
+  </div>
+  <div class="main-area">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <div class="nav-item active" onclick="showView('dashboard',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span class="nav-item-label">Dashboard</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Workflow</div>
+        <div class="nav-item" onclick="showView('queries',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><path d="M1 3h12M1 7h8M1 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Queries</span>
+          <span class="nav-badge" id="nb-queries">—</span>
+        </div>
+        <div class="nav-item" onclick="showView('cases',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M5 3V2a1 1 0 011-1h2a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span class="nav-item-label">Cases</span>
+          <span class="nav-badge" id="nb-cases">—</span>
+        </div>
+        <div class="nav-item" onclick="showView('exhibits',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="2" y="1" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 5h6M4 8h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Exhibits</span>
+          <span class="nav-badge urgent" id="nb-exhibits">—</span>
+        </div>
+        <div class="nav-item" onclick="showView('tasks',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><path d="M2 4l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4h4M8 8h4M2 8h2M2 12h2M8 12h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Tasks</span>
+          <span class="nav-badge urgent" id="nb-tasks">—</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Finance</div>
+        <div class="nav-item" onclick="showView('invoices',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 6h6M4 9h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Invoices</span>
+          <span class="nav-badge urgent" id="nb-invoices">—</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Records</div>
+        <div class="nav-item" onclick="showView('clients',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Clients</span>
+        </div>
+        <div class="nav-item" onclick="showView('reports',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><path d="M3 1h6l3 3v9H3V1z" stroke="currentColor" stroke-width="1.2"/><path d="M9 1v3h3" stroke="currentColor" stroke-width="1.2"/><path d="M5 7h4M5 10h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Reports</span>
+        </div>
+        <div class="nav-item" onclick="showView('activity',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Activity Log</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content" id="content">
+
+      <!-- DASHBOARD -->
+      <div class="page-view active" id="view-dashboard">
+        <div class="page-header">
+          <div><div class="page-title">Good morning, Prince.</div><div class="page-sub">Case management portal — SatyaDigi</div></div>
+          <button class="btn btn-primary" onclick="openNewCaseModal()">+ New Case</button>
+        </div>
+        <div class="stats-grid" id="dash-stats">
+          <div class="stat-card s-new"><div class="stat-num" id="ds-new">—</div><div class="stat-lbl">New Queries</div></div>
+          <div class="stat-card s-crit"><div class="stat-num" id="ds-emergency">—</div><div class="stat-lbl">Emergency</div></div>
+          <div class="stat-card s-prog"><div class="stat-num" id="ds-active">—</div><div class="stat-lbl">Active Cases</div></div>
+          <div class="stat-card s-crit"><div class="stat-num" id="ds-due">—</div><div class="stat-lbl">Due Soon</div></div>
+          <div class="stat-card"><div class="stat-num" id="ds-exhibits">—</div><div class="stat-lbl">Exhibits Pending</div></div>
+          <div class="stat-card s-crit"><div class="stat-num" id="ds-overdue-tasks">—</div><div class="stat-lbl">Overdue Tasks</div></div>
+          <div class="stat-card s-rev"><div class="stat-num" id="ds-revenue">—</div><div class="stat-lbl">Revenue (₹)</div></div>
+          <div class="stat-card s-crit"><div class="stat-num" id="ds-outstanding">—</div><div class="stat-lbl">Outstanding (₹)</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:12px;">Recent Queries</div>
+            <div id="dash-queries"><div class="loading">Loading...</div></div>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:12px;">Active Cases</div>
+            <div id="dash-cases"><div class="loading">Loading...</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUERIES -->
+      <div class="page-view" id="view-queries">
+        <div class="page-header">
+          <div><div class="page-title">Query Pipeline</div><div class="page-sub">All inbound enquiries</div></div>
+        </div>
+        <div class="filters">
+          <button class="filter-tab active" onclick="filterQueries('all',this)">All</button>
+          <button class="filter-tab" onclick="filterQueries('new',this)">New</button>
+          <button class="filter-tab" onclick="filterQueries('contacted',this)">Contacted</button>
+          <button class="filter-tab" onclick="filterQueries('qualified',this)">Qualified</button>
+          <button class="filter-tab" onclick="filterQueries('converted',this)">Converted</button>
+          <input class="search-box" placeholder="Search name, email, service..." oninput="debounce(()=>loadQueries(),400,this)" id="q-search"/>
+        </div>
+        <div id="queries-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- CASES -->
+      <div class="page-view" id="view-cases">
+        <div class="page-header">
+          <div><div class="page-title">Case Register</div><div class="page-sub">All investigations</div></div>
+          <button class="btn btn-primary" onclick="openNewCaseModal()">+ New Case</button>
+        </div>
+        <div class="filters">
+          <button class="filter-tab active" onclick="filterCases('all',this)">All</button>
+          <button class="filter-tab" onclick="filterCases('intake',this)">Intake</button>
+          <button class="filter-tab" onclick="filterCases('analysis',this)">Analysis</button>
+          <button class="filter-tab" onclick="filterCases('report_drafting',this)">Drafting</button>
+          <button class="filter-tab" onclick="filterCases('delivered',this)">Delivered</button>
+          <button class="filter-tab" onclick="filterCases('closed',this)">Closed</button>
+          <input class="search-box" placeholder="Search case, client, service..." oninput="debounce(()=>loadCases(),400,this)" id="c-search"/>
+        </div>
+        <div id="cases-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- EXHIBITS -->
+      <div class="page-view" id="view-exhibits">
+        <div class="page-header">
+          <div><div class="page-title">Exhibit Register</div><div class="page-sub">All physical devices & media</div></div>
+        </div>
+        <div class="filters">
+          <button class="filter-tab active" onclick="filterExhibits('all',this)">All</button>
+          <button class="filter-tab" onclick="filterExhibits('pending',this)">Pending Acquisition</button>
+          <button class="filter-tab" onclick="filterExhibits('completed',this)">Acquired</button>
+          <button class="filter-tab" onclick="filterExhibits('returned',this)">Returned</button>
+        </div>
+        <div id="exhibits-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- TASKS -->
+      <div class="page-view" id="view-tasks">
+        <div class="page-header">
+          <div><div class="page-title">Task Board</div><div class="page-sub">All pending and active tasks</div></div>
+        </div>
+        <div class="filters">
+          <button class="filter-tab active" onclick="filterTasks('pending',this)">Pending</button>
+          <button class="filter-tab" onclick="filterTasks('in_progress',this)">In Progress</button>
+          <button class="filter-tab" onclick="filterTasks('completed',this)">Completed</button>
+          <button class="filter-tab" onclick="filterTasks('all',this)">All</button>
+        </div>
+        <div id="tasks-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- INVOICES -->
+      <div class="page-view" id="view-invoices">
+        <div class="page-header">
+          <div><div class="page-title">Invoices</div><div class="page-sub">Billing & payment tracking</div></div>
+        </div>
+        <div class="filters">
+          <button class="filter-tab active" onclick="filterInvoices('all',this)">All</button>
+          <button class="filter-tab" onclick="filterInvoices('unpaid',this)">Unpaid</button>
+          <button class="filter-tab" onclick="filterInvoices('partial',this)">Partial</button>
+          <button class="filter-tab" onclick="filterInvoices('overdue',this)">Overdue</button>
+          <button class="filter-tab" onclick="filterInvoices('paid',this)">Paid</button>
+        </div>
+        <div id="invoices-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- CLIENTS -->
+      <div class="page-view" id="view-clients">
+        <div class="page-header">
+          <div><div class="page-title">Client Register</div><div class="page-sub">All clients and contacts</div></div>
+        </div>
+        <div class="filters">
+          <input class="search-box" placeholder="Search name, email, org..." oninput="debounce(()=>loadClients(),400,this)" id="cl-search"/>
+        </div>
+        <div id="clients-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="page-view" id="view-reports">
+        <div class="page-header">
+          <div><div class="page-title">Forensic Reports</div><div class="page-sub">Report lifecycle tracking</div></div>
+        </div>
+        <div class="filters">
+          <button class="filter-tab active" onclick="filterReports('all',this)">All</button>
+          <button class="filter-tab" onclick="filterReports('drafting',this)">Drafting</button>
+          <button class="filter-tab" onclick="filterReports('review',this)">In Review</button>
+          <button class="filter-tab" onclick="filterReports('delivered',this)">Delivered</button>
+        </div>
+        <div id="reports-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="page-view" id="view-activity">
+        <div class="page-header">
+          <div><div class="page-title">Activity Log</div><div class="page-sub">Full audit trail</div></div>
+        </div>
+        <div id="activity-table"><div class="loading">Loading...</div></div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-area -->
+</div><!-- /app -->
+
+<!-- OVERLAY + DETAIL PANEL -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+<div class="detail-panel" id="detail-panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-ref" id="panel-ref"></div>
+      <div class="panel-title" id="panel-title-text"></div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">×</button>
+  </div>
+  <div class="panel-body">
+    <div class="panel-tabs" id="panel-tabs"></div>
+    <div id="panel-tab-contents"></div>
+  </div>
+</div>
+
+<!-- NEW CASE MODAL -->
+<div class="modal-wrap" id="new-case-modal" onclick="closeModal('new-case-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title">New Case</div>
+      <button class="panel-close" onclick="closeModal('new-case-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-grid">
+        <div class="field-group"><div class="field-label">Case Title *</div><input class="field-input" id="nc-title" placeholder="Brief internal title"/></div>
+        <div class="field-group"><div class="field-label">Client Name *</div><input class="field-input" id="nc-client" placeholder="Full name"/></div>
+        <div class="field-group"><div class="field-label">Client Email *</div><input class="field-input" id="nc-email" placeholder="email@example.com"/></div>
+        <div class="field-group"><div class="field-label">Organisation</div><input class="field-input" id="nc-org" placeholder="Optional"/></div>
+        <div class="field-group"><div class="field-label">Service *</div>
+          <select class="field-select" id="nc-service">
+            <option value="">Select service</option>
+            <option>Mobile Forensics</option><option>UPI & Financial Fraud</option>
+            <option>Corporate IP Theft</option><option>Email & Social Media</option>
+            <option>Computer Forensics</option><option>Data Recovery</option>
+            <option>Drone & IoT Forensics</option><option>Vehicle Forensics</option>
+            <option>AI & Deepfake Detection</option><option>Expert Witness</option>
+          </select>
+        </div>
+        <div class="field-group"><div class="field-label">Priority</div>
+          <select class="field-select" id="nc-priority">
+            <option value="normal">Normal</option><option value="high">High</option><option value="critical">Critical</option>
+          </select>
+        </div>
+        <div class="field-group"><div class="field-label">Fee Agreed (₹)</div><input class="field-input" id="nc-fee" type="number" placeholder="0"/></div>
+        <div class="field-group"><div class="field-label">Deadline</div><input class="field-input" id="nc-deadline" type="date"/></div>
+      </div>
+      <div class="field-group"><div class="field-label">Case Notes</div><textarea class="field-input" id="nc-notes" rows="3" placeholder="Initial scope and objectives..."></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('new-case-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createCase()">Create Case</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────
+let adminKey='', currentView='dashboard';
+let qFilter='all', cFilter='all', eFilter='all', tFilter='pending';
+let iFilter='all', rFilter='all';
+let debounceTimer=null;
+
+
+// ── MILESTONE CHECKLIST DEFINITIONS ───────────────────────
+const MILESTONE_CHECKLISTS = {
+  intake: {
+    gate: 'soft',
+    subtitle: 'Confirm the case is properly set up before notifying the client about NDA.',
+    items: [
+      {id:'i1', text:'Case title and service confirmed', sub:'What exactly are you investigating?', type:'required'},
+      {id:'i2', text:'Client name and email recorded', sub:'Minimum contact details in the system', type:'required'},
+      {id:'i3', text:'Scope notes added to case', sub:'What is and is not included in this engagement', type:'recommended'},
+      {id:'i4', text:'Fee agreed and recorded', sub:'Even an estimate — prevents disputes later', type:'recommended'},
+      {id:'i5', text:'Deadline date set', sub:'Without this, overdue alerts will not work', type:'recommended'},
+      {id:'i6', text:'Advance payment received', sub:'Recommended before starting — log reason if waived', type:'override'},
+    ],
+    note: null,
+    noteWarn: false,
+  },
+  nda_pending: {
+    gate: 'hard',
+    subtitle: 'Nothing proceeds without a signed NDA. This protects both SatyaDigi and the client legally.',
+    items: [
+      {id:'n1', text:'NDA sent to client — date sent recorded', sub:'Record in internal notes when sent', type:'required'},
+      {id:'n2', text:'NDA signed by client — physically received', sub:'Signed copy in hand or confirmed via email', type:'required'},
+      {id:'n3', text:'NDA signed date recorded on this case', sub:'Updates the nda_date field in the database', type:'required'},
+      {id:'n4', text:'Signed NDA document uploaded to Documents tab', sub:'Upload the scanned/signed copy now', type:'required'},
+      {id:'n5', text:'Engagement letter issued to client', sub:'Confirms scope, fee, timeline, and payment terms', type:'recommended'},
+      {id:'n6', text:'Engagement letter signed by both parties', sub:'Both signatures before work begins', type:'recommended'},
+    ],
+    note: 'Without a signed NDA, SatyaDigi has no confidentiality protection and the client has no assurance. This gate should never be skipped.',
+    noteWarn: true,
+  },
+  evidence_collection: {
+    gate: 'hard',
+    subtitle: 'Physical devices and data must be formally logged. Unlogged exhibits cannot be used in court.',
+    items: [
+      {id:'e1', text:'At least one exhibit registered in the Exhibits tab', sub:'Every device needs a barcode label and exhibit reference', type:'required'},
+      {id:'e2', text:'Receipt document exists for every exhibit', sub:'Signed receipt from the person who handed it over', type:'required'},
+      {id:'e3', text:'Storage location recorded for every exhibit', sub:'e.g. Evidence Locker A, Shelf 2, Box 3', type:'required'},
+      {id:'e4', text:'First chain of custody entry created — Received action', sub:'Who received it, from whom, when, and where stored', type:'required'},
+      {id:'e5', text:'Mobile devices placed in Faraday bags', sub:'Prevents remote wipe — mandatory for phones and tablets', type:'recommended'},
+      {id:'e6', text:'Device condition on receipt documented', sub:'Good / Damaged / Tampered — photograph if damaged', type:'recommended'},
+    ],
+    note: 'Every device that enters SatyaDigi custody must have a paper trail from the moment it arrives.',
+    noteWarn: false,
+  },
+  acquisition: {
+    gate: 'hard',
+    subtitle: 'Hash verification is mandatory. This is what courts will scrutinise — never skip it.',
+    items: [
+      {id:'a1', text:'Forensic image created for every exhibit requiring imaging', sub:'Using FTK Imager, Cellebrite, Autopsy or equivalent', type:'required'},
+      {id:'a2', text:'Write blocker used and confirmed on every exhibit', sub:'Tick the write_blocked field on each exhibit record', type:'required'},
+      {id:'a3', text:'MD5 hash recorded for original exhibit', sub:'Must be done before any analysis begins', type:'required'},
+      {id:'a4', text:'SHA-256 hash recorded for original exhibit', sub:'SHA-256 is the stronger standard — both are required', type:'required'},
+      {id:'a5', text:'MD5 and SHA-256 recorded for forensic image', sub:'Image hashes must be recorded to verify integrity later', type:'required'},
+      {id:'a6', text:'Hash verification confirmed — hashes match', sub:'Original and image hashes must match exactly', type:'required'},
+      {id:'a7', text:'Chain of custody entry — Imaged action logged', sub:'Who imaged it, when, what tool was used', type:'required'},
+      {id:'a8', text:'Image storage location or URL recorded', sub:'Where is the forensic image stored?', type:'recommended'},
+    ],
+    note: 'If hashes cannot be verified, do not proceed. A court can reject all findings if the chain of evidence is broken at this point.',
+    noteWarn: true,
+  },
+  analysis: {
+    gate: 'soft',
+    subtitle: 'Contemporaneous notes must be added throughout analysis — not reconstructed afterwards.',
+    items: [
+      {id:'an1', text:'At least one forensic report created against this case', sub:'Even a shell — title and type recorded in Reports tab', type:'required'},
+      {id:'an2', text:'Tools being used listed on the report', sub:'Tool name AND version number — e.g. Autopsy 4.21', type:'required'},
+      {id:'an3', text:'Contemporaneous notes being added as findings emerge', sub:'Notes tab — add a note every time something significant is found', type:'recommended'},
+      {id:'an4', text:'Analysis tasks created and assigned', sub:'Tasks tab — break work into trackable items', type:'recommended'},
+      {id:'an5', text:'All analysis tasks completed', sub:'You can advance with open tasks but they will show as overdue', type:'override'},
+    ],
+    note: 'Contemporaneous notes are what courts rely on to understand methodology. They should be written during analysis, not from memory afterwards.',
+    noteWarn: false,
+  },
+  report_drafting: {
+    gate: 'soft',
+    subtitle: 'The report must be clear enough for a judge with no technical background to understand.',
+    items: [
+      {id:'r1', text:'Report status changed to Drafting in Reports tab', sub:'Update the report record to reflect current status', type:'required'},
+      {id:'r2', text:'All findings documented in the report body', sub:'Complete findings section — not just notes', type:'required'},
+      {id:'r3', text:'Methodology section written', sub:'How the investigation was conducted — must be reproducible', type:'required'},
+      {id:'r4', text:'All tools listed with version numbers', sub:'Courts and opposing counsel will ask for this', type:'required'},
+      {id:'r5', text:'All exhibits covered listed in the report', sub:'Link exhibit references to findings', type:'recommended'},
+      {id:'r6', text:'Section 65B affidavit drafted if required by this case', sub:'Check sec65b_required on the case overview tab', type:'override'},
+    ],
+    note: null,
+    noteWarn: false,
+  },
+  review: {
+    gate: 'soft',
+    subtitle: 'Internal review before anything reaches the client. A second look catches errors that cannot be corrected once delivered.',
+    items: [
+      {id:'rv1', text:'Report status changed to Internal Review', sub:'Update in the Reports tab', type:'required'},
+      {id:'rv2', text:'Report reviewed — findings verified against forensic images', sub:'Can the conclusions be reproduced from the evidence?', type:'recommended'},
+      {id:'rv3', text:'Section 65B affidavit finalised and signed if required', sub:'Must be complete and signed before delivery', type:'required'},
+      {id:'rv4', text:'Report status changed to Approved after review', sub:'Only after review is fully complete', type:'required'},
+      {id:'rv5', text:'Invoice raised for this case', sub:'Client should know the final amount before receiving the report', type:'recommended'},
+    ],
+    note: 'For a solo operator, self-review is acceptable for now. When you hire, this gate enforces the two-person rule.',
+    noteWarn: false,
+  },
+  delivered: {
+    gate: 'soft',
+    subtitle: 'Delivery is formal handover of findings. Document what was sent, to whom, and when.',
+    items: [
+      {id:'d1', text:'Report delivered to client', sub:'Email, secure portal, or in-person — method matters', type:'required'},
+      {id:'d2', text:'Delivery method and date recorded on the report', sub:'Update delivered_at and delivery_method on the report record', type:'required'},
+      {id:'d3', text:'Recipient name confirmed and recorded', sub:'Who specifically received it', type:'required'},
+      {id:'d4', text:'Client acknowledgement of receipt obtained', sub:'Email reply or signed acknowledgement', type:'recommended'},
+      {id:'d5', text:'SHA-256 hash of delivered report file recorded', sub:'Proves the delivered copy matches what was approved', type:'recommended'},
+      {id:'d6', text:'Invoice marked as paid or partial payment received', sub:'Chase payment — do not close with unpaid invoice', type:'override'},
+    ],
+    note: 'Once delivered, any amendments require a new report version with a new Section 65B affidavit.',
+    noteWarn: false,
+  },
+  closed: {
+    gate: 'hard',
+    subtitle: 'Formal end of the engagement. Evidence must be returned and data retention must be activated.',
+    items: [
+      {id:'cl1', text:'All exhibits returned, court-submitted, or destruction authorised', sub:'Every exhibit must have return_status — not held', type:'required'},
+      {id:'cl2', text:'Final chain of custody entry for every exhibit', sub:'Returned or Court Submitted action — final CoC entry', type:'required'},
+      {id:'cl3', text:'Invoice paid, waived, or formally disputed', sub:'No open unpaid invoices when closing a case', type:'required'},
+      {id:'cl4', text:'Data deletion due date set on this case', sub:'DPDPA 2023 — activates the 5-year retention clock', type:'required'},
+      {id:'cl5', text:'Case outcome recorded', sub:'evidence_found / inconclusive / no_evidence / withdrawn / referred', type:'recommended'},
+      {id:'cl6', text:'Client satisfaction and case notes recorded', sub:'Useful for future reference and testimonials', type:'recommended'},
+    ],
+    note: 'Never close a case with exhibits still held and no return plan. Get written confirmation before destroying anything.',
+    noteWarn: true,
+  },
+};
+
+const MILESTONES = [
+  {key:'intake',label:'Intake'},
+  {key:'nda_pending',label:'NDA'},
+  {key:'evidence_collection',label:'Evidence'},
+  {key:'acquisition',label:'Acquisition'},
+  {key:'analysis',label:'Analysis'},
+  {key:'report_drafting',label:'Report'},
+  {key:'review',label:'Review'},
+  {key:'delivered',label:'Delivered'},
+  {key:'closed',label:'Closed'}
+];
+
+const MILESTONE_ORDER = MILESTONES.map(m=>m.key);
+
+// ── AUTH ───────────────────────────────────────────────────
+async function doLogin(){
+  adminKey = document.getElementById('pwd').value;
+  const ok = await fetchAdmin('queries','all','',1,true);
+  if(ok !== false){
+    document.getElementById('login').style.display='none';
+    document.getElementById('app').style.display='flex';
+    loadDashboard();
+    loadQueries(); loadCases(); loadExhibits(); loadTasks(); loadInvoices();
+  } else {
+    document.getElementById('login-err').style.display='block';
+    adminKey='';
+  }
+}
+function doLogout(){
+  adminKey='';
+  document.getElementById('login').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('pwd').value='';
+}
+function refresh(){ loadAll(); }
+function loadAll(){ loadDashboard();loadQueries();loadCases();loadExhibits();loadTasks();loadInvoices(); }
+
+// ── API ────────────────────────────────────────────────────
+async function fetchAdmin(type,filter,search,page,silent){
+  try{
+    const p=new URLSearchParams({type,filter:filter||'all',search:search||'',page:page||1});
+    const r=await fetch(`/.netlify/functions/admin-portal?${p}`,{headers:{'x-admin-key':adminKey}});
+    if(r.status===401) return false;
+    return await r.json();
+  }catch(e){ if(!silent) console.error(e); return null; }
+}
+
+async function postAdmin(action,payload){
+  try{
+    const r=await fetch('/.netlify/functions/admin-portal',{
+      method:'POST',
+      headers:{'x-admin-key':adminKey,'Content-Type':'application/json'},
+      body:JSON.stringify({action,...payload})
+    });
+    return await r.json();
+  }catch(e){ console.error(e); return null; }
+}
+
+// ── VIEWS ──────────────────────────────────────────────────
+function showView(id,el){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  currentView=id;
+  if(id==='dashboard') loadDashboard();
+  if(id==='activity') loadActivity();
+  if(id==='clients') loadClients();
+  if(id==='reports') loadReports();
+}
+
+function debounce(fn,ms,el){
+  clearTimeout(debounceTimer);
+  debounceTimer=setTimeout(fn,ms);
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────
+async function loadDashboard(){
+  const data=await fetchAdmin('dashboard');
+  if(!data) return;
+  const s=data.stats||{};
+  document.getElementById('ds-new').textContent=s.new_queries||0;
+  document.getElementById('ds-emergency').textContent=s.emergency_queries||0;
+  document.getElementById('ds-active').textContent=s.active_cases||0;
+  document.getElementById('ds-due').textContent=s.cases_due_soon||0;
+  document.getElementById('ds-exhibits').textContent=s.exhibits_pending||0;
+  document.getElementById('ds-overdue-tasks').textContent=s.overdue_tasks||0;
+  document.getElementById('ds-revenue').textContent=formatINR(s.total_revenue_inr||0,true);
+  document.getElementById('ds-outstanding').textContent=formatINR(s.outstanding_inr||0,true);
+  document.getElementById('nb-queries').textContent=s.new_queries||0;
+  document.getElementById('nb-cases').textContent=s.active_cases||0;
+  document.getElementById('nb-exhibits').textContent=s.exhibits_pending||0;
+  document.getElementById('nb-tasks').textContent=s.overdue_tasks||0;
+  document.getElementById('nb-invoices').textContent=s.overdue_invoices||0;
+
+  const q=data.recent_queries||[];
+  document.getElementById('dash-queries').innerHTML = q.length ? q.map(r=>`
+    <div style="padding:10px 14px;border-bottom:1px solid #1a1a1a;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''" onclick="openQueryPanel(${JSON.stringify(r).replace(/"/g,'&quot;')})">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:14px;color:var(--text)">${esc(r.contact_name)}</div>
+        <span class="badge badge-${r.status}">${r.status}</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:3px">${esc(r.service)} · ${timeAgo(r.created_at)}</div>
+    </div>`).join(''):'<div class="empty">No recent queries</div>';
+
+  const c=data.recent_cases||[];
+  document.getElementById('dash-cases').innerHTML = c.length ? c.map(r=>`
+    <div style="padding:10px 14px;border-bottom:1px solid #1a1a1a;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''" onclick="openCasePanel(${JSON.stringify(r).replace(/"/g,'&quot;')})">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:14px;color:var(--text)">${esc(r.case_title||r.case_ref)}</div>
+        <span class="badge badge-${r.status||'intake'}">${(r.status||'intake').replace('_',' ')}</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:3px">${esc(r.case_ref)} · ${esc(r.client_name||'')}</div>
+    </div>`).join(''):'<div class="empty">No active cases</div>';
+}
+
+// ── QUERIES ────────────────────────────────────────────────
+async function loadQueries(){
+  const search=document.getElementById('q-search')?.value||'';
+  const data=await fetchAdmin('queries',qFilter,search);
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('queries-table').innerHTML = rows.length ? `
+    <table class="data-table">
+      <thead><tr><th>Client</th><th>Service</th><th>Urgency</th><th>Status</th><th>Est. Value</th><th>Follow-up</th><th>Received</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr onclick="openQueryPanel(${JSON.stringify(r).replace(/"/g,'&quot;')})">
+          <td><div class="primary">${esc(r.contact_name)}</div><div class="secondary">${esc(r.contact_email)}</div>${r.contact_org?`<div class="tertiary">${esc(r.contact_org)}</div>`:''}</td>
+          <td><div style="font-size:14px;color:var(--text3)">${esc(r.service)}</div></td>
+          <td>${r.urgency?`<span style="font-family:var(--mono);font-size:9px;color:${r.urgency.includes('Emergency')?'var(--critical)':'var(--muted)'}">${esc(r.urgency)}</span>`:'—'}</td>
+          <td><span class="badge badge-${r.status}">${r.status}</span></td>
+          <td><span style="font-family:var(--mono);font-size:11px;color:var(--text3)">${r.estimated_value?'₹'+formatINR(r.estimated_value):'—'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:${r.follow_up_date&&new Date(r.follow_up_date)<=new Date()?'var(--critical)':'var(--dim)'}">${r.follow_up_date?fmtDate(r.follow_up_date):'—'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:var(--dim)">${timeAgo(r.created_at)}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="empty">No queries found</div>';
+}
+function filterQueries(f,el){ qFilter=f; document.querySelectorAll('#view-queries .filter-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); loadQueries(); }
+
+// ── CASES ──────────────────────────────────────────────────
+async function loadCases(){
+  const search=document.getElementById('c-search')?.value||'';
+  const data=await fetchAdmin('cases',cFilter,search);
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('cases-table').innerHTML = rows.length ? `
+    <table class="data-table">
+      <thead><tr><th>Case</th><th>Client</th><th>Service</th><th>Status</th><th>Priority</th><th>Deadline</th><th>Fee</th><th>Payment</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr onclick="openCasePanel(${JSON.stringify(r).replace(/"/g,'&quot;')})">
+          <td><div class="primary" style="font-family:var(--mono);font-size:11px">${esc(r.case_ref)}</div><div style="font-size:14px;color:var(--text3);margin-top:2px">${esc(r.case_title||'')}</div></td>
+          <td><div class="primary">${esc(r.client_name||'')}</div><div class="secondary">${esc(r.client_org||r.client_type||'')}</div></td>
+          <td><div style="font-size:13px;color:var(--text3)">${esc(r.service)}</div></td>
+          <td><span class="badge badge-${r.status}">${(r.status||'').replace('_',' ')}</span></td>
+          <td><span class="badge badge-${r.priority||'normal'}">${r.priority||'normal'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:${r.deadline_date&&new Date(r.deadline_date)<=new Date()?'var(--critical)':'var(--dim)'}">${r.deadline_date?fmtDate(r.deadline_date):'—'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:11px;color:var(--text3)">${r.fee_agreed?'₹'+formatINR(r.fee_agreed):'—'}</span></td>
+          <td><span class="badge badge-${r.payment_status||'unpaid'}">${r.payment_status||'unpaid'}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="empty">No cases found</div>';
+}
+function filterCases(f,el){ cFilter=f; document.querySelectorAll('#view-cases .filter-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); loadCases(); }
+
+// ── EXHIBITS ───────────────────────────────────────────────
+async function loadExhibits(){
+  const data=await fetchAdmin('exhibits',eFilter);
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('exhibits-table').innerHTML = rows.length ? `
+    <table class="data-table">
+      <thead><tr><th>Exhibit</th><th>Device</th><th>Case</th><th>Condition</th><th>Acquisition</th><th>Hash Verified</th><th>Storage</th><th>Received</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr onclick="openExhibitPanel(${JSON.stringify(r).replace(/"/g,'&quot;')})">
+          <td><div style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(r.exhibit_ref)}</div>${r.barcode?`<div style="font-family:var(--mono);font-size:9px;color:var(--dim)">🔵 ${esc(r.barcode)}</div>`:''}</td>
+          <td><div class="primary">${esc(r.device_type)}</div><div class="secondary">${esc(r.manufacturer||'')} ${esc(r.model||'')}</div></td>
+          <td><div style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(r.case_ref||'')}</div></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">${r.condition_received||'—'}</span></td>
+          <td><span class="badge badge-${r.acquisition_status||'pending'}">${(r.acquisition_status||'pending').replace('_',' ')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:${r.hash_verified?'var(--new)':'var(--critical)'}">${r.hash_verified?'✓ Verified':'✗ Pending'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${esc(r.storage_location||'—')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${timeAgo(r.received_at)}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="empty">No exhibits found</div>';
+}
+function filterExhibits(f,el){ eFilter=f; document.querySelectorAll('#view-exhibits .filter-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); loadExhibits(); }
+
+// ── TASKS ──────────────────────────────────────────────────
+async function loadTasks(){
+  const data=await fetchAdmin('tasks',tFilter);
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('tasks-table').innerHTML = rows.length ? `
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Case</th><th>Type</th><th>Priority</th><th>Status</th><th>Due</th><th>Assigned</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr onclick="completeTask(${r.id},this)">
+          <td><div class="primary ${r.status==='completed'?'done':''}" style="${r.status==='completed'?'text-decoration:line-through;color:var(--dim)':''}">${esc(r.title)}</div>${r.description?`<div class="secondary">${esc(r.description.substring(0,60))}...</div>`:''}</td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(r.case_ref||'')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${(r.task_type||'general').replace('_',' ')}</span></td>
+          <td><span class="badge badge-${r.priority||'normal'}">${r.priority||'normal'}</span></td>
+          <td><span class="badge badge-${r.status||'pending'}">${(r.status||'pending').replace('_',' ')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:${r.due_date&&new Date(r.due_date)<new Date()&&r.status!=='completed'?'var(--critical)':'var(--dim)'}">${r.due_date?fmtDate(r.due_date):'—'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(r.assigned_name||'Unassigned')}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="empty">No tasks found</div>';
+}
+function filterTasks(f,el){ tFilter=f; document.querySelectorAll('#view-tasks .filter-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); loadTasks(); }
+async function completeTask(id,row){
+  await postAdmin('complete_task',{id});
+  loadTasks();
+}
+
+// ── INVOICES ───────────────────────────────────────────────
+async function loadInvoices(){
+  const data=await fetchAdmin('invoices',iFilter);
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('invoices-table').innerHTML = rows.length ? `
+    <table class="data-table">
+      <thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th><th>Due Date</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr>
+          <td><div style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(r.invoice_number)}</div><div class="secondary">${fmtDate(r.invoice_date)}</div></td>
+          <td><div class="primary">${esc(r.client_name||'')}</div></td>
+          <td><div style="font-family:var(--mono);font-size:13px;color:var(--text)">₹${formatINR(r.total_inr)}</div></td>
+          <td><div style="font-family:var(--mono);font-size:13px;color:var(--new)">₹${formatINR(r.amount_paid_inr||0)}</div></td>
+          <td><div style="font-family:var(--mono);font-size:13px;color:${(r.total_inr-(r.amount_paid_inr||0))>0?'var(--critical)':'var(--new)'}">₹${formatINR(Math.max(0,r.total_inr-(r.amount_paid_inr||0)))}</div></td>
+          <td><span class="badge badge-${r.payment_status}">${r.payment_status}</span></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:${r.due_date&&new Date(r.due_date)<new Date()&&r.payment_status!=='paid'?'var(--critical)':'var(--dim)'}">${r.due_date?fmtDate(r.due_date):'—'}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="empty">No invoices found</div>';
+}
+function filterInvoices(f,el){ iFilter=f; document.querySelectorAll('#view-invoices .filter-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); loadInvoices(); }
+
+// ── CLIENTS ────────────────────────────────────────────────
+async function loadClients(){
+  const search=document.getElementById('cl-search')?.value||'';
+  const data=await fetchAdmin('clients','all',search);
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('clients-table').innerHTML = rows.length ? `
+    <table class="data-table">
+      <thead><tr><th>Client</th><th>Type</th><th>Cases</th><th>Total Billed</th><th>Status</th><th>Source</th><th>Since</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr>
+          <td><div class="primary">${esc(r.name)}</div><div class="secondary">${esc(r.email)}</div>${r.org?`<div class="tertiary">${esc(r.org)}</div>`:''}</td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">${esc(r.client_type)}</span></td>
+          <td><span style="font-family:var(--mono);font-size:13px;color:var(--text)">${r.total_cases||0}</span></td>
+          <td><span style="font-family:var(--mono);font-size:12px;color:var(--text3)">₹${formatINR(r.total_billed_inr||0)}</span></td>
+          <td><span class="badge badge-${r.relationship_status||'prospect'}">${r.relationship_status||'prospect'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${esc(r.source||'—')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${fmtDate(r.created_at)}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="empty">No clients found</div>';
+}
+
+// ── REPORTS ────────────────────────────────────────────────
+async function loadReports(){
+  const data=await fetchAdmin('reports',rFilter);
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('reports-table').innerHTML = rows.length ? `
+    <table class="data-table">
+      <thead><tr><th>Report</th><th>Case</th><th>Type</th><th>Version</th><th>Status</th><th>Sec 65B</th><th>Drafted</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr onclick="openReportPanel(${JSON.stringify(r).replace(/"/g,'&quot;')})">
+          <td><div class="primary">${esc(r.title)}</div></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(r.case_ref||'')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${esc(r.report_type||'')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(r.version||'1.0')}</span></td>
+          <td><span class="badge badge-${r.status||'drafting'}">${(r.status||'drafting').replace('_',' ')}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:${r.sec65b_included?'var(--new)':'var(--dim)'}">${r.sec65b_included?'✓ Yes':'—'}</span></td>
+          <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${r.drafted_at?timeAgo(r.drafted_at):'—'}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="empty">No reports found</div>';
+}
+function filterReports(f,el){ rFilter=f; document.querySelectorAll('#view-reports .filter-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); loadReports(); }
+
+// ── ACTIVITY ───────────────────────────────────────────────
+async function loadActivity(){
+  const data=await fetchAdmin('activity','all');
+  if(!data) return;
+  const rows=data.items||[];
+  document.getElementById('activity-table').innerHTML = rows.length ? `
+    <div style="max-width:780px">${rows.map(r=>`
+      <div class="timeline-item">
+        <div class="tl-dot tl-${getActionClass(r.action)}"></div>
+        <div class="tl-content">
+          <div class="tl-action">${esc(r.description||r.action)}</div>
+          <div class="tl-meta">
+            ${esc(r.entity_type)} #${r.entity_id}
+            · ${timeAgo(r.performed_at)}
+            ${r.performed_by_name ? `· <span style="color:var(--text3)">${esc(r.performed_by_name)}</span>` : ''}
+            ${r.ip_address && r.ip_address!=='unknown' ? `· <span style="font-family:var(--mono);font-size:9px;color:var(--dim)">IP: ${esc(r.ip_address)}</span>` : ''}
+            ${r.user_agent && r.user_agent!=='unknown' ? `· <span style="font-family:var(--mono);font-size:9px;color:var(--dim)" title="${esc(r.user_agent)}">${esc(r.user_agent.substring(0,40))}${r.user_agent.length>40?'...':''}</span>` : ''}
+            ${r.session_id ? `· <span style="font-family:var(--mono);font-size:9px;color:var(--dim)">Session: ${esc(r.session_id)}</span>` : ''}
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>` : '<div class="empty">No activity yet</div>';
+}
+function getActionClass(a){ if(a==='created') return 'new'; if(a.includes('status')) return 'change'; return 'note'; }
+
+// ── DETAIL PANELS ──────────────────────────────────────────
+function openQueryPanel(q){
+  document.getElementById('panel-ref').textContent = `Query #${q.id}`;
+  document.getElementById('panel-title-text').textContent = q.contact_name;
+  buildQueryPanel(q);
+  openPanel();
+}
+
+function buildQueryPanel(q){
+  document.getElementById('panel-tabs').innerHTML=`
+    <button class="panel-tab active" onclick="switchTab(this,'qt-details')">Details</button>
+    <button class="panel-tab" onclick="switchTab(this,'qt-status')">Status</button>
+    <button class="panel-tab" onclick="switchTab(this,'qt-notes')">Notes</button>`;
+
+  document.getElementById('panel-tab-contents').innerHTML=`
+    <div class="panel-tab-content active" id="qt-details">
+      <div class="field-grid">
+        <div class="field-group"><div class="field-label">Name</div><div class="field-value">${esc(q.contact_name)}</div></div>
+        <div class="field-group"><div class="field-label">Email</div><div class="field-value"><a href="mailto:${esc(q.contact_email)}">${esc(q.contact_email)}</a></div></div>
+        <div class="field-group"><div class="field-label">Phone</div><div class="field-value">${q.contact_phone||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Organisation</div><div class="field-value">${q.contact_org||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Client Type</div><div class="field-value">${q.client_type}</div></div>
+        <div class="field-group"><div class="field-label">Service</div><div class="field-value">${q.service}</div></div>
+        <div class="field-group"><div class="field-label">Urgency</div><div class="field-value" style="color:${q.urgency&&q.urgency.includes('Emergency')?'var(--critical)':'var(--ivory)'}">${q.urgency||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Received</div><div class="field-value mono">${fmtDate(q.created_at)}</div></div>
+        <div class="field-group"><div class="field-label">Est. Value</div><div class="field-value">${q.estimated_value?'₹'+formatINR(q.estimated_value):'—'}</div></div>
+        <div class="field-group"><div class="field-label">Follow-up</div><div class="field-value mono">${q.follow_up_date?fmtDate(q.follow_up_date):'—'}</div></div>
+      </div>
+      <div class="field-group"><div class="field-label">Description</div><div class="field-value" style="background:rgba(255,255,255,0.60);padding:14px;margin-top:6px;line-height:1.8">${esc(q.description)}</div></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <a href="mailto:${esc(q.contact_email)}?subject=Re: Your SatyaDigi enquiry — ${esc(q.service)}" class="btn btn-primary btn-sm">Reply via Email</a>
+        <button class="btn btn-sm" onclick="convertToCase(${q.id})">Convert to Case</button>
+      </div>
+    </div>
+
+    <div class="panel-tab-content" id="qt-status">
+      <div class="field-group">
+        <div class="field-label">Current Status</div>
+        <div style="margin-top:6px"><span class="badge badge-${q.status}">${q.status}</span></div>
+      </div>
+      <div class="field-group" style="margin-top:16px"><div class="field-label">Update Status</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          ${['new','contacted','qualified','proposal_sent','converted','rejected'].map(s=>`
+            <button class="btn btn-sm ${q.status===s?'btn-primary':''}" onclick="updateQueryStatus(${q.id},'${s}',this)">${s.replace('_',' ')}</button>`).join('')}
+        </div>
+      </div>
+      <div class="field-group" style="margin-top:20px"><div class="field-label">Follow-up Date</div>
+        <input class="field-input" type="date" id="qf-followup" value="${q.follow_up_date||''}" style="margin-top:6px"/>
+        <button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="updateFollowup(${q.id})">Save Follow-up</button>
+      </div>
+      <div class="field-group" style="margin-top:20px"><div class="field-label">Estimated Value (₹)</div>
+        <input class="field-input" type="number" id="qf-value" value="${q.estimated_value||''}" style="margin-top:6px;width:200px"/>
+        <button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="updateEstValue(${q.id})">Save Value</button>
+      </div>
+    </div>
+
+    <div class="panel-tab-content" id="qt-notes">
+      <div id="qt-notes-list"><div class="loading">Loading notes...</div></div>
+      <div class="note-form">
+        <textarea class="note-input" id="qt-note-input" placeholder="Add internal note..."></textarea>
+        <button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="addNote('query',${q.id},'qt-note-input','qt-notes-list')">Add Note</button>
+      </div>
+    </div>`;
+
+  loadNotes('query',q.id,'qt-notes-list');
+}
+
+function openCasePanel(c){
+  document.getElementById('panel-ref').textContent = c.case_ref||'';
+  document.getElementById('panel-title-text').textContent = c.case_title||c.case_ref||'Case';
+  buildCasePanel(c);
+  openPanel();
+}
+
+function buildCasePanel(c){
+  const mIdx=MILESTONE_ORDER.indexOf(c.status||'intake');
+  const milestoneHTML=`<div class="milestone-track">${MILESTONES.map((m,i)=>{
+    const done=i<mIdx, active=i===mIdx;
+    return `${i>0?`<div class="milestone-line ${done?'done':''}"></div>`:''}
+    <div class="milestone" onclick="updateCaseStatus(${c.id},'${m.key}',this)">
+      <div class="milestone-dot ${done?'done':''} ${active?'active':''}">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="milestone-label ${done?'done':''} ${active?'active':''}">${m.label}</div>
+    </div>`;
+  }).join('')}</div>`;
+
+  document.getElementById('panel-tabs').innerHTML=`
+    <button class="panel-tab active" onclick="switchTab(this,'ct-overview')">Overview</button>
+    <button class="panel-tab" onclick="switchTab(this,'ct-exhibits')">Exhibits</button>
+    <button class="panel-tab" onclick="switchTab(this,'ct-tasks')">Tasks</button>
+    <button class="panel-tab" onclick="switchTab(this,'ct-notes')">Notes</button>
+    <button class="panel-tab" onclick="switchTab(this,'ct-financials')">Financials</button>
+    <button class="panel-tab" onclick="switchTab(this,'ct-docs')">Documents</button>`;
+
+  document.getElementById('panel-tab-contents').innerHTML=`
+    <div class="panel-tab-content active" id="ct-overview">
+      <div style="margin-bottom:16px"><div class="field-label" style="margin-bottom:10px">Case Milestone</div>${milestoneHTML}</div>
+      <div class="field-grid">
+        <div class="field-group"><div class="field-label">Client</div><div class="field-value">${esc(c.client_name||'')}</div></div>
+        <div class="field-group"><div class="field-label">Organisation</div><div class="field-value">${esc(c.client_org||'—')}</div></div>
+        <div class="field-group"><div class="field-label">Service</div><div class="field-value">${esc(c.service)}</div></div>
+        <div class="field-group"><div class="field-label">Case Type</div><div class="field-value">${esc(c.case_type||'—')}</div></div>
+        <div class="field-group"><div class="field-label">Priority</div><div class="field-value"><span class="badge badge-${c.priority||'normal'}">${c.priority||'normal'}</span></div></div>
+        <div class="field-group"><div class="field-label">Deadline</div><div class="field-value mono" style="color:${c.deadline_date&&new Date(c.deadline_date)<=new Date()?'var(--critical)':'var(--ivory)'}">${c.deadline_date?fmtDate(c.deadline_date):'—'}</div></div>
+        <div class="field-group"><div class="field-label">NDA Signed</div><div class="field-value">${c.nda_signed?'✓ Yes':'✗ Pending'}</div></div>
+        <div class="field-group"><div class="field-label">Sec 65B</div><div class="field-value">${c.sec65b_required?(c.sec65b_issued?'✓ Issued':'⏳ Required'):'Not required'}</div></div>
+        <div class="field-group"><div class="field-label">FIR Number</div><div class="field-value mono">${c.fir_number||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Court Case No.</div><div class="field-value mono">${c.court_case_number||'—'}</div></div>
+      </div>
+      ${c.scope_notes?`<div class="field-group"><div class="field-label">Scope</div><div class="field-value" style="background:rgba(255,255,255,0.60);padding:12px;margin-top:6px">${esc(c.scope_notes)}</div></div>`:''}
+      <div style="margin-top:16px"><div class="field-label" style="margin-bottom:8px">Update Priority</div>
+        <div style="display:flex;gap:8px">
+          ${['low','normal','high','critical'].map(p=>`<button class="btn btn-sm ${c.priority===p?'btn-primary':''}" onclick="updateCasePriority(${c.id},'${p}',this)">${p}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-tab-content" id="ct-exhibits">
+      <div id="ct-exhibits-list"><div class="loading">Loading exhibits...</div></div>
+    </div>
+
+    <div class="panel-tab-content" id="ct-tasks">
+      <div id="ct-tasks-list"><div class="loading">Loading tasks...</div></div>
+      <div style="margin-top:16px;border-top:1px solid #1e1e1e;padding-top:16px">
+        <div class="field-label" style="margin-bottom:10px">Add Task</div>
+        <div class="field-grid">
+          <div><input class="field-input" id="new-task-title" placeholder="Task title"/></div>
+          <div><select class="field-select" id="new-task-type">
+            <option value="general">General</option><option value="intake">Intake</option>
+            <option value="acquisition">Acquisition</option><option value="analysis">Analysis</option>
+            <option value="report">Report</option><option value="court_prep">Court Prep</option>
+          </select></div>
+          <div><input class="field-input" id="new-task-due" type="date" placeholder="Due date"/></div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="addTask(${c.id})">Add Task</button>
+      </div>
+    </div>
+
+    <div class="panel-tab-content" id="ct-notes">
+      <div id="ct-notes-list"><div class="loading">Loading notes...</div></div>
+      <div class="note-form">
+        <textarea class="note-input" id="ct-note-input" placeholder="Add contemporaneous note..."></textarea>
+        <button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="addNote('case',${c.id},'ct-note-input','ct-notes-list')">Add Note</button>
+      </div>
+    </div>
+
+    <div class="panel-tab-content" id="ct-financials">
+      <div class="invoice-block">
+        <div class="invoice-line"><span style="color:var(--text3)">Fee Quoted</span><span style="font-family:var(--mono)">₹${formatINR(c.fee_quoted||0)}</span></div>
+        <div class="invoice-line"><span style="color:var(--text3)">Fee Agreed</span><span style="font-family:var(--mono)">₹${formatINR(c.fee_agreed||0)}</span></div>
+        <div class="invoice-line"><span style="color:var(--text3)">GST (18%)</span><span style="font-family:var(--mono)">₹${formatINR((c.fee_agreed||0)*0.18)}</span></div>
+        <div class="invoice-line invoice-total"><span>Total Payable</span><span style="font-family:var(--mono)">₹${formatINR((c.fee_agreed||0)*1.18)}</span></div>
+        <div class="invoice-line"><span style="color:var(--text3)">Amount Paid</span><span style="font-family:var(--mono);color:var(--new)">₹${formatINR(c.fee_paid||0)}</span></div>
+        <div class="invoice-line invoice-total"><span>Balance Due</span><span class="${((c.fee_agreed||0)-(c.fee_paid||0))>0?'invoice-due':'invoice-paid'}" style="font-family:var(--mono)">₹${formatINR(Math.max(0,(c.fee_agreed||0)-(c.fee_paid||0)))}</span></div>
+      </div>
+      <div style="margin-top:14px"><span class="badge badge-${c.payment_status||'unpaid'}">${c.payment_status||'unpaid'}</span></div>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" onclick="markPaid(${c.id})">Mark Paid</button>
+        <button class="btn btn-sm" onclick="markPartial(${c.id})">Mark Partial</button>
+      </div>
+    </div>
+
+    <div class="panel-tab-content" id="ct-docs">
+      <div id="ct-docs-list"><div class="loading">Loading documents...</div></div>
+    </div>`;
+
+  loadCaseExhibits(c.id);
+  loadCaseTasks(c.id);
+  loadNotes('case',c.id,'ct-notes-list');
+  loadCaseDocs(c.id);
+}
+
+function openExhibitPanel(e){
+  document.getElementById('panel-ref').textContent=`Exhibit ${e.exhibit_ref}`;
+  document.getElementById('panel-title-text').textContent=`${e.device_type} — ${e.manufacturer||''} ${e.model||''}`;
+  document.getElementById('panel-tabs').innerHTML=`
+    <button class="panel-tab active" onclick="switchTab(this,'et-details')">Details</button>
+    <button class="panel-tab" onclick="switchTab(this,'et-coc')">Chain of Custody</button>
+    <button class="panel-tab" onclick="switchTab(this,'et-hashes')">Hash Verification</button>`;
+  document.getElementById('panel-tab-contents').innerHTML=`
+    <div class="panel-tab-content active" id="et-details">
+      <div class="field-grid">
+        <div class="field-group"><div class="field-label">Exhibit Ref</div><div class="field-value mono">${esc(e.exhibit_ref)}</div></div>
+        <div class="field-group"><div class="field-label">Barcode</div><div class="field-value mono">${e.barcode||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Device Type</div><div class="field-value">${esc(e.device_type)}</div></div>
+        <div class="field-group"><div class="field-label">Manufacturer / Model</div><div class="field-value">${esc(e.manufacturer||'')} ${esc(e.model||'')}</div></div>
+        <div class="field-group"><div class="field-label">Serial Number</div><div class="field-value mono">${e.serial_number||'—'}</div></div>
+        <div class="field-group"><div class="field-label">IMEI</div><div class="field-value mono">${e.imei||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Condition Received</div><div class="field-value">${e.condition_received||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Faraday Bagged</div><div class="field-value">${e.faraday_bagged?'✓ Yes':'✗ No'}</div></div>
+        <div class="field-group"><div class="field-label">Write Blocked</div><div class="field-value">${e.write_blocked===true?'✓ Yes':e.write_blocked===false?'✗ No':'—'}</div></div>
+        <div class="field-group"><div class="field-label">Acquisition Tool</div><div class="field-value">${e.acquisition_tool||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Storage Location</div><div class="field-value">${e.storage_location||'—'}</div></div>
+        <div class="field-group"><div class="field-label">Return Status</div><div class="field-value"><span class="badge badge-${e.return_status||'held'}">${e.return_status||'held'}</span></div></div>
+      </div>
+    </div>
+    <div class="panel-tab-content" id="et-coc">
+      <div id="et-coc-list"><div class="loading">Loading chain of custody...</div></div>
+    </div>
+    <div class="panel-tab-content" id="et-hashes">
+      <div class="field-group"><div class="field-label">MD5 — Original</div><div class="field-value mono" style="font-size:11px;word-break:break-all">${e.md5_original||'Not recorded'}</div></div>
+      <div class="field-group"><div class="field-label">SHA-256 — Original</div><div class="field-value mono" style="font-size:11px;word-break:break-all">${e.sha256_original||'Not recorded'}</div></div>
+      <div class="field-group"><div class="field-label">MD5 — Forensic Image</div><div class="field-value mono" style="font-size:11px;word-break:break-all">${e.md5_image||'Not recorded'}</div></div>
+      <div class="field-group"><div class="field-label">SHA-256 — Forensic Image</div><div class="field-value mono" style="font-size:11px;word-break:break-all">${e.sha256_image||'Not recorded'}</div></div>
+      <div class="field-group"><div class="field-label">Verification Status</div>
+        <div style="margin-top:6px"><span style="font-family:var(--mono);font-size:11px;color:${e.hash_verified?'var(--new)':'var(--critical)'}">${e.hash_verified?'✓ Hashes Verified — Image Integrity Confirmed':'✗ Hashes Not Verified'}</span></div>
+      </div>
+    </div>`;
+  loadExhibitCoC(e.id);
+  openPanel();
+}
+
+function openReportPanel(r){
+  document.getElementById('panel-ref').textContent=`Report — ${r.case_ref||''}`;
+  document.getElementById('panel-title-text').textContent=r.title;
+  document.getElementById('panel-tabs').innerHTML=`<button class="panel-tab active" onclick="switchTab(this,'rt-details')">Details</button>`;
+  document.getElementById('panel-tab-contents').innerHTML=`
+    <div class="panel-tab-content active" id="rt-details">
+      <div class="field-grid">
+        <div class="field-group"><div class="field-label">Type</div><div class="field-value">${esc(r.report_type||'')}</div></div>
+        <div class="field-group"><div class="field-label">Version</div><div class="field-value mono">${r.version||'1.0'}</div></div>
+        <div class="field-group"><div class="field-label">Status</div><div class="field-value"><span class="badge badge-${r.status}">${(r.status||'').replace('_',' ')}</span></div></div>
+        <div class="field-group"><div class="field-label">Sec 65B Included</div><div class="field-value">${r.sec65b_included?'✓ Yes':'—'}</div></div>
+      </div>
+      ${r.tools_used&&r.tools_used.length?`<div class="field-group"><div class="field-label">Tools Used</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${r.tools_used.map(t=>`<span style="font-family:var(--mono);font-size:9px;color:var(--text3);border:1px solid #333;padding:3px 8px">${esc(t)}</span>`).join('')}</div></div>`:''}
+      ${r.findings?`<div class="field-group"><div class="field-label">Key Findings</div><div class="field-value" style="background:rgba(255,255,255,0.60);padding:12px;margin-top:6px">${esc(r.findings)}</div></div>`:''}
+      <div style="margin-top:16px"><div class="field-label" style="margin-bottom:8px">Update Status</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${['drafting','internal_review','approved','delivered'].map(s=>`<button class="btn btn-sm ${r.status===s?'btn-primary':''}" onclick="updateReportStatus(${r.id},'${s}',this)">${s.replace('_',' ')}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  openPanel();
+}
+
+// ── LOAD SUB-DATA ──────────────────────────────────────────
+async function loadCaseExhibits(caseId){
+  const d=await postAdmin('get_case_exhibits',{case_id:caseId});
+  const rows=d?.items||[];
+  document.getElementById('ct-exhibits-list').innerHTML = rows.length ? rows.map(e=>`
+    <div class="exhibit-card">
+      <div class="exhibit-header">
+        <div><div class="exhibit-ref">${esc(e.exhibit_ref)}</div><div class="exhibit-type">${esc(e.device_type)}</div></div>
+        <span class="badge badge-${e.acquisition_status||'pending'}">${(e.acquisition_status||'pending').replace('_',' ')}</span>
+      </div>
+      <div class="exhibit-meta">
+        <div class="exhibit-field">Model: <span>${esc(e.manufacturer||'')} ${esc(e.model||'')}</span></div>
+        <div class="exhibit-field">Serial: <span>${e.serial_number||'—'}</span></div>
+        <div class="exhibit-field">Storage: <span>${e.storage_location||'—'}</span></div>
+        <div class="exhibit-field">Hash: <span style="color:${e.hash_verified?'var(--new)':'var(--critical)'}">${e.hash_verified?'✓ Verified':'Pending'}</span></div>
+      </div>
+    </div>`).join('') : '<div class="empty">No exhibits added to this case</div>';
+}
+
+async function loadCaseTasks(caseId){
+  const d=await postAdmin('get_case_tasks',{case_id:caseId});
+  const rows=d?.items||[];
+  document.getElementById('ct-tasks-list').innerHTML = rows.length ? rows.map(t=>`
+    <div class="task-item">
+      <div class="task-check ${t.status==='completed'?'done':''}" onclick="completeTask(${t.id},this)">
+        ${t.status==='completed'?'<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}
+      </div>
+      <div style="flex:1">
+        <div class="task-title ${t.status==='completed'?'done':''}">${esc(t.title)}</div>
+        <div class="task-meta">${esc(t.task_type||'general').replace('_',' ')} ${t.due_date?`· Due: <span class="${new Date(t.due_date)<new Date()&&t.status!=='completed'?'task-due-overdue':''}">${fmtDate(t.due_date)}</span>`:''}</div>
+      </div>
+    </div>`).join('') : '<div class="empty">No tasks yet</div>';
+}
+
+async function loadNotes(entityType,entityId,containerId){
+  const d=await postAdmin('get_notes',{entity_type:entityType,entity_id:entityId});
+  const rows=d?.items||[];
+  document.getElementById(containerId).innerHTML = rows.length ? rows.map(n=>`
+    <div class="note-item ${n.is_automated?'system':''}">
+      <div class="note-meta">${esc(n.performed_by_name||'System')} · ${timeAgo(n.created_at||n.performed_at)}</div>
+      <div class="note-body">${esc(n.description||n.body||'')}</div>
+    </div>`).join('') : '<div style="color:var(--dim);font-style:italic;font-size:13px;padding:8px">No notes yet</div>';
+}
+
+async function loadCaseDocs(caseId){
+  const d=await postAdmin('get_case_docs',{case_id:caseId});
+  const rows=d?.items||[];
+  document.getElementById('ct-docs-list').innerHTML = rows.length ? `
+    <table class="data-table"><thead><tr><th>Document</th><th>Type</th><th>Class</th><th>Uploaded</th></tr></thead><tbody>
+    ${rows.map(doc=>`<tr>
+      <td><div style="font-size:14px;color:var(--text)">${esc(doc.title||doc.file_name)}</div></td>
+      <td><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">${esc(doc.doc_type||'')}</span></td>
+      <td><span class="badge badge-${doc.classification||'confidential'}">${doc.classification||'confidential'}</span></td>
+      <td><span style="font-family:var(--mono);font-size:9px;color:var(--dim)">${timeAgo(doc.created_at)}</span></td>
+    </tr>`).join('')}</tbody></table>` : '<div class="empty">No documents uploaded yet</div>';
+}
+
+async function loadExhibitCoC(exhibitId){
+  const d=await postAdmin('get_coc',{exhibit_id:exhibitId});
+  const rows=d?.items||[];
+  document.getElementById('et-coc-list').innerHTML = rows.length ? rows.map(e=>`
+    <div class="timeline-item">
+      <div class="tl-dot tl-change"></div>
+      <div class="tl-content">
+        <div class="tl-action">${esc(e.action.replace('_',' '))} — ${esc(e.purpose)}</div>
+        <div style="font-size:13px;color:var(--text3);margin-top:2px">${e.from_person?`From: ${esc(e.from_person)} → To: ${esc(e.to_person||'')}`:''}${e.to_location?` · ${esc(e.to_location)}`:''}</div>
+        <div class="tl-meta">${timeAgo(e.performed_at)}${e.hash_checked?` · Hash check: <span style="color:${e.hash_match?'var(--new)':'var(--critical)'}">${e.hash_match?'Match':'MISMATCH'}</span>`:''}</div>
+      </div>
+    </div>`).join('') : '<div class="empty">No chain of custody entries</div>';
+}
+
+// ── ACTIONS ────────────────────────────────────────────────
+async function updateQueryStatus(id,status,el){
+  await postAdmin('update_query_status',{id,status});
+  document.querySelectorAll('#qt-status .btn').forEach(b=>b.classList.remove('btn-primary'));
+  el.classList.add('btn-primary');
+  loadQueries(); loadDashboard();
+}
+
+
+// ── MILESTONE CHECKLIST SYSTEM ─────────────────────────────
+let _mcCaseId=null, _mcTargetStatus=null, _mcChecked=new Set();
+
+function updateCaseStatus(id, status, dotEl) {
+  const checklist = MILESTONE_CHECKLISTS[status];
+  if (!checklist) return;
+  _mcCaseId = id;
+  _mcTargetStatus = status;
+  _mcChecked = new Set();
+  openMilestoneModal(status, checklist);
+}
+
+function openMilestoneModal(status, checklist) {
+  const mIdx = MILESTONE_ORDER.indexOf(status);
+  const milestone = MILESTONES[mIdx];
+  document.getElementById('mc-step-label').textContent = `Step ${mIdx+1} of ${MILESTONES.length} — Moving to`;
+  document.getElementById('mc-title').textContent = milestone.label;
+  const gateBadge = document.getElementById('mc-gate-badge');
+  gateBadge.textContent = checklist.gate === 'hard' ? 'Hard gate — review carefully' : 'Soft gate — overridable';
+  gateBadge.className = 'mc-gate ' + checklist.gate;
+  document.getElementById('mc-subtitle').textContent = checklist.subtitle;
+
+  const itemsContainer = document.getElementById('mc-items');
+  itemsContainer.innerHTML = checklist.items.map((item, i) => `
+    <div class="mc-item" id="mci-${item.id}" onclick="toggleChecklistItem('${item.id}','${item.type}')">
+      <div class="mc-checkbox" id="mcbox-${item.id}">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="display:none" id="mctick-${item.id}">
+          <path d="M2 5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="mc-item-content">
+        <div class="mc-item-text">${item.text} <span class="mc-item-badge ${item.type}">${item.type}</span></div>
+        <div class="mc-item-sub">${item.sub}</div>
+      </div>
+    </div>`).join('');
+
+  if (checklist.note) {
+    const noteEl = document.getElementById('mc-note');
+    noteEl.textContent = checklist.note;
+    noteEl.style.display = 'block';
+    noteEl.className = 'mc-note' + (checklist.noteWarn ? ' warn' : '');
+  } else {
+    document.getElementById('mc-note').style.display = 'none';
+  }
+
+  document.getElementById('mc-override-reason').classList.remove('show');
+  document.getElementById('mc-override-input').value = '';
+  updateMilestoneProgress(checklist);
+
+  const modalWrap = document.getElementById('mc-modal');
+  modalWrap.classList.add('open');
+  // Mount modal inside detail panel to avoid z-index issues
+  const panel = document.getElementById('detail-panel');
+  if (panel) panel.appendChild(document.getElementById('mc-modal-container'));
+}
+
+function toggleChecklistItem(itemId, itemType) {
+  const isChecked = _mcChecked.has(itemId);
+  if (isChecked) {
+    _mcChecked.delete(itemId);
+    document.getElementById('mci-'+itemId).classList.remove('checked');
+    document.getElementById('mctick-'+itemId).style.display = 'none';
+  } else {
+    _mcChecked.add(itemId);
+    document.getElementById('mci-'+itemId).classList.add('checked');
+    document.getElementById('mctick-'+itemId).style.display = 'block';
+  }
+  const checklist = MILESTONE_CHECKLISTS[_mcTargetStatus];
+  updateMilestoneProgress(checklist);
+}
+
+function updateMilestoneProgress(checklist) {
+  const required = checklist.items.filter(i => i.type === 'required');
+  const recommended = checklist.items.filter(i => i.type === 'recommended');
+  const requiredChecked = required.filter(i => _mcChecked.has(i.id)).length;
+  const totalChecked = _mcChecked.size;
+
+  document.getElementById('mc-checked-count').textContent = totalChecked;
+  document.getElementById('mc-total-count').textContent = checklist.items.length;
+
+  const allRequiredDone = requiredChecked === required.length;
+  const advBtn = document.getElementById('mc-advance-btn');
+  const overrideDiv = document.getElementById('mc-override-reason');
+
+  if (allRequiredDone) {
+    advBtn.disabled = false;
+    advBtn.className = 'mc-btn-advance ready';
+    advBtn.textContent = 'Advance to ' + MILESTONES[MILESTONE_ORDER.indexOf(_mcTargetStatus)].label;
+    overrideDiv.classList.remove('show');
+  } else if (checklist.gate === 'soft' && totalChecked > 0) {
+    advBtn.disabled = false;
+    advBtn.className = 'mc-btn-advance override-mode';
+    advBtn.textContent = 'Override & Advance';
+    overrideDiv.classList.add('show');
+  } else if (checklist.gate === 'soft') {
+    advBtn.disabled = false;
+    advBtn.className = 'mc-btn-advance override-mode';
+    advBtn.textContent = 'Override & Advance';
+    overrideDiv.classList.add('show');
+  } else {
+    advBtn.disabled = true;
+    advBtn.className = 'mc-btn-advance';
+    advBtn.textContent = `Complete ${required.length - requiredChecked} required item${required.length-requiredChecked===1?'':'s'} to advance`;
+    overrideDiv.classList.remove('show');
+  }
+}
+
+async function confirmMilestoneAdvance() {
+  const checklist = MILESTONE_CHECKLISTS[_mcTargetStatus];
+  const required = checklist.items.filter(i => i.type === 'required');
+  const allRequiredDone = required.every(i => _mcChecked.has(i.id));
+  const overrideReason = document.getElementById('mc-override-input').value.trim();
+
+  if (!allRequiredDone && checklist.gate === 'hard') {
+    alert('All required items must be confirmed before advancing. This is a hard gate.');
+    return;
+  }
+  if (!allRequiredDone && !overrideReason) {
+    alert('Please enter a reason for advancing without completing all items.');
+    document.getElementById('mc-override-input').focus();
+    return;
+  }
+
+  // Build checklist summary for audit log
+  const checkedItems = checklist.items.filter(i => _mcChecked.has(i.id)).map(i => i.text);
+  const skippedItems = checklist.items.filter(i => !_mcChecked.has(i.id)).map(i => i.text);
+  let auditNote = `Milestone advanced to ${_mcTargetStatus}. `;
+  auditNote += `Confirmed: ${checkedItems.length} of ${checklist.items.length} items. `;
+  if (checkedItems.length) auditNote += `Confirmed: ${checkedItems.join('; ')}. `;
+  if (skippedItems.length) auditNote += `Skipped: ${skippedItems.join('; ')}. `;
+  if (overrideReason) auditNote += `Override reason: ${overrideReason}`;
+
+  const advBtn = document.getElementById('mc-advance-btn');
+  advBtn.textContent = 'Saving...';
+  advBtn.disabled = true;
+
+  // Save to DB — update status AND log full checklist audit
+  await postAdmin('update_case_status', { id: _mcCaseId, status: _mcTargetStatus });
+  await postAdmin('add_note', {
+    entity_type: 'case',
+    entity_id: _mcCaseId,
+    description: auditNote
+  });
+
+  // If NDA milestone — also save NDA date
+  if (_mcTargetStatus === 'evidence_collection' && _mcChecked.has('n2') && _mcChecked.has('n3')) {
+    await postAdmin('update_nda', { id: _mcCaseId, nda_signed: true, nda_date: new Date().toISOString().split('T')[0] });
+  }
+
+  closeMilestoneModal();
+
+  // Update visual milestone track
+  const mIdx = MILESTONE_ORDER.indexOf(_mcTargetStatus);
+  document.querySelectorAll('.milestone-dot').forEach((d,i) => {
+    d.classList.remove('done','active');
+    if(i<mIdx) d.classList.add('done');
+    if(i===mIdx) d.classList.add('active');
+  });
+  document.querySelectorAll('.milestone-label').forEach((l,i) => {
+    l.classList.remove('done','active');
+    if(i<mIdx) l.classList.add('done');
+    if(i===mIdx) l.classList.add('active');
+  });
+  document.querySelectorAll('.milestone-line').forEach((l,i) => {
+    l.classList.toggle('done',i<mIdx);
+  });
+
+  loadCases(); loadDashboard();
+}
+
+function closeMilestoneModal() {
+  document.getElementById('mc-modal').classList.remove('open');
+  _mcCaseId = null;
+  _mcTargetStatus = null;
+  _mcChecked = new Set();
+}
+
+
+async function updateCasePriority(id,priority,el){
+  await postAdmin('update_case_priority',{id,priority});
+  document.querySelectorAll('#ct-overview .btn').forEach(b=>b.classList.remove('btn-primary'));
+  el.classList.add('btn-primary');
+  loadCases();
+}
+
+async function markPaid(id){
+  await postAdmin('update_payment',{id,payment_status:'paid',fee_paid:null});
+  loadCases(); loadInvoices(); loadDashboard();
+}
+async function markPartial(id){
+  const amt=prompt('Enter amount paid (₹):');
+  if(!amt) return;
+  await postAdmin('update_payment',{id,payment_status:'partial',fee_paid:parseFloat(amt)});
+  loadCases(); loadInvoices(); loadDashboard();
+}
+
+async function updateFollowup(id){
+  const date=document.getElementById('qf-followup').value;
+  await postAdmin('update_followup',{id,follow_up_date:date});
+  loadQueries();
+}
+async function updateEstValue(id){
+  const val=document.getElementById('qf-value').value;
+  await postAdmin('update_est_value',{id,estimated_value:parseFloat(val)});
+  loadQueries();
+}
+async function addNote(type,id,inputId,listId){
+  const text=document.getElementById(inputId).value.trim();
+  if(!text) return;
+  await postAdmin('add_note',{entity_type:type,entity_id:id,description:text});
+  document.getElementById(inputId).value='';
+  loadNotes(type,id,listId);
+}
+async function addTask(caseId){
+  const title=document.getElementById('new-task-title').value.trim();
+  const type=document.getElementById('new-task-type').value;
+  const due=document.getElementById('new-task-due').value;
+  if(!title) return;
+  await postAdmin('add_task',{case_id:caseId,title,task_type:type,due_date:due||null});
+  document.getElementById('new-task-title').value='';
+  loadCaseTasks(caseId); loadTasks();
+}
+async function convertToCase(queryId){
+  if(!confirm('Convert this query to an active case?')) return;
+  const r=await postAdmin('convert_to_case',{query_id:queryId});
+  if(r?.case_ref){ closePanel(); showView('cases',document.getElementById('nav-item-cases')); loadCases(); loadDashboard(); alert(`Case ${r.case_ref} created.`); }
+}
+async function updateReportStatus(id,status,el){
+  await postAdmin('update_report_status',{id,status});
+  document.querySelectorAll('#rt-details .btn').forEach(b=>b.classList.remove('btn-primary'));
+  el.classList.add('btn-primary');
+  loadReports();
+}
+
+// ── NEW CASE MODAL ─────────────────────────────────────────
+function openNewCaseModal(){ document.getElementById('new-case-modal').classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+async function createCase(){
+  const title=document.getElementById('nc-title').value.trim();
+  const client=document.getElementById('nc-client').value.trim();
+  const email=document.getElementById('nc-email').value.trim();
+  const service=document.getElementById('nc-service').value;
+  if(!title||!client||!email||!service){ alert('Please fill in all required fields (Title, Client Name, Email, Service)'); return; }
+  const btn=document.querySelector('#new-case-modal .btn-primary');
+  btn.textContent='Creating...'; btn.disabled=true;
+  const r=await postAdmin('create_case',{
+    case_title:title, client_name:client, client_email:email,
+    client_org:document.getElementById('nc-org').value,
+    service, priority:document.getElementById('nc-priority').value,
+    fee_agreed:parseFloat(document.getElementById('nc-fee').value)||null,
+    deadline_date:document.getElementById('nc-deadline').value||null,
+    internal_notes:document.getElementById('nc-notes').value
+  });
+  btn.textContent='Create Case'; btn.disabled=false;
+  if(r?.case_ref){
+    closeModal('new-case-modal');
+    // Clear form
+    ['nc-title','nc-client','nc-email','nc-org','nc-fee','nc-deadline','nc-notes'].forEach(id=>document.getElementById(id).value='');
+    loadCases(); loadDashboard();
+    alert('Case '+r.case_ref+' created successfully.');
+  } else {
+    alert('Error creating case: '+(r?.error||'Unknown error. Check console.'));
+  }
+}
+
+// ── PANEL HELPERS ──────────────────────────────────────────
+function openPanel(){ document.getElementById('detail-panel').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
+function closePanel(){ document.getElementById('detail-panel').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+function switchTab(el,targetId){
+  document.querySelectorAll('.panel-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel-tab-content').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(targetId)?.classList.add('active');
+}
+
+// ── UTILS ──────────────────────────────────────────────────
+function esc(s){ return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''; }
+function fmtDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+function timeAgo(d){ if(!d) return '—'; const s=Math.floor((Date.now()-new Date(d))/1000); if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+'m ago'; if(s<86400) return Math.floor(s/3600)+'h ago'; if(s<604800) return Math.floor(s/86400)+'d ago'; return fmtDate(d); }
+function formatINR(n,short){ const num=parseFloat(n)||0; if(short&&num>=100000) return (num/100000).toFixed(1)+'L'; if(short&&num>=1000) return (num/1000).toFixed(0)+'K'; return num.toLocaleString('en-IN'); }
+</script>
+
+<!-- MILESTONE CHECKLIST MODAL -->
+<div style="position:relative;z-index:400" id="mc-modal-container">
+  <div class="mc-modal-wrap" id="mc-modal">
+    <div class="mc-modal" onclick="event.stopPropagation()">
+      <div class="mc-head">
+        <div class="mc-milestone-num" id="mc-step-label"></div>
+        <div class="mc-title" id="mc-title"></div>
+        <div><span class="mc-gate" id="mc-gate-badge"></span></div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-sub" id="mc-subtitle"></div>
+        <div id="mc-items"></div>
+        <div class="mc-note" id="mc-note" style="display:none"></div>
+        <div class="mc-override-reason" id="mc-override-reason">
+          <div class="field-label" style="margin-bottom:6px">Reason for proceeding with incomplete items *</div>
+          <textarea class="mc-override-input" id="mc-override-input" placeholder="Explain why you are advancing without completing all required items. This will be logged in the audit trail."></textarea>
+        </div>
+      </div>
+      <div class="mc-foot">
+        <div class="mc-progress"><span id="mc-checked-count">0</span> / <span id="mc-total-count">0</span> items confirmed</div>
+        <div style="display:flex;gap:10px">
+          <button class="mc-btn-cancel" onclick="closeMilestoneModal()">Cancel</button>
+          <button class="mc-btn-advance" id="mc-advance-btn" disabled onclick="confirmMilestoneAdvance()">Advance</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
