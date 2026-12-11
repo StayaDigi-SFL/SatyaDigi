@@ -1,19 +1,21 @@
-const { neon } = require('@neondatabase/serverless');
+const { getDb } = require('./_db');
+const { verifyAdminKey } = require('./_portal-auth');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Headers': 'Content-Type, x-admin-key',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Content-Type': 'application/json'
 };
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: HEADERS, body: '' };
 
-  const adminKey = event.headers['x-admin-key'];
-  if (adminKey !== process.env.ADMIN_PASSWORD) {
+  if (!verifyAdminKey(event)) {
     return { statusCode: 401, headers: HEADERS, body: JSON.stringify({ error: 'Unauthorised' }) };
   }
 
-  const sql = neon(process.env.DATABASE_URL);
+  const sql = getDb('DATABASE_URL');
 
   // ── Extract request context for audit logging ──────────
   const clientIP = event.headers['x-forwarded-for']?.split(',')[0]?.trim()

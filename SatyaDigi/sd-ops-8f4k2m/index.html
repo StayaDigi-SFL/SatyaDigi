@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <title>SatyaDigi — Case Management Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -671,7 +673,7 @@ const MILESTONE_CHECKLISTS = {
       {id:'r3', text:'Methodology section written', sub:'How the investigation was conducted — must be reproducible', type:'required'},
       {id:'r4', text:'All tools listed with version numbers', sub:'Courts and opposing counsel will ask for this', type:'required'},
       {id:'r5', text:'All exhibits covered listed in the report', sub:'Link exhibit references to findings', type:'recommended'},
-      {id:'r6', text:'Section 65B affidavit drafted if required by this case', sub:'Check sec65b_required on the case overview tab', type:'override'},
+      {id:'r6', text:'Section 63 BSA (65B) certificate drafted if required by this case', sub:'Check sec65b_required on the case overview tab', type:'override'},
     ],
     note: null,
     noteWarn: false,
@@ -682,7 +684,7 @@ const MILESTONE_CHECKLISTS = {
     items: [
       {id:'rv1', text:'Report status changed to Internal Review', sub:'Update in the Reports tab', type:'required'},
       {id:'rv2', text:'Report reviewed — findings verified against forensic images', sub:'Can the conclusions be reproduced from the evidence?', type:'recommended'},
-      {id:'rv3', text:'Section 65B affidavit finalised and signed if required', sub:'Must be complete and signed before delivery', type:'required'},
+      {id:'rv3', text:'Section 63 BSA (65B) certificate finalised and signed if required', sub:'Must be complete and signed before delivery', type:'required'},
       {id:'rv4', text:'Report status changed to Approved after review', sub:'Only after review is fully complete', type:'required'},
       {id:'rv5', text:'Invoice raised for this case', sub:'Client should know the final amount before receiving the report', type:'recommended'},
     ],
@@ -700,7 +702,7 @@ const MILESTONE_CHECKLISTS = {
       {id:'d5', text:'SHA-256 hash of delivered report file recorded', sub:'Proves the delivered copy matches what was approved', type:'recommended'},
       {id:'d6', text:'Invoice marked as paid or partial payment received', sub:'Chase payment — do not close with unpaid invoice', type:'override'},
     ],
-    note: 'Once delivered, any amendments require a new report version with a new Section 65B affidavit.',
+    note: 'Once delivered, any amendments require a new report version with a new Section 63 BSA (65B) certificate.',
     noteWarn: false,
   },
   closed: {
@@ -988,7 +990,7 @@ async function loadReports(){
   const rows=data.items||[];
   document.getElementById('reports-table').innerHTML = rows.length ? `
     <table class="data-table">
-      <thead><tr><th>Report</th><th>Case</th><th>Type</th><th>Version</th><th>Status</th><th>Sec 65B</th><th>Drafted</th></tr></thead>
+      <thead><tr><th>Report</th><th>Case</th><th>Type</th><th>Version</th><th>Status</th><th>Sec 63 BSA</th><th>Drafted</th></tr></thead>
       <tbody>${rows.map(r=>`
         <tr onclick="openReportPanel(${JSON.stringify(r).replace(/"/g,'&quot;')})">
           <td><div class="primary">${esc(r.title)}</div></td>
@@ -1135,7 +1137,7 @@ function buildCasePanel(c){
         <div class="field-group"><div class="field-label">Priority</div><div class="field-value"><span class="badge badge-${c.priority||'normal'}">${c.priority||'normal'}</span></div></div>
         <div class="field-group"><div class="field-label">Deadline</div><div class="field-value mono" style="color:${c.deadline_date&&new Date(c.deadline_date)<=new Date()?'var(--critical)':'var(--ivory)'}">${c.deadline_date?fmtDate(c.deadline_date):'—'}</div></div>
         <div class="field-group"><div class="field-label">NDA Signed</div><div class="field-value">${c.nda_signed?'✓ Yes':'✗ Pending'}</div></div>
-        <div class="field-group"><div class="field-label">Sec 65B</div><div class="field-value">${c.sec65b_required?(c.sec65b_issued?'✓ Issued':'⏳ Required'):'Not required'}</div></div>
+        <div class="field-group"><div class="field-label">Sec 63 BSA (65B)</div><div class="field-value">${c.sec65b_required?(c.sec65b_issued?'✓ Issued':'⏳ Required'):'Not required'}</div></div>
         <div class="field-group"><div class="field-label">FIR Number</div><div class="field-value mono">${c.fir_number||'—'}</div></div>
         <div class="field-group"><div class="field-label">Court Case No.</div><div class="field-value mono">${c.court_case_number||'—'}</div></div>
       </div>
@@ -1252,7 +1254,7 @@ function openReportPanel(r){
         <div class="field-group"><div class="field-label">Type</div><div class="field-value">${esc(r.report_type||'')}</div></div>
         <div class="field-group"><div class="field-label">Version</div><div class="field-value mono">${r.version||'1.0'}</div></div>
         <div class="field-group"><div class="field-label">Status</div><div class="field-value"><span class="badge badge-${r.status}">${(r.status||'').replace('_',' ')}</span></div></div>
-        <div class="field-group"><div class="field-label">Sec 65B Included</div><div class="field-value">${r.sec65b_included?'✓ Yes':'—'}</div></div>
+        <div class="field-group"><div class="field-label">Sec 63 BSA Included</div><div class="field-value">${r.sec65b_included?'✓ Yes':'—'}</div></div>
       </div>
       ${r.tools_used&&r.tools_used.length?`<div class="field-group"><div class="field-label">Tools Used</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${r.tools_used.map(t=>`<span style="font-family:var(--mono);font-size:9px;color:var(--text3);border:1px solid #333;padding:3px 8px">${esc(t)}</span>`).join('')}</div></div>`:''}
       ${r.findings?`<div class="field-group"><div class="field-label">Key Findings</div><div class="field-value" style="background:rgba(255,255,255,0.60);padding:12px;margin-top:6px">${esc(r.findings)}</div></div>`:''}

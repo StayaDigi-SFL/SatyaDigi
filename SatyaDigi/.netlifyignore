@@ -1,0 +1,19 @@
+# Exclude internal business documents, backups, and source configs from Netlify static publish
+Clients/
+Documentation /
+Posts/
+Website/
+database/
+node_modules/
+*.pptx
+*.xlsx
+*.zip
+*.sql
+*.md
+package.json
+package-lock.json
+.DS_Store
+.git/
+.netlify/
+.agents/
+.env*

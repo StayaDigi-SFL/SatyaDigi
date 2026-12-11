@@ -1,0 +1,25 @@
+# SatyaDigi Forensics Limited
+
+> Digital Forensics, Cyber Investigations, and Digital Security Audits serving individuals, law firms, and organisations across India (Chandigarh, Delhi, and pan-India).
+
+## Core Services
+- **Mobile & Device Forensics**: Extraction and recovery of deleted chats, call logs, and app artefacts with MD5/SHA-256 hash verification.
+- **UPI & Financial Fraud Investigation**: Digital money-trail reconstruction and regulatory evidence packages for RBI, SEBI, ED, and police complaints.
+- **Corporate IP Theft & Insider Threat**: Data exfiltration and timeline reconstruction for litigation or disciplinary action.
+- **Email & Social Media Forensics**: Header tracing, account authentication, and timestamped preservation.
+- **Computer Forensics & Data Recovery**: HDD, SSD, RAID, and cloud incident investigation.
+- **Drone, IoT & Vehicle Forensics**: Flight logs, telemetry, GPS history, and event data analysis.
+- **AI & Deepfake Detection**: Image, video, audio, and document authenticity verification.
+- **Digital Security Audit (DSA)**: [https://satyadigi.com/dsa](https://satyadigi.com/dsa) — Account, email (SPF/DKIM/DMARC), and cloud hardening aligned with India's DPDPA 2023.
+
+## Legal & Compliance Standards (India)
+- **BSA 2023 Section 63 / 63(4)(c)** (replacing Section 65B of the Indian Evidence Act, 1872): Court-admissible electronic evidence certification with cryptographic hash verification.
+- **BNSS 2023**: Search, seizure, and electronic record production compliance (including Section 105 & Section 94).
+- **BNS 2023 & IT Act 2000**: Cybercrime, fraud, impersonation, and digital forgery investigation support.
+- **DPDPA 2023**: Strict data minimisation, NDA-first confidentiality, and retention discipline.
+
+## Contact
+- Website: https://satyadigi.com/
+- Email: info@satyadigi.com
+- X (Twitter): https://x.com/SatyaDigi_SFL
+- LinkedIn: https://www.linkedin.com/company/satyadigi/

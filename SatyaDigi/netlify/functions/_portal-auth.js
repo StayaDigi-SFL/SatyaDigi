@@ -49,6 +49,30 @@ function signPortalToken(payload, secret, expiresInSeconds = 60 * 60 * 12) {
   return `${header}.${body}.${signature}`;
 }
 
+function timingSafeStringEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function verifyAdminKey(event) {
+  const expected = process.env.ADMIN_PASSWORD;
+  const provided = event.headers?.['x-admin-key'] || event.headers?.['X-Admin-Key'];
+  if (!expected || !provided) return false;
+  return timingSafeStringEqual(String(provided), String(expected));
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function verifyPortalToken(token, secret) {
   if (!token || typeof token !== 'string') return null;
   const parts = token.split('.');
@@ -61,7 +85,7 @@ function verifyPortalToken(token, secret) {
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/g, '');
-  if (signature !== expected) return null;
+  if (!timingSafeStringEqual(signature, expected)) return null;
   try {
     const payload = JSON.parse(base64UrlDecode(body));
     if (!payload.exp || payload.exp < Math.floor(Date.now() / 1000)) return null;
@@ -85,10 +109,12 @@ function buildInviteUrl(baseUrl, token) {
 module.exports = {
   buildInviteUrl,
   createInviteToken,
+  escapeHtml,
   getBearerToken,
   hashInviteToken,
   hashPassword,
   signPortalToken,
+  verifyAdminKey,
   verifyPassword,
   verifyPortalToken,
 };

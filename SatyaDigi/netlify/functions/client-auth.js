@@ -1,4 +1,4 @@
-const { neon } = require('@neondatabase/serverless');
+const { getDb } = require('./_db');
 const { ensurePortalSchema } = require('./_portal-schema');
 const {
   buildInviteUrl,
@@ -6,12 +6,13 @@ const {
   hashInviteToken,
   hashPassword,
   signPortalToken,
+  verifyAdminKey,
   verifyPassword,
 } = require('./_portal-auth');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-admin-key',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Content-Type': 'application/json',
 };
@@ -20,9 +21,7 @@ const ok = (data) => ({ statusCode: 200, headers: HEADERS, body: JSON.stringify(
 const fail = (message, code = 400) => ({ statusCode: code, headers: HEADERS, body: JSON.stringify({ success: false, error: message }) });
 
 function getSql() {
-  const dsaUrl = process.env.DSA_DATABASE_URL;
-  if (!dsaUrl) throw new Error('DSA_DATABASE_URL environment variable not set.');
-  return neon(dsaUrl);
+  return getDb('DSA_DATABASE_URL');
 }
 
 function formatUser(row) {
@@ -162,8 +161,7 @@ exports.handler = async (event) => {
     }
 
     if (action === 'seed_owner_invite') {
-      const adminKey = event.headers['x-admin-key'];
-      if (adminKey !== process.env.ADMIN_PASSWORD) return fail('Unauthorised', 401);
+      if (!verifyAdminKey(event)) return fail('Unauthorised', 401);
 
       const clientId = Number(body.client_id);
       const fullName = String(body.full_name || '').trim();

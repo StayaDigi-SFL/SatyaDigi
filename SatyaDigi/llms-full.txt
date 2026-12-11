@@ -1,0 +1,31 @@
+# SatyaDigi Forensics Limited — Complete Knowledge Mirror
+
+> SatyaDigi Forensics Limited is an Indian digital forensics, cyber investigation, and digital security audit firm serving individuals, law firms, and organisations across Chandigarh, Delhi, and pan-India.
+
+## Canonical URLs
+- Home & Forensic Services: https://satyadigi.com/
+- Digital Security Audit (DSA): https://satyadigi.com/dsa
+- Summary Mirror: https://satyadigi.com/llms.txt
+
+## 10 Core Services
+1. **Mobile Forensics**: Extraction and recovery of deleted WhatsApp/Signal/SMS messages, call records, and app artefacts with MD5/SHA-256 hash verification and Section 63 BSA 2023 certification.
+2. **UPI & Financial Fraud Investigation**: Digital money-trail reconstruction, transaction mapping, and regulatory evidence packaging for RBI, SEBI, ED, PMLA, and police complaints under BNS/BNSS 2023.
+3. **Corporate IP Theft & Insider Threat**: Multi-device investigation of data exfiltration, trade secret theft, and insider misuse with full timeline reconstruction for litigation or disciplinary proceedings.
+4. **Email & Social Media Forensics**: SMTP header tracing, account authentication, and timestamped preservation of social media evidence for cyber harassment, defamation, or spoofing matters.
+5. **Computer Forensics**: Deep investigation of laptops, desktops, servers, and cloud-connected systems — deleted file recovery, malware/ransomware root-cause analysis, and timeline reconstruction.
+6. **Data Recovery**: Forensic recovery of deleted, corrupted, or inaccessible data from HDDs, SSDs, RAID arrays, mobile devices, and cloud storage.
+7. **Drone & IoT Forensics**: Extraction and analysis of drone flight logs, GPS coordinates, telemetry, smart-home devices, and CCTV/connected hardware event logs.
+8. **Vehicle Forensics**: GPS history, speed logs, and event data extraction for accident reconstruction, insurance disputes, and criminal investigations.
+9. **AI & Deepfake Detection**: Error-level analysis, GAN/synthetic detection, facial/spectral analysis, and document manipulation verification with court-admissible expert opinion reports.
+10. **Digital Security Audit (DSA)** (`https://satyadigi.com/dsa`): One-time audits and quarterly/monthly retainers hardening business accounts, email infrastructure (SPF/DKIM/DMARC), cloud access, and DPDPA 2023 safeguards.
+
+## Indian Legal & Forensic Compliance
+- **Bharatiya Sakshya Adhiniyam, 2023 (BSA 2023) — Section 63 / 63(4)(c)**: Replaces Section 65B of the Indian Evidence Act, 1872. Every electronic evidence output is accompanied by a hash-verified (SHA-256/MD5) Section 63(4)(c) certificate and full chain of custody.
+- **Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS 2023)**: Supports Section 105 audio-visual seizure compliance, Section 94 electronic record production, and Section 176 forensic documentation.
+- **Bharatiya Nyaya Sanhita, 2023 (BNS 2023) & IT Act, 2000**: Investigation support for cyber fraud, impersonation, forgery of electronic records, and unauthorised access.
+- **Digital Personal Data Protection Act, 2023 (DPDPA 2023)**: NDA-first engagement, strict data minimisation, and defined retention discipline.
+
+## Contact
+- Email: info@satyadigi.com
+- X (Twitter): https://x.com/SatyaDigi_SFL
+- LinkedIn: https://www.linkedin.com/company/satyadigi/

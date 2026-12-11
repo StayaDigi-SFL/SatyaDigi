@@ -1,9 +1,9 @@
-const { neon } = require('@neondatabase/serverless');
+const { getDb } = require('./_db');
 const { ensurePortalSchema } = require('./_portal-schema');
-const { buildInviteUrl, createInviteToken, hashInviteToken } = require('./_portal-auth');
+const { buildInviteUrl, createInviteToken, hashInviteToken, verifyAdminKey } = require('./_portal-auth');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, x-admin-key',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Content-Type': 'application/json',
@@ -13,9 +13,7 @@ const ok = (data) => ({ statusCode: 200, headers: HEADERS, body: JSON.stringify(
 const err = (msg, code = 400) => ({ statusCode: code, headers: HEADERS, body: JSON.stringify({ error: msg }) });
 
 function getSql() {
-  const dsaUrl = process.env.DSA_DATABASE_URL;
-  if (!dsaUrl) throw new Error('DSA_DATABASE_URL environment variable not set. Add it in Netlify → Site Settings → Environment Variables.');
-  return neon(dsaUrl);
+  return getDb('DSA_DATABASE_URL');
 }
 
 function inviteExpiryIso(hours = 72) {
@@ -25,8 +23,7 @@ function inviteExpiryIso(hours = 72) {
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: HEADERS, body: '' };
 
-  const adminKey = event.headers['x-admin-key'];
-  if (adminKey !== process.env.ADMIN_PASSWORD) return err('Unauthorised', 401);
+  if (!verifyAdminKey(event)) return err('Unauthorised', 401);
 
   const sql = getSql();
   await ensurePortalSchema(sql);

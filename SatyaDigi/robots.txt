@@ -1,5 +1,42 @@
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 Disallow: /admin/
+Disallow: /client.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /client.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /client.html
+
+User-agent: Google-Agent
+Allow: /
+Disallow: /admin/
+Disallow: /client.html
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /admin/
+Disallow: /client.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /client.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /client.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /client.html
 
 Sitemap: https://satyadigi.com/sitemap.xml

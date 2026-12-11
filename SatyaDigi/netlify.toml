@@ -13,13 +13,20 @@
 [build.processing.html]
   pretty_urls = true
 
-# Headers
+# Security & Discovery Headers
 [[headers]]
-  for = "/admin/*"
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Link = "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+
+[[headers]]
+  for = "/sd-ops-8f4k2m/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-[[redirects]]
-  from = "/admin"
-  to = "/admin/index.html"
-  status = 200
+[[headers]]
+  for = "/client.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
