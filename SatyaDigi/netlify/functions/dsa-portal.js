@@ -1,6 +1,6 @@
 const { getDb } = require('./_db');
 const { ensurePortalSchema } = require('./_portal-schema');
-const { buildInviteUrl, createInviteToken, hashInviteToken, verifyAdminKey } = require('./_portal-auth');
+const { buildInviteUrl, createInviteToken, hashInviteToken, sendInviteEmail, verifyAdminKey } = require('./_portal-auth');
 
 const HEADERS = {
   'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
@@ -435,8 +435,15 @@ exports.handler = async (event) => {
             VALUES (${clientId}, ${fullName}, ${email}, ${role}, 'invited', ${inviteHash}, ${expiry})
             RETURNING id, client_id, full_name, email, role, status, last_login_at, created_at
           `;
+          const [clientRow] = await sql`SELECT name, org FROM dsa_clients WHERE id = ${clientId} LIMIT 1`;
+          const emailSent = await sendInviteEmail({
+            to: email,
+            fullName,
+            orgName: clientRow?.org || clientRow?.name || '',
+            inviteUrl,
+          });
           await logActivity('portal_user', user.id, 'created', null, role, `Portal user created: ${email} (${role})`);
-          return ok({ success: true, user, invite_url: inviteUrl });
+          return ok({ success: true, user, invite_url: inviteUrl, email_sent: emailSent });
         }
 
         case 'admin_reset_portal_user': {
@@ -460,8 +467,13 @@ exports.handler = async (event) => {
                 updated_at = NOW()
             WHERE id = ${userId}
           `;
+          const emailSent = await sendInviteEmail({
+            to: existing.email,
+            fullName: existing.email,
+            inviteUrl,
+          });
           await logActivity('portal_user', userId, 'invite_reset', null, 'invited', `Portal invite reset for ${existing.email}`);
-          return ok({ success: true, invite_url: inviteUrl });
+          return ok({ success: true, invite_url: inviteUrl, email_sent: emailSent });
         }
 
         case 'admin_update_portal_user_role': {
@@ -486,6 +498,43 @@ exports.handler = async (event) => {
           `;
           await logActivity('portal_user', userId, 'status_changed', null, status, `Portal user status changed to ${status}`);
           return ok({ success: true });
+        }
+
+        case 'run_dns_check': {
+          const domain = String(payload.domain || '')
+            .trim()
+            .toLowerCase()
+            .replace(/^https?:\/\//, '')
+            .replace(/\/.*$/, '');
+          if (!domain || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)) {
+            return err('Please enter a valid domain name (e.g. example.com).');
+          }
+          async function doh(name, type) {
+            const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+              headers: { Accept: 'application/dns-json' },
+            });
+            if (!r.ok) return [];
+            const data = await r.json();
+            return (data.Answer || []).map((a) => String(a.data || '').replace(/^"|"$/g, ''));
+          }
+          const [txtRecords, dmarcRecords, mxRecords] = await Promise.all([
+            doh(domain, 'TXT'),
+            doh(`_dmarc.${domain}`, 'TXT'),
+            doh(domain, 'MX'),
+          ]);
+          const spf = txtRecords.find((t) => /v=spf1/i.test(t)) || null;
+          const dmarc = dmarcRecords.find((t) => /v=dmarc1/i.test(t)) || null;
+          const dmarcPolicy = dmarc ? (dmarc.match(/p=([a-z]+)/i)?.[1]?.toLowerCase() || 'none') : null;
+          if (payload.audit_id) {
+            await logActivity('audit', Number(payload.audit_id), 'dns_checked', null, domain, `Live DNS check for ${domain}: SPF=${spf ? 'present' : 'missing'}, DMARC=${dmarcPolicy || 'missing'}`);
+          }
+          return ok({
+            success: true,
+            domain,
+            spf: { present: Boolean(spf), record: spf },
+            dmarc: { present: Boolean(dmarc), policy: dmarcPolicy, record: dmarc },
+            mx: mxRecords,
+          });
         }
 
         default:

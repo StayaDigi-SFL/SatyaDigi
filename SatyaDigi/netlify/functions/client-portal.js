@@ -6,6 +6,7 @@ const {
   getBearerToken,
   hashInviteToken,
   hashPassword,
+  sendInviteEmail,
   signPortalToken,
   verifyPassword,
   verifyPortalToken,
@@ -110,7 +111,7 @@ exports.handler = async (event) => {
       if (action !== 'bootstrap') return fail('Unknown action.');
 
       const audits = await sql`
-        SELECT id, audit_ref, package, status, audit_date, scheduled_date, report_sent_date, accounts_count, overall_risk, report_file_ref
+        SELECT id, audit_ref, package, status, audit_date, scheduled_date, report_sent_date, accounts_count, overall_risk, report_file_ref, dpdpa_check_done, dpdpa_notes
         FROM dsa_audits
         WHERE client_id = ${user.client_id}
         ORDER BY COALESCE(report_sent_date, audit_date, scheduled_date, created_at) DESC
@@ -176,6 +177,8 @@ exports.handler = async (event) => {
             accounts: row.accounts_count || 0,
             risk: row.overall_risk,
             report_file_ref: row.report_file_ref || '',
+            dpdpa_check_done: Boolean(row.dpdpa_check_done),
+            dpdpa_notes: row.dpdpa_notes || '',
           })),
           findings: findings.map((row) => ({
             id: `fin_${row.id}`,
@@ -228,6 +231,31 @@ exports.handler = async (event) => {
 
       if (!['owner', 'admin'].includes(user.role)) return fail('Insufficient permissions.', 403);
 
+      if (action === 'request_finding_recheck') {
+        const findingId = Number(body.finding_id);
+        const note = String(body.note || 'Marked fixed by client — ready for SatyaDigi re-check.').trim().slice(0, 500);
+        if (!findingId) return fail('Valid finding id is required.');
+
+        const rows = await sql`
+          SELECT f.id, f.remediation_notes
+          FROM dsa_findings f
+          JOIN dsa_audits a ON a.id = f.audit_id
+          WHERE f.id = ${findingId} AND a.client_id = ${user.client_id}
+          LIMIT 1
+        `;
+        if (!rows[0]) return fail('Finding not found.', 404);
+
+        const stamp = new Date().toISOString().split('T')[0];
+        const entry = `[Client Re-check Requested · ${stamp} · ${user.full_name}] ${note}`;
+        const combined = rows[0].remediation_notes ? `${rows[0].remediation_notes}\n${entry}` : entry;
+        await sql`
+          UPDATE dsa_findings
+          SET remediation_notes = ${combined}, updated_at = NOW()
+          WHERE id = ${findingId}
+        `;
+        return ok({ remediation_notes: combined });
+      }
+
       if (action === 'create_user') {
         const fullName = String(body.full_name || '').trim();
         const email = String(body.email || '').trim().toLowerCase();
@@ -248,7 +276,13 @@ exports.handler = async (event) => {
           RETURNING id, client_id, full_name, email, role, status, last_login_at
         `;
 
-        return ok({ user: formatPortalUser(created[0]), invite_url: inviteUrl });
+        const emailSent = await sendInviteEmail({
+          to: email,
+          fullName,
+          orgName: user.org || user.client_name,
+          inviteUrl,
+        });
+        return ok({ user: formatPortalUser(created[0]), invite_url: inviteUrl, email_sent: emailSent });
       }
 
       if (action === 'update_user_role') {
@@ -327,7 +361,13 @@ exports.handler = async (event) => {
               updated_at = NOW()
           WHERE id = ${targetId}
         `;
-        return ok({ invite_url: inviteUrl });
+        const emailSent = await sendInviteEmail({
+          to: target.email,
+          fullName: target.email,
+          orgName: user.org || user.client_name,
+          inviteUrl,
+        });
+        return ok({ invite_url: inviteUrl, email_sent: emailSent });
       }
 
       return fail('Unknown action.');

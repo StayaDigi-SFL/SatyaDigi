@@ -11,7 +11,7 @@ exports.handler = async (event) => {
 
   try {
     const data = JSON.parse(event.body || '{}');
-    const { name, org, email, phone, clientType, service, urgency, description, website } = data;
+    const { name, org, email, phone, clientType, service, urgency, description, website, source, city, designation, plan, platformsList } = data;
 
     // Honeypot spam trap: silently succeed if bot filled hidden field
     if (website && String(website).trim().length > 0) {
@@ -34,11 +34,43 @@ exports.handler = async (event) => {
 
     const result = await sql`
       INSERT INTO queries (contact_name, contact_org, contact_email, contact_phone, client_type, service, urgency, description, status, priority, source, created_at, updated_at)
-      VALUES (${name}, ${org||null}, ${email}, ${phone||null}, ${clientType}, ${service}, ${urgency||null}, ${description}, 'new', 'normal', 'website', NOW(), NOW())
+      VALUES (${name}, ${org||null}, ${email}, ${phone||null}, ${clientType}, ${service}, ${urgency||null}, ${description}, 'new', 'normal', ${source || 'website'}, NOW(), NOW())
       RETURNING id, created_at`;
 
     const queryId = result[0].id;
     const createdAt = new Date(result[0].created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+    // Dual-log DSA landing page enquiries directly into dsa_clients & dsa_audits
+    if (source === 'dsa-page' && process.env.DSA_DATABASE_URL) {
+      try {
+        const dsaSql = getDb('DSA_DATABASE_URL');
+        const cleanEmail = String(email).trim().toLowerCase();
+        const existingClient = await dsaSql`SELECT id FROM dsa_clients WHERE LOWER(email) = ${cleanEmail} LIMIT 1`;
+        let dsaClientId = existingClient[0]?.id;
+        if (!dsaClientId) {
+          const [createdClient] = await dsaSql`
+            INSERT INTO dsa_clients (name, email, phone, org, designation, client_type, city, source, dpdpa_consent)
+            VALUES (${name}, ${cleanEmail}, ${phone || null}, ${org || null}, ${designation || null}, ${clientType || 'SME'}, ${city || null}, 'dsa-page', true)
+            RETURNING id
+          `;
+          dsaClientId = createdClient.id;
+        }
+        const pkgName = String(plan || 'Business').slice(0, 60);
+        const scopePlatforms = Array.isArray(platformsList) ? platformsList.slice(0, 20) : [];
+        const [createdAudit] = await dsaSql`
+          INSERT INTO dsa_audits (client_id, audit_ref, package, status, platforms_in_scope, scope_notes)
+          VALUES (${dsaClientId}, '', ${pkgName}, 'Scheduled', ${scopePlatforms}, ${String(description).slice(0, 2000)})
+          RETURNING id, audit_ref
+        `;
+        await dsaSql`UPDATE dsa_clients SET total_audits = total_audits + 1, updated_at = NOW() WHERE id = ${dsaClientId}`;
+        await dsaSql`
+          INSERT INTO dsa_activity_log (entity_type, entity_id, action, new_value, description)
+          VALUES ('audit', ${createdAudit.id}, 'created', ${createdAudit.audit_ref}, ${`DSA enquiry #${queryId} auto-logged as ${createdAudit.audit_ref}`})
+        `;
+      } catch (dsaErr) {
+        console.error('DSA dual-log failed:', dsaErr);
+      }
+    }
 
     if (process.env.RESEND_API_KEY) {
       try {

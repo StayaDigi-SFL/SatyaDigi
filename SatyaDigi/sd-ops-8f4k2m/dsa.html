@@ -898,6 +898,7 @@ async function openAudit(id){
         <button class="btn-ghost btn-sm" onclick="showRiskModal(${a.id})">Set Risk Rating</button>
         <button class="btn-ghost btn-sm" onclick="openInvoicePanel(${a.id}, ${a.client_id})">Create Invoice</button>
         <button class="btn-ghost btn-sm" onclick="toggleDPDPA(${a.id}, ${a.dpdpa_check_done})">${a.dpdpa_check_done ? 'DPDPA Done ✓' : 'Mark DPDPA Done'}</button>
+        <button class="btn-ghost btn-sm" onclick="runLiveDnsCheck(${a.id}, '${(a.email||'').split('@')[1]||''}')">Live DNS Check</button>
         ${!a.retainer_offered ? `<button class="btn-ghost btn-sm" onclick="createRetainer(${a.id}, ${a.client_id})">Start Retainer</button>` : ''}
       </div>
     </div>`;
@@ -906,6 +907,15 @@ async function openAudit(id){
     <button class="btn-ghost" onclick="closePanel('audit-panel')">Close</button>`;
 
   showPanel('audit-panel');
+}
+
+async function runLiveDnsCheck(auditId, defaultDomain){
+  const domain = prompt('Enter domain to scan (SPF / DMARC / MX):', defaultDomain || '');
+  if(!domain) return;
+  const r = await post('run_dns_check', {audit_id: auditId, domain});
+  if(r?.success){
+    alert(`DNS Audit for ${r.domain}:\n\nSPF: ${r.spf.present ? '✓ Present (' + r.spf.record + ')' : '✗ Missing'}\nDMARC: ${r.dmarc.present ? '✓ Present (p=' + r.dmarc.policy + ')' : '✗ Missing'}\nMX Records: ${r.mx.length ? r.mx.join(', ') : 'None found'}`);
+  }
 }
 
 async function showStatusModal(auditId, current){

@@ -106,6 +106,31 @@ function buildInviteUrl(baseUrl, token) {
   return `${cleanBase}?invite=${encodeURIComponent(token)}`;
 }
 
+async function sendInviteEmail({ to, fullName, orgName, inviteUrl }) {
+  if (!process.env.RESEND_API_KEY || !to || !inviteUrl) return false;
+  const absoluteUrl = inviteUrl.startsWith('http')
+    ? inviteUrl
+    : `${(process.env.URL || 'https://satyadigi.com').replace(/\/$/, '')}${inviteUrl.startsWith('/') ? '' : '/'}${inviteUrl}`;
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'SatyaDigi Client Portal <alerts@satyadigi.com>',
+        to: [to],
+        subject: `Your SatyaDigi Client Portal Invite${orgName ? ` — ${orgName}` : ''}`,
+        html: `<div style="font-family:Georgia,serif;max-width:600px;background:#1a1a1a;color:#ffffff;padding:36px;border:1px solid #333;"><h2 style="letter-spacing:4px;margin-top:0;">SATYADIGI FORENSICS</h2><p>Hello ${escapeHtml(fullName || 'Client')},</p><p>You have been invited to access the SatyaDigi Digital Security Audit Client Portal${orgName ? ` for <strong>${escapeHtml(orgName)}</strong>` : ''}.</p><p style="margin:28px 0;"><a href="${escapeHtml(absoluteUrl)}" style="background:#8FC7FF;color:#1a1a1a;padding:12px 24px;text-decoration:none;font-family:monospace;font-size:13px;letter-spacing:1px;">ACTIVATE PORTAL ACCESS</a></p><p style="color:#aaa;font-size:13px;">This invite link expires in 72 hours. If you need assistance, reply to info@satyadigi.com.</p></div>`,
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 module.exports = {
   buildInviteUrl,
   createInviteToken,
@@ -113,6 +138,7 @@ module.exports = {
   getBearerToken,
   hashInviteToken,
   hashPassword,
+  sendInviteEmail,
   signPortalToken,
   verifyAdminKey,
   verifyPassword,

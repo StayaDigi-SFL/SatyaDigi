@@ -866,28 +866,61 @@ function auditRowHTML(a) {
   </div>`;
 }
 
+function escHtml(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+async function requestRecheck(findingDbId) {
+  const note = prompt('Optional note on what you fixed (leave blank for default):');
+  if (note === null) return;
+  try {
+    const data = await authFetch('/.netlify/functions/client-portal', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'request_finding_recheck', finding_id: findingDbId, note }),
+    });
+    const f = CLIENT_DATA.findings.find((item) => item.db_id === findingDbId);
+    if (f) {
+      f.comments = [{ author: 'SatyaDigi / Client', type: 'client', text: data.remediation_notes, time: 'Updated' }];
+    }
+    loadFindings();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
 function findingCardHTML(f) {
   const sevClass = f.status === 'resolved' ? 'sev-resolved' : `sev-${f.severity}`;
   const sevLabel = f.status === 'resolved' ? 'Resolved' : f.severity.charAt(0).toUpperCase() + f.severity.slice(1);
+  const canRecheck = f.status !== 'resolved' && ['owner', 'admin'].includes(CURRENT_USER?.role);
   const comments = (f.comments || []).map((c) => `
     <div class="comment">
-      <div class="comment-avatar ${c.type === 'satyadigi' ? 'avatar-satyadigi' : 'avatar-client'}">${c.type === 'satyadigi' ? 'SD' : c.author.split(' ').map((w) => w[0]).join('').slice(0, 2)}</div>
+      <div class="comment-avatar ${c.type === 'satyadigi' ? 'avatar-satyadigi' : 'avatar-client'}">${c.type === 'satyadigi' ? 'SD' : escHtml((c.author || 'CL').split(' ').map((w) => w[0]).join('').slice(0, 2))}</div>
       <div class="comment-body">
-        <div class="comment-author">${c.author}</div>
-        <div class="comment-text">${c.text}</div>
-        <div class="comment-time">${c.time}</div>
+        <div class="comment-author">${escHtml(c.author)}</div>
+        <div class="comment-text" style="white-space:pre-line">${escHtml(c.text)}</div>
+        <div class="comment-time">${escHtml(c.time)}</div>
       </div>
     </div>`).join('');
   return `<div class="finding-card glass">
     <div class="finding-header">
       <span class="severity-badge ${sevClass}">${sevLabel}</span>
-      <div class="finding-title">${f.title}</div>
-      <div class="finding-account">${f.account}</div>
+      <div class="finding-title">${escHtml(f.title)}</div>
+      <div class="finding-account">${escHtml(f.account)}</div>
     </div>
-    <div class="finding-body">${f.body}</div>
-    <div class="finding-rec"><div class="finding-rec-label">SatyaDigi Recommendation</div>${f.recommendation}</div>
-    ${comments ? `<div class="comments-section"><div class="comments-label">Comments from SatyaDigi</div>${comments}</div>` : ''}
+    <div class="finding-body">${escHtml(f.body)}</div>
+    <div class="finding-rec"><div class="finding-rec-label">SatyaDigi Recommendation</div>${escHtml(f.recommendation)}</div>
+    ${canRecheck ? `<div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn-sm" style="padding:7px 14px;border:1px solid var(--border2);background:var(--glass);color:var(--text);cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:1px;border-radius:4px" onclick="requestRecheck(${f.db_id})">Mark Fixed · Request Re-check</button></div>` : ''}
+    ${comments ? `<div class="comments-section"><div class="comments-label">Remediation &amp; Notes</div>${comments}</div>` : ''}
   </div>`;
+}
+
+function controlStatus(findings, pattern, auditDone) {
+  const hits = findings.filter((f) => pattern.test(`${f.title} ${f.account} ${f.body}`));
+  const openHit = hits.find((f) => f.status !== 'resolved');
+  if (openHit) return '<span class="dpdpa-val-fail">&#10007; Open finding</span>';
+  if (hits.length) return '<span class="dpdpa-val-pass">&#10003; Remediated</span>';
+  if (auditDone) return '<span class="dpdpa-val-pass">&#10003; Verified</span>';
+  return '<span class="dpdpa-val-warn">&#9888; Audit in progress</span>';
 }
 
 function reportCardHTML(a) {
@@ -896,19 +929,20 @@ function reportCardHTML(a) {
   const high = findings.filter((f) => f.severity === 'high').length;
   const resolved = findings.filter((f) => f.status === 'resolved').length;
   const riskColor = critical ? 'ring-critical' : high ? 'ring-high' : findings.some((f) => f.severity === 'medium') ? 'ring-medium' : 'ring-low';
-  const riskLabel = critical ? 'HIGH' : high ? 'HIGH' : findings.some((f) => f.severity === 'medium') ? 'MED' : 'LOW';
+  const riskLabel = a.risk ? String(a.risk).toUpperCase().slice(0, 4) : (critical ? 'HIGH' : high ? 'HIGH' : findings.some((f) => f.severity === 'medium') ? 'MED' : 'LOW');
+  const auditDone = a.status === 'delivered' || a.status === 'completed';
   return `<div class="report-card glass" style="margin-bottom:24px">
     <div class="report-header">
       <div>
-        <div class="report-title-main">${a.name}</div>
+        <div class="report-title-main">${escHtml(a.name)}</div>
         <div class="report-meta">
-          ${CLIENT.org || CLIENT.name}<br/>
-          Audit date: ${a.date || '—'} &nbsp;&middot;&nbsp; Accounts audited: ${a.accounts || 0}<br/>
-          Auditor: SatyaDigi Forensics Limited &nbsp;&middot;&nbsp; Ref: ${String(a.id).toUpperCase()}
+          ${escHtml(CLIENT.org || CLIENT.name)}<br/>
+          Audit date: ${escHtml(a.date || '—')} &nbsp;&middot;&nbsp; Accounts audited: ${a.accounts || 0}<br/>
+          Auditor: SatyaDigi Forensics Limited &nbsp;&middot;&nbsp; Ref: ${escHtml(String(a.id).toUpperCase())}
         </div>
       </div>
       <div class="risk-score glass">
-        <div class="risk-ring ${riskColor}">${riskLabel}</div>
+        <div class="risk-ring ${riskColor}">${escHtml(riskLabel)}</div>
         <div class="risk-label">Overall Risk</div>
       </div>
     </div>
@@ -921,25 +955,25 @@ function reportCardHTML(a) {
       </div>
     </div>
     <div class="report-section">
-      <div class="report-section-title">Email Infrastructure</div>
+      <div class="report-section-title">Email Infrastructure (Derived from Findings)</div>
       <div class="dpdpa-check-list">
-        <div class="dpdpa-row"><span class="dpdpa-key">SPF Record</span><span class="dpdpa-val-fail">&#10007; Review required</span></div>
-        <div class="dpdpa-row"><span class="dpdpa-key">DKIM Signature</span><span class="dpdpa-val-pass">&#10003; Reviewed during audit</span></div>
-        <div class="dpdpa-row"><span class="dpdpa-key">DMARC Policy</span><span class="dpdpa-val-fail">&#10007; Review required</span></div>
+        <div class="dpdpa-row"><span class="dpdpa-key">SPF Record</span>${controlStatus(findings, /\bspf\b/i, auditDone)}</div>
+        <div class="dpdpa-row"><span class="dpdpa-key">DKIM Signature</span>${controlStatus(findings, /\bdkim\b/i, auditDone)}</div>
+        <div class="dpdpa-row"><span class="dpdpa-key">DMARC Policy</span>${controlStatus(findings, /\bdmarc\b/i, auditDone)}</div>
       </div>
     </div>
     <div class="report-section">
       <div class="report-section-title">DPDPA 2023 Safeguards Assessment</div>
-      <div style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.6">This summary reflects the controls and findings recorded during your audit. Use the findings list above for specific remediation items.</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.6">${a.dpdpa_check_done ? 'DPDPA 2023 safeguards review completed by SatyaDigi.' : 'DPDPA 2023 safeguards review is in progress.'}${a.dpdpa_notes ? ` ${escHtml(a.dpdpa_notes)}` : ''}</div>
       <div class="dpdpa-check-list">
-        <div class="dpdpa-row"><span class="dpdpa-key">Access controls</span><span class="dpdpa-val-warn">&#9888; See open findings</span></div>
-        <div class="dpdpa-row"><span class="dpdpa-key">2FA on data-holding accounts</span><span class="dpdpa-val-warn">&#9888; See open findings</span></div>
-        <div class="dpdpa-row"><span class="dpdpa-key">Retention / response documentation</span><span class="dpdpa-val-warn">&#9888; Review report details</span></div>
+        <div class="dpdpa-row"><span class="dpdpa-key">Access controls</span>${controlStatus(findings, /access|role|offboard|admin|privilege/i, auditDone || a.dpdpa_check_done)}</div>
+        <div class="dpdpa-row"><span class="dpdpa-key">2FA on data-holding accounts</span>${controlStatus(findings, /\b2fa\b|\bmfa\b|two-factor|multi-factor/i, auditDone || a.dpdpa_check_done)}</div>
+        <div class="dpdpa-row"><span class="dpdpa-key">Retention / response documentation</span>${controlStatus(findings, /dpdpa|retention|policy|breach|hibp/i, a.dpdpa_check_done)}</div>
       </div>
     </div>
-    <button class="download-btn" onclick="downloadReport('${a.id}')">
+    <button class="download-btn" onclick="downloadReport('${escHtml(a.id)}')">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2v7M4 7l3 3 3-3M2 11h10"/></svg>
-      Download PDF Report
+      Download / Print PDF Report
     </button>
   </div>`;
 }
@@ -978,7 +1012,14 @@ function downloadReport(auditId) {
     window.open(audit.report_file_ref, '_blank', 'noopener');
     return;
   }
-  alert('Your report reference is recorded, but a downloadable file is not linked yet. Please contact SatyaDigi for the PDF copy.');
+  if (!audit) return;
+  const findings = CLIENT_DATA.findings.filter((f) => f.audit_id === audit.id);
+  const w = window.open('', '_blank', 'width=900,height=700');
+  if (!w) { alert('Please allow pop-ups to print or save the PDF report.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"/><title>${escHtml(audit.name)} — SatyaDigi Audit Report</title><style>body{font-family:Georgia,serif;color:#111;padding:40px;max-width:820px;margin:0 auto;line-height:1.6}h1{font-size:24px;margin:0 0 6px}h2{font-size:16px;border-bottom:1px solid #ddd;padding-bottom:6px;margin-top:28px}.meta{font-family:monospace;font-size:12px;color:#555;margin-bottom:24px}.finding{border:1px solid #ddd;padding:14px;margin-bottom:12px;page-break-inside:avoid}.sev{font-family:monospace;font-size:11px;font-weight:bold;text-transform:uppercase}</style></head><body><h1>SATYADIGI FORENSICS LIMITED</h1><div class="meta">Digital Security Audit Report · Ref: ${escHtml(audit.id)} · Client: ${escHtml(CLIENT.org || CLIENT.name)} · Date: ${escHtml(audit.date || '—')} · Overall Risk: ${escHtml(audit.risk || 'Pending')} · DPDPA 2023 Check: ${audit.dpdpa_check_done ? 'Completed' : 'Pending'}</div><h2>Findings (${findings.length})</h2>${findings.length ? findings.map((f, i) => `<div class="finding"><div class="sev">${i + 1}. [${escHtml(f.severity)}] ${escHtml(f.account)} — ${f.status === 'resolved' ? 'RESOLVED' : 'OPEN'}</div><p><strong>${escHtml(f.title)}</strong></p><p>${escHtml(f.body)}</p><p><em>Recommendation:</em> ${escHtml(f.recommendation)}</p></div>`).join('') : '<p>No findings recorded for this audit.</p>'}</body></html>`);
+  w.document.close();
+  w.focus();
+  w.print();
 }
 
 document.getElementById('l-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });

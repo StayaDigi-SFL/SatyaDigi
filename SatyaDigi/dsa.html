@@ -1875,7 +1875,11 @@ Platforms: ${payload.platforms}
 MFA status: ${payload.mfaStatus} | Ex-staff access: ${payload.exAccess}
 Incidents: ${payload.incidents || 'none'} | DPDPA concern: ${payload.dpdpaConcern}
 Notes: ${payload.notes || 'none'}`,
-        source: 'dsa-page'
+        source: 'dsa-page',
+        city: payload.city,
+        designation: payload.designation,
+        plan: payload.plan,
+        platformsList: platforms
       })
     });
     const data = await res.json();
