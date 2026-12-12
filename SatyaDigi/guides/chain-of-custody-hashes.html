@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <title>Hash Values & Chain of Custody | SatyaDigi</title>
-<meta name="description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023."/>
+<meta name="description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering for electronic evidence under Section 63 BSA 2023."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://satyadigi.com/guides/chain-of-custody-hashes"/>
 <meta property="og:title" content="Hash Values & Chain of Custody | SatyaDigi"/>
-<meta property="og:description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023."/>
+<meta property="og:description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering for electronic evidence under Section 63 BSA 2023."/>
 <meta property="og:url" content="https://satyadigi.com/guides/chain-of-custody-hashes"/>
-<meta property="og:type" content="website"/>
+<meta property="og:type" content="article"/>
 <meta property="og:site_name" content="SatyaDigi Forensics Limited"/>
 <meta property="og:image" content="https://satyadigi.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@SatyaDigi_SFL"/>
 <meta name="twitter:title" content="Hash Values & Chain of Custody | SatyaDigi"/>
-<meta name="twitter:description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023."/>
+<meta name="twitter:description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering for electronic evidence under Section 63 BSA 2023."/>
 <meta name="twitter:image" content="https://satyadigi.com/og-image.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -33,7 +33,7 @@
       "@type": "Article",
       "@id": "https://satyadigi.com/guides/chain-of-custody-hashes#article",
       "headline": "Hash Values & Chain of Custody in Indian Courts",
-      "description": "How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023.",
+      "description": "How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering for electronic evidence under Section 63 BSA 2023.",
       "author": {
         "@type": "Person",
         "name": "Prince Sharma"
@@ -75,10 +75,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why record both MD5 and SHA-256?",
+          "name": "Can a hash be verified by an independent expert appointed by the court?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MD5 is fast and still referenced in legacy tools, while SHA-256 provides collision-resistant cryptographic assurance expected in modern Section 63(4)(c) BSA 2023 scrutiny."
+            "text": "Yes. Because SHA-256 is an open mathematical standard, any court-appointed examiner or opposing expert can compute the SHA-256 hash of the produced exhibit and verify it against the value recorded in our Section 63 BSA certificate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does WhatsApp forward compression change file hashes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Forwarding images or videos through messaging apps re-compresses the file and strips EXIF metadata, producing a completely different hash. Always preserve the original file from the source device or cloud backup."
           }
         }
       ]
@@ -102,19 +110,33 @@
   </div>
 </nav>
 <main class="container">
-  <div class="breadcrumb">
-    <a href="/">Home</a><span>/</span><a href="/guides/section-63-bsa-2023">Guides</a><span>/</span>Hash Values & Chain of Custody in Indian Courts
-  </div>
+  <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/section-63-bsa-2023">Guides</a><span>/</span>Hash Values & Chain of Custody in Indian Courts</div>
   <div class="tag">Forensic Standards · ISO/IEC 27037 & NIST SP 800-72</div>
   <h1>Hash Values & Chain of Custody in Indian Courts</h1>
-  <p class="lead">A cryptographic hash is a mathematical fingerprint of digital evidence. Combined with an unbroken chain of custody aligned to ISO/IEC 27037 and NIST SP 800-72, it proves to the court that the evidence examined is bit-for-bit identical to the evidence seized.</p>
-  <div class="meta-bar"><span>By Prince Sharma (CHFI)</span><span>·</span><span>Updated Dec 2026</span><span>·</span><span>Primary Statutory Reference</span></div>
+  <p class="lead">Digital evidence is inherently fragile. Opening a folder, booting a seized laptop, or copying a file without write protection can alter timestamps and metadata within seconds. Cryptographic hashing and chain of custody are how forensic examiners prove that zero alteration occurred.</p>
+  <div class="meta-bar"><span>ISO/IEC 27037</span><span>·</span><span>NIST SP 800-72</span><span>·</span><span>SHA-256 &amp; MD5 Verification</span></div>
   
-    <h2>Why SHA-256 and MD5 Matter Under BSA 2023</h2><p>If even a single bit of an image, chat database, or video file changes, its SHA-256 hash changes completely. Recording both MD5 and SHA-256 at acquisition and re-verifying them prior to analysis and report generation eliminates allegations of post-seizure alteration.</p>
-    <h2>Chain of Custody Essentials</h2><p>Every hand-off must be logged contemporaneously:</p>
-    <ul class="checklist"><li><strong>Acquisition Timestamp & Location:</strong> Exact IST date/time, place of seizure/intake, and person handing over the device.</li><li><strong>Unique Exhibit ID & Seal:</strong> Tamper-evident packaging ID, device serial/IMEI, and condition notes.</li><li><strong>Read-Only / Write-Blocked Imaging:</strong> Hardware or verified software write-blocking so original media is never modified.</li><li><strong>Pre- & Post-Analysis Hash Match:</strong> Documented SHA-256 match between acquisition image and working copy.</li></ul>
-  
-  <h2>Frequently Asked Questions</h2><div class="grid-2"><div class="card"><h3>Why record both MD5 and SHA-256?</h3><p>MD5 is fast and still referenced in legacy tools, while SHA-256 provides collision-resistant cryptographic assurance expected in modern Section 63(4)(c) BSA 2023 scrutiny.</p></div></div>
+      <h2>1. What a Cryptographic Hash Proves</h2>
+      <p>A cryptographic hash function (such as SHA-256) processes any digital file or full disk image and produces a fixed-length 64-character hexadecimal string. That string acts as a mathematical fingerprint of the exact sequence of bytes inside the file.</p>
+      <p>If even a single bit changes, such as editing one character in a document, cropping one pixel from a photo, or altering a file timestamp inside a forensic container, the resulting SHA-256 hash changes completely. Conversely, if the hash recorded at acquisition matches the hash verified at report delivery and in court, it proves bit-for-bit identity.</p>
+
+      <h2>2. Why Both MD5 and SHA-256 Are Recorded</h2>
+      <p>Although MD5 (128-bit) is no longer recommended as a standalone collision-resistant standard for new cryptographic designs, it remains fast and widely supported in legacy forensic tools. Recording both <strong>MD5 and SHA-256</strong> side by side gives courts both backward compatibility and modern cryptographic assurance under the Schedule to BSA 2023.</p>
+
+      <h2>3. ISO/IEC 27037 &amp; NIST SP 800-72 Handling Workflow</h2>
+      <p>To withstand cross-examination, SatyaDigi structures every device acquisition and analysis around internationally recognised digital evidence standards:</p>
+      <ul class="checklist">
+        <li><strong>1. Identification &amp; Triage:</strong> Photograph the device, record serial/IMEI numbers, note screen state or physical damage, and place the item in a tamper-evident evidence bag with a unique Exhibit ID.</li>
+        <li><strong>2. Write-Blocked Acquisition:</strong> Connect storage media through a hardware write-blocker (or validated read-only mobile/forensic extraction suite) so no write commands ever reach the original drive.</li>
+        <li><strong>3. Master Hash Generation:</strong> Compute MD5 and SHA-256 hashes immediately upon completing the forensic image, before any examination begins.</li>
+        <li><strong>4. Analysis on Verified Clones Only:</strong> All keyword searches, file carving, and timeline reconstruction run strictly on a verified working copy, leaving the master evidence image sealed.</li>
+        <li><strong>5. Continuous Custody Log:</strong> Every physical or digital transfer records the date, time (IST), transferring person, receiving person, storage location, and purpose.</li>
+      </ul>
+
+      <h2>4. What Breaks Chain of Custody in Real Cases</h2>
+      <p>Opposing experts frequently look for gaps between the moment an incident occurred and the moment a forensic lab imaged the device. Turning on a departing employee's laptop to "check their browser history" or forwarding CCTV footage over WhatsApp (which strips original metadata and re-encodes video) can permanently degrade evidentiary weight. Isolating the source device untouched is always the strongest legal posture.</p>
+  <h2>Frequently Asked Questions</h2>
+  <div class="grid-2"><div class="card"><h3>Can a hash be verified by an independent expert appointed by the court?</h3><p>Yes. Because SHA-256 is an open mathematical standard, any court-appointed examiner or opposing expert can compute the SHA-256 hash of the produced exhibit and verify it against the value recorded in our Section 63 BSA certificate.</p></div><div class="card"><h3>Does WhatsApp forward compression change file hashes?</h3><p>Yes. Forwarding images or videos through messaging apps re-compresses the file and strips EXIF metadata, producing a completely different hash. Always preserve the original file from the source device or cloud backup.</p></div></div>
   <div class="cta-box">
     <div>
       <h2>Need Confidential Forensic Support?</h2>
@@ -136,8 +158,8 @@
   </div>
 </main>
 <footer class="site-footer">
-  <div>© 2026 SatyaDigi Forensics Limited · Chandigarh &amp; Delhi, India</div>
-  <div><a href="mailto:info@satyadigi.com">info@satyadigi.com</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></div>
+  <div>© 2026 SatyaDigi Forensics Limited · <a href="/chandigarh">Chandigarh</a> &amp; <a href="/delhi">Delhi NCR</a></div>
+  <div><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/llms.txt">llms.txt</a></div>
 </footer>
 </body>
 </html>
