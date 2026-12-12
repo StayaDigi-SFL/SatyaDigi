@@ -1,0 +1,4 @@
+[build]
+  base = "SatyaDigi"
+  functions = "netlify/functions"
+  publish = "."
