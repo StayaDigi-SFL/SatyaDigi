@@ -22,6 +22,7 @@
 - [DPDPA 2023 SME Security Safeguards Checklist](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
 
 ## Regional Practices & Policies
+- [About SatyaDigi Forensics Limited (Standards & Leadership)](https://satyadigi.com/about)
 - [Digital Forensics in Chandigarh & Tricity](https://satyadigi.com/chandigarh)
 - [Digital Forensics in Delhi NCR](https://satyadigi.com/delhi)
 - [Privacy Policy (DPDPA 2023)](https://satyadigi.com/privacy)
