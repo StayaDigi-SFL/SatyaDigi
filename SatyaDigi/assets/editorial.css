@@ -24,7 +24,7 @@ nav.site-nav {
   background: rgba(26,26,26,0.94); backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 48px; height: 68px; gap: 24px;
+  padding: 0 24px; height: 68px; gap: 24px;
 }
 .brand { display: flex; flex-direction: column; text-decoration: none; }
 .brand:hover { text-decoration: none; }
@@ -35,7 +35,7 @@ nav.site-nav {
 .nav-links a.cta { background: var(--ivory); color: var(--bg); padding: 8px 18px; font-weight: 500; }
 .nav-links a.cta:hover { background: var(--accent); text-decoration: none; }
 
-main.container { max-width: 980px; margin: 0 auto; padding: 56px 28px 80px; }
+main.container { max-width: 100%; margin: 0; padding: 36px 24px 64px; }
 .breadcrumb { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
 .breadcrumb a { color: var(--muted); }
 .breadcrumb span { margin: 0 8px; opacity: 0.5; }
@@ -71,7 +71,7 @@ ul.checklist li strong { color: var(--ivory); }
 .related-links a { background: var(--glass); border: 1px solid var(--border); padding: 10px 16px; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--ivory2); }
 .related-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-footer.site-footer { border-top: 1px solid var(--border); padding: 36px 48px; font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+footer.site-footer { border-top: 1px solid var(--border); padding: 32px 24px; font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 footer.site-footer a { color: var(--ivory2); }
 
 @media (max-width: 768px) {
