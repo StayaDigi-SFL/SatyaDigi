@@ -21,6 +21,10 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Link = "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
 
+[[edge_functions]]
+  path = "/*"
+  function = "markdown-negotiation"
+
 [[headers]]
   for = "/sd-ops-8f4k2m/*"
   [headers.values]

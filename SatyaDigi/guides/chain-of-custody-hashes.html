@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<title>Hash Values & Chain of Custody | SatyaDigi</title>
+<meta name="description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://satyadigi.com/guides/chain-of-custody-hashes"/>
+<meta property="og:title" content="Hash Values & Chain of Custody | SatyaDigi"/>
+<meta property="og:description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023."/>
+<meta property="og:url" content="https://satyadigi.com/guides/chain-of-custody-hashes"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SatyaDigi Forensics Limited"/>
+<meta property="og:image" content="https://satyadigi.com/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@SatyaDigi_SFL"/>
+<meta name="twitter:title" content="Hash Values & Chain of Custody | SatyaDigi"/>
+<meta name="twitter:description" content="How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023."/>
+<meta name="twitter:image" content="https://satyadigi.com/og-image.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/editorial.css"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://satyadigi.com/guides/chain-of-custody-hashes#article",
+      "headline": "Hash Values & Chain of Custody in Indian Courts",
+      "description": "How SHA-256, MD5, ISO/IEC 27037, and NIST SP 800-72 chain of custody prove zero tampering under Section 63 BSA 2023.",
+      "author": {
+        "@type": "Person",
+        "name": "Prince Sharma"
+      },
+      "publisher": {
+        "@id": "https://satyadigi.com/#organization",
+        "name": "SatyaDigi Forensics Limited",
+        "url": "https://satyadigi.com/"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "mainEntityOfPage": "https://satyadigi.com/guides/chain-of-custody-hashes"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://satyadigi.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://satyadigi.com/guides/section-63-bsa-2023"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hash Values & Chain of Custody in Indian Courts",
+          "item": "https://satyadigi.com/guides/chain-of-custody-hashes"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why record both MD5 and SHA-256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MD5 is fast and still referenced in legacy tools, while SHA-256 provides collision-resistant cryptographic assurance expected in modern Section 63(4)(c) BSA 2023 scrutiny."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="/">
+    <span class="brand-name">SATYADIGI</span>
+    <span class="brand-sub">Forensics Limited</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/#services">Services</a>
+    <a href="/dsa">Security Audit</a>
+    <a href="/guides/section-63-bsa-2023">BSA 2023 Guide</a>
+    <a class="cta" href="/#contact">Start Enquiry</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/guides/section-63-bsa-2023">Guides</a><span>/</span>Hash Values & Chain of Custody in Indian Courts
+  </div>
+  <div class="tag">Forensic Standards · ISO/IEC 27037 & NIST SP 800-72</div>
+  <h1>Hash Values & Chain of Custody in Indian Courts</h1>
+  <p class="lead">A cryptographic hash is a mathematical fingerprint of digital evidence. Combined with an unbroken chain of custody aligned to ISO/IEC 27037 and NIST SP 800-72, it proves to the court that the evidence examined is bit-for-bit identical to the evidence seized.</p>
+  <div class="meta-bar"><span>By Prince Sharma (CHFI)</span><span>·</span><span>Updated Dec 2026</span><span>·</span><span>Primary Statutory Reference</span></div>
+  
+    <h2>Why SHA-256 and MD5 Matter Under BSA 2023</h2><p>If even a single bit of an image, chat database, or video file changes, its SHA-256 hash changes completely. Recording both MD5 and SHA-256 at acquisition and re-verifying them prior to analysis and report generation eliminates allegations of post-seizure alteration.</p>
+    <h2>Chain of Custody Essentials</h2><p>Every hand-off must be logged contemporaneously:</p>
+    <ul class="checklist"><li><strong>Acquisition Timestamp & Location:</strong> Exact IST date/time, place of seizure/intake, and person handing over the device.</li><li><strong>Unique Exhibit ID & Seal:</strong> Tamper-evident packaging ID, device serial/IMEI, and condition notes.</li><li><strong>Read-Only / Write-Blocked Imaging:</strong> Hardware or verified software write-blocking so original media is never modified.</li><li><strong>Pre- & Post-Analysis Hash Match:</strong> Documented SHA-256 match between acquisition image and working copy.</li></ul>
+  
+  <h2>Frequently Asked Questions</h2><div class="grid-2"><div class="card"><h3>Why record both MD5 and SHA-256?</h3><p>MD5 is fast and still referenced in legacy tools, while SHA-256 provides collision-resistant cryptographic assurance expected in modern Section 63(4)(c) BSA 2023 scrutiny.</p></div></div>
+  <div class="cta-box">
+    <div>
+      <h2>Need Confidential Forensic Support?</h2>
+      <p>NDA-first engagements across Chandigarh, Delhi NCR, and pan-India. Section 63 BSA 2023 &amp; DPDPA 2023 compliant.</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn-primary" href="/#contact">Submit Enquiry</a>
+      <a class="btn-ghost" href="/dsa">Security Audit</a>
+    </div>
+  </div>
+  <div class="related-box">
+    <div class="tag">Related Services &amp; Guides</div>
+    <div class="related-links">
+      <a href="/guides/section-63-bsa-2023">Section 63 BSA 2023 (65B) Guide</a>
+      <a href="/services/computer-forensics">Computer Forensics</a>
+      <a href="/services/data-recovery">Forensic Data Recovery</a>
+      <a href="/guides/bnss-2023-digital-evidence">BNSS 2023 Seizure Rules</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div>© 2026 SatyaDigi Forensics Limited · Chandigarh &amp; Delhi, India</div>
+  <div><a href="mailto:info@satyadigi.com">info@satyadigi.com</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></div>
+</footer>
+</body>
+</html>
