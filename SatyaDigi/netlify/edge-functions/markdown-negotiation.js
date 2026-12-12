@@ -1,8 +1,50 @@
+function stripTags(html) {
+  return html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .trim();
+}
+
+function htmlToMarkdown(html, canonicalUrl) {
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const descMatch = html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i);
+  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  const source = mainMatch ? mainMatch[1] : html;
+
+  let md = '';
+  if (titleMatch) md += `<!-- Source: ${canonicalUrl} -->\n`;
+
+  const blocks = source.matchAll(/<(h1|h2|h3|p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi);
+  const seen = new Set();
+  for (const m of blocks) {
+    const tag = m[1].toLowerCase();
+    const text = stripTags(m[2]);
+    if (!text || seen.has(text)) continue;
+    seen.add(text);
+    if (tag === 'h1') md += `# ${text}\n\n`;
+    else if (tag === 'h2') md += `\n## ${text}\n\n`;
+    else if (tag === 'h3') md += `### ${text}\n\n`;
+    else if (tag === 'li') md += `- ${text}\n`;
+    else md += `${text}\n\n`;
+  }
+
+  if (!md.trim() && descMatch) {
+    md = `# ${stripTags(titleMatch?.[1] || 'SatyaDigi Forensics')}\n\n${stripTags(descMatch[1])}\n`;
+  }
+  return md.trim() + `\n\n---\nCanonical: ${canonicalUrl}\nContact: info@satyadigi.com\n`;
+}
+
 export default async (request, context) => {
   const url = new URL(request.url);
   const path = url.pathname;
 
-  // Skip admin, client portal, functions, and static non-HTML assets
   if (
     path.startsWith('/.netlify/') ||
     path.startsWith('/sd-ops-8f4k2m') ||
@@ -14,18 +56,36 @@ export default async (request, context) => {
 
   const accept = (request.headers.get('accept') || '').toLowerCase();
   if (accept.includes('text/markdown')) {
-    const mdRes = await fetch(`${url.origin}/llms-full.txt`);
-    if (mdRes.ok) {
-      const mdBody = await mdRes.text();
-      return new Response(mdBody, {
-        status: 200,
-        headers: {
-          'Content-Type': 'text/markdown; charset=utf-8',
-          'Vary': 'Accept',
-          'Link': '</llms.txt>; rel="describedby"; type="text/plain"',
-          'Cache-Control': 'public, max-age=300',
-        },
-      });
+    // For homepage SPA, serve curated llms-full.txt; for dedicated pages, convert their HTML <main>
+    if (path === '/' || path === '/index.html') {
+      const mdRes = await fetch(`${url.origin}/llms-full.txt`);
+      if (mdRes.ok) {
+        return new Response(await mdRes.text(), {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Vary': 'Accept',
+            'Link': '</llms.txt>; rel="describedby"; type="text/plain"',
+            'Cache-Control': 'public, max-age=300',
+          },
+        });
+      }
+    } else {
+      const pageRes = await context.next();
+      if (pageRes.ok && (pageRes.headers.get('content-type') || '').includes('text/html')) {
+        const html = await pageRes.text();
+        const markdown = htmlToMarkdown(html, `${url.origin}${path}`);
+        return new Response(markdown, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Vary': 'Accept',
+            'Link': '</llms.txt>; rel="describedby"; type="text/plain"',
+            'Cache-Control': 'public, max-age=300',
+          },
+        });
+      }
+      return pageRes;
     }
   }
 

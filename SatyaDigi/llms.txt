@@ -21,6 +21,12 @@
 - [BNSS 2023 & BNS 2023 Digital Evidence Rules](https://satyadigi.com/guides/bnss-2023-digital-evidence)
 - [DPDPA 2023 SME Security Safeguards Checklist](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
 
+## Regional Practices & Policies
+- [Digital Forensics in Chandigarh & Tricity](https://satyadigi.com/chandigarh)
+- [Digital Forensics in Delhi NCR](https://satyadigi.com/delhi)
+- [Privacy Policy (DPDPA 2023)](https://satyadigi.com/privacy)
+- [Terms of Engagement](https://satyadigi.com/terms)
+
 ## Machine-Readable Endpoints
 - Full Knowledge Mirror: https://satyadigi.com/llms-full.txt
 - MCP Server Card: https://satyadigi.com/.well-known/mcp/server-card.json
