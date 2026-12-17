@@ -1,6 +1,6 @@
 # Brief 02: Replace live homepage with Grow · Secure · Investigate design
 
-Status: Not started (awaiting owner approval to edit live index.html)
+Status: Done (implemented and deployed)
 
 ## Goal
 Update `index.html` to present SatyaDigi's three areas — **Grow**, **Secure**, and **Investigate** — using the approved dark theme (`#1a1a1a`, `#222222`, `#9BE3B0` Grow, `#8FC7FF` Secure, `#B7ABFF` Investigate) from `mockups/home-sample.html` while preserving all existing SEO, schema, enquiry form, and navigation functionality.

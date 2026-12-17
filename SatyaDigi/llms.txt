@@ -3,6 +3,7 @@
 > Digital Forensics, Cyber Investigations, and Digital Security Audits serving individuals, law firms, and organisations across India (Chandigarh, Delhi, and pan-India).
 
 ## Services
+- [SatyaDigi Grow (Websites, SEO/AEO/GEO & Performance Marketing)](https://satyadigi.com/grow)
 - [Mobile Forensics](https://satyadigi.com/services/mobile-forensics)
 - [UPI & Financial Fraud Investigation](https://satyadigi.com/services/upi-fraud)
 - [Corporate IP Theft & Insider Threat](https://satyadigi.com/services/corporate-ip-theft)
