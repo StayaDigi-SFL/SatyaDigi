@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="cf-2fa-verify" content=""/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SatyaDigi Forensics Limited — Digital Forensics & Cyber Investigations</title>
+<meta name="description" content="SatyaDigi Forensics Limited — professional digital forensics and cyber investigation services in India. Mobile forensics, UPI fraud, deepfake detection, corporate IP theft investigations. Serving Chandigarh, Delhi and pan-India."/>
+<meta name="keywords" content="digital forensics India, cyber investigation Chandigarh, mobile forensics Delhi, UPI fraud investigation, deepfake detection India, corporate IP theft, Section 65B affidavit"/>
+<meta name="author" content="SatyaDigi Forensics Limited"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://satyadigi.com/"/>
+<meta property="og:title" content="SatyaDigi Forensics Limited — Digital Forensics & Cyber Investigations"/>
+<meta property="og:description" content="Professional digital forensics and cyber investigation services across India. Court-ready evidence, strict confidentiality, Section 65B compliant."/>
+<meta property="og:url" content="https://satyadigi.com/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SatyaDigi Forensics Limited"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:site" content="@SatyaDigi_SFL"/>
+<meta name="twitter:title" content="SatyaDigi Forensics Limited — Digital Forensics & Cyber Investigations"/>
+<meta name="twitter:description" content="Professional digital forensics and cyber investigation services across India."/>
+<meta name="theme-color" content="#1a1a1a"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/></noscript>
+<style>
+  :root {
+    --bg:      #1a1a1a;
+    --bg2:     #222222;
+    --bg3:     #2a2a2a;
+    --glass:   rgba(255,255,255,0.06);
+    --glass2:  rgba(255,255,255,0.10);
+    --border:  rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.16);
+    --ivory:   #ffffff;
+    --ivory2:  rgba(255,255,255,0.85);
+    --ivory3:  rgba(255,255,255,0.65);
+    --muted:   rgba(255,255,255,0.65);
+    --dim:     rgba(255,255,255,0.40);
+    --accent:  #8FC7FF;
+    --accent2: rgba(143,199,255,0.14);
+    --violet:  #8B7CF6;
+    --violet2: rgba(139,124,246,0.10);
+    --serif:   'EB Garamond', Georgia, serif;
+    --display: 'Cormorant Garamond', Georgia, serif;
+    --mono:    'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,26,26,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; height: 68px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px; cursor: pointer;
+    text-decoration: none;
+  }
+
+  .nav-icon { width: 38px; height: 38px; }
+
+  .nav-brand { display: flex; flex-direction: column; }
+  .nav-brand-name {
+    font-family: var(--display);
+    font-size: 18px; font-weight: 600;
+    letter-spacing: 4px; color: var(--ivory);
+  }
+  .nav-brand-sub {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 1.5px;
+    color: var(--muted); text-transform: uppercase;
+  }
+
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--ivory3); text-decoration: none;
+    cursor: pointer; transition: color 0.2s;
+    background: none; border: none;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ivory); }
+  .nav-links a.active { border-bottom: 1px solid var(--muted); padding-bottom: 2px; }
+
+  .nav-cta {
+    background: var(--ivory) !important;
+    color: var(--bg) !important;
+    padding: 8px 20px !important;
+    font-weight: 500 !important;
+    letter-spacing: 2px;
+  }
+  .nav-cta:hover { background: var(--ivory2) !important; }
+
+  /* ── HERO ── */
+  
+  
+  
+  
+  
+  
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(#faf6ee 1px, transparent 1px),
+      linear-gradient(90deg, #faf6ee 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  
+
+  
+  
+
+  
+  
+
+  
+
+  
+
+  .btn-primary {
+    background: var(--accent);
+    color: #1a1a1a;
+    border: none; padding: 14px 36px;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { background: var(--ivory2); }
+
+  .btn-ghost {
+    background: var(--glass); color: var(--ivory);
+    border: 1px solid var(--border2); padding: 14px 36px;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover { background: var(--glass2); border-color: rgba(255,255,255,0.35); }
+  .btn-ghost:hover { border-color: var(--ivory3); color: var(--ivory); }
+
+  
+  
+  
+  
+  
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 80px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+
+  .section-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 2.5px;
+    color: var(--accent); background: var(--accent2);
+    border: 1px solid rgba(143,199,255,0.25);
+    padding: 4px 14px; display: inline-block;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300; line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--ivory3); }
+
+  .section-body {
+    font-family: var(--serif); font-weight: 400; color: var(--ivory3); font-size: 18px;
+    max-width: 600px; line-height: 1.85;
+    margin-bottom: 60px;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px; background: #2a2a2a;
+    border: 1px solid #2a2a2a;
+  }
+
+  .service-card {
+    background: var(--glass);
+    border: 1px solid var(--border2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 36px 32px; cursor: default;
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 8px;
+  }
+  .service-card:hover { background: var(--glass2); border-color: rgba(143,199,255,0.3); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    margin-bottom: 24px; opacity: 0.7;
+  }
+
+  .service-num {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 2px; color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .service-name {
+    font-family: var(--display); font-size: 23px;
+    font-weight: 400; margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .service-desc {
+    font-family: var(--serif); font-size: 15px;
+    color: var(--muted); line-height: 1.7;
+  }
+
+  /* ── ABOUT ── */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+
+  .about-right { padding-top: 20px; }
+
+  .about-principle {
+    padding: 28px 32px;
+    border-left: 2px solid var(--ivory3);
+    margin-bottom: 24px;
+    background: var(--bg2);
+  }
+  .about-principle-title {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 3px; color: var(--ivory3);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .about-principle-body {
+    font-family: var(--serif); font-size: 15px;
+    color: var(--muted); line-height: 1.7;
+  }
+
+  .founder-card {
+    background: var(--bg2);
+    padding: 40px;
+    border: 1px solid #333;
+    margin-top: 40px;
+  }
+  .founder-name {
+    font-family: var(--display); font-size: 28px;
+    font-weight: 400; margin-bottom: 4px;
+  }
+  .founder-title {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 3px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .founder-bio {
+    font-family: var(--serif); font-size: 15px;
+    color: var(--muted); line-height: 1.8;
+  }
+
+  /* ── CASES ── */
+  .cases-list { display: flex; flex-direction: column; gap: 1px; background: #2a2a2a; }
+
+  .case-item {
+    background: var(--bg);
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 120px 1fr 200px;
+    gap: 40px; align-items: center;
+    transition: background 0.2s; cursor: default;
+  }
+  .case-item:hover { background: var(--bg2); }
+
+  .case-tag {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 2px; color: var(--muted);
+    text-transform: uppercase;
+    border: 1px solid #333;
+    padding: 6px 12px; text-align: center;
+  }
+
+  .case-title {
+    font-family: var(--display); font-size: 23px;
+    font-weight: 400; margin-bottom: 8px;
+  }
+  .case-desc {
+    font-family: var(--serif); font-size: 14px;
+    color: var(--muted); line-height: 1.6;
+  }
+
+  .case-outcome {
+    text-align: right;
+  }
+  .case-outcome-label {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .case-outcome-value {
+    font-family: var(--display); font-size: 16px;
+    font-style: italic; color: var(--ivory3);
+  }
+
+  .case-disclaimer {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--muted); letter-spacing: 1px;
+    margin-top: 32px; padding: 20px 24px;
+    border: 1px solid #2a2a2a;
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px; align-items: start;
+  }
+
+  .contact-info { padding-top: 10px; }
+
+  .contact-detail {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .contact-detail:last-child { border-bottom: none; }
+
+  .contact-detail-label {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 3px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .contact-detail-value {
+    font-family: var(--serif); font-size: 17px;
+    color: var(--ivory);
+  }
+  .contact-detail-note {
+    font-family: var(--serif); font-size: 13px;
+    color: var(--muted); margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ── FORM ── */
+  .query-form {
+    background: var(--bg2);
+    padding: 48px;
+    border: 1px solid #333;
+  }
+
+  .form-title {
+    font-family: var(--display); font-size: 28px;
+    font-weight: 400; margin-bottom: 8px;
+  }
+  .form-subtitle {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 2px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 36px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .form-group { margin-bottom: 24px; }
+
+  .form-group label {
+    display: block;
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 2px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid #363636;
+    color: var(--ivory);
+    font-family: var(--serif); font-size: 16px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--ivory3);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .form-group select option { background: var(--bg3); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+
+  .form-privacy {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--muted); letter-spacing: 1px;
+    line-height: 1.6; margin-bottom: 28px;
+    padding: 16px; background: var(--bg);
+    border-left: 2px solid #333;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--ivory); color: var(--bg);
+    border: none; padding: 16px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+    font-weight: 500;
+  }
+  .form-submit:hover { background: var(--ivory2); }
+
+  .form-success {
+    display: none;
+    text-align: center; padding: 40px 20px;
+  }
+  .form-success-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 20px;
+  }
+  .form-success-title {
+    font-family: var(--display); font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .form-success-body {
+    font-family: var(--serif); font-size: 15px;
+    color: var(--muted); line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(26,26,26,0.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 64px 80px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--bg3);
+  }
+
+  .footer-brand-col {}
+  .footer-name {
+    font-family: var(--display); font-size: 24px;
+    letter-spacing: 4px; font-weight: 400;
+    color: var(--ivory); margin-bottom: 8px;
+  }
+  .footer-tagline {
+    font-family: var(--serif); font-size: 14px;
+    font-style: italic; color: var(--muted);
+    margin-bottom: 20px; line-height: 1.6;
+  }
+  .footer-desc {
+    font-family: var(--serif); font-size: 14px;
+    color: var(--muted); line-height: 1.7;
+    margin-bottom: 24px; max-width: 280px;
+  }
+  .footer-social-row {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .footer-social-row a {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 1px; color: var(--ivory3);
+    text-decoration: none; border: 1px solid var(--border);
+    padding: 6px 12px; transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .footer-social-row a:hover { color: var(--ivory); border-color: var(--ivory3); }
+
+  .footer-col-title {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; color: var(--ivory3);
+    text-transform: uppercase; margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--bg3);
+  }
+  .footer-col-links {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .footer-col-links a {
+    font-family: var(--serif); font-size: 14px;
+    color: var(--muted); text-decoration: none;
+    cursor: pointer; transition: color 0.2s;
+    background: none; border: none;
+  }
+  .footer-col-links a:hover { color: var(--ivory); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 24px 0;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy-text {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 1px; color: var(--muted);
+  }
+  .footer-legal-links {
+    display: flex; gap: 24px;
+  }
+  .footer-legal-links a {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 1px; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-legal-links a:hover { color: var(--ivory3); }
+
+  /* ── TAGLINE STRIP ── */
+  .tagline-strip {
+    background: var(--ivory);
+    padding: 20px 80px;
+    display: flex; align-items: center; justify-content: center; gap: 40px;
+    overflow: hidden;
+  }
+  .tagline-strip span {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 4px; color: var(--bg);
+    text-transform: uppercase; white-space: nowrap;
+    opacity: 0.5;
+  }
+  .tagline-strip span.main { opacity: 1; font-weight: 500; }
+
+  /* ── PRIVACY BADGE ── */
+  .privacy-badges {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .privacy-badge {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; color: var(--muted);
+    border: 1px solid #333;
+    padding: 8px 14px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .privacy-badge::before {
+    content: '';
+    display: block; width: 6px; height: 6px;
+    background: var(--ivory3); border-radius: 50%;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 11px; }
+    section, .hero, footer { padding-left: 24px; padding-right: 24px; }
+    .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+    .case-item { grid-template-columns: 1fr; gap: 16px; }
+    .case-outcome { text-align: left; }
+    .form-row { grid-template-columns: 1fr; }
+    
+    .tagline-strip { padding: 16px 24px; gap: 20px; }
+  }
+
+  /* ── SEARCH BTN ── */
+  .nav-search-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); font-family: var(--mono);
+    font-size: 11px; letter-spacing: 1px; padding: 6px 14px;
+    cursor: pointer; transition: all 0.2s; margin-right: 8px;
+  }
+  .nav-search-btn:hover { border-color: var(--ivory3); color: var(--ivory3); }
+  .search-key { color: var(--dim); font-size: 10px; }
+
+  /* ── HAMBURGER ── */
+  .nav-hamburger {
+    display: none; flex-direction: column; justify-content: space-between;
+    width: 24px; height: 16px; background: none; border: none;
+    cursor: pointer; padding: 0;
+  }
+  .nav-hamburger span {
+    display: block; height: 1.5px; background: var(--ivory3);
+    transition: all 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── SEARCH OVERLAY ── */
+  .search-overlay {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(30,30,26,0.96); z-index: 9999;
+    align-items: flex-start; justify-content: center;
+    padding-top: 80px;
+  }
+  .search-overlay.active { display: flex; }
+  .search-box { width: 100%; max-width: 960px; background: var(--bg2); border: 1px solid var(--border); }
+  .search-input-row { display: flex; align-items: center; padding: 0 32px; border-bottom: 1px solid var(--bg3); }
+  .search-icon { color: var(--muted); margin-right: 12px; flex-shrink: 0; }
+  #search-input {
+    flex: 1; background: none; border: none; color: var(--ivory);
+    font-family: var(--serif); font-size: 28px; padding: 28px 0;
+    outline: none;
+  }
+  #search-input::placeholder { color: var(--dim); }
+  .search-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 20px; padding: 0; margin-left: 12px; }
+  #search-results { max-height: 560px; overflow-y: auto; }
+  .search-result {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 32px; cursor: pointer; transition: background 0.15s;
+    border-bottom: 1px solid var(--bg3);
+  }
+  .search-result:hover, .search-result.selected { background: var(--bg3); }
+  .search-result-cat { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; min-width: 60px; padding-top: 2px; }
+  .search-result-title { font-size: 20px; color: var(--ivory); margin-bottom: 4px; }
+  .search-result-excerpt { font-size: 15px; color: var(--muted); }
+  .search-empty { padding: 32px 20px; font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; }
+  .search-footer { padding: 10px 20px; border-top: 1px solid var(--bg3); display: flex; gap: 20px; }
+  .search-hint { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 1px; }
+
+  /* ── DSA PACKAGES ── */
+  .dsa-packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 48px; }
+  .dsa-pkg { background: var(--bg2); padding: 40px 32px; position: relative; }
+  .dsa-pkg-featured { background: var(--bg3); outline: 1px solid var(--ivory3); }
+  .dsa-pkg-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--ivory3); color: var(--bg); font-family: var(--mono); font-size: 9px; letter-spacing: 1px; padding: 4px 16px; white-space: nowrap; }
+  .dsa-pkg-tier { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 16px; text-transform: uppercase; }
+  .dsa-pkg-price { font-family: var(--display); font-size: 40px; font-weight: 300; color: var(--ivory); line-height: 1; margin-bottom: 4px; }
+  .dsa-pkg-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 32px; }
+  .dsa-pkg-items { border-top: 1px solid var(--bg3); padding-top: 24px; }
+  .dsa-pkg-item { font-size: 14px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .dsa-pkg-highlight { color: var(--ivory3) !important; border-bottom: none; }
+  .dsa-retainer-callout { background: var(--bg2); border: 1px solid var(--border); padding: 32px; margin-top: 48px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+
+  /* ── SVC DETAIL PAGES ── */
+  .svc-detail { display: none; }
+  .svc-detail.active { display: block; position: relative; min-height: 100vh; }
+  .svc-back-bar { padding: 88px 80px 0; }
+  .svc-back {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; color: #1a1a1a;
+    background: var(--accent); padding: 8px 18px;
+    text-transform: uppercase; cursor: pointer;
+    border: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .svc-back:hover { opacity: 0.8; }
+  .svc-back:hover { color: var(--ivory); }
+  .svc-hero { padding: 40px 80px 80px; display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center; border-bottom: 1px solid var(--bg3); min-height: 70vh; }
+  .svc-hero-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--ivory3); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .svc-hero-title { font-family: var(--display); font-size: clamp(40px, 5vw, 68px); font-weight: 300; line-height: 1.1; color: var(--ivory); margin-bottom: 24px; }
+  .svc-hero-desc { font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--ivory3); line-height: 1.8; margin-bottom: 40px; max-width: 520px; }
+  .svc-hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .svc-hero-visual { display: flex; align-items: center; justify-content: center; }
+  .svc-illustration { width: 100%; max-width: 400px; height: auto; }
+  .svc-body { padding: 80px; }
+  .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 80px; }
+  .svc-block { border-top: 1px solid var(--bg3); padding-top: 28px; }
+  .svc-block-num { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .svc-block-title { font-family: var(--display); font-size: 21px; font-weight: 400; color: var(--ivory); margin-bottom: 12px; }
+  .svc-block-body { font-family: var(--serif); font-size: 16px; font-weight: 400; color: var(--ivory3); line-height: 1.85; margin-top: 10px; }
+  .svc-process { background: var(--bg2); padding: 64px 80px; }
+  .svc-process-label { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--ivory3); text-transform: uppercase; margin-bottom: 48px; }
+  .svc-process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .svc-step { position: relative; }
+  .svc-step::after { content: ''; position: absolute; top: 16px; left: calc(100% + 8px); width: calc(100% - 16px); height: 1px; background: var(--bg3); }
+  .svc-step:last-child::after { display: none; }
+  .svc-step-num { font-family: var(--mono); font-size: 32px; font-weight: 300; color: var(--bg3); margin-bottom: 16px; line-height: 1; }
+  .svc-step-title { font-size: 16px; font-weight: 500; color: var(--ivory); margin-bottom: 10px; }
+  .svc-step-body { font-family: var(--serif); font-size: 15px; font-weight: 400; color: var(--ivory3); line-height: 1.75; }
+  .svc-cta { padding: 80px; text-align: center; border-top: 1px solid var(--bg3); }
+  .svc-cta-title { font-family: var(--display); font-size: 36px; font-weight: 300; color: var(--ivory); margin-bottom: 16px; }
+  .svc-cta-sub { font-family: var(--serif); font-size: 17px; color: var(--ivory3); margin-bottom: 32px; }
+  .svc-cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── BLOG ── */
+  .blog-hero { background: var(--bg); padding: 120px 80px 60px; border-bottom: 1px solid var(--bg3); }
+  .blog-hero-label { font-family: var(--mono); font-size: 11px; letter-spacing: 2.5px; color: var(--ivory3); text-transform: uppercase; margin-bottom: 16px; }
+  .blog-hero-title { font-family: var(--display); font-size: clamp(36px, 5vw, 64px); font-weight: 300; line-height: 1.1; margin-bottom: 20px; }
+  .blog-hero-sub { font-family: var(--serif); font-size: 18px; color: var(--ivory3); }
+  .blog-grid { display: grid; grid-template-columns: 1fr 280px; gap: 60px; padding: 60px 80px; }
+  .blog-list { display: flex; flex-direction: column; gap: 40px; }
+  .blog-card { border-bottom: 1px solid var(--bg3); padding-bottom: 40px; cursor: pointer; }
+  .blog-card:hover .blog-card-title { color: var(--ivory3); }
+  .blog-card-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; color: var(--ivory3); text-transform: uppercase; margin-bottom: 12px; display: inline-block; }
+  .blog-card-title { font-family: var(--display); font-size: 21px; font-weight: 400; color: var(--ivory); margin-bottom: 12px; line-height: 1.3; transition: color 0.2s; }
+  .blog-card-excerpt { font-family: var(--serif); font-size: 15px; font-weight: 400; color: var(--ivory3); line-height: 1.75; margin-bottom: 14px; }
+  .blog-card-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+  .blog-sidebar { position: sticky; top: 80px; }
+  .blog-sidebar-title { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--ivory3); text-transform: uppercase; margin-bottom: 16px; }
+  .blog-topic { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--bg3); cursor: pointer; transition: color 0.2s; }
+  .blog-topic:hover .blog-topic-name { color: var(--ivory); }
+  .blog-topic-name { font-family: var(--serif); font-size: 15px; color: var(--muted); }
+  .blog-topic-count { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+  .blog-topic.active-topic .blog-topic-name { color: var(--ivory); }
+  .blog-active-filter { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--ivory3); text-transform: uppercase; }
+  .blog-clear-filter { font-family: var(--mono); font-size: 10px; color: var(--muted); background: none; border: none; cursor: pointer; padding: 4px 0; transition: color 0.2s; }
+  .blog-clear-filter:hover { color: var(--ivory); }
+  .blog-post-view { display: none; padding: 120px 80px 60px; max-width: 820px; margin: 0 auto; }
+  .blog-post-view.active { display: block; }
+  .blog-back {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 2px; color: var(--bg);
+    background: var(--ivory); padding: 8px 18px;
+    text-transform: uppercase; cursor: pointer;
+    border: none; margin-bottom: 40px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .blog-back:hover { opacity: 0.8; }
+  .blog-back:hover { color: var(--ivory); }
+  .blog-post-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; color: var(--ivory3); text-transform: uppercase; margin-bottom: 16px; }
+  .blog-post-title { font-family: var(--display); font-size: clamp(28px, 5vw, 48px); font-weight: 300; line-height: 1.15; margin-bottom: 24px; }
+  .blog-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--bg3); display: flex; gap: 24px; flex-wrap: wrap; }
+  .blog-post-body { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--ivory3); line-height: 1.9; }
+  .blog-post-body h2 { font-family: var(--display); font-size: 28px; font-weight: 400; color: var(--ivory); margin: 48px 0 20px; }
+  .blog-post-body p { margin-bottom: 24px; }
+  .blog-post-body ul, .blog-post-body ol { margin: 0 0 24px 24px; }
+  .blog-post-body li { margin-bottom: 8px; }
+  .blog-post-body strong { color: var(--ivory); font-weight: 500; }
+  .blog-post-body blockquote { border-left: 2px solid var(--ivory3); padding-left: 20px; margin: 28px 0; font-style: italic; color: var(--muted); }
+  .blog-cta-box { background: var(--bg2); border: 1px solid var(--border); padding: 32px; margin-top: 56px; text-align: center; }
+  .blog-featured { background: var(--bg2); padding: 40px; border-bottom: 2px solid var(--bg3); cursor: pointer; }
+  .blog-featured-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; color: var(--ivory3); text-transform: uppercase; margin-bottom: 12px; }
+  .blog-featured-title { font-family: var(--display); font-size: 26px; font-weight: 400; color: var(--ivory); margin-bottom: 12px; }
+  .blog-featured-excerpt { font-family: var(--serif); font-size: 16px; color: var(--ivory3); line-height: 1.7; }
+  .blog-list-view { display: block; }
+
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-hamburger { display: flex; }
+    .nav-brand-sub { display: none; }
+    .nav-brand-name { font-size: 14px; }
+    .nav-search-btn { padding: 5px 8px; }
+    .nav-links { display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0; background: rgba(52,52,44,0.98); flex-direction: column; align-items: flex-start; padding: 32px 24px; gap: 0; z-index: 99; }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 16px !important; padding: 16px 0; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.07); color: var(--ivory3) !important; }
+    .nav-links a.active, .nav-links a:hover { color: var(--ivory) !important; }
+    section, .hero, footer { padding-left: 20px !important; padding-right: 20px !important; }
+    
+    .services-grid { grid-template-columns: 1fr !important; }
+    .svc-hero { grid-template-columns: 1fr; padding: 24px 20px 48px; min-height: auto; }
+    .svc-back-bar { padding: 72px 20px 0; }
+    .svc-body { padding: 40px 20px; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .svc-process { padding: 40px 20px; }
+    .svc-process-steps { grid-template-columns: 1fr; }
+    .svc-cta { padding: 40px 20px; }
+    .dsa-packages { grid-template-columns: 1fr; }
+    .blog-hero { padding: 90px 20px 36px !important; }
+    .blog-grid { grid-template-columns: 1fr !important; padding: 32px 20px !important; }
+    .blog-post-view { padding: 90px 20px 40px !important; }
+    .footer-top { grid-template-columns: 1fr; gap: 36px; padding-bottom: 40px; }
+    footer { padding: 48px 20px 0 !important; }
+    .footer-bottom { flex-direction: column; gap: 16px; }
+  }
+
+  .truth-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; margin-top:48px; }
+  @media (max-width: 768px) {
+    .truth-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
+    .dsa-home-pkgs { grid-template-columns: 1fr !important; }
+  }
+
+  @media (max-width: 768px) {
+    
+    
+  }
+
+  /* ══ HERO LAYOUT ══ */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* ══ HERO DSA CARD ══ */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  @media(max-width:768px){   }
+  /* ══ WHITE BG HIGHLIGHTS ══ */
+  .privacy-badge { font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--bg); background:var(--ivory); border:none; padding:8px 16px; text-transform:uppercase; display:flex; align-items:center; gap:8px; }
+  .section-label { font-family:var(--mono); font-size:10px; letter-spacing:2.5px; color:var(--bg); background:var(--ivory); padding:4px 12px; text-transform:uppercase; margin-bottom:20px; display:inline-block; }
+  .service-num { font-family:var(--mono); font-size:11px; letter-spacing:1px; color:var(--bg); background:var(--ivory3); padding:3px 10px; display:inline-block; margin-bottom:16px; }
+  .svc-hero-tag { font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--bg); background:var(--ivory); padding:5px 14px; text-transform:uppercase; margin-bottom:24px; display:inline-flex; align-items:center; gap:10px; }
+  .blog-card-tag { font-family:var(--mono); font-size:9px; letter-spacing:1.5px; color:var(--bg); background:var(--ivory3); padding:3px 10px; text-transform:uppercase; margin-bottom:12px; display:inline-block; }
+  .blog-post-tag { font-family:var(--mono); font-size:10px; letter-spacing:1.5px; color:var(--bg); background:var(--ivory3); padding:4px 12px; text-transform:uppercase; margin-bottom:16px; display:inline-block; }
+  .svc-block-num { font-family:var(--mono); font-size:10px; letter-spacing:1px; color:var(--bg); background:var(--ivory); padding:3px 10px; display:inline-block; margin-bottom:14px; }
+  .case-outcome-label { font-family:var(--mono); font-size:9px; letter-spacing:1.5px; color:var(--bg); background:var(--ivory3); padding:3px 10px; text-transform:uppercase; margin-bottom:8px; display:inline-block; }
+
+
+  /* ── DSA PLAN SELECTOR ── */
+  .dsa-plan-tabs {
+    display: flex; gap: 2px; margin-bottom: 0;
+    border-bottom: 1px solid var(--bg3);
+  }
+  .dsa-tab {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 14px 28px;
+    background: var(--bg2); border: 1px solid var(--border); border-bottom: none;
+    color: var(--muted); cursor: pointer; transition: all 0.2s;
+    position: relative; bottom: -1px;
+  }
+  .dsa-tab:hover { color: var(--ivory3); background: var(--bg3); }
+  .dsa-tab.active {
+    background: var(--bg); color: var(--ivory);
+    border-color: var(--bg3); border-bottom-color: var(--bg);
+  }
+  .dsa-tab-highlight { color: var(--ivory3) !important; }
+  .dsa-tab-highlight.active { color: var(--ivory) !important; }
+
+  .dsa-plan-panel {
+    display: none;
+    border: 1px solid var(--border); border-top: none;
+    padding: 48px;
+    animation: fadeIn 0.3s ease;
+  }
+  .dsa-plan-panel.active { display: block; }
+
+  .dsa-plan-grid {
+    display: grid; grid-template-columns: 320px 1fr; gap: 60px;
+    align-items: start;
+  }
+  .dsa-plan-left { display: flex; flex-direction: column; }
+  .dsa-plan-price-block { margin-bottom: 20px; }
+  .dsa-plan-price {
+    font-family: var(--display); font-size: 52px; font-weight: 300;
+    color: var(--ivory); line-height: 1;
+  }
+  .dsa-plan-cadence {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+    color: var(--muted); margin-top: 6px;
+  }
+  .dsa-plan-tagline {
+    font-family: var(--serif); font-size: 15px; color: var(--ivory3);
+    line-height: 1.8; border-top: 1px solid var(--bg3); padding-top: 20px;
+  }
+  .dsa-plan-badge {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--bg);
+    background: var(--ivory); padding: 5px 14px;
+    display: inline-block; margin-top: 20px;
+  }
+  .dsa-plan-right { border-left: 1px solid var(--bg3); padding-left: 48px; }
+  .dsa-plan-section-label {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 2px;
+    color: var(--bg); background: var(--ivory); padding: 3px 10px;
+    text-transform: uppercase; display: inline-block; margin-bottom: 20px;
+  }
+  .dsa-plan-item {
+    font-family: var(--serif); font-size: 15px; color: var(--ivory3);
+    padding: 9px 0; border-bottom: 1px solid var(--bg3);
+    display: flex; align-items: flex-start; gap: 12px; line-height: 1.6;
+  }
+  .dsa-plan-item:last-child { border-bottom: none; }
+  .dsa-plan-item > span {
+    color: var(--ivory); flex-shrink: 0; font-size: 13px; margin-top: 2px;
+  }
+  @media(max-width:768px) {
+    .dsa-plan-grid { grid-template-columns: 1fr; gap: 32px; }
+    .dsa-plan-right { border-left: none; border-top: 1px solid var(--bg3); padding-left: 0; padding-top: 32px; }
+    .dsa-plan-panel { padding: 28px 20px; }
+    .dsa-plan-tabs { flex-direction: column; }
+    .dsa-tab { bottom: 0; }
+  }
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "SatyaDigi Forensics Limited",
+  "alternateName": "SatyaDigi",
+  "url": "https://satyadigi.com",
+  "logo": "https://satyadigi.com/logo.png",
+  "description": "Professional digital forensics and cyber investigation services across India. Specialising in mobile forensics, UPI fraud, deepfake detection, and corporate investigations.",
+  "telephone": "",
+  "email": "info@satyadigi.com",
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "addressLocality": "Chandigarh",
+      "addressCountry": "IN"
+    },
+    {
+      "@type": "PostalAddress",
+      "addressLocality": "Delhi",
+      "addressCountry": "IN"
+    }
+  ],
+  "areaServed": "India",
+  "founder": {
+    "@type": "Person",
+    "name": "Prince Sharma"
+  },
+  "sameAs": [
+    "https://x.com/SatyaDigi_SFL",
+    "https://www.linkedin.com/company/statyadigi/"
+  ],
+  "serviceType": [
+    "Mobile Forensics",
+    "UPI & Financial Fraud Investigation",
+    "AI & Deepfake Detection",
+    "Corporate IP Theft Investigation",
+    "Vehicle Forensics",
+    "Computer Forensics",
+    "Digital Evidence Recovery"
+  ]
+}
+</script><style>
+/* HERO */
+.hero{min-height:100vh;padding:120px 80px 80px;display:grid;grid-template-columns:1fr 560px;gap:48px;align-items:start}
+.hero-inner{display:contents}
+.hero-left{display:flex;flex-direction:column}
+.hero-label{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-family:var(--display);font-size:clamp(48px,6vw,88px);font-weight:300;line-height:1.05;color:var(--ivory);margin-bottom:24px}
+.hero-sub{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ivory3);line-height:1.8;max-width:520px;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;padding-top:28px}
+.stat-num{font-family:var(--display);font-size:32px;font-weight:300;color:var(--ivory)}
+.stat-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ivory3);text-transform:uppercase;margin-top:4px}
+/* DSA CARD */
+.hero-dsa-card{background:var(--bg2);border:1px solid var(--bg3);display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s;overflow:hidden;width:100%;position:sticky;top:120px}
+.hero-dsa-card:hover{border-color:var(--ivory3)}
+.hdsa-top{padding:40px 40px 36px;border-bottom:1px solid var(--bg3)}
+.hdsa-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.hdsa-new{background:var(--ivory);color:var(--bg);font-size:8px;letter-spacing:1.5px;padding:3px 10px}
+.hdsa-title{font-family:var(--display);font-size:40px;font-weight:300;color:var(--ivory);line-height:1.15;margin-bottom:16px}
+.hdsa-desc{font-family:var(--serif);font-size:15px;color:var(--ivory3);line-height:1.75}
+.hdsa-pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bg3);border-bottom:1px solid var(--bg3)}
+.hdsa-pkg{background:var(--bg2);padding:24px 20px}
+.hdsa-pkg-star{background:var(--bg3);outline:1px solid var(--ivory3)}
+.hdsa-pkg-name{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.hdsa-pkg-star .hdsa-pkg-name{color:var(--ivory3)}
+.hdsa-pkg-price{font-family:var(--display);font-size:22px;font-weight:300;color:var(--ivory);line-height:1}
+.hdsa-pkg-note{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:5px}
+.hdsa-features{padding:22px 40px;border-bottom:1px solid var(--bg3)}
+.hdsa-feat{font-family:var(--serif);font-size:15px;color:var(--ivory3);padding:12px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bg3)}
+.hdsa-feat:last-child{border-bottom:none}
+.hdsa-feat>span{color:var(--ivory);flex-shrink:0}
+.hdsa-link{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--bg);background:var(--ivory);transition:opacity .2s}
+.hdsa-link:hover{opacity:.85}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:90px 20px 40px}.hero-dsa-card{display:none}}
+
+  /* ── GLASSMORPHISM ORBS ── */
+  .orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(120px); }
+  .orb-amber { width: 600px; height: 600px; background: rgba(111,177,255,0.08); top: -150px; right: 0; }
+  .orb-violet { width: 400px; height: 400px; background: rgba(139,124,246,0.05); bottom: 5%; left: -80px; }
+  .orb-white  { width: 350px; height: 350px; background: rgba(255,255,255,0.02); top: 40%; left: 50%; }
+
+  /* ── HERO GLASS CARD (DSA) ── */
+  .hero-dsa-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .hero-dsa-card:hover { border-color: rgba(143,199,255,0.35); }
+  .hdsa-link { background: var(--accent); color: #1a1a1a; }
+  .hdsa-link:hover { opacity: 0.88; }
+  .hdsa-new { background: var(--accent); color: #1a1a1a; }
+
+  /* ── DSA PACKAGES (service detail) ── */
+  .dsa-pkg { background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(10px); }
+  .dsa-pkg-featured { background: var(--glass2); border: 1px solid rgba(143,199,255,0.3); }
+  .dsa-pkg-badge { background: var(--accent); color: #1a1a1a; }
+  .dsa-pkg .btn-primary, .dsa-pkg .btn-ghost { width: 100%; text-align: center; }
+
+  /* ── SVC BLOCKS (service detail pages) ── */
+  .svc-block { background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(10px); border-radius: 4px; }
+  .svc-block-num { background: var(--accent); color: #1a1a1a; }
+  .svc-step { background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(8px); border-radius: 4px; }
+  .svc-step-num { background: var(--accent); color: #1a1a1a; }
+
+  /* ── PRIVACY SECTION ── */
+  .privacy-badge { border-left: 2px solid var(--accent); }
+
+  /* ── BLOG SIDEBAR ── */
+  .blog-sidebar { background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(10px); }
+  .blog-topic { border-bottom: 1px solid var(--border); }
+  .blog-topic:hover { background: var(--glass2); }
+  .blog-topic.active { background: var(--accent2); border-left: 2px solid var(--accent); }
+
+  /* ── CONTACT DETAILS ── */
+  .contact-detail { border-bottom: 1px solid var(--border); }
+  .contact-detail-label { color: var(--accent); }
+
+  /* ── FORM SUBMIT BTN ── */
+  .form-submit { background: var(--accent); color: #1a1a1a; }
+  .form-submit:hover { opacity: 0.88; }
+
+  /* ── HERO LABEL ── */
+  .hero-label { color: var(--accent); letter-spacing: 3px; }
+
+  /* ── STAT CARD glass ── */
+  .hero-stats > div {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    padding: 16px 22px;
+    border-radius: 4px;
+  }
+  .stat-label { color: var(--ivory3); }
+
+  /* ── SVC HERO TAG ── */
+  .svc-hero-tag { background: var(--accent); color: #1a1a1a; }
+
+  /* ── CASE TAG ── */
+  .case-tag { background: var(--accent2); color: var(--accent); border: 1px solid rgba(143,199,255,0.25); }
+  .case-outcome-label { background: var(--accent); color: #1a1a1a; }
+
+  /* ── BLOG TAGS ── */
+  .blog-card-tag, .blog-post-tag { background: var(--accent2); color: var(--accent); border: 1px solid rgba(143,199,255,0.25); }
+
+  /* ── NAV LINKS ACTIVE ── */
+  .nav-links a.active { color: var(--accent); }
+
+  /* ── FOOTER LINKS ── */
+  .footer-col-links a { color: var(--ivory3); }
+  .footer-col-links a:hover { color: var(--accent); }
+
+  /* ── TAGLINE STRIP ── */
+  .tagline-strip { background: var(--glass); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
+
+  /* ── Z-INDEX FOR ORBS ── */
+  body > .orb { z-index: 0; }
+  nav, section, footer, #svc-pages, #page-home, #page-services, #page-about, #page-cases, #page-contact, #page-blog { position: relative; z-index: 1; }
+
+  /* ── REFINED MAIN SITE GLASSMORPHISM ── */
+  :root {
+    --bg: #101418;
+    --bg2: #161d24;
+    --bg3: #202934;
+    --glass: rgba(18, 26, 34, 0.54);
+    --glass2: rgba(28, 39, 50, 0.70);
+    --border: rgba(255,255,255,0.10);
+    --border2: rgba(255,255,255,0.18);
+    --muted: rgba(225,233,242,0.74);
+    --dim: rgba(225,233,242,0.42);
+    --accent: #8fc7ff;
+    --accent2: rgba(143,199,255,0.14);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 12% 16%, rgba(111,177,255,0.14), transparent 28%),
+      radial-gradient(circle at 86% 10%, rgba(128, 160, 196, 0.12), transparent 26%),
+      radial-gradient(circle at 74% 64%, rgba(255,255,255,0.05), transparent 24%),
+      linear-gradient(160deg, #0c1014 0%, #121922 34%, #18212a 72%, #0e1318 100%);
+    background-attachment: fixed;
+  }
+
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: auto;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.75;
+  }
+
+  body::before {
+    width: 34rem;
+    height: 34rem;
+    top: 4rem;
+    right: -8rem;
+    background: rgba(111,177,255,0.12);
+  }
+
+  body::after {
+    width: 28rem;
+    height: 28rem;
+    bottom: 8rem;
+    left: -6rem;
+    background: rgba(132, 168, 210, 0.10);
+  }
+
+  nav,
+  footer,
+  .query-form,
+  .founder-card,
+  .about-principle,
+  .case-item,
+  .service-card,
+  .hero-dsa-card,
+  .hero-stats > div,
+  .svc-block,
+  .svc-step,
+  .blog-sidebar,
+  .dsa-pkg {
+    background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.05);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+
+  nav {
+    background: rgba(12, 18, 24, 0.62);
+    border-bottom-color: rgba(255,255,255,0.08);
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.70);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--accent);
+  }
+
+  .nav-cta {
+    background: linear-gradient(135deg, #d9efff, var(--accent)) !important;
+    color: #0d1720 !important;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(143,199,255,0.24);
+  }
+
+  .btn-primary,
+  .hdsa-link,
+  .form-submit {
+    background: linear-gradient(135deg, #cae8ff 0%, #81bfff 100%);
+    color: #0d1720;
+    border-radius: 999px;
+    box-shadow: 0 14px 34px rgba(143,199,255,0.22);
+  }
+
+  .btn-ghost {
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero {
+    min-height: 100vh;
+    padding-top: 132px;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero-left {
+    position: relative;
+    padding: 44px 42px;
+    border-radius: 34px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.34);
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(120deg, rgba(255,255,255,0.10), transparent 38%),
+      radial-gradient(circle at top right, rgba(143,199,255,0.14), transparent 28%);
+    pointer-events: none;
+  }
+
+  .hero-label,
+  .section-label {
+    color: #b9dcff;
+  }
+
+  .section-label {
+    background: linear-gradient(135deg, #d9efff, var(--accent));
+    color: #0d1720;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    box-shadow: 0 10px 30px rgba(143,199,255,0.18);
+  }
+
+  .section-label::before {
+    display: none;
+  }
+
+  .hero-title {
+    max-width: 11ch;
+    text-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  }
+
+  .hero-sub {
+    max-width: 58ch;
+    color: rgba(255,255,255,0.78);
+  }
+
+  .hero-stats {
+    gap: 18px;
+  }
+
+  .hero-stats > div {
+    min-width: 148px;
+    border-radius: 20px;
+  }
+
+  .hero-dsa-card {
+    border-radius: 34px;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+      radial-gradient(circle at top right, rgba(143,199,255,0.14), transparent 30%);
+  }
+
+  .hdsa-top,
+  .hdsa-features,
+  .hdsa-link {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label,
+  .svc-hero-tag,
+  .case-tag,
+  .blog-card-tag,
+  .blog-post-tag {
+    border-radius: 999px;
+  }
+
+  .service-card,
+  .about-principle,
+  .founder-card,
+  .case-item,
+  .query-form {
+    border-radius: 28px;
+  }
+
+  .services-grid,
+  .cases-list {
+    gap: 16px;
+    background: transparent;
+    border: none;
+  }
+
+  .service-card:hover,
+  .case-item:hover,
+  .about-principle:hover {
+    border-color: rgba(143,199,255,0.30);
+    transform: translateY(-2px);
+  }
+
+  .case-item {
+    grid-template-columns: 132px 1fr 220px;
+  }
+
+  .privacy-badges {
+    gap: 14px;
+  }
+
+  .privacy-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 999px;
+    color: rgba(255,255,255,0.82);
+    padding: 10px 16px;
+  }
+
+  .tagline-strip {
+    border-radius: 24px;
+    margin: 0 80px;
+  }
+
+  footer {
+    background: rgba(12, 18, 24, 0.54);
+    border-top-color: rgba(255,255,255,0.08);
+  }
+
+  @media (max-width: 900px) {
+    .hero-left,
+    .hero-dsa-card,
+    .service-card,
+    .query-form,
+    .case-item,
+    .founder-card,
+    .about-principle {
+      border-radius: 24px;
+    }
+
+    .tagline-strip {
+      margin: 0 20px;
+    }
+  }
+
+</style>
+</head>
+<body>
+<div class="orb orb-amber"></div>
+<div class="orb orb-violet"></div>
+<div class="orb orb-white"></div>
+
+
+<!-- ── NAV ── -->
+<nav>
+  <a  class="nav-logo" href="#" onclick="showPage('home'); return false;">
+    <svg class="nav-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="17" stroke="#FAF6EE" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="10" stroke="#888070" stroke-width="1"/>
+      <circle cx="20" cy="20" r="4" fill="#FAF6EE"/>
+      <line x1="20" y1="1" x2="20" y2="6" stroke="#FAF6EE" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="20" y1="34" x2="20" y2="39" stroke="#FAF6EE" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="1" y1="20" x2="6" y2="20" stroke="#FAF6EE" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="34" y1="20" x2="39" y2="20" stroke="#FAF6EE" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-brand">
+      <span class="nav-brand-name">SATYADIGI</span>
+      <span class="nav-brand-sub">Digital Forensics & Cyber Investigations</span>
+    </div>
+  </a>
+  <button class="nav-search-btn" onclick="openSearch()" title="Search (Ctrl+K)">
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="5.5" r="4"/><line x1="8.5" y1="8.5" x2="12" y2="12"/></svg>
+    <span>Search</span>
+    <span class="search-key">⌘K</span>
+  </button>
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a id="nav-home"  class="active" href="#" onclick="showPage('home'); return false;">Home</a>
+    <a id="nav-services" href="#" onclick="showPage('services'); return false;">Services</a>
+    <a id="nav-about" href="#" onclick="showPage('about'); return false;">About</a>
+    <a id="nav-cases" href="#" onclick="showPage('cases'); return false;">Case Studies</a>
+    <a id="nav-blog" href="#" onclick="showPage('blog'); return false;">Blog</a>
+    <a id="nav-contact"  class="nav-cta" href="#" onclick="showPage('contact'); return false;">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════ HOME ══════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-label">Digital Forensics &amp; Cyber Investigations</div>
+        <h1 class="hero-title">Truth must be preserved<br/><em>in the digital world.</em></h1>
+        <p class="hero-sub">SatyaDigi Forensics Limited is a forensic investigation firm serving individuals, law firms, and organisations across India — with discipline, confidentiality, and an uncompromising focus on evidence integrity.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('contact')">Submit a Query</button>
+          <button class="btn-ghost" onclick="showPage('services')">Our Services</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">10</div><div class="stat-label">Service Lines</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-label">Confidential</div></div>
+          <div><div class="stat-num">Sec 65B</div><div class="stat-label">Court Compliant</div></div>
+          <div><div class="stat-num">2</div><div class="stat-label">Cities — More Soon</div></div>
+        </div>
+      </div>
+      <div class="hero-dsa-card" onclick="window.location.href='dsa.html'">
+        <div class="hdsa-top">
+          <div class="hdsa-label">Service No. 10 <span class="hdsa-new">NEW</span></div>
+          <div class="hdsa-title">Digital Security Audit</div>
+          <div class="hdsa-desc">Audit, harden, and maintain your business security on an ongoing basis. One-time audits or monthly managed cyber hygiene — DPDPA 2023 aligned.</div>
+        </div>
+        <div class="hdsa-pkgs">
+          <div class="hdsa-pkg"><div class="hdsa-pkg-name">One-Time</div><div class="hdsa-pkg-price">&#8377;11,999</div><div class="hdsa-pkg-note">3 accounts</div></div>
+          <div class="hdsa-pkg hdsa-pkg-star"><div class="hdsa-pkg-name">Business &#9733;</div><div class="hdsa-pkg-price">&#8377;34,999</div><div class="hdsa-pkg-note">8 accounts</div></div>
+          <div class="hdsa-pkg"><div class="hdsa-pkg-name">Managed</div><div class="hdsa-pkg-price">&#8377;9,999</div><div class="hdsa-pkg-note">/month</div></div>
+        </div>
+        <div class="hdsa-features">
+          <div class="hdsa-feat"><span>&#10003;</span> 2FA &amp; account hardening</div>
+          <div class="hdsa-feat"><span>&#10003;</span> SPF / DKIM / DMARC</div>
+          <div class="hdsa-feat"><span>&#10003;</span> Monthly managed hygiene option</div>
+          <div class="hdsa-feat"><span>&#10003;</span> DPDPA 2023 + written report</div>
+        </div>
+        <a class="hdsa-link" onclick="event.stopPropagation();showService('svc-dsa')" href="dsa.html">
+          <span>View Full Details &amp; Packages</span><span>&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: What We Do -->
+  <section>
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Clarity, not <em>assumptions.</em></h2>
+    <p class="section-body">
+      Every case we handle follows strict evidence-handling practices, clear documentation, and an uncompromising focus on data integrity. We exist to support those who require certainty when dealing with digital evidence.
+    </p>
+    <div class="services-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="service-card" onclick="showService('svc-mobile')" style="cursor:pointer">
+        <div class="service-num">01</div>
+        <div class="service-name">Mobile Forensics</div>
+        <div class="service-desc">Extract and analyse evidence from smartphones, deleted messages, and encrypted apps.</div>
+      </div>
+      <div class="service-card" onclick="showService('svc-financial')" style="cursor:pointer">
+        <div class="service-num">02</div>
+        <div class="service-name">UPI & Financial Fraud</div>
+        <div class="service-desc">Trace fraudulent transactions and reconstruct digital money trails for litigation.</div>
+      </div>
+      <div class="service-card" onclick="showService('svc-corporate')" style="cursor:pointer">
+        <div class="service-num">03</div>
+        <div class="service-name">Corporate IP Theft</div>
+        <div class="service-desc">Identify who took what, how they took it, and prove it in court with a complete evidence package.</div>
+      </div>
+      <div class="service-card" onclick="showService('svc-ai')" style="cursor:pointer">
+        <div class="service-num">09</div>
+        <div class="service-name">AI & Deepfake Detection</div>
+        <div class="service-desc">Verify whether images, video, audio, or documents have been artificially generated or manipulated.</div>
+      </div>
+      <div class="service-card" onclick="window.location.href='dsa.html'" style="cursor:pointer; grid-column: 1 / -1;">
+        <div class="service-num">10</div>
+        <div class="service-name">Digital Security Audit</div>
+        <div class="service-desc">Audit and harden your business accounts, email infrastructure, and cloud access. DPDPA 2023 alignment included. Written findings report delivered.</div>
+      </div>
+    </div>
+    <div style="margin-top: 32px;">
+      <button class="btn-ghost" onclick="showPage('services')">View All Services</button>
+    </div>
+  </section>
+
+  <!-- Section 3: Privacy -->
+  <section style="background: var(--glass); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="section-label">Our Commitment</div>
+    <h2 class="section-title">Privacy is the <em>foundation.</em></h2>
+    <p class="section-body">
+      Every case is handled with absolute confidentiality. Client data is never shared, never stored beyond case requirements, and always handled in strict accordance with India's Digital Personal Data Protection Act (DPDPA) 2023.
+    </p>
+    <div class="privacy-badges">
+      <div class="privacy-badge">DPDPA 2023 Compliant</div>
+      <div class="privacy-badge">Section 65B Evidence Standards</div>
+      <div class="privacy-badge">Strict Chain of Custody</div>
+      <div class="privacy-badge">NDA on Every Engagement</div>
+      <div class="privacy-badge">Zero Data Retention Policy</div>
+    </div>
+  </section>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const svcPages = document.getElementById('svc-pages');
+    if (svcPages) svcPages.style.display = 'none';
+    document.getElementById('page-' + id).classList.add('active');
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const navLinks = document.getElementById('nav-links');
+    const navBtn = document.getElementById('nav-hamburger');
+    if (navLinks) navLinks.classList.remove('open');
+    if (navBtn) navBtn.classList.remove('open');
+  }
+
+  async function submitForm() {
+    const name    = document.getElementById('f-name').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+    const type    = document.getElementById('f-type').value;
+    const service = document.getElementById('f-service').value;
+    const desc    = document.getElementById('f-desc').value.trim();
+    const org     = document.getElementById('f-org').value.trim();
+    const phone   = document.getElementById('f-phone').value.trim();
+    const urgency = document.getElementById('f-urgency').value;
+
+    if (!name || !email || !type || !service || !desc) {
+      alert('Please fill in all required fields before submitting.');
+      return;
+    }
+    if (!email.includes('@')) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/.netlify/functions/submit-query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, org, email, phone, clientType: type, service, urgency, description: desc })
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.querySelectorAll('#query-form-container .form-group, #query-form-container .form-row, #query-form-container .form-privacy, #query-form-container .form-submit, #query-form-container .form-title, #query-form-container .form-subtitle').forEach(el => el.style.display = 'none');
+        document.getElementById('success-email').textContent = email;
+        document.getElementById('form-success').style.display = 'block';
+      } else {
+        alert(data.error || 'Submission failed. Please email us at info@satyadigi.com');
+        btn.textContent = 'Submit Enquiry →';
+        btn.disabled = false;
+      }
+    } catch(e) {
+      alert('Network error. Please email us directly at info@satyadigi.com');
+      btn.textContent = 'Submit Enquiry →';
+      btn.disabled = false;
+    }
+  }
+
+  function showService(id) {
+    document.getElementById('svc-pages').querySelectorAll('.svc-detail').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('active'); document.getElementById('svc-pages').style.display = 'block'; }
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-services');
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const navLinks = document.getElementById('nav-links');
+    const navBtn = document.getElementById('nav-hamburger');
+    if (navLinks) navLinks.classList.remove('open');
+    if (navBtn) navBtn.classList.remove('open');
+  }
+  function hideService() {
+    document.getElementById('svc-pages').querySelectorAll('.svc-detail').forEach(p => p.classList.remove('active'));
+    document.getElementById('svc-pages').style.display = 'none';
+    showPage('services');
+  }
+</script>
+
+
+
+
+<div id="page-services" class="page">
+  <section style="padding-top: 120px;">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Every investigation.<br/><em>Every form of evidence.</em></h2>
+    <p class="section-body">
+      We handle the full spectrum of digital forensics — from mobile extraction to AI-generated content detection. All services are delivered with court-ready documentation and strict confidentiality.
+    </p>
+        <div class="services-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="service-card" onclick="showService('svc-mobile')" style="cursor:pointer"><div class="service-num">01</div><div class="service-name">Mobile Forensics</div><div class="service-desc">Extract and analyse evidence from smartphones, deleted messages, encrypted apps, and cloud backups.</div></div>
+      <div class="service-card" onclick="showService('svc-financial')" style="cursor:pointer"><div class="service-num">02</div><div class="service-name">UPI & Financial Fraud</div><div class="service-desc">Trace fraudulent UPI, NEFT, and RTGS transactions. Reconstruct layered fund trails for litigation.</div></div>
+      <div class="service-card" onclick="showService('svc-corporate')" style="cursor:pointer"><div class="service-num">03</div><div class="service-name">Corporate IP Theft & Insider Threat</div><div class="service-desc">Investigate data exfiltration, trade secret theft, and insider misuse with timeline reconstruction.</div></div>
+      <div class="service-card" onclick="showService('svc-email')" style="cursor:pointer"><div class="service-num">04</div><div class="service-name">Email & Social Media Forensics</div><div class="service-desc">Preserve and authenticate digital communications. Covers phishing, spoofing, and harassment.</div></div>
+      <div class="service-card" onclick="showService('svc-computer')" style="cursor:pointer"><div class="service-num">05</div><div class="service-name">Computer Forensics</div><div class="service-desc">Deep investigations into laptops, hard drives, and cloud systems. Deleted file recovery and malware analysis.</div></div>
+      <div class="service-card" onclick="showService('svc-data')" style="cursor:pointer"><div class="service-num">06</div><div class="service-name">Data Recovery</div><div class="service-desc">Recover deleted, corrupted, or inaccessible data from any device or storage medium.</div></div>
+      <div class="service-card" onclick="showService('svc-drone')" style="cursor:pointer"><div class="service-num">07</div><div class="service-name">Drone & IoT Forensics</div><div class="service-desc">Analyse evidence from drones, smart devices, and connected hardware. Flight logs and telemetry data.</div></div>
+      <div class="service-card" onclick="showService('svc-vehicle')" style="cursor:pointer"><div class="service-num">08</div><div class="service-name">Vehicle Forensics</div><div class="service-desc">Extract GPS history, speed logs, and event data for accident reconstruction and insurance disputes.</div></div>
+      <div class="service-card" onclick="showService('svc-ai')" style="cursor:pointer"><div class="service-num">09</div><div class="service-name">AI & Deepfake Detection</div><div class="service-desc">Verify whether images, video, audio, or documents have been artificially generated or manipulated.</div></div>
+      <div class="service-card" onclick="window.location.href='dsa.html'" style="cursor:pointer"><div class="service-num">10</div><div class="service-name">Digital Security Audit</div><div class="service-desc">Audit and harden business accounts, email infrastructure, and cloud access. DPDPA 2023 included.</div></div>
+    </div>
+  </section>
+
+  <section style="background: var(--glass); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="section-label">Add-on Services</div>
+    <h2 class="section-title">Beyond the <em>investigation.</em></h2>
+    <div class="services-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="service-card"><div class="service-num">+</div><div class="service-name">Section 65B Affidavit</div><div class="service-desc">Court-compliant certification for digital evidence.</div></div>
+      <div class="service-card"><div class="service-num">+</div><div class="service-name">Expert Witness</div><div class="service-desc">Qualified expert testimony. Per-hearing engagement.</div></div>
+      <div class="service-card"><div class="service-num">+</div><div class="service-name">Emergency Response</div><div class="service-desc">24-hour response. Surcharge applies.</div></div>
+    </div>
+  </section>
+
+  <section style="text-align:center;padding:80px !important">
+    <h2 class="section-title">Ready to <em>start?</em></h2>
+    <p class="section-body" style="margin-bottom:32px">Every engagement starts with a confidential consultation.</p>
+    <button class="btn-primary" onclick="showPage('contact')">Submit a Query</button>
+  </section>
+</div>
+
+<div id="page-about" class="page">
+  <section style="padding-top: 120px;">
+    <div class="section-label">About SatyaDigi Forensics Limited</div>
+    <div class="about-layout">
+      <div class="about-left">
+        <h2 class="section-title">Built on one<br/><em>principle.</em></h2>
+        <p style="color: var(--ivory3); font-size: 18px; line-height: 1.8; margin-bottom: 32px;">
+          Truth must be preserved in the digital world. SatyaDigi Forensics Limited was founded to bring professional-grade forensic investigation services to India — without the complexity, opacity, or inaccessibility that has long surrounded this field.
+        </p>
+        <p style="color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 40px;">
+          India sees millions of cybercrime cases every year. Yet access to credible, affordable, and court-ready forensic expertise remains out of reach for most individuals, SMEs, and institutions. We are here to change that.
+        </p>
+        <div class="founder-card">
+          <div class="founder-name">Prince Sharma</div>
+          <div class="founder-title">Founder, SatyaDigi Forensics Limited</div>
+          <div class="founder-bio">
+            SatyaDigi Forensics Limited was founded with a clear mission — to make digital forensic investigation accessible, credible, and actionable for every individual and organisation that needs it. Based in Chandigarh and Delhi, we serve clients across India with the same rigour applied to every case regardless of its size.
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://x.com/SatyaDigi_SFL" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--ivory3);text-decoration:none;border:1px solid var(--bg3);padding:6px 14px;transition:all .2s;text-transform:uppercase;" onmouseover="this.style.color='var(--ivory)';this.style.borderColor='var(--ivory3)'" onmouseout="this.style.color='var(--ivory3)';this.style.borderColor='var(--bg3)'">𝕏 &nbsp;@SatyaDigi_SFL</a>
+            <a href="https://www.linkedin.com/company/statyadigi/" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--ivory3);text-decoration:none;border:1px solid var(--bg3);padding:6px 14px;transition:all .2s;text-transform:uppercase;" onmouseover="this.style.color='var(--ivory)';this.style.borderColor='var(--ivory3)'" onmouseout="this.style.color='var(--ivory3)';this.style.borderColor='var(--bg3)'">in &nbsp;LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="about-principle">
+          <div class="about-principle-title">Methodology</div>
+          <div class="about-principle-body">Every engagement follows strict evidence-handling practices modelled on international forensic standards. We document every step, every tool, every finding — so our work holds up to the highest scrutiny.</div>
+        </div>
+        <div class="about-principle">
+          <div class="about-principle-title">Confidentiality</div>
+          <div class="about-principle-body">Client data is never shared, never retained beyond case requirements, and always handled in accordance with India's DPDPA 2023. Every engagement begins with a signed NDA.</div>
+        </div>
+        <div class="about-principle">
+          <div class="about-principle-title">Court Readiness</div>
+          <div class="about-principle-body">Every report we deliver is Section 65B compliant and accompanied by a full chain of custody document. Our reports are built to withstand legal challenge.</div>
+        </div>
+        <div class="about-principle">
+          <div class="about-principle-title">Accessibility</div>
+          <div class="about-principle-body">Professional forensics shouldn't be the preserve of large corporations. We work with individuals, law firms, startups, and enterprises — with pricing structured to reflect the scope of each case.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tagline-strip">
+    <span>Chandigarh</span>
+    <span>—</span>
+    <span class="main">Serving Clients Across India</span>
+    <span>—</span>
+    <span>Delhi</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ CASES ══════════════════════════════ -->
+
+<div id="page-cases" class="page">
+  <section style="padding-top: 120px;">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">Where evidence<br/><em>found the truth.</em></h2>
+    <p class="section-body">
+      All cases are anonymised to protect client confidentiality. Details have been altered where necessary. These studies illustrate the type and scope of investigations SatyaDigi Forensics Limited undertakes.
+    </p>
+
+    <div class="cases-list">
+      <div class="case-item">
+        <div class="case-tag">Mobile Forensics</div>
+        <div>
+          <div class="case-title">Deleted Evidence Recovery in Matrimonial Dispute</div>
+          <div class="case-desc">A law firm approached SatyaDigi Forensics Limited to recover deleted WhatsApp messages and call records from a defendant's phone. Evidence was extracted, authenticated, and submitted with a Section 65B affidavit.</div>
+        </div>
+        <div class="case-outcome">
+          <div class="case-outcome-label">Outcome</div>
+          <div class="case-outcome-value">Evidence admitted in court</div>
+        </div>
+      </div>
+
+      <div class="case-item">
+        <div class="case-tag">Financial Fraud</div>
+        <div>
+          <div class="case-title">UPI Transaction Trail in ₹18 Lakh Fraud</div>
+          <div class="case-desc">An individual was defrauded through a series of UPI transactions routed across multiple accounts. SatyaDigi Forensics Limited reconstructed the complete transaction trail and identified the originating accounts.</div>
+        </div>
+        <div class="case-outcome">
+          <div class="case-outcome-label">Outcome</div>
+          <div class="case-outcome-value">FIR filed, trail documented</div>
+        </div>
+      </div>
+
+      <div class="case-item">
+        <div class="case-tag">IP Theft</div>
+        <div>
+          <div class="case-title">Source Code Exfiltration by Departing Engineer</div>
+          <div class="case-desc">A Chandigarh-based startup suspected a senior developer of copying proprietary source code before resignation. Endpoint forensics confirmed USB transfer activity and personal cloud uploads.</div>
+        </div>
+        <div class="case-outcome">
+          <div class="case-outcome-label">Outcome</div>
+          <div class="case-outcome-value">Civil injunction secured</div>
+        </div>
+      </div>
+
+      <div class="case-item">
+        <div class="case-tag">Deepfake Detection</div>
+        <div>
+          <div class="case-title">AI-Generated Video Used in Extortion Attempt</div>
+          <div class="case-desc">A business executive received an extortion demand accompanied by a fabricated video. SatyaDigi Forensics Limited's analysis confirmed the video was AI-generated, providing grounds for a police complaint and legal challenge.</div>
+        </div>
+        <div class="case-outcome">
+          <div class="case-outcome-label">Outcome</div>
+          <div class="case-outcome-value">Fabrication proven, case dismissed</div>
+        </div>
+      </div>
+
+      <div class="case-item">
+        <div class="case-tag">Vehicle Forensics</div>
+        <div>
+          <div class="case-title">Speed & Location Data in Road Accident Dispute</div>
+          <div class="case-desc">Insurance company disputed liability in a high-speed collision. SatyaDigi Forensics Limited extracted EDR data from the vehicle to establish speed, braking, and location at the time of impact.</div>
+        </div>
+        <div class="case-outcome">
+          <div class="case-outcome-label">Outcome</div>
+          <div class="case-outcome-value">Liability clearly established</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-disclaimer">
+      All case studies above are illustrative of the type of work SatyaDigi Forensics Limited undertakes. Client identities, case specifics, and outcomes have been anonymised or altered. SatyaDigi Forensics Limited does not disclose client information under any circumstances.
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════ CONTACT ══════════════════════════════ -->
+
+<div id="page-contact" class="page">
+  <section style="padding-top: 120px;">
+    <div class="section-label">Get in Touch</div>
+    <div class="contact-layout">
+
+      <div class="contact-info">
+        <h2 class="section-title">Submit a<br/><em>confidential query.</em></h2>
+        <p style="color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 48px; font-family: var(--serif);">
+          All enquiries are treated with absolute discretion. We respond to every query within 24 hours. Initial consultations are confidential and carry no obligation.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value" style="color:var(--muted)"><a href="mailto:info@satyadigi.com" style="color:var(--ivory);text-decoration:none;">info@satyadigi.com</a></div>
+          <div class="contact-detail-note">Monitored daily — response within 24 hours</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Website</div>
+          <div class="contact-detail-value" style="color:var(--muted)">satyadigi.com</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Based in</div>
+          <div class="contact-detail-value" style="color:var(--muted)">Chandigarh & Delhi</div>
+          <div class="contact-detail-note">Serving clients across India</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Confidentiality</div>
+          <div class="contact-detail-value" style="font-size: 15px; font-style: italic; color: var(--ivory3);">Every enquiry is protected by strict confidentiality. We will never disclose that you contacted us without your explicit consent.</div>
+        </div>
+      </div>
+
+      <div class="query-form" id="query-form-container">
+        <div class="form-title">Case Enquiry Form</div>
+        <div class="form-subtitle">All fields marked * are required</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="f-name" placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label>Organisation / Firm</label>
+            <input type="text" id="f-org" placeholder="Optional"/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="f-email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>You Are *</label>
+          <select id="f-type">
+            <option value="">Select client type</option>
+            <option>Individual</option>
+            <option>Law Firm / Advocate</option>
+            <option>SME / Startup</option>
+            <option>Corporate / Enterprise</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Service Required *</label>
+          <select id="f-service">
+            <option value="">Select a service</option>
+            <option>Mobile Forensics</option>
+            <option>UPI & Financial Fraud Analysis</option>
+            <option>Corporate IP Theft & Insider Threat</option>
+            <option>Email & Social Media Forensics</option>
+            <option>Computer Forensics</option>
+            <option>Data Recovery</option>
+            <option>Drone & IoT Forensics</option>
+            <option>Vehicle Forensics</option>
+            <option>AI & Deepfake Detection</option>
+            <option>Section 65B Affidavit</option>
+            <option>Expert Witness</option>
+            <option>Not Sure — Please Advise</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Urgency</label>
+          <select id="f-urgency">
+            <option value="">Select urgency</option>
+            <option>Standard (5–10 days)</option>
+            <option>Priority (2–4 days)</option>
+            <option>Emergency (within 48 hours)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Brief Description of Your Case *</label>
+          <textarea id="f-desc" placeholder="Please describe your situation briefly. Do not include sensitive information at this stage — we will request details securely once we have confirmed confidentiality."></textarea>
+        </div>
+
+        <div class="form-privacy">
+          🔒  Your query is protected by strict confidentiality. This form is encrypted. We will never share your information with any third party. By submitting this form you agree to our confidentiality policy.
+        </div>
+
+        <button class="form-submit" onclick="submitForm()">Submit Enquiry →</button>
+
+        <div class="form-success" id="form-success">
+          <svg class="form-success-icon" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="26" stroke="#c8bfa8" stroke-width="1.5"/>
+            <path d="M18 28l7 7 13-14" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="form-success-title">Enquiry Received</div>
+          <div class="form-success-body">
+            Thank you. Your query has been submitted and is protected by our confidentiality policy.<br/><br/>
+            A member of our team will respond to <span id="success-email"></span> within 24 hours.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ── FOOTER (shared) ── -->
+
+
+
+<!-- ═══ SERVICE DETAIL PAGES ═══ -->
+<div id="svc-pages" style="display:none">
+
+  <!-- ═══ SERVICE: MOBILE FORENSICS ═══ -->
+  <div id="svc-mobile" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero">
+      <div class="svc-hero-left">
+        <div class="svc-hero-tag">01 / 10 &nbsp; Mobile Forensics</div>
+        <h1 class="svc-hero-title">Evidence from<br/><em>every device.</em></h1>
+        <p class="svc-hero-desc">Extract, preserve, and authenticate digital evidence from smartphones, tablets, and connected devices. iOS and Android. Deleted, encrypted, and cloud-synced data. Full chain of custody for Indian courts.</p>
+        <div class="svc-hero-actions">
+          <button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button>
+          <button class="btn-ghost" onclick="hideService()">Back to Services</button>
+        </div>
+      </div>
+      <div class="svc-hero-visual">
+        <svg class="svc-illustration" viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(160,40)">
+            <path d="M 0 30 L 80 0 L 80 200 L 0 230 Z" fill="#444438" stroke="#C8BFA8" stroke-width="1.2"/>
+            <path d="M 80 0 L 110 20 L 110 220 L 80 200 Z" fill="#1a1a1a" stroke="#888070" stroke-width="1"/>
+            <path d="M 0 30 L 80 0 L 110 20 L 30 50 Z" fill="#505048" stroke="#888070" stroke-width="1"/>
+            <rect x="8" y="44" width="64" height="110" fill="#1a1a1a" stroke="#505048" stroke-width="0.8"/>
+            <rect x="14" y="52" width="36" height="10" rx="5" fill="#505048"/>
+            <rect x="34" y="68" width="32" height="10" rx="5" fill="#1a1a1a" stroke="#888070" stroke-width="0.8"/>
+            <rect x="14" y="84" width="28" height="10" rx="5" fill="#505048"/>
+          </g>
+          <text x="80" y="320" font-family="monospace" font-size="12" fill="#505048" letter-spacing="2">iOS · ANDROID · ENCRYPTED APPS</text>
+        </svg>
+      </div>
+    </div>
+    <div class="svc-body">
+      <div class="svc-grid">
+        <div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Device Extraction</div><div class="svc-block-body">Full file system extraction from iOS and Android devices using Cellebrite UFED and Magnet AXIOM. Covers deleted files, encrypted app data, and cloud-synced content.</div></div>
+        <div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">Deleted Data Recovery</div><div class="svc-block-body">Recovery of deleted messages, call logs, photos, and app data. WhatsApp, Signal, Telegram, and all major platforms examined for residual data.</div></div>
+        <div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Cloud & Backup Analysis</div><div class="svc-block-body">Examination of iCloud, Google Drive, and carrier backups. Timeline reconstruction across devices and cloud services.</div></div>
+        <div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Court-Ready Reports</div><div class="svc-block-body">All findings documented with MD5/SHA-256 hashes, chain of custody records, and Section 65B certification for Indian court admissibility.</div></div>
+      </div>
+    </div>
+    <div class="svc-process">
+      <div class="svc-process-label">How it works</div>
+      <div class="svc-process-steps">
+        <div class="svc-step"><div class="svc-step-num">01</div><div class="svc-step-title">Device intake</div><div class="svc-step-body">Device logged, photographed, and placed in Faraday bag. Hash of device state recorded.</div></div>
+        <div class="svc-step"><div class="svc-step-num">02</div><div class="svc-step-title">Forensic imaging</div><div class="svc-step-body">Write-blocked image acquired. Hash verified against original before examination begins.</div></div>
+        <div class="svc-step"><div class="svc-step-num">03</div><div class="svc-step-title">Analysis</div><div class="svc-step-body">Forensic image examined. Relevant data identified, recovered, and documented.</div></div>
+        <div class="svc-step"><div class="svc-step-num">04</div><div class="svc-step-title">Report delivered</div><div class="svc-step-body">Full report with findings, methodology, and Section 65B certification. Expert witness available.</div></div>
+      </div>
+    </div>
+    <div class="svc-cta">
+      <div class="svc-cta-title">Ready to start?</div>
+      <p class="svc-cta-sub">Every engagement starts with a confidential consultation.</p>
+      <div class="svc-cta-actions">
+        <button class="btn-primary" onclick="showPage('contact')">Submit a Query</button>
+        <a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SERVICE: FINANCIAL FRAUD ═══ -->
+  <div id="svc-financial" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero">
+      <div class="svc-hero-left">
+        <div class="svc-hero-tag">02 / 10 &nbsp; UPI & Financial Fraud</div>
+        <h1 class="svc-hero-title">Follow the<br/><em>digital money trail.</em></h1>
+        <p class="svc-hero-desc">Trace fraudulent UPI, NEFT, and RTGS transactions through layered accounts. Reconstruct the full fund trail and build litigation-ready financial evidence packages for Indian courts and regulators.</p>
+        <div class="svc-hero-actions">
+          <button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button>
+          <button class="btn-ghost" onclick="hideService()">Back to Services</button>
+        </div>
+      </div>
+      <div class="svc-hero-visual">
+        <svg class="svc-illustration" viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="60" y="80" width="120" height="60" rx="4" fill="#444438" stroke="#C8BFA8" stroke-width="1.2"/>
+          <text x="120" y="115" text-anchor="middle" font-family="monospace" font-size="14" fill="#FAF6EE">ORIGIN</text>
+          <rect x="220" y="140" width="120" height="60" rx="4" fill="#1a1a1a" stroke="#888070" stroke-width="1"/>
+          <text x="280" y="175" text-anchor="middle" font-family="monospace" font-size="14" fill="#888070">LAYER 1</text>
+          <rect x="120" y="220" width="120" height="60" rx="4" fill="#1a1a1a" stroke="#888070" stroke-width="1"/>
+          <text x="180" y="255" text-anchor="middle" font-family="monospace" font-size="14" fill="#888070">LAYER 2</text>
+          <line x1="180" y1="140" x2="240" y2="155" stroke="#C8BFA8" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="280" y1="200" x2="240" y2="230" stroke="#C8BFA8" stroke-width="1.5"/>
+          <text x="200" y="320" text-anchor="middle" font-family="monospace" font-size="12" fill="#505048" letter-spacing="2">UPI · NEFT · RTGS · FORENSIC TRACE</text>
+        </svg>
+      </div>
+    </div>
+    <div class="svc-body">
+      <div class="svc-grid">
+        <div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Transaction Tracing</div><div class="svc-block-body">Reconstruct the complete fund trail from origin account through all intermediate accounts to final destination. Covers UPI, NEFT, RTGS, IMPS, and cryptocurrency.</div></div>
+        <div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">Account Linkage</div><div class="svc-block-body">Link multiple accounts, SIM cards, devices, and beneficiaries to identify the controlling entity behind layered fraud operations.</div></div>
+        <div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Regulatory Evidence</div><div class="svc-block-body">Package evidence for RBI, SEBI, ED, or police complaints. Structured for PMLA proceedings and court submission under Section 65B.</div></div>
+        <div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Beneficiary Identification</div><div class="svc-block-body">Identify real-world identities through KYC data, IP addresses, device fingerprints, and communication metadata.</div></div>
+      </div>
+    </div>
+    <div class="svc-process">
+      <div class="svc-process-label">How it works</div>
+      <div class="svc-process-steps">
+        <div class="svc-step"><div class="svc-step-num">01</div><div class="svc-step-title">Evidence collection</div><div class="svc-step-body">Bank statements, transaction logs, and communication records collected and preserved.</div></div>
+        <div class="svc-step"><div class="svc-step-num">02</div><div class="svc-step-title">Trail reconstruction</div><div class="svc-step-body">Fund flow mapped from origin to beneficiary using forensic accounting methods.</div></div>
+        <div class="svc-step"><div class="svc-step-num">03</div><div class="svc-step-title">Entity identification</div><div class="svc-step-body">Beneficial owners identified through cross-referencing KYC, IP, and device data.</div></div>
+        <div class="svc-step"><div class="svc-step-num">04</div><div class="svc-step-title">Report delivered</div><div class="svc-step-body">Forensic financial report with full evidence package for legal proceedings.</div></div>
+      </div>
+    </div>
+    <div class="svc-cta">
+      <div class="svc-cta-title">Ready to trace the trail?</div>
+      <p class="svc-cta-sub">Every engagement starts with a confidential consultation.</p>
+      <div class="svc-cta-actions">
+        <button class="btn-primary" onclick="showPage('contact')">Submit a Query</button>
+        <a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SERVICES 03-09: Abbreviated for space — same structure ═══ -->
+  <div id="svc-corporate" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero"><div class="svc-hero-left"><div class="svc-hero-tag">03 / 10 &nbsp; Corporate IP Theft & Insider Threat</div><h1 class="svc-hero-title">Find who took<br/><em>what, and prove it.</em></h1><p class="svc-hero-desc">Investigate data exfiltration, trade secret theft, and insider misuse across multiple devices. Build a complete evidence package with timeline reconstruction for litigation or disciplinary proceedings.</p><div class="svc-hero-actions"><button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button><button class="btn-ghost" onclick="hideService()">Back to Services</button></div></div></div>
+    <div class="svc-body"><div class="svc-grid"><div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Data Exfiltration Analysis</div><div class="svc-block-body">Identify what data was taken, when it was taken, and how — USB transfers, email, cloud uploads, and screen capture activity all examined.</div></div><div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">Multi-device Timeline</div><div class="svc-block-body">Reconstruct activity across laptops, mobiles, and external drives to build a precise timeline of insider activity.</div></div><div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Email & Communications</div><div class="svc-block-body">Examine corporate email, messaging apps, and cloud services for evidence of coordination or unauthorised disclosure.</div></div><div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Litigation-ready Report</div><div class="svc-block-body">Complete evidence package with hash verification, chain of custody, and expert witness support for employment tribunals or civil litigation.</div></div></div></div>
+    <div class="svc-cta"><div class="svc-cta-title">Ready to investigate?</div><p class="svc-cta-sub">Confidential consultation, no commitment required.</p><div class="svc-cta-actions"><button class="btn-primary" onclick="showPage('contact')">Submit a Query</button><a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a></div></div>
+  </div>
+
+  <div id="svc-email" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero"><div class="svc-hero-left"><div class="svc-hero-tag">04 / 10 &nbsp; Email & Social Media Forensics</div><h1 class="svc-hero-title">Authenticate every<br/><em>digital communication.</em></h1><p class="svc-hero-desc">Preserve and authenticate digital communications as legal evidence. Covers phishing, spoofing, harassment, and platform-level investigations across all major email and social platforms.</p><div class="svc-hero-actions"><button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button><button class="btn-ghost" onclick="hideService()">Back to Services</button></div></div></div>
+    <div class="svc-body"><div class="svc-grid"><div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Email Header Analysis</div><div class="svc-block-body">Trace email origins through SMTP headers, IP addresses, and mail server logs. Identify spoofed senders and phishing infrastructure.</div></div><div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">Account Authentication</div><div class="svc-block-body">Verify whether messages originated from a claimed account or were fabricated. Examine metadata, routing, and platform-level logs.</div></div><div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Social Media Preservation</div><div class="svc-block-body">Legally preserve social media evidence — posts, messages, profiles — with timestamp verification and hash certification before deletion.</div></div><div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Harassment Documentation</div><div class="svc-block-body">Build complete documentation of online harassment, defamation, or threats for police complaint or civil proceedings under IT Act 2000.</div></div></div></div>
+    <div class="svc-cta"><div class="svc-cta-title">Ready to authenticate?</div><p class="svc-cta-sub">Confidential consultation, no commitment required.</p><div class="svc-cta-actions"><button class="btn-primary" onclick="showPage('contact')">Submit a Query</button><a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a></div></div>
+  </div>
+
+  <div id="svc-computer" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero"><div class="svc-hero-left"><div class="svc-hero-tag">05 / 10 &nbsp; Computer Forensics</div><h1 class="svc-hero-title">Deep investigation<br/><em>into every system.</em></h1><p class="svc-hero-desc">Comprehensive investigations into laptops, hard drives, and cloud-connected systems. Deleted file recovery, malware analysis, ransomware root cause, and complete system timeline reconstruction.</p><div class="svc-hero-actions"><button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button><button class="btn-ghost" onclick="hideService()">Back to Services</button></div></div></div>
+    <div class="svc-body"><div class="svc-grid"><div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">System Timeline</div><div class="svc-block-body">Reconstruct full user activity — what files were opened, when, by whom. Registry analysis, event logs, and browser history examined.</div></div><div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">Deleted File Recovery</div><div class="svc-block-body">Recover deleted, overwritten, or hidden files from hard drives and SSDs. File carving techniques applied for partial recovery.</div></div><div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Malware & Ransomware</div><div class="svc-block-body">Identify malware, root cause analysis of ransomware attacks, and attribution evidence for legal proceedings or insurance claims.</div></div><div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Cloud Integration</div><div class="svc-block-body">Examine OneDrive, Google Drive, and Dropbox activity alongside local system evidence for a complete picture.</div></div></div></div>
+    <div class="svc-cta"><div class="svc-cta-title">Ready to investigate?</div><p class="svc-cta-sub">Confidential consultation, no commitment required.</p><div class="svc-cta-actions"><button class="btn-primary" onclick="showPage('contact')">Submit a Query</button><a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a></div></div>
+  </div>
+
+  <div id="svc-data" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero"><div class="svc-hero-left"><div class="svc-hero-tag">06 / 10 &nbsp; Data Recovery</div><h1 class="svc-hero-title">Recover what<br/><em>seemed lost.</em></h1><p class="svc-hero-desc">Recover deleted, corrupted, or inaccessible data from any device or storage medium — HDDs, SSDs, RAID arrays, mobile devices, and cloud storage — with full forensic documentation.</p><div class="svc-hero-actions"><button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button><button class="btn-ghost" onclick="hideService()">Back to Services</button></div></div></div>
+    <div class="svc-body"><div class="svc-grid"><div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Logical Recovery</div><div class="svc-block-body">Recovery of accidentally deleted files, formatted drives, and corrupted file systems from HDDs, SSDs, and flash storage.</div></div><div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">RAID Recovery</div><div class="svc-block-body">Reconstruct failed RAID arrays and recover data from degraded or failed configurations across all RAID levels.</div></div><div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Mobile Data Recovery</div><div class="svc-block-body">Recover deleted data from smartphones and tablets including contacts, messages, photos, and app data.</div></div><div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Forensic Documentation</div><div class="svc-block-body">All recovery work documented with integrity verification and chain of custody for use alongside forensic investigations.</div></div></div></div>
+    <div class="svc-cta"><div class="svc-cta-title">Ready to recover?</div><p class="svc-cta-sub">Confidential consultation, no commitment required.</p><div class="svc-cta-actions"><button class="btn-primary" onclick="showPage('contact')">Submit a Query</button><a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a></div></div>
+  </div>
+
+  <div id="svc-drone" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero"><div class="svc-hero-left"><div class="svc-hero-tag">07 / 10 &nbsp; Drone & IoT Forensics</div><h1 class="svc-hero-title">Evidence from<br/><em>connected devices.</em></h1><p class="svc-hero-desc">Analyse evidence from drones, smart devices, and connected hardware. Extract flight logs, telemetry data, and device event records for incident investigation and legal proceedings.</p><div class="svc-hero-actions"><button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button><button class="btn-ghost" onclick="hideService()">Back to Services</button></div></div></div>
+    <div class="svc-body"><div class="svc-grid"><div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Drone Flight Data</div><div class="svc-block-body">Extract and analyse flight logs, GPS coordinates, altitude data, and operator identity from drone storage and companion apps.</div></div><div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">IoT Device Analysis</div><div class="svc-block-body">Examine smart home devices, security cameras, and connected appliances for event logs, access records, and communication data.</div></div><div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Timeline Reconstruction</div><div class="svc-block-body">Correlate data from multiple connected devices to reconstruct incident timelines with precise timestamps.</div></div><div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Expert Certification</div><div class="svc-block-body">Court-ready documentation including flight path visualisations, evidence maps, and Section 65B certification.</div></div></div></div>
+    <div class="svc-cta"><div class="svc-cta-title">Ready to investigate?</div><p class="svc-cta-sub">Confidential consultation, no commitment required.</p><div class="svc-cta-actions"><button class="btn-primary" onclick="showPage('contact')">Submit a Query</button><a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a></div></div>
+  </div>
+
+  <div id="svc-vehicle" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero"><div class="svc-hero-left"><div class="svc-hero-tag">08 / 10 &nbsp; Vehicle Forensics</div><h1 class="svc-hero-title">What the vehicle<br/><em>recorded.</em></h1><p class="svc-hero-desc">Extract GPS history, speed logs, and event data from modern vehicles for accident reconstruction, insurance disputes, and criminal investigations. Covers all major vehicle makes.</p><div class="svc-hero-actions"><button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button><button class="btn-ghost" onclick="hideService()">Back to Services</button></div></div></div>
+    <div class="svc-body"><div class="svc-grid"><div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">EDR & ECU Data</div><div class="svc-block-body">Extract event data recorder information — speed, braking, steering input, and airbag deployment in the seconds before impact.</div></div><div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">GPS & Location History</div><div class="svc-block-body">Recover GPS tracks, route history, and location data from infotainment systems and telematics units.</div></div><div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Accident Reconstruction</div><div class="svc-block-body">Combine vehicle data with physical evidence to reconstruct accident sequences for insurance or legal proceedings.</div></div><div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Expert Testimony</div><div class="svc-block-body">Complete forensic report with speed analysis, timeline, and expert certification. Expert witness available for court proceedings.</div></div></div></div>
+    <div class="svc-cta"><div class="svc-cta-title">Ready to investigate?</div><p class="svc-cta-sub">Confidential consultation, no commitment required.</p><div class="svc-cta-actions"><button class="btn-primary" onclick="showPage('contact')">Submit a Query</button><a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a></div></div>
+  </div>
+
+  <div id="svc-ai" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">← All Services</button></div>
+    <div class="svc-hero"><div class="svc-hero-left"><div class="svc-hero-tag">09 / 10 &nbsp; AI & Deepfake Detection</div><h1 class="svc-hero-title">Real or<br/><em>fabricated?</em></h1><p class="svc-hero-desc">Verify whether images, video, audio, or documents have been artificially generated or manipulated. Court-admissible expert opinion reports with full methodology disclosure.</p><div class="svc-hero-actions"><button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button><button class="btn-ghost" onclick="hideService()">Back to Services</button></div></div></div>
+    <div class="svc-body"><div class="svc-grid"><div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Image Authentication</div><div class="svc-block-body">Detect AI-generated images, compositing, and manipulation through error level analysis, metadata examination, and GAN detection classifiers.</div></div><div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">Video & Audio Analysis</div><div class="svc-block-body">Identify deepfake video and synthetic audio through facial inconsistency analysis, spectral examination, and AI detection tools.</div></div><div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">Document Verification</div><div class="svc-block-body">Examine digital documents for signs of manipulation — metadata, font analysis, and structural inconsistencies examined.</div></div><div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">Expert Opinion Report</div><div class="svc-block-body">Written expert opinion with full methodology, confidence levels, and Section 65B certification for court proceedings.</div></div></div></div>
+    <div class="svc-cta"><div class="svc-cta-title">Ready to verify?</div><p class="svc-cta-sub">Confidential consultation, no commitment required.</p><div class="svc-cta-actions"><button class="btn-primary" onclick="showPage('contact')">Submit a Query</button><a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a></div></div>
+  </div>
+
+  <!-- ═══ SERVICE: DIGITAL SECURITY AUDIT ═══ -->
+  <div id="svc-dsa" class="svc-detail">
+    <div class="svc-back-bar"><button class="svc-back" onclick="hideService()">&#8592; All Services</button></div>
+    <div class="svc-hero">
+      <div class="svc-hero-left">
+        <div class="svc-hero-tag">10 / 10 &nbsp; Digital Security Audit</div>
+        <h1 class="svc-hero-title">Audit once.<br/><em>Or stay protected always.</em></h1>
+        <p class="svc-hero-desc">Audit, harden, and maintain your business security. One-time audits for businesses that need a baseline, or monthly managed cyber hygiene for those who want ongoing protection. DPDPA 2023 alignment, written reports, and staff training included.</p>
+        <div class="svc-hero-actions">
+          <button class="btn-primary" onclick="showPage('contact')">Start an Enquiry</button>
+          <button class="btn-ghost" onclick="hideService()">Back to Services</button>
+        </div>
+      </div>
+      <div class="svc-hero-visual">
+        <svg class="svc-illustration" viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 200 30 L 340 80 L 340 180 Q 340 280 200 330 Q 60 280 60 180 L 60 80 Z" fill="#444438" stroke="#C8BFA8" stroke-width="1.5"/>
+          <path d="M 200 60 L 310 98 L 310 180 Q 310 258 200 300 Q 90 258 90 180 L 90 98 Z" fill="#1a1a1a" stroke="#888070" stroke-width="1"/>
+          <rect x="168" y="170" width="64" height="52" rx="6" fill="#444438" stroke="#FAF6EE" stroke-width="1.5"/>
+          <path d="M 182 170 L 182 150 Q 182 130 200 130 Q 218 130 218 150 L 218 170" fill="none" stroke="#FAF6EE" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="200" cy="193" r="7" fill="#1a1a1a" stroke="#C8BFA8" stroke-width="1"/>
+          <text x="200" y="348" text-anchor="middle" font-family="monospace" font-size="12" fill="#505048" letter-spacing="2">SECURED · COMPLIANT · DOCUMENTED</text>
+        </svg>
+      </div>
+    </div>
+
+    <section style="padding: 80px 80px 60px; border-bottom: 1px solid var(--bg3);">
+      <div class="section-label">Choose Your Protection</div>
+      <h2 class="section-title">Simple pricing.<br/><em>No surprises.</em></h2>
+      <p style="font-family:var(--serif);font-size:17px;color:var(--muted);max-width:620px;line-height:1.8;margin-bottom:48px">Every plan is priced for Indian SMEs — straightforward, fixed-fee, no hidden costs. Select a plan below to see exactly what is included.</p>
+
+      <!-- Interactive plan selector -->
+      <div class="dsa-plan-tabs">
+        <button class="dsa-tab active" onclick="selectDSAPlan('essential',this)">One-Time Audit</button>
+        <button class="dsa-tab" onclick="selectDSAPlan('business',this)">Business Audit</button>
+        <button class="dsa-tab dsa-tab-highlight" onclick="selectDSAPlan('managed',this)">Managed Cyber Hygiene ★</button>
+      </div>
+
+      <!-- Plan panels -->
+      <div class="dsa-plan-panel active" id="plan-essential">
+        <div class="dsa-plan-grid">
+          <div class="dsa-plan-left">
+            <div class="dsa-plan-price-block">
+              <div class="dsa-plan-price">&#8377;11,999</div>
+              <div class="dsa-plan-cadence">one-time + GST</div>
+            </div>
+            <div class="dsa-plan-tagline">For freelancers, solo founders, and micro-businesses who want to know where they stand.</div>
+            <button class="btn-primary" onclick="showPage('contact')" style="margin-top:28px">Get Started</button>
+          </div>
+          <div class="dsa-plan-right">
+            <div class="dsa-plan-section-label">What is included</div>
+            <div class="dsa-plan-item"><span>✓</span> Up to 3 accounts or platforms audited</div>
+            <div class="dsa-plan-item"><span>✓</span> 2FA setup and verification on all accounts</div>
+            <div class="dsa-plan-item"><span>✓</span> Active session audit — unknown devices removed</div>
+            <div class="dsa-plan-item"><span>✓</span> Password strength check against HIBP breach database</div>
+            <div class="dsa-plan-item"><span>✓</span> 1-page written findings report delivered within 48 hours</div>
+            <div class="dsa-plan-section-label" style="margin-top:24px">Delivery</div>
+            <div class="dsa-plan-item"><span>→</span> Live screen-share session, 1–2 hours</div>
+            <div class="dsa-plan-item"><span>→</span> No credentials shared over email — ever</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dsa-plan-panel" id="plan-business">
+        <div class="dsa-plan-grid">
+          <div class="dsa-plan-left">
+            <div class="dsa-plan-price-block">
+              <div class="dsa-plan-price">&#8377;34,999</div>
+              <div class="dsa-plan-cadence">one-time + GST</div>
+            </div>
+            <div class="dsa-plan-tagline">For growing SMEs, startups, and law firms that handle client data and need documented compliance evidence.</div>
+            <button class="btn-primary" onclick="showPage('contact')" style="margin-top:28px">Get Started</button>
+          </div>
+          <div class="dsa-plan-right">
+            <div class="dsa-plan-section-label">Everything in One-Time Audit, plus</div>
+            <div class="dsa-plan-item"><span>✓</span> Up to 8 accounts or platforms</div>
+            <div class="dsa-plan-item"><span>✓</span> Email infrastructure: SPF, DKIM, DMARC configured and verified</div>
+            <div class="dsa-plan-item"><span>✓</span> Cloud storage permissions audit — Google Drive, OneDrive, Dropbox</div>
+            <div class="dsa-plan-item"><span>✓</span> API key and third-party app access review</div>
+            <div class="dsa-plan-item"><span>✓</span> DPDPA 2023 basic alignment check</div>
+            <div class="dsa-plan-item"><span>✓</span> Full written audit report 5–8 pages with risk ratings</div>
+            <div class="dsa-plan-item"><span>✓</span> 30-day follow-up call included</div>
+            <div class="dsa-plan-section-label" style="margin-top:24px">Ideal for</div>
+            <div class="dsa-plan-item"><span>→</span> Law firms handling client confidential data</div>
+            <div class="dsa-plan-item"><span>→</span> SMEs processing payments or personal data under DPDPA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dsa-plan-panel" id="plan-managed">
+        <div class="dsa-plan-grid">
+          <div class="dsa-plan-left">
+            <div class="dsa-plan-price-block">
+              <div class="dsa-plan-price">&#8377;9,999</div>
+              <div class="dsa-plan-cadence">/month + GST</div>
+            </div>
+            <div class="dsa-plan-tagline">Ongoing cyber protection for small businesses who want an expert watching their back every month — not just once a year.</div>
+            <div class="dsa-plan-badge">Most Popular for SMEs</div>
+            <button class="btn-primary" onclick="showPage('contact')" style="margin-top:28px">Start Today</button>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:12px;letter-spacing:1px">3-MONTH MINIMUM · CANCEL ANYTIME</div>
+          </div>
+          <div class="dsa-plan-right">
+            <div class="dsa-plan-section-label">Monthly deliverables</div>
+            <div class="dsa-plan-item"><span>✓</span> Monthly security checklist — accounts, sessions, and permissions reviewed</div>
+            <div class="dsa-plan-item"><span>✓</span> MFA rollout and maintenance across all staff accounts</div>
+            <div class="dsa-plan-item"><span>✓</span> Staff awareness session — 30 min monthly, phishing and password hygiene</div>
+            <div class="dsa-plan-item"><span>✓</span> New joiner and leaver access management</div>
+            <div class="dsa-plan-item"><span>✓</span> Policy templates — acceptable use, password policy, incident response</div>
+            <div class="dsa-plan-item"><span>✓</span> HIBP breach monitoring — instant alert if staff credentials are compromised</div>
+            <div class="dsa-plan-item"><span>✓</span> Monthly 1-page health report delivered to owner or IT lead</div>
+            <div class="dsa-plan-item"><span>✓</span> WhatsApp/email support for urgent security questions</div>
+            <div class="dsa-plan-section-label" style="margin-top:24px">Why this works</div>
+            <div class="dsa-plan-item"><span>→</span> Nearly 3 in 4 cyber incidents affect small businesses — not enterprises</div>
+            <div class="dsa-plan-item"><span>→</span> Most breaches exploit basic hygiene failures: weak passwords, no MFA, forgotten access</div>
+            <div class="dsa-plan-item"><span>→</span> DPDPA 2023 requires "reasonable security safeguards" — this plan documents them</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="svc-body">
+      <div class="svc-grid">
+        <div class="svc-block"><div class="svc-block-num">01</div><div class="svc-block-title">Account Access Audit</div><div class="svc-block-body">Every active session, connected app, and authorised device reviewed and documented. Suspicious or unused access revoked during engagement.</div></div>
+        <div class="svc-block"><div class="svc-block-num">02</div><div class="svc-block-title">Email Infrastructure</div><div class="svc-block-body">SPF, DKIM, and DMARC configuration audited and corrected. These protocols prevent fraudsters impersonating your organisation.</div></div>
+        <div class="svc-block"><div class="svc-block-num">03</div><div class="svc-block-title">2FA & Credential Hardening</div><div class="svc-block-body">2FA enabled across all in-scope accounts. Credentials checked against the Have I Been Pwned database covering 14 billion compromised passwords.</div></div>
+        <div class="svc-block"><div class="svc-block-num">04</div><div class="svc-block-title">DPDPA 2023 Alignment</div><div class="svc-block-body">DPDPA Rules 2025 mandate reasonable security safeguards with penalties up to &#8377;250 crore. Our managed hygiene service continuously documents your compliance posture — giving you evidence of ongoing diligence, not just a one-time snapshot.</div></div>
+      </div>
+    </div>
+    <div class="svc-process">
+      <div class="svc-process-label">How it works</div>
+      <div class="svc-process-steps">
+        <div class="svc-step"><div class="svc-step-num">01</div><div class="svc-step-title">Scope call</div><div class="svc-step-body">30-minute call to confirm accounts, package, and access protocol. No credentials shared over email — ever.</div></div>
+        <div class="svc-step"><div class="svc-step-num">02</div><div class="svc-step-title">Live audit session</div><div class="svc-step-body">Audit conducted live via screen share. Every action visible, every change explained in real time.</div></div>
+        <div class="svc-step"><div class="svc-step-num">03</div><div class="svc-step-title">Findings documented</div><div class="svc-step-body">All findings logged in real time — issues identified, changes made, remaining recommendations.</div></div>
+        <div class="svc-step"><div class="svc-step-num">04</div><div class="svc-step-title">Report delivered</div><div class="svc-step-body">Written Digital Security Audit Report within 24 hours. Risk ratings, evidence of changes, DPDPA notes.</div></div>
+      </div>
+    </div>
+    <div class="svc-cta">
+      <div class="svc-cta-title">Ready to secure your business?</div>
+      <p class="svc-cta-sub">Every engagement starts with a confidential consultation.</p>
+      <div class="svc-cta-actions">
+        <button class="btn-primary" onclick="showPage('contact')">Submit a Query</button>
+        <a href="mailto:info@satyadigi.com" style="background:var(--ivory);color:var(--bg);border:none;padding:14px 36px;font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">Email Us Directly</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- ── END SVC-PAGES ── -->
+
+<!-- ── BLOG PAGE ── -->
+<div id="page-blog" class="page">
+  <div class="blog-list-view" id="blog-list-view">
+    <div class="blog-hero">
+      <div class="blog-hero-label">The SatyaDigi Journal</div>
+      <h1 class="blog-hero-title">Digital forensics,<br/><em>explained.</em></h1>
+      <p class="blog-hero-sub">Evidence, law, and technology — written for those who need to understand.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-list" id="blog-list">
+        <div class="blog-card" onclick="openBlogPost(1)" data-tag="legal">
+          <div class="blog-card-tag">Legal & Evidence</div>
+          <div class="blog-card-title">Section 65B — What Every Advocate Needs to Know</div>
+          <div class="blog-card-excerpt">Section 65B of the Indian Evidence Act is the gateway through which all digital evidence must pass before an Indian court will accept it. Without a compliant certificate, digital evidence — however compelling — may be inadmissible.</div>
+          <div class="blog-card-meta">8 min read &nbsp;·&nbsp; Legal & Evidence</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(2)" data-tag="mobile">
+          <div class="blog-card-tag">Mobile Forensics</div>
+          <div class="blog-card-title">How Deleted WhatsApp Messages Are Recovered</div>
+          <div class="blog-card-excerpt">When a WhatsApp message is deleted, it does not immediately disappear from the device. Understanding where that data goes — and how long it stays recoverable — is essential for anyone involved in mobile forensics.</div>
+          <div class="blog-card-meta">7 min read &nbsp;·&nbsp; Mobile Forensics</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(3)" data-tag="financial">
+          <div class="blog-card-tag">Financial Fraud</div>
+          <div class="blog-card-title">UPI Fraud — How Forensics Reconstructs the Money Trail</div>
+          <div class="blog-card-excerpt">UPI fraud investigations require reconstructing a fund trail that may pass through multiple accounts, SIM cards, and individuals before reaching its final destination. Digital forensics maps this trail systematically.</div>
+          <div class="blog-card-meta">9 min read &nbsp;·&nbsp; Financial Fraud</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(4)" data-tag="ai">
+          <div class="blog-card-tag">AI & Deepfakes</div>
+          <div class="blog-card-title">Deepfake Evidence in Indian Courts</div>
+          <div class="blog-card-excerpt">As AI-generated media becomes indistinguishable from authentic content, Indian courts face a new challenge: how to assess the authenticity of digital evidence when sophisticated fabrication tools are widely available.</div>
+          <div class="blog-card-meta">10 min read &nbsp;·&nbsp; AI & Deepfakes</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(5)" data-tag="corporate">
+          <div class="blog-card-tag">Corporate Investigations</div>
+          <div class="blog-card-title">Insider Threat — The First 72 Hours</div>
+          <div class="blog-card-excerpt">When an insider threat is suspected, the first 72 hours are critical. The actions taken — and avoided — in this window determine whether usable forensic evidence can be preserved or whether it is irretrievably lost.</div>
+          <div class="blog-card-meta">8 min read &nbsp;·&nbsp; Corporate Investigations</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(6)" data-tag="legal">
+          <div class="blog-card-tag">Legal & Evidence</div>
+          <div class="blog-card-title">Hash Values and Chain of Custody</div>
+          <div class="blog-card-excerpt">A hash value is a fixed-length fingerprint of a file or storage device. If a single bit changes, the hash changes completely. This property makes hash values the foundation of digital evidence integrity.</div>
+          <div class="blog-card-meta">6 min read &nbsp;·&nbsp; Legal & Evidence</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(7)" data-tag="mobile">
+          <div class="blog-card-tag">Mobile Forensics</div>
+          <div class="blog-card-title">iOS vs Android Forensics — The Key Differences</div>
+          <div class="blog-card-excerpt">iOS and Android take fundamentally different approaches to data storage, encryption, and backup — and those differences have major implications for what forensic investigators can and cannot recover from each platform.</div>
+          <div class="blog-card-meta">9 min read &nbsp;·&nbsp; Mobile Forensics</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(8)" data-tag="financial">
+          <div class="blog-card-tag">Financial Fraud</div>
+          <div class="blog-card-title">Cryptocurrency Fraud — Tracing Digital Assets</div>
+          <div class="blog-card-excerpt">Cryptocurrency transactions are recorded on a public blockchain, yet tracing stolen digital assets requires specialised tools and methodologies. Blockchain forensics is a rapidly developing field with direct applications in Indian law enforcement.</div>
+          <div class="blog-card-meta">11 min read &nbsp;·&nbsp; Financial Fraud</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(9)" data-tag="corporate">
+          <div class="blog-card-tag">Corporate Investigations</div>
+          <div class="blog-card-title">DPDPA 2023 and Digital Forensics</div>
+          <div class="blog-card-excerpt">India's Digital Personal Data Protection Act 2023 imposes significant obligations on businesses handling personal data. For forensic investigations, this creates both constraints and compliance requirements that practitioners must navigate.</div>
+          <div class="blog-card-meta">8 min read &nbsp;·&nbsp; Corporate Investigations</div>
+        </div>
+        <div class="blog-card" onclick="openBlogPost(10)" data-tag="data">
+          <div class="blog-card-tag">Data Recovery</div>
+          <div class="blog-card-title">Logical vs Physical Data Recovery</div>
+          <div class="blog-card-excerpt">Data recovery divides into two fundamental categories: logical recovery, which addresses software-level data loss, and physical recovery, which addresses hardware failure. Understanding the distinction is essential for setting realistic expectations.</div>
+          <div class="blog-card-meta">7 min read &nbsp;·&nbsp; Data Recovery</div>
+        </div>
+      </div>
+      <div class="blog-sidebar">
+        <div class="blog-sidebar-title">Topics</div>
+        <div class="blog-topic" onclick="filterBlog('legal',this)"><span class="blog-topic-name">Legal & Evidence</span><span class="blog-topic-count">2</span></div>
+        <div class="blog-topic" onclick="filterBlog('mobile',this)"><span class="blog-topic-name">Mobile Forensics</span><span class="blog-topic-count">5</span></div>
+        <div class="blog-topic" onclick="filterBlog('financial',this)"><span class="blog-topic-name">Financial Fraud</span><span class="blog-topic-count">2</span></div>
+        <div class="blog-topic" onclick="filterBlog('ai',this)"><span class="blog-topic-name">AI & Deepfakes</span><span class="blog-topic-count">2</span></div>
+        <div class="blog-topic" onclick="filterBlog('corporate',this)"><span class="blog-topic-name">Corporate Investigations</span><span class="blog-topic-count">7</span></div>
+        <div class="blog-topic" onclick="filterBlog('data',this)"><span class="blog-topic-name">Data Recovery</span><span class="blog-topic-count">3</span></div>
+        <div style="margin-top:16px">
+          <button class="blog-clear-filter" id="blog-clear-btn" onclick="clearBlogFilter()" style="display:none">Clear filter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="blog-post-view" id="blog-post-view">
+    <button class="blog-back" onclick="closeBlogPost()">← All Articles</button>
+    <div id="blog-post-content"></div>
+  </div>
+</div>
+
+
+
+<!-- ── FOOTER (shared) ── -->
+<footer>
+  <div class="footer-top">
+
+    <!-- Col 1: Brand -->
+    <div class="footer-brand-col">
+      <div class="footer-name">SATYADIGI</div>
+      <div class="footer-tagline">Truth in the Digital Age</div>
+      <div class="footer-desc">SatyaDigi Forensics Limited is a digital forensics and cyber investigations firm serving individuals, law firms, and organisations across India with discipline, confidentiality, and court-ready precision.</div>
+      <div class="footer-social-row">
+        <a href="https://x.com/SatyaDigi_SFL" target="_blank" rel="noopener">𝕏 &nbsp;@SatyaDigi_SFL</a>
+        <a href="https://www.linkedin.com/company/statyadigi/" target="_blank" rel="noopener">in &nbsp;LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Col 2: Services -->
+    <div>
+      <div class="footer-col-title">Services</div>
+      <div class="footer-col-links">
+        <a href="#" onclick="showPage('services'); return false;">Mobile Forensics</a>
+        <a href="#" onclick="showPage('services'); return false;">UPI & Financial Fraud</a>
+        <a href="#" onclick="showPage('services'); return false;">Corporate IP Theft</a>
+        <a href="#" onclick="showPage('services'); return false;">AI & Deepfake Detection</a>
+        <a href="#" onclick="showPage('services'); return false;">Vehicle Forensics</a>
+        <a href="#" onclick="showPage('services'); return false;">All Services →</a>
+      </div>
+    </div>
+
+    <!-- Col 3: Company -->
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-col-links">
+        <a href="#" onclick="showPage('home'); return false;">Home</a>
+        <a href="#" onclick="showPage('about'); return false;">About Us</a>
+        <a href="#" onclick="showPage('cases'); return false;">Case Studies</a>
+        <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+        <a href="mailto:careers@satyadigi.com">Careers</a>
+      </div>
+    </div>
+
+    <!-- Col 4: Contact -->
+    <div>
+      <div class="footer-col-title">Get in Touch</div>
+      <div class="footer-col-links">
+        <a href="mailto:info@satyadigi.com">info@satyadigi.com</a>
+        <a href="https://satyadigi.com" target="_blank">satyadigi.com</a>
+        <a href="#" onclick="showPage('contact'); return false;">Submit a Query →</a>
+        <br/>
+        <span style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1px;">CHANDIGARH &amp; DELHI</span><br/>
+        <span style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1px;">SERVING CLIENTS ACROSS INDIA</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy-text">© 2026 SatyaDigi Forensics Limited. All rights reserved. &nbsp;|&nbsp; All client information is handled in strict confidence.</div>
+    <div class="footer-legal-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Engagement</a>
+      <a href="mailto:info@satyadigi.com">info@satyadigi.com</a>
+    </div>
+  </div>
+</footer>
+<script>
+// ── MOBILE NAV ─────────────────────────────────────────────
+function toggleMobileNav() {
+  const links = document.getElementById('nav-links');
+  const btn = document.getElementById('nav-hamburger');
+  links.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+// ── SEARCH ─────────────────────────────────────────────────
+let searchActive = false;
+let searchIdx = -1;
+const MAX_RECENT = 5;
+
+function getRecentSearches() {
+  try { return JSON.parse(sessionStorage.getItem('sd_recent') || '[]'); } catch(e) { return []; }
+}
+function addRecentSearch(item) {
+  let recent = getRecentSearches().filter(r => r.title !== item.title);
+  recent.unshift({ title: item.title, cat: item.cat, actionKey: item.actionKey });
+  if (recent.length > MAX_RECENT) recent = recent.slice(0, MAX_RECENT);
+  try { sessionStorage.setItem('sd_recent', JSON.stringify(recent)); } catch(e) {}
+}
+function renderRecent() {
+  const recent = getRecentSearches();
+  if (!recent.length) {
+    document.getElementById('search-results').innerHTML = '<div class="search-empty">Start typing to search across all content</div>';
+    return;
+  }
+  document.getElementById('search-results').innerHTML =
+    '<div style="padding:8px 20px 4px;font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;">Recent</div>' +
+    recent.map((r, i) => `<div class="search-result" onclick="selectRecentItem(${i})">
+      <div class="search-result-cat">${r.cat}</div>
+      <div class="search-result-content">
+        <div class="search-result-title">${r.title}</div>
+        <div class="search-result-excerpt" style="font-size:11px;opacity:0.5">Recent search</div>
+      </div>
+    </div>`).join('') +
+    '<div style="padding:6px 20px;text-align:right"><button onclick="clearRecent()" style="font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--muted);background:none;border:none;cursor:pointer;text-transform:uppercase;">Clear</button></div>';
+}
+function clearRecent() {
+  try { sessionStorage.removeItem('sd_recent'); } catch(e) {}
+  renderRecent();
+}
+function selectRecentItem(i) {
+  const recent = getRecentSearches();
+  if (recent[i]) { closeSearch(); executeSearchAction(recent[i].actionKey); }
+}
+function executeSearchAction(key) {
+  if (key.startsWith('svc:')) showService(key.replace('svc:',''));
+  else if (key.startsWith('blog:')) { showPage('blog'); }
+  else if (key.startsWith('page:')) showPage(key.replace('page:',''));
+}
+
+function openSearch() {
+  document.getElementById('search-overlay').classList.add('active');
+  document.getElementById('search-input').focus();
+  searchActive = true; searchIdx = -1;
+  renderRecent();
+}
+function closeSearch() {
+  document.getElementById('search-overlay').classList.remove('active');
+  document.getElementById('search-input').value = '';
+  searchActive = false;
+}
+
+const SEARCH_INDEX = [
+  { title:'Mobile Forensics', cat:'Service', excerpt:'Smartphones, deleted messages, encrypted apps, iOS & Android', action:()=>showService('svc-mobile'), key:'svc:svc-mobile' },
+  { title:'UPI & Financial Fraud', cat:'Service', excerpt:'Trace fraudulent transactions, reconstruct money trails', action:()=>showService('svc-financial'), key:'svc:svc-financial' },
+  { title:'Corporate IP Theft', cat:'Service', excerpt:'Data exfiltration, trade secret theft, insider threat', action:()=>showService('svc-corporate'), key:'svc:svc-corporate' },
+  { title:'Email & Social Media Forensics', cat:'Service', excerpt:'Phishing, spoofing, harassment, platform investigations', action:()=>showService('svc-email'), key:'svc:svc-email' },
+  { title:'Computer Forensics', cat:'Service', excerpt:'Laptops, hard drives, malware, ransomware root cause', action:()=>showService('svc-computer'), key:'svc:svc-computer' },
+  { title:'Data Recovery', cat:'Service', excerpt:'Deleted, corrupted, inaccessible data from any device', action:()=>showService('svc-data'), key:'svc:svc-data' },
+  { title:'Drone & IoT Forensics', cat:'Service', excerpt:'Flight logs, telemetry, device event reconstruction', action:()=>showService('svc-drone'), key:'svc:svc-drone' },
+  { title:'Vehicle Forensics', cat:'Service', excerpt:'GPS history, speed logs, accident reconstruction', action:()=>showService('svc-vehicle'), key:'svc:svc-vehicle' },
+  { title:'AI & Deepfake Detection', cat:'Service', excerpt:'Verify AI-generated images, video, audio, documents', action:()=>showService('svc-ai'), key:'svc:svc-ai' },
+  { title:'Digital Security Audit', cat:'Service', excerpt:'Account hardening, 2FA, SPF/DKIM/DMARC, DPDPA 2023', action:()=>showService('svc-dsa'), key:'svc:svc-dsa' },
+  { title:'Section 65B Affidavit', cat:'Service', excerpt:'Court-compliant certification of digital evidence', action:()=>showPage('services'), key:'page:services' },
+  { title:'Home', cat:'Page', excerpt:'SatyaDigi Forensics Limited', action:()=>showPage('home'), key:'page:home' },
+  { title:'Our Services', cat:'Page', excerpt:'All 10 forensics services', action:()=>showPage('services'), key:'page:services' },
+  { title:'About Us', cat:'Page', excerpt:'Founder, methodology, credentials', action:()=>showPage('about'), key:'page:about' },
+  { title:'Case Studies', cat:'Page', excerpt:'Anonymised real-world cases', action:()=>showPage('cases'), key:'page:cases' },
+  { title:'Contact', cat:'Page', excerpt:'Submit an enquiry', action:()=>showPage('contact'), key:'page:contact' },
+  { title:'Blog — The SatyaDigi Journal', cat:'Page', excerpt:'21 articles on digital forensics', action:()=>showPage('blog'), key:'page:blog' },
+  { title:'DPDPA 2023', cat:'Info', excerpt:'Digital Personal Data Protection Act — how it affects your case', action:()=>showPage('services'), key:'page:services' },
+  { title:'Section 65B', cat:'Info', excerpt:'Certification of digital evidence for Indian courts', action:()=>showPage('services'), key:'page:services' },
+  { title:'Chandigarh office', cat:'Info', excerpt:'Serving North India', action:()=>showPage('contact'), key:'page:contact' },
+  { title:'Delhi office', cat:'Info', excerpt:'Serving National Capital Region', action:()=>showPage('contact'), key:'page:contact' },
+];
+
+let _searchResults = [];
+function doSearch(q) {
+  if (!q.trim()) { renderRecent(); return; }
+  q = q.toLowerCase();
+  _searchResults = SEARCH_INDEX.filter(item =>
+    item.title.toLowerCase().includes(q) ||
+    item.excerpt.toLowerCase().includes(q) ||
+    item.cat.toLowerCase().includes(q)
+  );
+  const el = document.getElementById('search-results');
+  if (!_searchResults.length) {
+    el.innerHTML = '<div class="search-empty">No results found</div>'; return;
+  }
+  el.innerHTML = _searchResults.map((r, i) => `
+    <div class="search-result ${i===searchIdx?'selected':''}" onclick="selectResult(${i})">
+      <div class="search-result-cat">${r.cat}</div>
+      <div>
+        <div class="search-result-title">${r.title}</div>
+        <div class="search-result-excerpt">${r.excerpt}</div>
+      </div>
+    </div>`).join('');
+}
+
+function selectResult(i) {
+  if (_searchResults[i]) {
+    addRecentSearch({ title: _searchResults[i].title, cat: _searchResults[i].cat, actionKey: _searchResults[i].key });
+    closeSearch();
+    _searchResults[i].action();
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+  if (!searchActive) return;
+  if (e.key === 'Escape') closeSearch();
+  if (e.key === 'ArrowDown') { searchIdx = Math.min(searchIdx+1, _searchResults.length-1); doSearch(document.getElementById('search-input').value); }
+  if (e.key === 'ArrowUp') { searchIdx = Math.max(searchIdx-1, -1); doSearch(document.getElementById('search-input').value); }
+  if (e.key === 'Enter' && searchIdx >= 0) selectResult(searchIdx);
+});
+
+// ── SERVICE DETAIL PAGES ────────────────────────────────────
+function showService(id) {
+  document.getElementById('svc-pages').querySelectorAll('.svc-detail').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); document.getElementById('svc-pages').style.display = 'block'; }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-services');
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const navLinks = document.getElementById('nav-links');
+  const navBtn = document.getElementById('nav-hamburger');
+  if (navLinks) navLinks.classList.remove('open');
+  if (navBtn) navBtn.classList.remove('open');
+}
+function hideService() {
+  document.getElementById('svc-pages').querySelectorAll('.svc-detail').forEach(p => p.classList.remove('active'));
+  document.getElementById('svc-pages').style.display = 'none';
+  showPage('services');
+}
+
+// ── BLOG ───────────────────────────────────────────────────
+const BLOG_POSTS = {
+  1: { tag: 'Legal & Evidence', title: 'Section 65B — What Every Advocate Needs to Know', time: '8 min read', body: `<p>Section 65B of the Indian Evidence Act is the gateway through which all digital evidence must pass before an Indian court will accept it. Without a compliant certificate, digital evidence — however compelling — may be inadmissible at the critical moment.</p><h2>What Section 65B requires</h2><p>Section 65B requires that any computer output tendered as evidence must be accompanied by a certificate signed by a responsible official of the organisation that manages the computer. The certificate must confirm that the computer was operating properly, that the information was produced in the normal course of activities, and that the output accurately reflects the stored information.</p><h2>The Arjun Panditrao ruling</h2><p>The Supreme Court's 2020 ruling in Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal settled years of conflicting interpretations. The court held that a Section 65B certificate is mandatory — not optional — when tendering electronic evidence. Courts cannot dispense with the requirement even when the original device is produced.</p><h2>Practical implications</h2><p>For advocates, this means that digital evidence without a properly executed Section 65B certificate faces a credible admissibility challenge. The certificate must be obtained at the time of collection, not retrospectively. SatyaDigi prepares Section 65B certificates as a standard component of every forensic engagement.</p>` },
+  2: { tag: 'Mobile Forensics', title: 'How Deleted WhatsApp Messages Are Recovered', time: '7 min read', body: `<p>When a WhatsApp message is deleted, it does not immediately disappear from the device. The application marks the storage space as available for reuse, but the underlying data often persists until overwritten by new content.</p><h2>Where deleted data lives</h2><p>WhatsApp stores messages in an SQLite database on the device. When a message is deleted, the database entry is marked as free space. On Android, this database can often be accessed directly through a full file system extraction. The Cellebrite UFED and Magnet AXIOM platforms both include SQLite recovery modules that can reconstruct deleted database entries from unallocated space.</p><h2>Backups as a recovery source</h2><p>WhatsApp creates automatic backups — daily on Android to Google Drive, and regularly to iCloud on iOS. These backups often contain messages that have been deleted from the device itself. Examination of the backup alongside the device frequently recovers a more complete message history than either source alone.</p><h2>The window for recovery</h2><p>Recovery success depends heavily on how much new data has been written to the device since deletion. A device that has been actively used for weeks following deletion is significantly harder to recover from than one that was immediately secured. Early preservation is critical.</p>` },
+  3: { tag: 'Financial Fraud', title: 'UPI Fraud — How Forensics Reconstructs the Money Trail', time: '9 min read', body: `<p>UPI fraud investigations require reconstructing a fund trail that may pass through multiple accounts, SIM cards, and individuals before reaching its final destination. The challenge is not merely technical — it requires understanding how fraudsters structure transactions to create distance between origin and beneficiary.</p><h2>The layering problem</h2><p>Professional fraud operations rarely transfer stolen funds directly to the ultimate beneficiary. Instead, they use a layering strategy: funds move through a series of "mule" accounts, each adding a degree of separation. Each transfer may involve a different SIM card, device, and registered identity.</p><h2>The forensic methodology</h2><p>Reconstructing the trail begins with the victim's transaction record and works outward. Each account that received funds is examined for its own outgoing transactions in the window following receipt. This process — applied systematically — maps the complete fund flow as a directed graph from origin to final destination.</p><h2>Device evidence</h2><p>Transaction records alone are insufficient. Mobile forensics provides the device-level evidence that links account activity to specific individuals: which SIM cards were in which device at which time, location data, and communication records around the time of transactions.</p>` },
+  4: { tag: 'AI & Deepfakes', title: 'Deepfake Evidence in Indian Courts', time: '10 min read', body: `<p>As AI-generated media becomes increasingly indistinguishable from authentic content, Indian courts face a fundamental challenge: how to assess the authenticity of digital evidence when sophisticated fabrication tools are widely available and accessible.</p><h2>The detection methodology</h2><p>Deepfake detection draws on multiple analytical layers. At the pixel level, GAN-generated images exhibit characteristic artefacts — inconsistencies in lighting, unnatural skin texture rendering, and statistical anomalies in high-frequency components detectable through error level analysis. At the semantic level, facial movements in video deepfakes often exhibit subtle timing inconsistencies that differ from natural human motion.</p><h2>The expert opinion standard</h2><p>Indian courts require that technical expert evidence be accompanied by a clear methodology disclosure. A deepfake detection report must explain which detection tools were applied, what their known false positive rates are, and how the analyst weighed conflicting indicators. A finding of "likely AI-generated" must be distinguished from "definitively fabricated."</p><h2>Evidentiary implications</h2><p>The practical implication is that parties tendering digital media evidence should proactively obtain authenticity certification. Waiting for the opposing party to challenge authenticity places the certifying burden at a disadvantageous moment in proceedings.</p>` },
+  5: { tag: 'Corporate Investigations', title: 'Insider Threat — The First 72 Hours', time: '8 min read', body: `<p>When an insider threat is suspected, the first 72 hours are critical. The actions taken — and avoided — in this window determine whether usable forensic evidence can be preserved or whether it is irretrievably lost.</p><h2>What not to do</h2><p>The most common mistake organisations make is confronting the suspected insider before securing the evidence. An alerted insider will delete files, factory reset devices, and clear cloud storage. Organisations that proceed directly to termination or confrontation often find that the forensic evidence needed to support their legal position has been destroyed in the hours between the confrontation and the arrival of forensic investigators.</p><h2>The preservation sequence</h2><p>The correct sequence is: preserve first, investigate second, act third. This means isolating the suspect's devices from the network without alerting them, capturing a forensic image of all relevant systems, and preserving access logs and email records before any action that might alert the insider.</p><h2>Legal admissibility</h2><p>Corporate investigations that may lead to litigation or regulatory proceedings must follow evidence collection procedures that will withstand legal scrutiny. This means engaging qualified forensic investigators at the outset rather than after informal internal investigation has contaminated the evidence.</p>` },
+  6: { tag: 'Legal & Evidence', title: 'Hash Values and Chain of Custody', time: '6 min read', body: `<p>A hash value is a fixed-length fingerprint of a file or storage device. The SHA-256 algorithm, for example, produces a 64-character hexadecimal string that uniquely identifies the exact content of any file. If a single bit in that file changes, the hash changes completely.</p><h2>Why hashes matter in court</h2><p>Hash verification is the mechanism by which a forensic investigator proves that the evidence examined is identical to the evidence collected. At the point of acquisition, the hash of the original device image is recorded. At every subsequent step, the hash is verified. If the hash matches throughout the chain of custody, the investigator can testify with certainty that the evidence has not been altered.</p><h2>Chain of custody documentation</h2><p>Chain of custody records every person who had access to the evidence, every location where it was stored, and every action performed on it. For Section 65B compliance, this record must document the entire lifecycle from seizure to court submission.</p><h2>The practical standard</h2><p>Industry standard practice is to record both MD5 and SHA-256 hashes at acquisition. MD5, while no longer considered cryptographically secure, is computationally fast and remains widely used for evidence identification. SHA-256 provides the cryptographic assurance that satisfies legal scrutiny.</p>` },
+  7: { tag: 'Mobile Forensics', title: 'iOS vs Android Forensics — The Key Differences', time: '9 min read', body: `<p>iOS and Android take fundamentally different approaches to data storage, encryption, and backup — and those differences have major implications for what forensic investigators can and cannot recover from each device.</p><h2>iOS: encryption by default</h2><p>Apple devices encrypt all user data with keys tied to the device passcode. Without the passcode, full file system extraction is not possible through software tools alone. This means iOS forensics frequently depends on either the passcode being known or available, or the use of advanced extraction capabilities. iCloud backups, when accessible, often provide a viable alternative source of data.</p><h2>Android: fragmentation and variety</h2><p>Android's open architecture means that extraction capabilities vary significantly by manufacturer, model, and Android version. Many Android devices support ADB (Android Debug Bridge) extraction, and some support direct physical acquisition. The variety of Android devices means that forensic tool compatibility must be checked for each specific device before engagement.</p><h2>Deleted data recovery</h2><p>Android's use of the ext4 file system means that deleted files are more frequently recoverable than on iOS, where the APFS file system's copy-on-write architecture makes unallocated space recovery more complex. For messaging apps specifically, SQLite database recovery techniques apply to both platforms with different levels of accessibility.</p>` },
+  8: { tag: 'Financial Fraud', title: 'Cryptocurrency Fraud — Tracing Digital Assets', time: '11 min read', body: `<p>Cryptocurrency transactions are recorded on a public blockchain, yet tracing stolen digital assets requires specialised tools and methodologies that go well beyond simply reading the public ledger.</p><h2>The pseudonymity problem</h2><p>Bitcoin and most cryptocurrencies are pseudonymous rather than anonymous. Each transaction is linked to a wallet address rather than a real-world identity. The challenge for investigators is bridging the gap between blockchain addresses and the individuals who control them.</p><h2>Chain analysis methodology</h2><p>Blockchain forensics uses clustering algorithms to group wallet addresses that are likely controlled by the same entity — based on co-spending patterns, address reuse, and transaction timing. Chainalysis and similar platforms maintain databases of known entities (exchanges, mixers, darknet markets) that allow investigators to identify when funds pass through identifiable intermediaries.</p><h2>The exchange chokepoint</h2><p>Most cryptocurrency fraud eventually requires converting digital assets to fiat currency. This conversion typically happens through a regulated exchange that has KYC obligations. When investigators can trace funds to an exchange withdrawal, a legal demand to the exchange can link the wallet to a verified identity.</p>` },
+  9: { tag: 'Corporate Investigations', title: 'DPDPA 2023 and Digital Forensics', time: '8 min read', body: `<p>India's Digital Personal Data Protection Act 2023 imposes significant obligations on businesses handling personal data. For forensic investigations, this creates both constraints and compliance requirements that practitioners must navigate carefully.</p><h2>The consent framework</h2><p>DPDPA 2023 requires that personal data be processed only for specified, legitimate purposes and with appropriate consent. For forensic investigations, this means that the scope of examination must be defined in the engagement agreement, and that data collected during the investigation must not be used beyond the stated forensic purpose.</p><h2>Data minimisation in practice</h2><p>The principle of data minimisation requires that investigators collect only the data necessary for the investigation. This has practical implications for forensic methodology: full device extractions that capture personal data beyond the investigation scope require careful handling, storage, and deletion protocols.</p><h2>DPDPA Rules 2025</h2><p>The DPDPA Rules 2025, notified in November 2025, added specific requirements for Significant Data Fiduciaries including annual audits and security safeguard documentation. This has directly driven demand for the Digital Security Audit services that SatyaDigi now offers.</p>` },
+  10: { tag: 'Data Recovery', title: 'Logical vs Physical Data Recovery', time: '7 min read', body: `<p>Data recovery divides into two fundamental categories: logical recovery, which addresses software-level data loss, and physical recovery, which addresses hardware failure. Understanding the distinction is essential for setting realistic expectations.</p><h2>Logical data loss</h2><p>Logical data loss occurs when the storage hardware is functioning correctly but the data is inaccessible due to file system corruption, accidental deletion, formatting, or partition loss. In these cases, the underlying data often remains physically present on the storage medium — the file system simply no longer points to it. Logical recovery tools scan the raw storage for file signatures and recoverable content.</p><h2>Physical data loss</h2><p>Physical recovery is required when the hardware itself has failed: a failed read head, seized spindle motor, damaged PCB, or degraded NAND flash. Logical tools cannot function when the hardware cannot deliver readable data. Physical recovery requires cleanroom disassembly or component replacement before logical reconstruction can proceed.</p><h2>Forensic recovery requirements</h2><p>When data recovery is required in a forensic context, the process must meet additional standards. This means acquiring a write-blocked image before any recovery attempt, performing recovery on the forensic copy rather than the original, and documenting hash values at each stage. Forensic logical recovery is procedurally distinct from commercial recovery even when the underlying techniques are similar.</p>` },
+};
+
+let currentBlogFilter = null;
+
+function openBlogPost(id) {
+  const post = BLOG_POSTS[id];
+  if (!post) return;
+  document.getElementById('blog-post-content').innerHTML = `
+    <div class="blog-post-tag">${post.tag}</div>
+    <h1 class="blog-post-title">${post.title}</h1>
+    <div class="blog-meta"><span>${post.time}</span><span>${post.tag}</span></div>
+    <div class="blog-post-body">${post.body}</div>
+    <div class="blog-cta-box">
+      <div style="font-family:var(--display);font-size:22px;font-weight:400;margin-bottom:12px">Need forensic support?</div>
+      <p style="font-family:var(--serif);font-size:16px;color:var(--muted);margin-bottom:20px">Every engagement starts with a confidential consultation.</p>
+      <button class="btn-primary" onclick="showPage('contact')">Submit a Query</button>
+    </div>
+  `;
+  document.getElementById('blog-list-view').style.display = 'none';
+  document.getElementById('blog-post-view').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeBlogPost() {
+  document.getElementById('blog-post-view').classList.remove('active');
+  document.getElementById('blog-list-view').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterBlog(tag, el) {
+  currentBlogFilter = tag;
+  document.querySelectorAll('.blog-card').forEach(c => {
+    c.style.display = (c.dataset.tag === tag) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.blog-topic').forEach(t => t.classList.remove('active-topic'));
+  if (el) el.classList.add('active-topic');
+  document.getElementById('blog-clear-btn').style.display = 'block';
+}
+
+function clearBlogFilter() {
+  currentBlogFilter = null;
+  document.querySelectorAll('.blog-card').forEach(c => c.style.display = 'block');
+  document.querySelectorAll('.blog-topic').forEach(t => t.classList.remove('active-topic'));
+  document.getElementById('blog-clear-btn').style.display = 'none';
+}
+
+</script>
+
+<!-- ── SEARCH OVERLAY ── -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><line x1="10.5" y1="10.5" x2="15" y2="15"/></svg>
+      <input id="search-input" type="text" placeholder="Search services, articles, topics..." oninput="doSearch(this.value)" autocomplete="off"/>
+      <button class="search-close" onclick="closeSearch()">&#215;</button>
+    </div>
+    <div id="search-results"><div class="search-empty">Start typing to search across all content</div></div>
+    <div class="search-footer">
+      <span class="search-hint">&#8593;&#8595; navigate</span>
+      <span class="search-hint">&#8629; select</span>
+      <span class="search-hint">esc close</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function selectDSAPlan(plan, btn) {
+  // Update tabs
+  document.querySelectorAll('.dsa-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  // Update panels
+  document.querySelectorAll('.dsa-plan-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('plan-' + plan).classList.add('active');
+}
+</script>
+</body>
+</html>

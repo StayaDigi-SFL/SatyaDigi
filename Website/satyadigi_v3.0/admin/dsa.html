@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SatyaDigi — Digital Security Audit Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#e8f4ff; --bg2:#d4eaf9; --bg3:#c0dff5; --bg4:#eef7ff;
+  --card:#ffffff;
+  --border:rgba(37,99,235,0.12); --border2:rgba(37,99,235,0.22);
+  --text:#0f1f3d; --text2:#374151; --text3:#6b7280;
+  --accent:#2563eb; --accent2:rgba(37,99,235,0.08);
+  --amber:#D4A020; --amber-bg:rgba(212,160,32,0.08);
+  --new:#059669; --new-bg:rgba(5,150,105,0.08);
+  --progress:#2563eb; --progress-bg:rgba(37,99,235,0.08);
+  --resolved:#7c3aed; --resolved-bg:rgba(124,58,237,0.08);
+  --critical:#dc2626; --critical-bg:rgba(220,38,38,0.08);
+  --muted:#6b7280; --dim:rgba(15,31,61,0.15); --faint:rgba(37,99,235,0.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body { background:var(--bg); color:var(--text); font-family:var(--mono),monospace; font-size:13px; margin:0; padding:0; }
+
+/* ── LOGIN ── */
+#login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:1000;}
+.login-wrap{width:360px;text-align:center;}
+.login-logo{font-family:var(--serif);font-size:48px;margin-bottom:16px;color:var(--dsa-accent);}
+.login-title{font-size:20px;font-weight:400;letter-spacing:4px;margin-bottom:4px;}
+.login-sub{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
+.login-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--dsa-accent);border:1px solid var(--dsa-accent);padding:3px 10px;display:inline-block;margin-bottom:32px;}
+.login-input{width:100%;background:rgba(255,255,255,0.60);border:1px solid #333;color:var(--text);font-family:var(--mono);font-size:16px;padding:14px;text-align:center;letter-spacing:6px;outline:none;transition:border .2s;margin-bottom:12px;}
+.login-input:focus{border-color:var(--dsa-accent);}
+.login-btn{width:100%;background:var(--dsa-accent);color:var(--bg);border:none;padding:13px;font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+.login-btn:hover{opacity:0.85;}
+.login-err{font-family:var(--mono);font-size:10px;color:#c05050;margin-top:10px;display:none;}
+.login-switch{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:20px;letter-spacing:1px;}
+.login-switch a{color:var(--text3);text-decoration:none;cursor:pointer;}
+.login-switch a:hover{color:var(--text);}
+
+/* ── LAYOUT ── */
+#app{display:none;height:100vh;flex-direction:column;}
+.topbar{height:52px;background:rgba(255,255,255,0.85);border-bottom:1px solid #222;display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;}
+.topbar-brand{font-family:var(--serif);font-size:16px;letter-spacing:4px;font-weight:400;margin-right:auto;}
+.topbar-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--bg);background:var(--dsa-accent);padding:2px 7px;text-transform:uppercase;}
+.topbar-btn{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;cursor:pointer;background:none;border:none;padding:6px 10px;transition:color .2s;}
+.topbar-btn:hover{color:var(--text);}
+.main-area{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:rgba(255,255,255,0.85);border-right:1px solid #1e1e1e;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.sidebar-section{padding:16px 0 8px;}
+.sidebar-label{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;padding:0 16px 8px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent;}
+.nav-item:hover{background:rgba(255,255,255,0.60);}
+.nav-item.active{background:rgba(255,255,255,0.60);border-left-color:var(--dsa-accent);}
+.nav-item-icon{width:14px;height:14px;opacity:0.5;flex-shrink:0;}
+.nav-item.active .nav-item-icon{opacity:1;}
+.nav-item-label{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--text3);}
+.nav-item.active .nav-item-label{color:var(--text);}
+.sidebar-footer{margin-top:auto;padding:16px;border-top:1px solid #1e1e1e;}
+.switch-portal{font-family:var(--mono);font-size:9px;color:var(--text3);text-decoration:none;letter-spacing:1px;display:block;padding:8px 0;transition:color .2s;}
+.switch-portal:hover{color:var(--text3);}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:28px 32px;}
+.page-view{display:none;}
+.page-view.active{display:block;}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
+.stat-card{background:rgba(255,255,255,0.85);border:1px solid #222;padding:16px 20px;}
+.stat-num{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1;margin-bottom:4px;}
+.stat-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
+.stat-card.accent .stat-num{color:var(--dsa-accent);}
+
+/* ── SECTION HEADER ── */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.section-title{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:1px;}
+.section-sub{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
+.btn-primary { background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border-radius:6px; transition:opacity 0.2s; }
+.btn-primary:hover{opacity:0.85;}
+.btn-ghost{background:none;color:var(--text3);border:1px solid #333;padding:7px 14px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--text3);color:var(--text);}
+.btn-sm{padding:5px 12px;font-size:8px;}
+.btn-danger{background:none;color:var(--critical);border:1px solid var(--critical);padding:5px 12px;font-family:var(--mono);font-size:8px;letter-spacing:1px;cursor:pointer;transition:all .2s;}
+.btn-danger:hover{background:var(--critical-bg);}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;padding:8px 12px;border-bottom:1px solid #222;text-align:left;white-space:nowrap;}
+td{font-size:14px;padding:12px 12px;border-bottom:1px solid #1a1a1a;vertical-align:middle;}
+tr:hover td{background:rgba(255,255,255,0.85);}
+tr.clickable{cursor:pointer;}
+
+/* ── BADGES ── */
+.badge{font-family:var(--mono);font-size:8px;letter-spacing:1px;padding:3px 8px;text-transform:uppercase;display:inline-block;}
+.badge-new{color:var(--new);background:var(--new-bg);}
+.badge-progress{color:var(--progress);background:var(--progress-bg);}
+.badge-resolved,.badge-closed,.badge-paid{color:var(--resolved);background:var(--resolved-bg);}
+.badge-critical{color:var(--critical);background:var(--critical-bg);}
+.badge-high{color:var(--high);background:var(--high-bg);}
+.badge-medium{color:var(--medium);background:var(--medium-bg);}
+.badge-low{color:var(--text3);background:var(--faint);}
+.badge-info{color:var(--text3);background:rgba(255,255,255,0.60);}
+.badge-dsa{color:var(--dsa-accent);background:var(--dsa-bg);}
+
+/* ── PANEL ── */
+.panel-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;}
+.panel-overlay.active{display:block;}
+.panel{position:fixed;top:0;right:0;width:520px;height:100vh;background:rgba(255,255,255,0.85);border-left:1px solid #222;z-index:201;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;}
+.panel.active{transform:translateX(0);}
+.panel-head{padding:20px 24px;border-bottom:1px solid #222;display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0;}
+.panel-title{font-family:var(--serif);font-size:18px;font-weight:400;}
+.panel-close{background:none;border:none;color:var(--text3);cursor:pointer;font-family:var(--mono);font-size:18px;line-height:1;padding:0;transition:color .2s;}
+.panel-close:hover{color:var(--text);}
+.panel-body{flex:1;overflow-y:auto;padding:24px;}
+.panel-foot{padding:16px 24px;border-top:1px solid #222;display:flex;gap:10px;justify-content:flex-end;flex-shrink:0;}
+
+/* ── FORM FIELDS ── */
+.field-group{margin-bottom:16px;}
+.field-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:6px;}
+.field-input,.field-select,.field-textarea{width:100%;background:rgba(255,255,255,0.60);border:1px solid #2a2a2a;color:var(--text);font-family:var(--mono);font-size:13px;padding:10px 12px;outline:none;transition:border .2s;}
+.field-input:focus,.field-select:focus,.field-textarea:focus{border-color:var(--dsa-accent);}
+.field-select option{background:rgba(255,255,255,0.60);}
+.field-textarea{resize:vertical;min-height:80px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* ── DETAIL SECTIONS ── */
+.detail-section{margin-bottom:24px;}
+.detail-section-title{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #1e1e1e;}
+.detail-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #111;font-size:14px;}
+.detail-key{color:var(--text3);font-family:var(--mono);font-size:11px;}
+.detail-val{color:var(--text);text-align:right;}
+
+/* ── FINDING CARD ── */
+.finding-card{background:rgba(255,255,255,0.60);border:1px solid #2a2a2a;padding:14px 16px;margin-bottom:8px;}
+.finding-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.finding-platform{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:1px;}
+.finding-text{font-size:14px;line-height:1.6;margin-bottom:6px;}
+.finding-rec{font-size:12px;color:var(--text3);font-style:italic;}
+.finding-foot{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.finding-resolved{opacity:0.4;}
+
+/* ── RETAINER CARD ── */
+.retainer-card{background:rgba(255,255,255,0.60);border:1px solid #2a2a2a;border-left:3px solid var(--dsa-accent);padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.retainer-info{flex:1;}
+.retainer-client{font-size:15px;margin-bottom:2px;}
+.retainer-meta{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:1px;}
+.retainer-due{font-family:var(--mono);font-size:11px;text-align:right;}
+.retainer-due.overdue{color:var(--critical);}
+.retainer-due.soon{color:var(--high);}
+.retainer-due.ok{color:var(--new);}
+
+/* ── RISK BADGE ── */
+.risk-critical{color:var(--critical);}
+.risk-high{color:var(--high);}
+.risk-medium{color:var(--medium);}
+.risk-low{color:var(--new);}
+.risk-secure{color:var(--resolved);}
+
+/* ── EMPTY STATE ── */
+.empty{padding:48px 24px;text-align:center;}
+.empty-icon{font-size:32px;margin-bottom:12px;opacity:0.3;}
+.empty-text{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
+
+/* ── LOADING ── */
+.loading{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:2px;padding:24px;text-transform:uppercase;}
+
+/* ── SEARCH/FILTER BAR ── */
+.filter-bar{display:flex;gap:10px;margin-bottom:16px;align-items:center;}
+.filter-input{background:rgba(255,255,255,0.60);border:1px solid #2a2a2a;color:var(--text);font-family:var(--mono);font-size:12px;padding:8px 12px;outline:none;flex:1;transition:border .2s;}
+.filter-input:focus{border-color:var(--dsa-accent);}
+.filter-select{background:rgba(255,255,255,0.60);border:1px solid #2a2a2a;color:var(--text);font-family:var(--mono);font-size:11px;padding:8px 10px;outline:none;cursor:pointer;}
+
+/* ── ACTIVITY ── */
+.activity-item{padding:10px 0;border-bottom:1px solid #111;display:flex;gap:16px;align-items:flex-start;}
+.activity-time{font-family:var(--mono);font-size:9px;color:var(--text3);white-space:nowrap;padding-top:2px;}
+.activity-desc{font-size:14px;line-height:1.5;}
+.activity-entity{font-family:var(--mono);font-size:9px;color:var(--dsa-accent);margin-top:2px;}
+.portal-user-card{background:rgba(255,255,255,0.60);border:1px solid #2a2a2a;padding:14px 16px;margin-bottom:10px;}
+.portal-user-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px;}
+.portal-user-name{font-size:14px;}
+.portal-user-meta{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:1px;margin-top:3px;}
+.portal-user-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.portal-output{display:none;margin-bottom:16px;padding:12px 14px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.18);}
+.portal-output.active{display:block;}
+.portal-output-title{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:6px;}
+.portal-output-link{font-family:var(--mono);font-size:11px;word-break:break-all;color:var(--text);}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN ── -->
+<div id="login">
+  <div class="login-wrap">
+    <div class="login-logo">🔐</div>
+    <div class="login-title">SATYADIGI</div>
+    <div class="login-sub">Digital Security Audit Portal</div>
+    <div class="login-badge">DSA Operations</div>
+    <input class="login-input" id="login-pw" type="password" placeholder="••••••••" maxlength="64" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="login-btn" onclick="doLogin()">Enter Portal</button>
+    <div class="login-err" id="login-err">Incorrect password</div>
+    <div class="login-switch">Forensics portal → <a href="/admin/">admin/</a></div>
+  </div>
+</div>
+
+<!-- ── APP ── -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-brand">SATYADIGI <span class="topbar-badge">DSA</span></div>
+    <button class="topbar-btn" onclick="refreshAll()">↻ Refresh</button>
+    <button class="topbar-btn" onclick="showPanel('new-audit-panel')">+ New Audit</button>
+    <button class="topbar-btn" onclick="showPanel('new-client-panel')">+ New Client</button>
+    <button class="topbar-btn" onclick="doLogout()" style="color:var(--dim)">Sign Out</button>
+  </div>
+
+  <div class="main-area">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <div class="nav-item active" id="nav-dashboard" onclick="showView('dashboard',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span class="nav-item-label">Dashboard</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Audits</div>
+        <div class="nav-item" id="nav-audits" onclick="showView('audits',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M5 3V2a1 1 0 011-1h2a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-item-label">Audit Pipeline</span>
+        </div>
+        <div class="nav-item" id="nav-retainers" onclick="showView('retainers',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Retainers</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Finance</div>
+        <div class="nav-item" id="nav-invoices" onclick="showView('invoices',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 6h6M4 9h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Invoices</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Records</div>
+        <div class="nav-item" id="nav-clients" onclick="showView('clients',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Clients</span>
+        </div>
+        <div class="nav-item" id="nav-activity" onclick="showView('activity',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><path d="M1 7h2l2-4 2 8 2-4 1 2h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-item-label">Activity Log</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <a class="switch-portal" href="/admin/">← Forensics Portal</a>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="page-view active" id="view-dashboard">
+        <div class="section-head">
+          <div><div class="section-title">Dashboard</div><div class="section-sub">Digital Security Audit Operations</div></div>
+        </div>
+        <div class="stat-row" id="dash-stats">
+          <div class="stat-card accent"><div class="stat-num" id="d-active">—</div><div class="stat-label">Active Audits</div></div>
+          <div class="stat-card"><div class="stat-num" id="d-enquiries">—</div><div class="stat-label">New Enquiries</div></div>
+          <div class="stat-card"><div class="stat-num" id="d-retainers">—</div><div class="stat-label">Active Retainers</div></div>
+          <div class="stat-card"><div class="stat-num" id="d-revenue">—</div><div class="stat-label">Revenue YTD</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div>
+            <div class="detail-section-title" style="margin-bottom:12px">Retainers Due Soon</div>
+            <div id="dash-retainers-due"><div class="loading">Loading...</div></div>
+          </div>
+          <div>
+            <div class="detail-section-title" style="margin-bottom:12px">Recent Activity</div>
+            <div id="dash-activity"><div class="loading">Loading...</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIT PIPELINE -->
+      <div class="page-view" id="view-audits">
+        <div class="section-head">
+          <div><div class="section-title">Audit Pipeline</div><div class="section-sub">All active engagements</div></div>
+          <button class="btn-primary" onclick="showPanel('new-audit-panel')">+ New Audit</button>
+        </div>
+        <div class="filter-bar">
+          <input class="filter-input" id="audit-search" placeholder="Search client, ref, package..." oninput="filterAudits()"/>
+          <select class="filter-select" id="audit-status-filter" onchange="filterAudits()">
+            <option value="all">All Status</option>
+            <option value="Enquiry">Enquiry</option>
+            <option value="Scope Confirmed">Scope Confirmed</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Findings Documented">Findings Documented</option>
+            <option value="Report Sent">Report Sent</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Ref</th><th>Client</th><th>Package</th><th>Status</th><th>Risk</th><th>Findings</th><th>Scheduled</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="audits-body"><tr><td colspan="8" class="loading">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RETAINERS -->
+      <div class="page-view" id="view-retainers">
+        <div class="section-head">
+          <div><div class="section-title">Retainers</div><div class="section-sub">Quarterly security reviews</div></div>
+        </div>
+        <div id="retainers-list"><div class="loading">Loading...</div></div>
+      </div>
+
+      <!-- INVOICES -->
+      <div class="page-view" id="view-invoices">
+        <div class="section-head">
+          <div><div class="section-title">Invoices</div><div class="section-sub">DSA billing</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Invoice Ref</th><th>Client</th><th>Amount</th><th>GST</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="invoices-body"><tr><td colspan="8" class="loading">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CLIENTS -->
+      <div class="page-view" id="view-clients">
+        <div class="section-head">
+          <div><div class="section-title">Clients</div><div class="section-sub">DSA client register</div></div>
+          <button class="btn-primary" onclick="showPanel('new-client-panel')">+ New Client</button>
+        </div>
+        <div class="filter-bar">
+          <input class="filter-input" id="client-search" placeholder="Search name, org, email..." oninput="filterClients()"/>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Name</th><th>Organisation</th><th>Type</th><th>Audits</th><th>On Retainer</th><th>Billed</th><th>Source</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="clients-body"><tr><td colspan="8" class="loading">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="page-view" id="view-activity">
+        <div class="section-head">
+          <div><div class="section-title">Activity Log</div><div class="section-sub">Immutable audit trail</div></div>
+        </div>
+        <div id="activity-list"><div class="loading">Loading...</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUDIT DETAIL PANEL ══ -->
+<div class="panel-overlay" id="audit-panel-overlay" onclick="closePanel('audit-panel')"></div>
+<div class="panel" id="audit-panel">
+  <div class="panel-head">
+    <div><div class="panel-title" id="ap-ref">Audit Detail</div><div style="font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:2px" id="ap-client-name"></div></div>
+    <button class="panel-close" onclick="closePanel('audit-panel')">×</button>
+  </div>
+  <div class="panel-body" id="audit-panel-body"></div>
+  <div class="panel-foot" id="audit-panel-foot"></div>
+</div>
+
+<!-- ══ NEW AUDIT PANEL ══ -->
+<div class="panel-overlay" id="new-audit-panel-overlay" onclick="closePanel('new-audit-panel')"></div>
+<div class="panel" id="new-audit-panel">
+  <div class="panel-head">
+    <div class="panel-title">New Audit</div>
+    <button class="panel-close" onclick="closePanel('new-audit-panel')">×</button>
+  </div>
+  <div class="panel-body">
+    <div class="field-group">
+      <div class="field-label">Client *</div>
+      <select class="field-select" id="na-client" onchange="updateClientPlatforms()">
+        <option value="">Select client...</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="field-group">
+        <div class="field-label">Package *</div>
+        <select class="field-select" id="na-package">
+          <option value="Essential">Essential — ₹8,000</option>
+          <option value="Business" selected>Business — ₹22,000</option>
+          <option value="Enterprise">Enterprise — ₹45,000+</option>
+          <option value="Retainer-Review">Retainer Review</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Fee Agreed (₹, ex-GST) *</div>
+        <input class="field-input" id="na-fee" type="number" placeholder="22000"/>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Scheduled Date</div>
+      <input class="field-input" id="na-date" type="date"/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Platforms in Scope (comma separated)</div>
+      <input class="field-input" id="na-platforms" placeholder="Google Workspace, Instagram, LinkedIn..."/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Scope Notes</div>
+      <textarea class="field-textarea" id="na-notes" placeholder="Any specific areas of focus..."></textarea>
+    </div>
+  </div>
+  <div class="panel-foot">
+    <button class="btn-ghost" onclick="closePanel('new-audit-panel')">Cancel</button>
+    <button class="btn-primary" onclick="createAudit()">Create Audit</button>
+  </div>
+</div>
+
+<!-- ══ NEW CLIENT PANEL ══ -->
+<div class="panel-overlay" id="new-client-panel-overlay" onclick="closePanel('new-client-panel')"></div>
+<div class="panel" id="new-client-panel">
+  <div class="panel-head">
+    <div class="panel-title">New Client</div>
+    <button class="panel-close" onclick="closePanel('new-client-panel')">×</button>
+  </div>
+  <div class="panel-body">
+    <div class="form-row">
+      <div class="field-group">
+        <div class="field-label">Full Name *</div>
+        <input class="field-input" id="nc-name" placeholder="Name"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Email *</div>
+        <input class="field-input" id="nc-email" type="email" placeholder="email@company.com"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group">
+        <div class="field-label">Phone</div>
+        <input class="field-input" id="nc-phone" placeholder="+91 98..."/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Client Type *</div>
+        <select class="field-select" id="nc-type">
+          <option value="SME">SME</option>
+          <option value="Law Firm">Law Firm</option>
+          <option value="CA Firm">CA Firm</option>
+          <option value="E-commerce">E-commerce</option>
+          <option value="Influencer">Influencer / Coach</option>
+          <option value="Corporate">Corporate</option>
+          <option value="Individual">Individual</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group">
+        <div class="field-label">Organisation</div>
+        <input class="field-input" id="nc-org" placeholder="Company name"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">City</div>
+        <input class="field-input" id="nc-city" placeholder="Chandigarh"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-group">
+        <div class="field-label">Source</div>
+        <select class="field-select" id="nc-source">
+          <option value="Website">Website</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Referral">Referral</option>
+          <option value="Cold Outreach">Cold Outreach</option>
+          <option value="Existing Forensics Client">Existing Forensics Client</option>
+          <option value="WhatsApp">WhatsApp</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <div class="field-label">GSTIN</div>
+        <input class="field-input" id="nc-gstin" placeholder="Optional"/>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Notes</div>
+      <textarea class="field-textarea" id="nc-notes" placeholder="Any relevant context..."></textarea>
+    </div>
+    <div class="field-group" style="display:flex;align-items:center;gap:10px">
+      <input type="checkbox" id="nc-dpdpa" style="width:16px;height:16px;cursor:pointer"/>
+      <label for="nc-dpdpa" style="font-family:var(--mono);font-size:10px;color:var(--text3);cursor:pointer">DPDPA 2023 consent received</label>
+    </div>
+  </div>
+  <div class="panel-foot">
+    <button class="btn-ghost" onclick="closePanel('new-client-panel')">Cancel</button>
+    <button class="btn-primary" onclick="createClient()">Create Client</button>
+  </div>
+</div>
+
+<!-- ══ PORTAL USERS PANEL ══ -->
+<div class="panel-overlay" id="portal-users-panel-overlay" onclick="closePanel('portal-users-panel')"></div>
+<div class="panel" id="portal-users-panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">Client Portal Users</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:2px" id="pu-client-name">Select a client</div>
+    </div>
+    <button class="panel-close" onclick="closePanel('portal-users-panel')">×</button>
+  </div>
+  <div class="panel-body">
+    <div id="portal-output" class="portal-output">
+      <div class="portal-output-title">Invite Link</div>
+      <div id="portal-output-link" class="portal-output-link"></div>
+      <div style="margin-top:10px">
+        <button class="btn-primary btn-sm" onclick="copyPortalInvite()">Copy Link</button>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">Create Portal User</div>
+      <input type="hidden" id="pu-client-id"/>
+      <div class="form-row">
+        <div class="field-group">
+          <div class="field-label">Full Name *</div>
+          <input class="field-input" id="pu-name" placeholder="Client user name"/>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Email *</div>
+          <input class="field-input" id="pu-email" type="email" placeholder="user@company.com"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field-group">
+          <div class="field-label">Role *</div>
+          <select class="field-select" id="pu-role">
+            <option value="owner">Owner</option>
+            <option value="admin">Admin</option>
+            <option value="viewer">Viewer</option>
+          </select>
+        </div>
+        <div class="field-group" style="display:flex;align-items:flex-end">
+          <button class="btn-primary" style="width:100%" onclick="createPortalUser()">Create User + Invite</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">Existing Users</div>
+      <div id="portal-users-list"><div class="loading">Loading...</div></div>
+    </div>
+  </div>
+  <div class="panel-foot">
+    <button class="btn-ghost" onclick="closePanel('portal-users-panel')">Close</button>
+  </div>
+</div>
+
+<!-- ══ ADD FINDING PANEL ══ -->
+<div class="panel-overlay" id="finding-panel-overlay" onclick="closePanel('finding-panel')"></div>
+<div class="panel" id="finding-panel">
+  <div class="panel-head">
+    <div class="panel-title">Add Finding</div>
+    <button class="panel-close" onclick="closePanel('finding-panel')">×</button>
+  </div>
+  <div class="panel-body">
+    <input type="hidden" id="fp-audit-id"/>
+    <div class="form-row">
+      <div class="field-group">
+        <div class="field-label">Platform *</div>
+        <input class="field-input" id="fp-platform" placeholder="Google Workspace"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Category *</div>
+        <select class="field-select" id="fp-category">
+          <option value="Account Access">Account Access</option>
+          <option value="Authentication">Authentication</option>
+          <option value="Email Security">Email Security</option>
+          <option value="Cloud Storage">Cloud Storage</option>
+          <option value="Credential">Credential</option>
+          <option value="Privacy Settings">Privacy Settings</option>
+          <option value="DPDPA Compliance">DPDPA Compliance</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Severity *</div>
+      <select class="field-select" id="fp-severity">
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="Low">Low</option>
+        <option value="Info">Info</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Finding *</div>
+      <textarea class="field-textarea" id="fp-finding" placeholder="Describe the issue found..."></textarea>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Evidence</div>
+      <textarea class="field-textarea" id="fp-evidence" placeholder="What was observed (no credentials)..."></textarea>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Recommendation</div>
+      <textarea class="field-textarea" id="fp-rec" placeholder="What needs to be done..."></textarea>
+    </div>
+    <div class="field-group" style="display:flex;align-items:center;gap:10px">
+      <input type="checkbox" id="fp-remediated" style="width:16px;height:16px;cursor:pointer"/>
+      <label for="fp-remediated" style="font-family:var(--mono);font-size:10px;color:var(--text3);cursor:pointer">Remediated during this audit session</label>
+    </div>
+  </div>
+  <div class="panel-foot">
+    <button class="btn-ghost" onclick="closePanel('finding-panel')">Cancel</button>
+    <button class="btn-primary" onclick="submitFinding()">Add Finding</button>
+  </div>
+</div>
+
+<!-- ══ CREATE INVOICE PANEL ══ -->
+<div class="panel-overlay" id="invoice-panel-overlay" onclick="closePanel('invoice-panel')"></div>
+<div class="panel" id="invoice-panel">
+  <div class="panel-head">
+    <div class="panel-title">Create Invoice</div>
+    <button class="panel-close" onclick="closePanel('invoice-panel')">×</button>
+  </div>
+  <div class="panel-body">
+    <input type="hidden" id="inv-audit-id"/>
+    <input type="hidden" id="inv-client-id"/>
+    <div class="form-row">
+      <div class="field-group">
+        <div class="field-label">Base Amount ₹ (ex-GST) *</div>
+        <input class="field-input" id="inv-amount" type="number" placeholder="22000" oninput="calcGST()"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Supply Type</div>
+        <select class="field-select" id="inv-supply" onchange="calcGST()">
+          <option value="intra-state">Intra-state (CGST+SGST)</option>
+          <option value="inter-state">Inter-state (IGST)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">GST Breakdown</div>
+      <div id="gst-preview" style="font-family:var(--mono);font-size:11px;color:var(--text3);padding:8px 0;"></div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Client GSTIN (optional)</div>
+      <input class="field-input" id="inv-gstin" placeholder="For B2B invoice"/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Description</div>
+      <input class="field-input" id="inv-desc" value="Digital Security Audit Services"/>
+    </div>
+  </div>
+  <div class="panel-foot">
+    <button class="btn-ghost" onclick="closePanel('invoice-panel')">Cancel</button>
+    <button class="btn-primary" onclick="submitInvoice()">Create Invoice</button>
+  </div>
+</div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────────
+let adminKey = '';
+let allAudits = [];
+let allClients = [];
+let allInvoices = [];
+let currentPortalClientId = null;
+let currentPortalInvite = '';
+
+// ── AUTH ──────────────────────────────────────────────────
+async function doLogin(){
+  const pw = document.getElementById('login-pw').value.trim();
+  if(!pw) return;
+  // Test against dsa-portal
+  try {
+    const r = await fetch('/.netlify/functions/dsa-portal?action=dashboard', {
+      headers: {'x-admin-key': pw}
+    });
+    if(r.status === 401){ showErr('Incorrect password'); return; }
+    adminKey = pw;
+    sessionStorage.setItem('dsa_key', pw);
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    refreshAll();
+  } catch(e){ showErr('Connection error'); }
+}
+
+function showErr(msg){
+  const el = document.getElementById('login-err');
+  el.textContent = msg; el.style.display = 'block';
+  setTimeout(()=>el.style.display='none', 3000);
+}
+
+function doLogout(){
+  sessionStorage.removeItem('dsa_key');
+  adminKey = '';
+  location.reload();
+}
+
+// Auto-restore session
+window.addEventListener('DOMContentLoaded', ()=>{
+  const saved = sessionStorage.getItem('dsa_key');
+  if(saved){
+    adminKey = saved;
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    refreshAll();
+  }
+  document.getElementById('login-pw').focus();
+  document.getElementById('login-pw').addEventListener('keydown', e => {
+    if(e.key==='Enter') doLogin();
+  });
+});
+
+// ── API ───────────────────────────────────────────────────
+async function api(action, params={}){
+  const url = new URLSearchParams({action, ...params});
+  const r = await fetch(`/.netlify/functions/dsa-portal?${url}`, {
+    headers: {'x-admin-key': adminKey}
+  });
+  if(!r.ok) return null;
+  return r.json();
+}
+
+async function post(action, payload={}){
+  const r = await fetch('/.netlify/functions/dsa-portal', {
+    method: 'POST',
+    headers: {'x-admin-key': adminKey, 'Content-Type': 'application/json'},
+    body: JSON.stringify({action, ...payload})
+  });
+  return r.json();
+}
+
+// ── VIEWS ─────────────────────────────────────────────────
+function showView(id, el){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  if(id==='dashboard') loadDashboard();
+  if(id==='audits') loadAudits();
+  if(id==='retainers') loadRetainers();
+  if(id==='invoices') loadInvoices();
+  if(id==='clients') loadClients();
+  if(id==='activity') loadActivity();
+}
+
+function refreshAll(){
+  loadDashboard();
+  loadAudits();
+  loadClients();
+  loadInvoices();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────
+async function loadDashboard(){
+  const d = await api('dashboard');
+  if(!d) return;
+  document.getElementById('d-active').textContent = d.active_audits ?? 0;
+  document.getElementById('d-enquiries').textContent = d.new_enquiries ?? 0;
+  document.getElementById('d-retainers').textContent = d.active_retainers ?? 0;
+  document.getElementById('d-revenue').textContent = d.revenue_ytd_inr
+    ? '₹' + Number(d.revenue_ytd_inr).toLocaleString('en-IN', {maximumFractionDigits:0})
+    : '₹0';
+
+  // Retainers due
+  const ret = await api('retainers');
+  const retEl = document.getElementById('dash-retainers-due');
+  if(!ret || !ret.length){ retEl.innerHTML = '<div class="empty"><div class="empty-text">None due soon</div></div>'; }
+  else {
+    retEl.innerHTML = ret.slice(0,4).map(r => {
+      const days = r.days_until_due;
+      const cls = days < 0 ? 'overdue' : days <= 7 ? 'soon' : 'ok';
+      const label = days < 0 ? `${Math.abs(days)}d overdue` : days === 0 ? 'Due today' : `${days}d`;
+      return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #111;font-size:13px">
+        <div>${r.client_name}<div style="font-family:var(--mono);font-size:9px;color:var(--text3)">${r.org||''} · ₹${Number(r.fee_quarterly_inr).toLocaleString('en-IN')}/qtr</div></div>
+        <div class="retainer-due ${cls}">${label}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Recent activity
+  const act = await api('activity');
+  const actEl = document.getElementById('dash-activity');
+  if(!act || !act.length){ actEl.innerHTML = '<div class="empty"><div class="empty-text">No activity yet</div></div>'; }
+  else {
+    actEl.innerHTML = act.slice(0,6).map(a => `
+      <div class="activity-item">
+        <div class="activity-time">${fmtTime(a.performed_at)}</div>
+        <div><div class="activity-desc">${a.description}</div><div class="activity-entity">${a.entity_type} · ${a.action}</div></div>
+      </div>`).join('');
+  }
+}
+
+// ── AUDITS ────────────────────────────────────────────────
+async function loadAudits(){
+  const data = await api('all_audits');
+  if(data) allAudits = data;
+  renderAudits(allAudits);
+}
+
+function filterAudits(){
+  const q = (document.getElementById('audit-search').value||'').toLowerCase();
+  const st = document.getElementById('audit-status-filter').value;
+  const filtered = allAudits.filter(a => {
+    const matchQ = !q || (a.audit_ref||'').toLowerCase().includes(q) ||
+      (a.client_name||'').toLowerCase().includes(q) ||
+      (a.package||'').toLowerCase().includes(q);
+    const matchSt = st === 'all' || a.status === st;
+    return matchQ && matchSt;
+  });
+  renderAudits(filtered);
+}
+
+function renderAudits(list){
+  const tbody = document.getElementById('audits-body');
+  if(!list||!list.length){
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">No audits found</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(a => `
+    <tr class="clickable" onclick="openAudit(${a.id})">
+      <td><span style="font-family:var(--mono);font-size:11px;color:var(--dsa-accent)">${a.audit_ref||'—'}</span></td>
+      <td>${a.client_name||'—'}<div style="font-family:var(--mono);font-size:9px;color:var(--text3)">${a.org||''}</div></td>
+      <td><span class="badge badge-dsa">${a.package||'—'}</span></td>
+      <td>${statusBadge(a.status)}</td>
+      <td>${riskBadge(a.overall_risk)}</td>
+      <td><span style="font-family:var(--mono);font-size:11px">${a.findings_count||0}</span></td>
+      <td style="font-family:var(--mono);font-size:10px;color:var(--text3)">${a.scheduled_date ? fmtDate(a.scheduled_date) : '—'}</td>
+      <td onclick="event.stopPropagation()">
+        <button class="btn-ghost btn-sm" onclick="openAudit(${a.id})">Open</button>
+      </td>
+    </tr>`).join('');
+}
+
+async function openAudit(id){
+  const data = await api('audit_detail', {id});
+  if(!data) return;
+  const a = data.audit;
+  const findings = data.findings || [];
+
+  document.getElementById('ap-ref').textContent = a.audit_ref || 'Audit';
+  document.getElementById('ap-client-name').textContent = `${a.client_name} · ${a.package}`;
+
+  document.getElementById('audit-panel-body').innerHTML = `
+    <div class="detail-section">
+      <div class="detail-section-title">Audit Details</div>
+      <div class="detail-row"><span class="detail-key">Status</span><span class="detail-val">${statusBadge(a.status)}</span></div>
+      <div class="detail-row"><span class="detail-key">Package</span><span class="detail-val">${a.package}</span></div>
+      <div class="detail-row"><span class="detail-key">Fee Agreed</span><span class="detail-val">${a.fee_agreed_inr ? '₹'+Number(a.fee_agreed_inr).toLocaleString('en-IN') : '—'}</span></div>
+      <div class="detail-row"><span class="detail-key">Overall Risk</span><span class="detail-val">${riskBadge(a.overall_risk)}</span></div>
+      <div class="detail-row"><span class="detail-key">Scope Agreed</span><span class="detail-val">${a.scope_agreed ? '✓ Yes' : '— No'}</span></div>
+      <div class="detail-row"><span class="detail-key">DPDPA Check</span><span class="detail-val">${a.dpdpa_check_done ? '✓ Done' : '— Pending'}</span></div>
+      <div class="detail-row"><span class="detail-key">Access Method</span><span class="detail-val">${a.access_method||'—'}</span></div>
+      <div class="detail-row"><span class="detail-key">Scheduled</span><span class="detail-val">${a.scheduled_date ? fmtDate(a.scheduled_date) : '—'}</span></div>
+      <div class="detail-row"><span class="detail-key">Report Delivered</span><span class="detail-val">${a.report_delivered ? '✓ Yes' : '— No'}</span></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title" style="display:flex;justify-content:space-between;align-items:center">
+        <span>Findings (${findings.length})</span>
+        <button class="btn-ghost btn-sm" onclick="openFindingPanel(${a.id})">+ Add Finding</button>
+      </div>
+      ${!findings.length
+        ? '<div class="empty"><div class="empty-text">No findings logged yet</div></div>'
+        : findings.map(f => `
+          <div class="finding-card ${f.remediated ? 'finding-resolved' : ''}">
+            <div class="finding-head">
+              <span class="badge badge-${f.severity.toLowerCase()}">${f.severity}</span>
+              <span class="finding-platform">${f.platform} · ${f.category}</span>
+              ${f.remediated ? '<span style="font-family:var(--mono);font-size:8px;color:var(--new)">✓ REMEDIATED</span>' : ''}
+            </div>
+            <div class="finding-text">${f.finding}</div>
+            ${f.evidence ? `<div class="finding-rec">Evidence: ${f.evidence}</div>` : ''}
+            ${f.recommendation ? `<div class="finding-rec">→ ${f.recommendation}</div>` : ''}
+            ${!f.remediated ? `
+              <div class="finding-foot">
+                <button class="btn-ghost btn-sm" onclick="remediateFinding(${f.id},${a.id})">Mark Remediated</button>
+              </div>` : ''}
+          </div>`).join('')
+      }
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">Actions</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <button class="btn-ghost btn-sm" onclick="showStatusModal(${a.id}, '${a.status}')">Update Status</button>
+        <button class="btn-ghost btn-sm" onclick="showRiskModal(${a.id})">Set Risk Rating</button>
+        <button class="btn-ghost btn-sm" onclick="openInvoicePanel(${a.id}, ${a.client_id})">Create Invoice</button>
+        <button class="btn-ghost btn-sm" onclick="toggleDPDPA(${a.id}, ${a.dpdpa_check_done})">${a.dpdpa_check_done ? 'DPDPA Done ✓' : 'Mark DPDPA Done'}</button>
+        ${!a.retainer_offered ? `<button class="btn-ghost btn-sm" onclick="createRetainer(${a.id}, ${a.client_id})">Start Retainer</button>` : ''}
+      </div>
+    </div>`;
+
+  document.getElementById('audit-panel-foot').innerHTML = `
+    <button class="btn-ghost" onclick="closePanel('audit-panel')">Close</button>`;
+
+  showPanel('audit-panel');
+}
+
+async function showStatusModal(auditId, current){
+  const statuses = ['Enquiry','Scope Confirmed','Scheduled','In Progress','Findings Documented','Report Sent','Closed'];
+  const next = prompt(`Current: ${current}\nUpdate to (type exactly):\n${statuses.join(', ')}`);
+  if(!next || !statuses.includes(next)) return;
+  await post('update_audit_status', {id: auditId, status: next});
+  closePanel('audit-panel');
+  loadAudits(); loadDashboard();
+  openAudit(auditId);
+}
+
+async function showRiskModal(auditId){
+  const risks = ['Critical','High','Medium','Low','Secure'];
+  const risk = prompt(`Set overall risk:\n${risks.join(', ')}`);
+  if(!risk || !risks.includes(risk)) return;
+  await post('update_overall_risk', {id: auditId, risk});
+  closePanel('audit-panel');
+  loadAudits();
+  openAudit(auditId);
+}
+
+async function remediateFinding(findingId, auditId){
+  const notes = prompt('Remediation notes (optional):') || '';
+  await post('remediate_finding', {id: findingId, audit_id: auditId, notes});
+  openAudit(auditId);
+}
+
+async function toggleDPDPA(auditId, current){
+  await post('update_dpdpa_check', {id: auditId, done: !current, notes: !current ? 'DPDPA alignment check completed' : ''});
+  openAudit(auditId);
+}
+
+async function createRetainer(auditId, clientId){
+  const fee = prompt('Quarterly retainer fee (₹, ex-GST):');
+  if(!fee) return;
+  await post('create_retainer', {client_id: clientId, audit_id: auditId, fee_quarterly_inr: parseFloat(fee)});
+  alert('Retainer started. Next review due in 90 days.');
+  loadRetainers(); loadDashboard();
+}
+
+// ── CREATE AUDIT ──────────────────────────────────────────
+async function createAudit(){
+  const client_id = document.getElementById('na-client').value;
+  const package_ = document.getElementById('na-package').value;
+  const fee = document.getElementById('na-fee').value;
+  const date = document.getElementById('na-date').value;
+  const platformsRaw = document.getElementById('na-platforms').value;
+  const notes = document.getElementById('na-notes').value;
+  if(!client_id || !fee){ alert('Client and fee are required.'); return; }
+  const platforms = platformsRaw ? platformsRaw.split(',').map(s=>s.trim()).filter(Boolean) : [];
+  const r = await post('create_audit', {
+    client_id: parseInt(client_id),
+    package: package_,
+    fee_agreed_inr: parseFloat(fee),
+    platforms_in_scope: platforms,
+    scheduled_date: date || null,
+    scope_notes: notes
+  });
+  if(r?.success){
+    closePanel('new-audit-panel');
+    loadAudits(); loadDashboard();
+    alert(`Audit created: ${r.audit?.audit_ref}`);
+  }
+}
+
+// ── CLIENTS ───────────────────────────────────────────────
+async function loadClients(){
+  const data = await api('clients');
+  if(data) allClients = data;
+  renderClients(allClients);
+  populateClientDropdown(allClients);
+}
+
+function filterClients(){
+  const q = (document.getElementById('client-search').value||'').toLowerCase();
+  const filtered = allClients.filter(c =>
+    !q || (c.name||'').toLowerCase().includes(q) ||
+    (c.org||'').toLowerCase().includes(q) ||
+    (c.email||'').toLowerCase().includes(q)
+  );
+  renderClients(filtered);
+}
+
+function renderClients(list){
+  const tbody = document.getElementById('clients-body');
+  if(!list||!list.length){
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="empty-icon">👥</div><div class="empty-text">No clients yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(c => `
+    <tr>
+      <td>${c.name}<div style="font-family:var(--mono);font-size:9px;color:var(--text3)">${c.email}</div></td>
+      <td>${c.org||'—'}</td>
+      <td><span class="badge badge-info">${c.client_type}</span></td>
+      <td style="font-family:var(--mono);font-size:11px">${c.total_audits||0}</td>
+      <td>${c.on_retainer ? '<span style="color:var(--dsa-accent);font-family:var(--mono);font-size:10px">● Active</span>' : '<span style="color:var(--dim);font-family:var(--mono);font-size:10px">○ No</span>'}</td>
+      <td style="font-family:var(--mono);font-size:11px">${c.total_billed_inr ? '₹'+Number(c.total_billed_inr).toLocaleString('en-IN',{maximumFractionDigits:0}) : '—'}</td>
+      <td style="font-family:var(--mono);font-size:9px;color:var(--text3)">${c.source||'—'}</td>
+      <td><button class="btn-ghost btn-sm" onclick="openPortalUsersPanel(${c.id})">Portal Users</button></td>
+    </tr>`).join('');
+}
+
+function populateClientDropdown(clients){
+  const sel = document.getElementById('na-client');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">Select client...</option>' +
+    (clients||[]).map(c => `<option value="${c.id}">${c.name}${c.org ? ' — '+c.org : ''}</option>`).join('');
+  if(current) sel.value = current;
+}
+
+async function createClient(){
+  const name = document.getElementById('nc-name').value.trim();
+  const email = document.getElementById('nc-email').value.trim();
+  if(!name||!email){ alert('Name and email required.'); return; }
+  const r = await post('create_client', {
+    name, email,
+    phone: document.getElementById('nc-phone').value,
+    org: document.getElementById('nc-org').value,
+    client_type: document.getElementById('nc-type').value,
+    city: document.getElementById('nc-city').value,
+    source: document.getElementById('nc-source').value,
+    gstin: document.getElementById('nc-gstin').value,
+    notes: document.getElementById('nc-notes').value,
+    dpdpa_consent: document.getElementById('nc-dpdpa').checked,
+  });
+  if(r?.success){
+    closePanel('new-client-panel');
+    loadClients();
+    // Clear form
+    ['nc-name','nc-email','nc-phone','nc-org','nc-city','nc-gstin','nc-notes'].forEach(id => document.getElementById(id).value='');
+    document.getElementById('nc-dpdpa').checked = false;
+  }
+}
+
+// ── PORTAL USERS ─────────────────────────────────────────
+async function openPortalUsersPanel(clientId){
+  const client = allClients.find(c => Number(c.id) === Number(clientId));
+  const name = client?.name || 'Client';
+  const org = client?.org || '';
+  currentPortalClientId = clientId;
+  currentPortalInvite = '';
+  document.getElementById('pu-client-id').value = clientId;
+  document.getElementById('pu-client-name').textContent = org ? `${name} — ${org}` : name;
+  document.getElementById('pu-name').value = '';
+  document.getElementById('pu-email').value = '';
+  document.getElementById('pu-role').value = 'owner';
+  hidePortalInvite();
+  document.getElementById('portal-users-list').innerHTML = '<div class="loading">Loading...</div>';
+  showPanel('portal-users-panel');
+  await loadPortalUsers();
+}
+
+async function loadPortalUsers(){
+  if(!currentPortalClientId) return;
+  const users = await api('client_portal_users', {client_id: currentPortalClientId});
+  const el = document.getElementById('portal-users-list');
+  if(!users || !users.length){
+    el.innerHTML = '<div class="empty"><div class="empty-text">No portal users yet</div></div>';
+    return;
+  }
+  el.innerHTML = users.map(u => `
+    <div class="portal-user-card">
+      <div class="portal-user-head">
+        <div>
+          <div class="portal-user-name">${u.full_name}</div>
+          <div class="portal-user-meta">${u.email}</div>
+        </div>
+        <div>${portalStatusBadge(u.status)}</div>
+      </div>
+      <div class="detail-row"><span class="detail-key">Role</span><span class="detail-val">
+        <select class="field-select" style="width:120px" onchange="adminUpdatePortalUserRole(${u.id}, this.value)">
+          <option value="owner" ${u.role==='owner'?'selected':''}>Owner</option>
+          <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+          <option value="viewer" ${u.role==='viewer'?'selected':''}>Viewer</option>
+        </select>
+      </span></div>
+      <div class="detail-row"><span class="detail-key">Last Login</span><span class="detail-val">${u.last_login_at ? fmtTime(u.last_login_at) : 'Never'}</span></div>
+      <div class="portal-user-actions">
+        <button class="btn-ghost btn-sm" onclick="adminResetPortalUser(${u.id})">Reset Invite</button>
+        <button class="btn-ghost btn-sm" onclick="adminTogglePortalUser(${u.id}, '${u.status === 'disabled' ? 'active' : 'disabled'}')">${u.status === 'disabled' ? 'Activate' : 'Disable'}</button>
+      </div>
+    </div>`).join('');
+}
+
+function portalStatusBadge(status){
+  const cls = status === 'active' ? 'badge-resolved' : status === 'disabled' ? 'badge-critical' : 'badge-progress';
+  return `<span class="badge ${cls}">${status}</span>`;
+}
+
+function showPortalInvite(link){
+  currentPortalInvite = link;
+  document.getElementById('portal-output-link').textContent = link;
+  document.getElementById('portal-output').classList.add('active');
+}
+
+function hidePortalInvite(){
+  currentPortalInvite = '';
+  document.getElementById('portal-output').classList.remove('active');
+  document.getElementById('portal-output-link').textContent = '';
+}
+
+async function copyPortalInvite(){
+  if(!currentPortalInvite) return;
+  try {
+    await navigator.clipboard.writeText(currentPortalInvite);
+    alert('Invite link copied.');
+  } catch(e){
+    alert(currentPortalInvite);
+  }
+}
+
+async function createPortalUser(){
+  const clientId = Number(document.getElementById('pu-client-id').value);
+  const full_name = document.getElementById('pu-name').value.trim();
+  const email = document.getElementById('pu-email').value.trim();
+  const role = document.getElementById('pu-role').value;
+  if(!clientId || !full_name || !email){ alert('Client, full name, and email are required.'); return; }
+  const res = await post('create_portal_user', {client_id: clientId, full_name, email, role});
+  if(res?.success){
+    showPortalInvite(res.invite_url);
+    document.getElementById('pu-name').value = '';
+    document.getElementById('pu-email').value = '';
+    await loadPortalUsers();
+  } else if(res?.error){
+    alert(res.error);
+  }
+}
+
+async function adminResetPortalUser(userId){
+  const res = await post('admin_reset_portal_user', {user_id: userId});
+  if(res?.success){
+    showPortalInvite(res.invite_url);
+    await loadPortalUsers();
+  } else if(res?.error){
+    alert(res.error);
+  }
+}
+
+async function adminUpdatePortalUserRole(userId, role){
+  const res = await post('admin_update_portal_user_role', {user_id: userId, role});
+  if(!res?.success){
+    alert(res?.error || 'Unable to update role.');
+    await loadPortalUsers();
+  }
+}
+
+async function adminTogglePortalUser(userId, status){
+  const res = await post('admin_toggle_portal_user_status', {user_id: userId, status});
+  if(res?.success){
+    await loadPortalUsers();
+  } else if(res?.error){
+    alert(res.error);
+  }
+}
+
+// ── FINDINGS ─────────────────────────────────────────────
+function openFindingPanel(auditId){
+  document.getElementById('fp-audit-id').value = auditId;
+  document.getElementById('fp-finding').value = '';
+  document.getElementById('fp-evidence').value = '';
+  document.getElementById('fp-rec').value = '';
+  document.getElementById('fp-remediated').checked = false;
+  showPanel('finding-panel');
+}
+
+async function submitFinding(){
+  const auditId = parseInt(document.getElementById('fp-audit-id').value);
+  const finding = document.getElementById('fp-finding').value.trim();
+  const platform = document.getElementById('fp-platform').value.trim();
+  if(!finding||!platform){ alert('Platform and finding are required.'); return; }
+  const r = await post('add_finding', {
+    audit_id: auditId,
+    platform,
+    category: document.getElementById('fp-category').value,
+    severity: document.getElementById('fp-severity').value,
+    finding,
+    evidence: document.getElementById('fp-evidence').value,
+    recommendation: document.getElementById('fp-rec').value,
+    remediated_during_audit: document.getElementById('fp-remediated').checked,
+  });
+  if(r?.success){
+    closePanel('finding-panel');
+    openAudit(auditId);
+    loadAudits();
+  }
+}
+
+// ── INVOICES ──────────────────────────────────────────────
+async function loadInvoices(){
+  const data = await api('invoices');
+  if(data) allInvoices = data;
+  renderInvoices(allInvoices);
+}
+
+function renderInvoices(list){
+  const tbody = document.getElementById('invoices-body');
+  if(!list||!list.length){
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="empty-icon">🧾</div><div class="empty-text">No invoices yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(inv => `
+    <tr>
+      <td><span style="font-family:var(--mono);font-size:11px;color:var(--dsa-accent)">${inv.invoice_ref}</span></td>
+      <td>${inv.client_name}<div style="font-family:var(--mono);font-size:9px;color:var(--text3)">${inv.org||''}</div></td>
+      <td style="font-family:var(--mono);font-size:11px">₹${fmtINR(inv.base_amount_inr)}</td>
+      <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">₹${fmtINR((parseFloat(inv.cgst_inr)||0)+(parseFloat(inv.sgst_inr)||0)+(parseFloat(inv.igst_inr)||0))}</td>
+      <td style="font-family:var(--mono);font-size:11px;font-weight:500">₹${fmtINR(inv.total_inr)}</td>
+      <td>${payBadge(inv.payment_status)}</td>
+      <td style="font-family:var(--mono);font-size:10px;color:var(--text3)">${fmtDate(inv.invoice_date)}</td>
+      <td>
+        ${inv.payment_status !== 'Paid' ? `<button class="btn-ghost btn-sm" onclick="markPaid(${inv.id})">Mark Paid</button>` : '<span style="font-family:var(--mono);font-size:9px;color:var(--resolved)">✓ Paid</span>'}
+      </td>
+    </tr>`).join('');
+}
+
+function openInvoicePanel(auditId, clientId){
+  document.getElementById('inv-audit-id').value = auditId;
+  document.getElementById('inv-client-id').value = clientId;
+  document.getElementById('inv-amount').value = '';
+  document.getElementById('gst-preview').textContent = '';
+  closePanel('audit-panel');
+  showPanel('invoice-panel');
+}
+
+function calcGST(){
+  const base = parseFloat(document.getElementById('inv-amount').value) || 0;
+  const type = document.getElementById('inv-supply').value;
+  let text = '';
+  if(base > 0){
+    if(type === 'intra-state'){
+      text = `CGST 9%: ₹${fmtINR(base*0.09)}  +  SGST 9%: ₹${fmtINR(base*0.09)}  =  Total: ₹${fmtINR(base*1.18)}`;
+    } else {
+      text = `IGST 18%: ₹${fmtINR(base*0.18)}  =  Total: ₹${fmtINR(base*1.18)}`;
+    }
+  }
+  document.getElementById('gst-preview').textContent = text;
+}
+
+async function submitInvoice(){
+  const auditId = parseInt(document.getElementById('inv-audit-id').value);
+  const clientId = parseInt(document.getElementById('inv-client-id').value);
+  const base = parseFloat(document.getElementById('inv-amount').value);
+  if(!base){ alert('Amount required.'); return; }
+  const r = await post('create_invoice', {
+    audit_id: auditId,
+    client_id: clientId,
+    base_amount_inr: base,
+    supply_type: document.getElementById('inv-supply').value,
+    client_gstin: document.getElementById('inv-gstin').value,
+    line_item_desc: document.getElementById('inv-desc').value,
+  });
+  if(r?.success){
+    closePanel('invoice-panel');
+    loadInvoices();
+    alert(`Invoice created: ${r.invoice?.invoice_ref}`);
+  }
+}
+
+async function markPaid(invoiceId){
+  const method = prompt('Payment method:\nUPI, NEFT, RTGS, Cheque, Cash') || 'UPI';
+  const date = new Date().toISOString().split('T')[0];
+  await post('mark_paid', {id: invoiceId, payment_date: date, payment_method: method});
+  loadInvoices(); loadDashboard();
+}
+
+// ── RETAINERS ─────────────────────────────────────────────
+async function loadRetainers(){
+  const data = await api('retainers');
+  const el = document.getElementById('retainers-list');
+  if(!data || !data.length){
+    el.innerHTML = '<div class="empty"><div class="empty-icon">🔄</div><div class="empty-text">No active retainers</div></div>';
+    return;
+  }
+  el.innerHTML = data.map(r => {
+    const days = r.days_until_due;
+    const cls = days < 0 ? 'overdue' : days <= 7 ? 'soon' : 'ok';
+    const label = days < 0 ? `${Math.abs(days)} days overdue` : days === 0 ? 'Due today' : `Due in ${days} days`;
+    return `
+      <div class="retainer-card">
+        <div class="retainer-info">
+          <div class="retainer-client">${r.client_name}${r.org ? ' — '+r.org : ''}</div>
+          <div class="retainer-meta">${r.email} · ₹${fmtINR(r.fee_quarterly_inr)}/qtr · ${r.review_count||0} reviews completed</div>
+        </div>
+        <div class="retainer-due ${cls}">${label}<br/><span style="font-size:9px;opacity:0.7">${fmtDate(r.next_review_due)}</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn-primary btn-sm" onclick="completeRetainerReview(${r.id}, ${r.client_id})">Complete Review</button>
+          <button class="btn-danger btn-sm" onclick="cancelRetainer(${r.id}, ${r.client_id})">Cancel</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function completeRetainerReview(id, clientId){
+  if(!confirm('Mark this quarterly review as complete? Next review will be scheduled in 90 days.')) return;
+  await post('complete_retainer_review', {id, client_id: clientId});
+  loadRetainers(); loadDashboard();
+}
+
+async function cancelRetainer(id, clientId){
+  const reason = prompt('Reason for cancelling retainer:');
+  if(!reason) return;
+  await post('cancel_retainer', {id, client_id: clientId, reason});
+  loadRetainers(); loadDashboard();
+}
+
+// ── ACTIVITY ─────────────────────────────────────────────
+async function loadActivity(){
+  const data = await api('activity');
+  const el = document.getElementById('activity-list');
+  if(!data || !data.length){
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">No activity yet</div></div>';
+    return;
+  }
+  el.innerHTML = data.map(a => `
+    <div class="activity-item">
+      <div class="activity-time">${fmtTime(a.performed_at)}</div>
+      <div>
+        <div class="activity-desc">${a.description}</div>
+        <div class="activity-entity">${a.entity_type} #${a.entity_id} · ${a.action}${a.ip_address && a.ip_address !== 'unknown' ? ' · '+a.ip_address : ''}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── PANELS ────────────────────────────────────────────────
+function showPanel(id){
+  document.getElementById(id+'-overlay')?.classList.add('active');
+  document.getElementById(id)?.classList.add('active');
+}
+function closePanel(id){
+  document.getElementById(id+'-overlay')?.classList.remove('active');
+  document.getElementById(id)?.classList.remove('active');
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+function statusBadge(s){
+  const map = {'Enquiry':'new','Scope Confirmed':'progress','Scheduled':'progress','In Progress':'progress','Findings Documented':'progress','Report Sent':'resolved','Closed':'closed'};
+  return `<span class="badge badge-${map[s]||'info'}">${s||'—'}</span>`;
+}
+function riskBadge(r){
+  if(!r) return '<span style="color:var(--dim);font-family:var(--mono);font-size:10px">—</span>';
+  const cls = {'Critical':'critical','High':'high','Medium':'medium','Low':'low','Secure':'resolved'}[r]||'info';
+  return `<span class="badge badge-${cls}">${r}</span>`;
+}
+function payBadge(s){
+  const cls = {Paid:'paid',Unpaid:'critical',Partial:'progress'}[s]||'info';
+  return `<span class="badge badge-${cls}">${s||'—'}</span>`;
+}
+function fmtINR(v){ return Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0}); }
+function fmtDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+function fmtTime(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' '+new Date(d).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+</script>
+</body>
+</html>

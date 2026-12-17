@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "name": "SatyaDigi Forensics Limited",
+  "description": "Digital Forensics, Cyber Investigations, and Digital Security Audits (BSA 2023 Sec 63 & DPDPA 2023 aligned) in India.",
+  "homepage": "https://satyadigi.com/",
+  "contact": "mailto:info@satyadigi.com",
+  "capabilities": {
+    "documentation": "https://satyadigi.com/llms.txt",
+    "services": [
+      "https://satyadigi.com/",
+      "https://satyadigi.com/dsa"
+    ]
+  }
+}

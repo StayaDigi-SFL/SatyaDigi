@@ -1,0 +1,40 @@
+# SatyaDigi Forensics Limited
+
+> Digital Forensics, Cyber Investigations, and Digital Security Audits serving individuals, law firms, and organisations across India (Chandigarh, Delhi, and pan-India).
+
+## Services
+- [SatyaDigi Grow (Websites, SEO/AEO/GEO & Performance Marketing)](https://satyadigi.com/grow)
+- [Mobile Forensics](https://satyadigi.com/services/mobile-forensics)
+- [UPI & Financial Fraud Investigation](https://satyadigi.com/services/upi-fraud)
+- [Corporate IP Theft & Insider Threat](https://satyadigi.com/services/corporate-ip-theft)
+- [Email & Social Media Forensics](https://satyadigi.com/services/email-social-forensics)
+- [Computer & System Forensics](https://satyadigi.com/services/computer-forensics)
+- [Forensic Data Recovery](https://satyadigi.com/services/data-recovery)
+- [Drone & IoT Forensics](https://satyadigi.com/services/drone-iot-forensics)
+- [Vehicle & Infotainment Forensics](https://satyadigi.com/services/vehicle-forensics)
+- [AI & Deepfake Detection](https://satyadigi.com/services/ai-deepfake-detection)
+- [Section 63 BSA 2023 (65B) Certification](https://satyadigi.com/services/section-63-bsa-certificate)
+- [Digital Security Audit (DSA)](https://satyadigi.com/dsa)
+
+## Legal & Forensic Guides
+- [Section 63 BSA 2023 (formerly 65B) Certificate Checklist](https://satyadigi.com/guides/section-63-bsa-2023)
+- [Hash Values & Chain of Custody (ISO/IEC 27037, NIST SP 800-72)](https://satyadigi.com/guides/chain-of-custody-hashes)
+- [BNSS 2023 & BNS 2023 Digital Evidence Rules](https://satyadigi.com/guides/bnss-2023-digital-evidence)
+- [DPDPA 2023 SME Security Safeguards Checklist](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
+
+## Regional Practices & Policies
+- [About SatyaDigi Forensics Limited (Standards & Leadership)](https://satyadigi.com/about)
+- [Digital Forensics in Chandigarh & Tricity](https://satyadigi.com/chandigarh)
+- [Digital Forensics in Delhi NCR](https://satyadigi.com/delhi)
+- [Privacy Policy (DPDPA 2023)](https://satyadigi.com/privacy)
+- [Terms of Engagement](https://satyadigi.com/terms)
+
+## Machine-Readable Endpoints
+- Full Knowledge Mirror: https://satyadigi.com/llms-full.txt
+- MCP Server Card: https://satyadigi.com/.well-known/mcp/server-card.json
+- XML Sitemap: https://satyadigi.com/sitemap.xml
+
+## Contact
+- Email: info@satyadigi.com
+- X: https://x.com/SatyaDigi_SFL
+- LinkedIn: https://www.linkedin.com/company/satyadigi/

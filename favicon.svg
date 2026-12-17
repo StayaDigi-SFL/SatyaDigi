@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1a1a1a"/>
+  <rect x="3" y="3" width="58" height="58" rx="9" fill="none" stroke="#8FC7FF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="600" letter-spacing="2" fill="#ffffff">SD</text>
+</svg>

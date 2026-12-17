@@ -1,0 +1,8 @@
+{
+  "name": "satyadigi",
+  "version": "1.0.0",
+  "description": "SatyaDigi — Digital Forensics & Cyber Investigations",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.9.0"
+  }
+}

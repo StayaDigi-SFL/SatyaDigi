@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Glassmorphic Card Stack Samples | SatyaDigi</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#161618;
+  --bg2:#202124;
+  --glass:rgba(255,255,255,.055);
+  --glass2:rgba(255,255,255,.09);
+  --border:rgba(255,255,255,.12);
+  --border2:rgba(255,255,255,.24);
+  --ivory:#ffffff;
+  --muted:rgba(255,255,255,.68);
+  --grow:#9BE3B0;
+  --secure:#8FC7FF;
+  --inv:#B7ABFF;
+  --serif:'EB Garamond',Georgia,serif;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --mono:'DM Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(circle at 80% 10%,rgba(155,227,176,.08),transparent 40%),radial-gradient(circle at 15% 45%,rgba(143,199,255,.07),transparent 42%),var(--bg);color:var(--ivory);font:19px/1.6 var(--serif)}
+a{color:inherit;text-decoration:none}
+.wrap{padding:0 28px;max-width:100%}
+.banner{background:#262317;color:#f3dd93;text-align:center;font:12px var(--mono);padding:9px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sample-head{padding:48px 0 24px;border-bottom:1px solid var(--border)}
+.tag{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grow);margin-bottom:10px}
+h1{font:600 clamp(36px,5vw,56px)/1.08 var(--display);margin-bottom:10px}
+h2{font:600 clamp(28px,4vw,42px)/1.12 var(--display);margin-bottom:12px}
+h3{font:600 28px/1.15 var(--display);margin-bottom:8px}
+.muted{color:var(--muted)}
+.divider{border:0;border-top:1px solid var(--border);margin:56px 0}
+
+/* Shared 2-col split */
+.split{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:40px;align-items:start;padding:40px 0}
+.sticky-side{position:sticky;top:36px}
+.sticky-side p{color:var(--muted);margin-bottom:18px}
+.mini-list{list-style:none;border-top:1px solid var(--border);margin-top:18px}
+.mini-list li{padding:10px 0;border-bottom:1px solid var(--border);font:13px var(--mono);color:var(--muted)}
+
+/* Glass Card Base */
+.gcard{
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.15);
+  border-top-color:rgba(255,255,255,.28);
+  border-radius:22px;
+  padding:28px 30px;
+  box-shadow:0 22px 48px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.gcard .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grow)}
+.gcard .url{font:12px var(--mono);color:var(--secure);margin-top:14px;display:inline-block}
+
+/* SAMPLE A: Sticky Scroll-Overlapping Stack */
+.sticky-stack{display:flex;flex-direction:column;gap:24px;padding-bottom:40px}
+.sticky-stack .gcard{position:sticky;top:calc(28px + var(--i,0) * 22px);transition:transform .25s ease,border-color .25s ease}
+.sticky-stack .gcard:hover{border-color:var(--grow)}
+
+/* SAMPLE B: Interactive Fanned Glass Deck */
+.deck-stage{position:relative;min-height:320px;display:grid;place-items:center;padding:24px 0}
+.deck-card{
+  position:absolute;width:min(100%,540px);cursor:pointer;
+  transition:transform .42s cubic-bezier(.22,.8,.24,1),opacity .35s ease,border-color .25s ease;
+}
+.deck-card[data-pos="0"]{z-index:4;transform:translate3d(0,0,0) scale(1);opacity:1;border-color:var(--grow)}
+.deck-card[data-pos="1"]{z-index:3;transform:translate3d(26px,20px,0) scale(.96);opacity:.82}
+.deck-card[data-pos="2"]{z-index:2;transform:translate3d(52px,40px,0) scale(.92);opacity:.62}
+.deck-card[data-pos="3"]{z-index:1;transform:translate3d(78px,60px,0) scale(.88);opacity:.42}
+.deck-controls{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{font:12px var(--mono);padding:10px 18px;border-radius:999px;border:1px solid var(--border2);background:var(--glass);color:var(--ivory);cursor:pointer;transition:border-color .2s,translate .18s}
+.btn:hover{border-color:var(--grow);translate:0 -1px}
+.btn.active{background:var(--grow);color:#111;border-color:var(--grow)}
+
+/* SAMPLE C: Cascading Staggered Overlap */
+.cascade-stack{display:flex;flex-direction:column}
+.cascade-stack .gcard{position:relative;transition:translate .25s ease,border-color .25s ease,z-index 0s}
+.cascade-stack .gcard:nth-child(2){margin-top:-18px;margin-left:32px}
+.cascade-stack .gcard:nth-child(3){margin-top:-18px;margin-left:12px}
+.cascade-stack .gcard:nth-child(4){margin-top:-18px;margin-left:44px}
+.cascade-stack .gcard:hover{z-index:5;translate:0 -6px;border-color:var(--grow)}
+
+@media(max-width:860px){
+  .split{grid-template-columns:1fr;gap:24px}
+  .sticky-side{position:static}
+  .sticky-stack .gcard{position:static}
+  .cascade-stack .gcard:nth-child(n){margin-top:0;margin-left:0}
+  .cascade-stack{gap:16px}
+  .deck-card[data-pos="1"]{transform:translate3d(10px,14px,0) scale(.97)}
+  .deck-card[data-pos="2"]{transform:translate3d(20px,28px,0) scale(.94)}
+  .deck-card[data-pos="3"]{transform:translate3d(30px,42px,0) scale(.91)}
+}
+</style>
+</head>
+<body>
+<div class="banner">3 Glassmorphic Card Stack Samples for Review — Tell me A, B, or C!</div>
+
+<main class="wrap">
+  <div class="sample-head">
+    <p class="tag">Visual Samples · Platforms &amp; Businesses</p>
+    <h1>Glassmorphic Card Stacks (Instead of Marquee)</h1>
+    <p class="muted">Scroll down to compare all three layouts with sticky side explanations and overlapping frosted-glass cards.</p>
+  </div>
+
+  <!-- SAMPLE A -->
+  <section class="split" aria-labelledby="sa-title">
+    <div class="sticky-side">
+      <p class="tag">Sample A · Scroll-Overlapping Stack</p>
+      <h2 id="sa-title">Built to be found. Hardened to stay safe.</h2>
+      <p>As visitors scroll, each frosted-glass card glides up and overlaps the previous card while the explanation stays anchored on the left.</p>
+      <ul class="mini-list">
+        <li>01 · Custom websites &amp; technical SEO</li>
+        <li>02 · SPF, DKIM, DMARC email protection</li>
+        <li>03 · 2FA &amp; clean backups from day one</li>
+      </ul>
+    </div>
+    <div class="sticky-stack">
+      <article class="gcard" style="--i:0">
+        <div class="meta"><span>01 · Digital Platform</span><span>Grow + Secure</span></div>
+        <h3>Shoonaya</h3>
+        <p class="muted">Technical SEO/AEO architecture, structured knowledge pages, domain email authentication (SPF/DKIM/DMARC), and cloud console hardening.</p>
+        <a class="url" href="https://shoonaya.com" target="_blank" rel="noopener">shoonaya.com ↗</a>
+      </article>
+      <article class="gcard" style="--i:1">
+        <div class="meta"><span>02 · Handmade E-Commerce</span><span>Website + Security</span></div>
+        <h3>SaPrié</h3>
+        <p class="muted">Mobile-first storefront setup, clean product discovery metadata, admin 2FA enforcement, and DNS/domain protection.</p>
+        <a class="url" href="https://saprie.in" target="_blank" rel="noopener">saprie.in ↗</a>
+      </article>
+      <article class="gcard" style="--i:2">
+        <div class="meta"><span>03 · Industrial &amp; Panels</span><span>SEO + Enquiries</span></div>
+        <h3>Om Electrical Works</h3>
+        <p class="muted">PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p>
+        <a class="url" href="https://omelectricalworks.in" target="_blank" rel="noopener">omelectricalworks.in ↗</a>
+      </article>
+      <article class="gcard" style="--i:3">
+        <div class="meta"><span>04 · Food &amp; Delivery</span><span>Web + Visibility</span></div>
+        <h3>Khana Peena Ghar Se</h3>
+        <p class="muted">Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p>
+        <a class="url" href="https://khanapeenagharse.in" target="_blank" rel="noopener">khanapeenagharse.in ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SAMPLE B -->
+  <section class="split" aria-labelledby="sb-title">
+    <div class="sticky-side">
+      <p class="tag">Sample B · Interactive Fanned Glass Deck</p>
+      <h2 id="sb-title">Click or cycle through the stack.</h2>
+      <p>Compact footprint on desktop: cards fan out in 3D behind the active glass card. Visitors can click any card or use the buttons below.</p>
+      <div class="deck-controls">
+        <button class="btn active" onclick="setDeck(0)">Shoonaya</button>
+        <button class="btn" onclick="setDeck(1)">SaPrié</button>
+        <button class="btn" onclick="setDeck(2)">Om Electrical</button>
+        <button class="btn" onclick="setDeck(3)">Khana Peena</button>
+      </div>
+    </div>
+    <div class="deck-stage" id="deck">
+      <article class="gcard deck-card" data-pos="0" onclick="nextDeck()">
+        <div class="meta"><span>01 · Digital Platform</span><span>Click card to cycle →</span></div>
+        <h3>Shoonaya</h3>
+        <p class="muted">Technical SEO/AEO architecture, structured knowledge pages, domain email authentication (SPF/DKIM/DMARC), and cloud console hardening.</p>
+        <a class="url" href="https://shoonaya.com" target="_blank" rel="noopener" onclick="event.stopPropagation()">shoonaya.com ↗</a>
+      </article>
+      <article class="gcard deck-card" data-pos="1" onclick="nextDeck()">
+        <div class="meta"><span>02 · Handmade E-Commerce</span><span>Click card to cycle →</span></div>
+        <h3>SaPrié</h3>
+        <p class="muted">Mobile-first storefront setup, clean product discovery metadata, admin 2FA enforcement, and DNS/domain protection.</p>
+        <a class="url" href="https://saprie.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">saprie.in ↗</a>
+      </article>
+      <article class="gcard deck-card" data-pos="2" onclick="nextDeck()">
+        <div class="meta"><span>03 · Industrial &amp; Panels</span><span>Click card to cycle →</span></div>
+        <h3>Om Electrical Works</h3>
+        <p class="muted">PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p>
+        <a class="url" href="https://omelectricalworks.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">omelectricalworks.in ↗</a>
+      </article>
+      <article class="gcard deck-card" data-pos="3" onclick="nextDeck()">
+        <div class="meta"><span>04 · Food &amp; Delivery</span><span>Click card to cycle →</span></div>
+        <h3>Khana Peena Ghar Se</h3>
+        <p class="muted">Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p>
+        <a class="url" href="https://khanapeenagharse.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">khanapeenagharse.in ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SAMPLE C -->
+  <section class="split" aria-labelledby="sc-title">
+    <div class="sticky-side">
+      <p class="tag">Sample C · Cascading Offset Overlap</p>
+      <h2 id="sc-title">Layered editorial cards that lift on hover.</h2>
+      <p>Every card is immediately readable at a glance with gentle negative-margin overlap and horizontal stagger. Hovering any card brings it forward.</p>
+    </div>
+    <div class="cascade-stack">
+      <article class="gcard">
+        <div class="meta"><span>01 · Digital Platform</span><span>Grow + Secure</span></div>
+        <h3>Shoonaya</h3>
+        <p class="muted">Technical SEO/AEO architecture, email authentication (SPF/DKIM/DMARC), and cloud hardening.</p>
+        <a class="url" href="https://shoonaya.com" target="_blank" rel="noopener">shoonaya.com ↗</a>
+      </article>
+      <article class="gcard">
+        <div class="meta"><span>02 · Handmade E-Commerce</span><span>Website + Security</span></div>
+        <h3>SaPrié</h3>
+        <p class="muted">Storefront launch, search metadata, 2FA enforcement, and DNS protection.</p>
+        <a class="url" href="https://saprie.in" target="_blank" rel="noopener">saprie.in ↗</a>
+      </article>
+      <article class="gcard">
+        <div class="meta"><span>03 · Industrial &amp; Panels</span><span>SEO + Enquiries</span></div>
+        <h3>Om Electrical Works</h3>
+        <p class="muted">PAN-India B2B search visibility, enquiry conversion, and domain hygiene.</p>
+        <a class="url" href="https://omelectricalworks.in" target="_blank" rel="noopener">omelectricalworks.in ↗</a>
+      </article>
+      <article class="gcard">
+        <div class="meta"><span>04 · Food &amp; Delivery</span><span>Web + Visibility</span></div>
+        <h3>Khana Peena Ghar Se</h3>
+        <p class="muted">Local search visibility, fast mobile ordering, and account security hygiene.</p>
+        <a class="url" href="https://khanapeenagharse.in" target="_blank" rel="noopener">khanapeenagharse.in ↗</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+let deckIdx = 0;
+function setDeck(i) {
+  deckIdx = i;
+  const cards = document.querySelectorAll('#deck .deck-card');
+  const btns = document.querySelectorAll('.deck-controls .btn');
+  cards.forEach((c, idx) => c.setAttribute('data-pos', (idx - deckIdx + cards.length) % cards.length));
+  btns.forEach((b, idx) => b.classList.toggle('active', idx === deckIdx));
+}
+function nextDeck() { setDeck((deckIdx + 1) % 4); }
+</script>
+</body>
+</html>
