@@ -177,27 +177,39 @@ section{padding-top:56px;padding-bottom:56px}
 .steps .card:before{counter-increment:n;content:"0" counter(n);font:13px var(--mono);color:var(--secure);margin-bottom:12px}
 .band{background:var(--bg2);border-block:1px solid var(--border)}
 
-.clients-band{border-block:1px solid var(--border);background:var(--bg2);padding:26px 0;overflow:hidden}
-.clients-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.clients-head .tag{margin-bottom:0}
-.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;gap:16px;width:max-content}
-@media(prefers-reduced-motion:no-preference){
-  .marquee-track{animation:stackScroll 28s linear infinite}
-  .marquee-track.is-paused{animation-play-state:paused}
+.clients-band{border-block:1px solid var(--border);background:radial-gradient(circle at 78% 35%,rgba(155,227,176,.09),transparent 45%),var(--bg2);padding:0}
+.deck-scroll-track{position:relative;min-height:240vh}
+.deck-sticky{position:sticky;top:68px;min-height:calc(100vh - 68px);display:flex;align-items:center;padding:48px 0}
+.deck-split{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:48px;align-items:center;width:100%}
+.deck-side p{color:var(--muted);margin-bottom:18px}
+.deck-controls{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.deck-btn{font:12px var(--mono);padding:10px 18px;border-radius:999px;border:1px solid var(--border2);background:rgba(255,255,255,.05);color:var(--ivory);cursor:pointer;transition:border-color .2s ease,background-color .2s ease,translate .18s ease}
+.deck-btn:hover{border-color:var(--grow)}
+.deck-btn.active{background:var(--grow);color:#111;border-color:var(--grow);font-weight:500}
+.deck-stage{position:relative;min-height:430px;display:grid;place-items:center;padding:20px 0}
+.deck-card{
+  position:absolute;width:min(100%,700px);cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.30);
+  border-radius:24px;padding:38px 40px;
+  box-shadow:0 26px 56px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
 }
-.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
-.marquee-ctrl{background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:999px;padding:5px 12px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:color .2s ease,border-color .2s ease}
-.marquee-ctrl:hover{color:#fff;border-color:var(--grow)}
-.stack-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px 22px;min-width:250px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s ease,translate .2s ease}
-.stack-card:hover{border-color:var(--grow)}
 @media(prefers-reduced-motion:no-preference){
-  .stack-card:hover{translate:0 -2px}
+  .deck-btn:hover{translate:0 -1px}
+  .deck-card{transition:transform .42s cubic-bezier(.22,.8,.24,1),opacity .35s ease,border-color .25s ease}
 }
-.stack-type{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grow)}
-.stack-name{font:600 22px/1.2 var(--display);color:var(--ivory)}
-.stack-url{font:12px var(--mono);color:var(--muted)}
-@keyframes stackScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.deck-card[data-pos="0"]{z-index:4;transform:translate3d(0,0,0) scale(1);opacity:1;border-color:var(--grow)}
+.deck-card[data-pos="1"]{z-index:3;transform:translate3d(32px,24px,0) scale(.96);opacity:.80}
+.deck-card[data-pos="2"]{z-index:2;transform:translate3d(64px,48px,0) scale(.92);opacity:.58}
+.deck-card[data-pos="3"]{z-index:1;transform:translate3d(96px,72px,0) scale(.88);opacity:.38}
+.deck-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grow)}
+.deck-card h3{font-size:36px;margin-bottom:10px}
+.deck-card p{color:var(--muted);font-size:19px}
+.deck-card ul{list-style:none;margin:18px 0 22px}
+.deck-card li{border-top:1px solid var(--border);padding:9px 0;font-size:16px;color:var(--muted)}
+.deck-url{font:13px var(--mono);color:var(--secure);display:inline-block}
+.deck-url:hover{text-decoration:underline}
 
 .pill-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .pill-links a{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:12px var(--mono);color:var(--ivory);transition:border-color .2s ease,color .2s ease,translate .18s ease}
@@ -234,7 +246,16 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
 .foot-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media(max-width:960px){
-  .grid,.foot-grid{grid-template-columns:1fr 1fr}
+  .grid,.foot-grid,.deck-split{grid-template-columns:1fr}
+  .deck-stage{min-height:460px;padding-bottom:64px}
+  .deck-card{padding:28px 24px}
+  .deck-card[data-pos="1"]{transform:translate3d(12px,18px,0) scale(.97)}
+  .deck-card[data-pos="2"]{transform:translate3d(24px,36px,0) scale(.94)}
+  .deck-card[data-pos="3"]{transform:translate3d(36px,54px,0) scale(.91)}
+}
+@media(max-width:720px),(prefers-reduced-motion:reduce){
+  .deck-scroll-track{min-height:auto}
+  .deck-sticky{position:static;min-height:auto;padding:48px 0}
 }
 @media(max-width:720px){
   .grid,.grid-2,.form-row,.foot-grid{grid-template-columns:1fr}
@@ -323,57 +344,65 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
     </div>
   </section>
 
-  <!-- CLIENT STACKS -->
+  <!-- CLIENT STACKS (SCROLL-DRIVEN FANNED GLASS DECK) -->
   <section class="clients-band" aria-label="Platforms and businesses">
-    <div class="wrap clients-head">
-      <p class="tag g">Platforms &amp; Businesses</p>
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <span style="font:12px var(--mono);color:var(--muted)">Websites · Search Visibility · Security Hygiene</span>
-        <button type="button" class="marquee-ctrl" id="marquee-toggle" onclick="toggleMarquee(this)">Pause</button>
-      </div>
-    </div>
-    <div class="marquee">
-      <div class="marquee-track">
-        <a class="stack-card" href="https://shoonaya.com" target="_blank" rel="noopener">
-          <span class="stack-type">Digital Platform</span>
-          <span class="stack-name">Shoonaya</span>
-          <span class="stack-url">shoonaya.com ↗</span>
-        </a>
-        <a class="stack-card" href="https://saprie.in" target="_blank" rel="noopener">
-          <span class="stack-type">Handmade E-Commerce</span>
-          <span class="stack-name">SaPrié</span>
-          <span class="stack-url">saprie.in ↗</span>
-        </a>
-        <a class="stack-card" href="https://omelectricalworks.in" target="_blank" rel="noopener">
-          <span class="stack-type">Industrial &amp; Panels</span>
-          <span class="stack-name">Om Electrical Works</span>
-          <span class="stack-url">omelectricalworks.in ↗</span>
-        </a>
-        <a class="stack-card" href="https://khanapeenagharse.in" target="_blank" rel="noopener">
-          <span class="stack-type">Food &amp; Delivery</span>
-          <span class="stack-name">Khana Peena Ghar Se</span>
-          <span class="stack-url">khanapeenagharse.in ↗</span>
-        </a>
-        <a class="stack-card marquee-dup" href="https://shoonaya.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-          <span class="stack-type">Digital Platform</span>
-          <span class="stack-name">Shoonaya</span>
-          <span class="stack-url">shoonaya.com ↗</span>
-        </a>
-        <a class="stack-card marquee-dup" href="https://saprie.in" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-          <span class="stack-type">Handmade E-Commerce</span>
-          <span class="stack-name">SaPrié</span>
-          <span class="stack-url">saprie.in ↗</span>
-        </a>
-        <a class="stack-card marquee-dup" href="https://omelectricalworks.in" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-          <span class="stack-type">Industrial &amp; Panels</span>
-          <span class="stack-name">Om Electrical Works</span>
-          <span class="stack-url">omelectricalworks.in ↗</span>
-        </a>
-        <a class="stack-card marquee-dup" href="https://khanapeenagharse.in" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-          <span class="stack-type">Food &amp; Delivery</span>
-          <span class="stack-name">Khana Peena Ghar Se</span>
-          <span class="stack-url">khanapeenagharse.in ↗</span>
-        </a>
+    <div class="deck-scroll-track">
+      <div class="deck-sticky">
+        <div class="wrap deck-split">
+          <div class="deck-side">
+            <p class="tag g">Platforms &amp; Businesses</p>
+            <h2>Growth &amp; security built for real brands.</h2>
+            <p>Scroll through this section — or click any card or button — to stack each brand forward and inspect how websites, search visibility, and email/account hardening come together.</p>
+            <div class="deck-controls">
+              <button type="button" class="deck-btn active" onclick="setDeck(0)">Shoonaya</button>
+              <button type="button" class="deck-btn" onclick="setDeck(1)">SaPrié</button>
+              <button type="button" class="deck-btn" onclick="setDeck(2)">Om Electrical</button>
+              <button type="button" class="deck-btn" onclick="setDeck(3)">Khana Peena</button>
+            </div>
+          </div>
+          <div class="deck-stage" id="client-deck">
+            <article class="deck-card" data-pos="0" onclick="nextDeck()">
+              <div class="deck-meta"><span>01 · Digital Platform</span><span>Scroll or click →</span></div>
+              <h3>Shoonaya</h3>
+              <p>Technical SEO/AEO architecture, structured knowledge pages, domain email authentication, and cloud console hardening.</p>
+              <ul>
+                <li>SEO, AEO &amp; structured JSON-LD knowledge graph</li>
+                <li>SPF, DKIM &amp; DMARC email protection + cloud 2FA</li>
+              </ul>
+              <a class="deck-url" href="https://shoonaya.com" target="_blank" rel="noopener" onclick="event.stopPropagation()">shoonaya.com ↗</a>
+            </article>
+            <article class="deck-card" data-pos="1" onclick="nextDeck()">
+              <div class="deck-meta"><span>02 · Handmade E-Commerce</span><span>Scroll or click →</span></div>
+              <h3>SaPrié</h3>
+              <p>Mobile-first storefront setup, clean product discovery metadata, admin 2FA enforcement, and DNS/domain protection.</p>
+              <ul>
+                <li>Fast mobile storefront &amp; product search metadata</li>
+                <li>Admin 2FA &amp; registrar/DNS security hygiene</li>
+              </ul>
+              <a class="deck-url" href="https://saprie.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">saprie.in ↗</a>
+            </article>
+            <article class="deck-card" data-pos="2" onclick="nextDeck()">
+              <div class="deck-meta"><span>03 · Industrial &amp; Panels</span><span>Scroll or click →</span></div>
+              <h3>Om Electrical Works</h3>
+              <p>PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p>
+              <ul>
+                <li>PAN-India B2B search visibility &amp; lead capture</li>
+                <li>Business email &amp; account protection baseline</li>
+              </ul>
+              <a class="deck-url" href="https://omelectricalworks.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">omelectricalworks.in ↗</a>
+            </article>
+            <article class="deck-card" data-pos="3" onclick="nextDeck()">
+              <div class="deck-meta"><span>04 · Food &amp; Delivery</span><span>Scroll or click →</span></div>
+              <h3>Khana Peena Ghar Se</h3>
+              <p>Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p>
+              <ul>
+                <li>Local discovery &amp; mobile-first ordering flow</li>
+                <li>Account access controls &amp; clean backups</li>
+              </ul>
+              <a class="deck-url" href="https://khanapeenagharse.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">khanapeenagharse.in ↗</a>
+            </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -611,12 +640,36 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
 </footer>
 
 <script>
-function toggleMarquee(btn) {
-  const track = document.querySelector('.marquee-track');
-  if (!track) return;
-  const paused = track.classList.toggle('is-paused');
-  btn.textContent = paused ? 'Play' : 'Pause';
+let deckIdx = 0;
+function setDeck(i) {
+  deckIdx = i;
+  const cards = document.querySelectorAll('#client-deck .deck-card');
+  const btns = document.querySelectorAll('.deck-controls .deck-btn');
+  cards.forEach((c, idx) => c.setAttribute('data-pos', (idx - deckIdx + cards.length) % cards.length));
+  btns.forEach((b, idx) => b.classList.toggle('active', idx === deckIdx));
 }
+function nextDeck() { setDeck((deckIdx + 1) % 4); }
+(function(){
+  const track = document.querySelector('.deck-scroll-track');
+  if (!track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking = false;
+  function updateOnScroll() {
+    ticking = false;
+    if (window.innerWidth <= 720) return;
+    const rect = track.getBoundingClientRect();
+    const scrollable = track.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+    const progress = Math.min(0.999, Math.max(0, -rect.top / scrollable));
+    const targetIdx = Math.floor(progress * 4);
+    if (targetIdx !== deckIdx) setDeck(targetIdx);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateOnScroll);
+    }
+  }, { passive: true });
+})();
 
 async function submitQuery() {
   const name = document.getElementById('f-name').value.trim();
