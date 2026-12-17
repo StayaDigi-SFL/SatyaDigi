@@ -126,6 +126,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .skip-link{position:absolute;left:-9999px;top:8px;background:var(--grow);color:#111;padding:10px 16px;border-radius:8px;font:13px var(--mono);z-index:20}
 .skip-link:focus{left:16px}
 .deferred-section{content-visibility:auto;contain-intrinsic-size:auto none auto 360px}
+@keyframes heroRise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes scrollReveal{from{opacity:.45;translate:0 18px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+  .hero .eyebrow,.hero h1,.hero .lead,.hero .btns{animation:heroRise .55s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1{animation-delay:.06s}
+  .hero .lead{animation-delay:.12s}
+  .hero .btns{animation-delay:.18s}
+  @supports(animation-timeline:view()){
+    section .card,section .faq-item,section .head{animation:scrollReveal linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  }
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .wrap{max-width:100%;margin:0;padding-left:24px;padding-right:24px}
 
@@ -142,9 +153,13 @@ h2{font:600 clamp(30px,4.5vw,46px)/1.12 var(--display);margin-bottom:12px;text-w
 h3{font:600 28px/1.15 var(--display);margin-bottom:10px}
 .lead{color:var(--muted);max-width:58ch;margin:0 auto}
 .btns{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.btn{font:14px var(--mono);padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block}
+.btn{font:14px var(--mono);padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block;transition:border-color .2s ease,opacity .2s ease,translate .18s ease}
 .btn.solid{background:var(--grow);color:#111111;border-color:var(--grow);font-weight:500}
-.btn:hover{opacity:.9}
+.btn:hover{opacity:.92;border-color:var(--ivory)}
+@media(prefers-reduced-motion:no-preference){
+  .btn:hover{translate:0 -1px}
+  .btn:active{translate:0 0;transform:scale(.985)}
+}
 
 section{padding-top:48px;padding-bottom:48px}
 .head{margin-bottom:28px}
@@ -154,7 +169,11 @@ section{padding-top:48px;padding-bottom:48px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:border-color .22s ease,box-shadow .22s ease,translate .22s ease}
+.card:hover{border-color:var(--c,var(--grow));box-shadow:0 12px 30px rgba(0,0,0,.28)}
+@media(prefers-reduced-motion:no-preference){
+  .card:hover{translate:0 -3px}
+}
 .door{border-top:3px solid var(--c,var(--grow))}
 .g{--c:var(--grow)}
 .s{--c:var(--secure)}
@@ -182,10 +201,19 @@ section{padding-top:48px;padding-bottom:48px}
 .clients-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .clients-head .tag{margin-bottom:0}
 .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;gap:16px;width:max-content;animation:stackScroll 28s linear infinite}
+.marquee-track{display:flex;gap:16px;width:max-content}
+@media(prefers-reduced-motion:no-preference){
+  .marquee-track{animation:stackScroll 28s linear infinite}
+  .marquee-track.is-paused{animation-play-state:paused}
+}
 .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
-.stack-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px 22px;min-width:250px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s}
+.marquee-ctrl{background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:999px;padding:5px 12px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.marquee-ctrl:hover{color:#fff;border-color:var(--grow)}
+.stack-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px 22px;min-width:250px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s ease,translate .2s ease}
 .stack-card:hover{border-color:var(--grow)}
+@media(prefers-reduced-motion:no-preference){
+  .stack-card:hover{translate:0 -2px}
+}
 .stack-type{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grow)}
 .stack-name{font:600 22px/1.2 var(--display);color:var(--ivory)}
 .stack-url{font:12px var(--mono);color:var(--muted)}
@@ -254,7 +282,10 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
   <section class="clients-band" aria-label="Platforms and businesses we work with">
     <div class="wrap clients-head">
       <p class="tag">Platforms &amp; Businesses</p>
-      <span style="font:12px var(--mono);color:var(--muted)">Websites · Search Visibility · Security Hygiene</span>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font:12px var(--mono);color:var(--muted)">Websites · Search Visibility · Security Hygiene</span>
+        <button type="button" class="marquee-ctrl" onclick="var t=document.querySelector('.marquee-track');if(t){var p=t.classList.toggle('is-paused');this.textContent=p?'Play':'Pause';}">Pause</button>
+      </div>
     </div>
     <div class="marquee">
       <div class="marquee-track">

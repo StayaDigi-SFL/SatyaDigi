@@ -138,17 +138,27 @@ h2{font:600 clamp(30px,4.5vw,46px)/1.12 var(--display);margin-bottom:12px;text-w
 h3{font:600 28px/1.15 var(--display);margin-bottom:8px}
 .lead{color:var(--muted);max-width:58ch;margin:0 auto}
 .btns{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.btn{font:14px var(--mono);padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block;cursor:pointer;background:transparent;color:var(--ivory)}
+.btn{font:14px var(--mono);padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block;cursor:pointer;background:transparent;color:var(--ivory);transition:border-color .2s ease,background-color .2s ease,opacity .2s ease,translate .18s ease}
 .btn.solid{background:#fff;color:#111;border-color:#fff;font-weight:500}
 .btn.grow-solid{background:var(--grow);color:#111;border-color:var(--grow);font-weight:500}
-.btn:hover{opacity:.9}
+.btn:hover{opacity:.92;border-color:var(--ivory)}
+@media(prefers-reduced-motion:no-preference){
+  .btn:hover{translate:0 -1px}
+  .btn:active{translate:0 0;transform:scale(.985)}
+}
 
 section{padding-top:56px;padding-bottom:56px}
 .head{margin-bottom:30px}
 .head p{color:var(--muted);max-width:62ch}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:border-color .22s ease,box-shadow .22s ease,translate .22s ease}
+.card:hover{border-color:var(--c,var(--border2));box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.more{margin-top:auto;font:13px var(--mono);color:var(--c,var(--secure));display:inline-flex;align-items:center;gap:6px;transition:translate .2s ease}
+@media(prefers-reduced-motion:no-preference){
+  .card:hover{translate:0 -3px}
+  .card:hover .more{translate:3px 0}
+}
 .card p,.card li{color:var(--muted)}
 .card ul{list-style:none;margin:16px 0 22px}
 .card li{border-top:1px solid var(--border);padding:9px 0;font-size:17px}
@@ -171,18 +181,39 @@ section{padding-top:56px;padding-bottom:56px}
 .clients-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .clients-head .tag{margin-bottom:0}
 .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;gap:16px;width:max-content;animation:stackScroll 28s linear infinite}
+.marquee-track{display:flex;gap:16px;width:max-content}
+@media(prefers-reduced-motion:no-preference){
+  .marquee-track{animation:stackScroll 28s linear infinite}
+  .marquee-track.is-paused{animation-play-state:paused}
+}
 .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
-.stack-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px 22px;min-width:250px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s}
+.marquee-ctrl{background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:999px;padding:5px 12px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.marquee-ctrl:hover{color:#fff;border-color:var(--grow)}
+.stack-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px 22px;min-width:250px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s ease,translate .2s ease}
 .stack-card:hover{border-color:var(--grow)}
+@media(prefers-reduced-motion:no-preference){
+  .stack-card:hover{translate:0 -2px}
+}
 .stack-type{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grow)}
 .stack-name{font:600 22px/1.2 var(--display);color:var(--ivory)}
 .stack-url{font:12px var(--mono);color:var(--muted)}
 @keyframes stackScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 .pill-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pill-links a{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:12px var(--mono);color:var(--ivory)}
+.pill-links a{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:12px var(--mono);color:var(--ivory);transition:border-color .2s ease,color .2s ease,translate .18s ease}
 .pill-links a:hover{border-color:var(--inv);color:var(--inv)}
+@keyframes heroRise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes scrollReveal{from{opacity:.45;translate:0 18px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+  .pill-links a:hover{translate:0 -1px}
+  .hero .eyebrow,.hero h1,.hero .lead,.hero .btns{animation:heroRise .55s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1{animation-delay:.06s}
+  .hero .lead{animation-delay:.12s}
+  .hero .btns{animation-delay:.18s}
+  @supports(animation-timeline:view()){
+    section .card,section .head{animation:scrollReveal linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  }
+}
 
 .form-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:780px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -296,7 +327,10 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
   <section class="clients-band" aria-label="Platforms and businesses">
     <div class="wrap clients-head">
       <p class="tag g">Platforms &amp; Businesses</p>
-      <span style="font:12px var(--mono);color:var(--muted)">Websites · Search Visibility · Security Hygiene</span>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font:12px var(--mono);color:var(--muted)">Websites · Search Visibility · Security Hygiene</span>
+        <button type="button" class="marquee-ctrl" id="marquee-toggle" onclick="toggleMarquee(this)">Pause</button>
+      </div>
     </div>
     <div class="marquee">
       <div class="marquee-track">
@@ -577,6 +611,13 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
 </footer>
 
 <script>
+function toggleMarquee(btn) {
+  const track = document.querySelector('.marquee-track');
+  if (!track) return;
+  const paused = track.classList.toggle('is-paused');
+  btn.textContent = paused ? 'Play' : 'Pause';
+}
+
 async function submitQuery() {
   const name = document.getElementById('f-name').value.trim();
   const org = document.getElementById('f-org').value.trim();
