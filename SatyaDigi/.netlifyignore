@@ -1,4 +1,7 @@
 # Exclude internal business documents, backups, and source configs from Netlify static publish
+AGENTS.md
+docs/
+mockups/
 Clients/
 Documentation /
 Posts/

@@ -1,0 +1,32 @@
+# Plan: add growth services to satyadigi.com
+
+Last updated: 2026-12-17
+
+## Positioning
+One brand, three areas. Headline: **"Grow online. Stay secure."**
+
+| Area | Services | Buyer |
+|---|---|---|
+| Grow | Website creation, SEO/AEO/GEO, performance marketing | SME owners |
+| Secure | Existing Digital Security Audit, email and account hardening, DPDP readiness, monthly care | SME owners |
+| Investigate | Existing forensics and Section 63 BSA certification | Lawyers, individuals, companies |
+
+The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a1a` charcoal, `#9BE3B0` Grow, `#8FC7FF` Secure, `#B7ABFF` Investigate). The rest is the recommended direction used in the sample, still open to change.
+
+## Reference design
+`mockups/home-sample.html` (colours, fonts, layout, copy).
+
+## Steps
+| # | Work | Status |
+|---|---|---|
+| 1 | Sample homepage | Done (sample only) |
+| 2 | Grow page (`docs/briefs/01-grow-page.md`) | Done (drafted with `noindex`, awaiting review) |
+| 3 | Replace live homepage with the approved design (`docs/briefs/02-home-upgrade.md`) | Brief ready, waiting for owner approval |
+| 4 | Service pages: websites, search visibility, performance marketing | No brief yet |
+| 5 | Update sitemap, `llms.txt`, `llms-full.txt` and structured data | No brief yet |
+
+## Open questions for the owner
+- Prices: Grow plans are billed in **USD** for worldwide customers (`One-Time Audit` `$149`, `Secure Launch` custom from `$499`, `Grow + Protect` `$199+/month` — confirmed by owner).
+- Does the company's objects clause cover marketing and web work? Check with the CA.
+- Who delivers ads, content and web work?
+- Verify DPDP dates against the official notification before publishing them.
