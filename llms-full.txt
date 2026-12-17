@@ -1,11 +1,19 @@
 # SatyaDigi Forensics Limited — Complete Knowledge Mirror
 
-> SatyaDigi Forensics Limited is an Indian digital forensics, cyber investigation, and digital security audit firm serving individuals, law firms, and organisations across Chandigarh, Delhi, and pan-India.
+> SatyaDigi provides websites, SEO/AEO/GEO, performance marketing, and Digital Security Audits for businesses worldwide, alongside independent digital forensics and cyber investigation services in India (Chandigarh, Delhi NCR, and pan-India). Forensic engagements operate separately from growth and marketing work.
 
 ## Canonical URLs
-- Home & Forensic Services: https://satyadigi.com/
+- Home: https://satyadigi.com/
+- SatyaDigi Grow (Websites, SEO/AEO/GEO & Ongoing Care): https://satyadigi.com/grow
 - Digital Security Audit (DSA): https://satyadigi.com/dsa
+- Confidential Enquiry: https://satyadigi.com/contact
 - Summary Mirror: https://satyadigi.com/llms.txt
+
+## Grow & Security Services (Worldwide)
+- **Website Creation & Secure Launch**: Mobile-first websites built with SPF/DKIM/DMARC email protection, 2FA, and versioned backups from day one.
+- **Search Visibility (SEO, AEO, GEO)**: Technical search architecture, structured JSON-LD, and content designed for Google and AI assistants (without ranking guarantees).
+- **Performance Marketing**: Conversion-tracked search and social ad campaigns.
+- **Ongoing Care & Support**: Day-to-day site updates, account/email hygiene checks, and quick incident help tracked in the client portal.
 
 ## 10 Core Services
 1. **Mobile Forensics**: Extraction and recovery of deleted WhatsApp/Signal/SMS messages, call records, and app artefacts with MD5/SHA-256 hash verification and Section 63 BSA 2023 certification.
@@ -26,6 +34,7 @@
 - **Digital Personal Data Protection Act, 2023 (DPDPA 2023)**: NDA-first engagement, strict data minimisation, and defined retention discipline.
 
 ## Contact
+- Confidential Enquiry: https://satyadigi.com/contact
 - Email: info@satyadigi.com
 - X (Twitter): https://x.com/SatyaDigi_SFL
 - LinkedIn: https://www.linkedin.com/company/satyadigi/

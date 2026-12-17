@@ -18,12 +18,12 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>Grow Online: Websites, SEO &amp; Marketing | SatyaDigi</title>
-<meta name="description" content="Website creation, search visibility (SEO, AEO, GEO), and performance marketing for businesses worldwide — built with account security, 2FA, and backups from day one.">
+<meta name="description" content="Websites, search visibility (SEO, AEO, GEO), and performance marketing for businesses worldwide, built with email security, 2FA, and backups.">
 <link rel="canonical" href="https://satyadigi.com/grow">
 <link rel="describedby" href="/llms.txt" type="text/plain">
 <link rel="icon" href="/favicon.svg">
 <meta property="og:title" content="Grow Online: Websites, SEO &amp; Marketing | SatyaDigi">
-<meta property="og:description" content="Website creation, search visibility (SEO, AEO, GEO), and performance marketing for businesses worldwide — built with account security, 2FA, and backups from day one.">
+<meta property="og:description" content="Website creation, search visibility (SEO, AEO, GEO), and performance marketing for businesses worldwide, built with account security, 2FA, and backups from day one.">
 <meta property="og:url" content="https://satyadigi.com/grow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SatyaDigi">
@@ -153,13 +153,24 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .links{display:flex;gap:24px;font:500 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
 .links a:hover{color:#fff}
 
-.hero{padding-top:64px;padding-bottom:44px;text-align:center}
+.hero{padding-top:64px;padding-bottom:52px;text-align:left}
+.hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .eyebrow{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--grow)}
-h1{font:700 clamp(36px,5.8vw,64px)/1.08 var(--sans);letter-spacing:-.01em;margin:18px auto 20px;max-width:17ch;text-wrap:balance}
+h1{font:700 clamp(34px,4.8vw,56px)/1.08 var(--sans);letter-spacing:-.01em;margin:14px 0 18px;max-width:15ch;text-wrap:balance}
+h1 em{font:italic 600 1.08em var(--display);color:var(--grow)}
 h2{font:600 clamp(30px,4.5vw,46px)/1.12 var(--display);margin-bottom:12px;text-wrap:balance}
 h3{font:600 28px/1.15 var(--display);margin-bottom:10px}
-.lead{color:var(--muted);max-width:58ch;margin:0 auto}
-.btns{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.lead{color:var(--muted);max-width:52ch;margin:0}
+.btns{display:flex;gap:12px;justify-content:flex-start;margin-top:28px;flex-wrap:wrap}
+.cli-console{background:#0b0c0e;border:1px solid rgba(143,199,255,.28);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.cli-bar{background:#13161b;padding:10px 14px;display:flex;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.cli-cmd{font:500 12px var(--mono);padding:6px 12px;border-radius:6px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.65);cursor:pointer;transition:all .18s ease}
+.cli-cmd:hover{color:#fff}
+.cli-cmd.active{background:rgba(155,227,176,.14);border-color:rgba(155,227,176,.42);color:var(--grow)}
+.cli-body{padding:22px 24px;font:13.5px/1.85 var(--mono);color:rgba(255,255,255,.88);min-height:190px}
+.cli-body .dim{color:rgba(255,255,255,.46);margin-bottom:4px}
+.cli-body .ok{color:var(--grow)}
+@media(max-width:860px){.hero-split{grid-template-columns:1fr}}
 .btn{font:600 13px var(--sans);letter-spacing:.04em;padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block;transition:border-color .2s ease,opacity .2s ease,translate .18s ease}
 .btn.solid{background:var(--grow);color:#111111;border-color:var(--grow);font-weight:500}
 .btn:hover{opacity:.92;border-color:var(--ivory)}
@@ -292,12 +303,29 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 <main id="top">
   <!-- 1. HERO -->
   <section class="wrap hero">
-    <p class="eyebrow">Grow · SatyaDigi</p>
-    <h1>Be the business customers find first.</h1>
-    <p class="lead">Websites, search visibility across Google and AI assistants, and performance marketing for businesses worldwide — built cleanly and secured from day one.</p>
-    <div class="btns">
-      <a class="btn solid" href="/contact">Enquire about Grow</a>
-      <a class="btn" href="#services">Explore services</a>
+    <div class="hero-split">
+      <div>
+        <p class="eyebrow">Grow · SatyaDigi</p>
+        <h1>Grow Online. Stay <em>Secure</em>.</h1>
+        <p class="lead">Get discovered on Google and AI assistants while keeping your business email, domains, and accounts locked down. Websites, search visibility (SEO/AEO/GEO), and ongoing protection, built together from day one.</p>
+        <div class="btns">
+          <a class="btn solid" href="/contact">Enquire about Grow</a>
+          <a class="btn" href="#services">Explore services</a>
+        </div>
+      </div>
+      <div class="cli-console" aria-label="Interactive service scope console">
+        <div class="cli-bar">
+          <button type="button" class="cli-cmd active" onclick="setCliTab(0,this)">&gt; grow</button>
+          <button type="button" class="cli-cmd" onclick="setCliTab(1,this)">&gt; secure</button>
+          <button type="button" class="cli-cmd" onclick="setCliTab(2,this)">&gt; support</button>
+        </div>
+        <div class="cli-body" id="cli-body">
+          <div class="dim">// SatyaDigi Grow Scope</div>
+          <div><span class="ok">[✓]</span> Custom mobile-first website</div>
+          <div><span class="ok">[✓]</span> SEO, AEO &amp; GEO structured markup</div>
+          <div><span class="ok">[✓]</span> Conversion-tracked ad campaigns</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -309,7 +337,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
           <div class="deck-side">
             <p class="tag g">Platforms &amp; Businesses</p>
             <h2>Growth &amp; security built for real brands.</h2>
-            <p>Scroll through this section — or click any card or button — to stack each brand forward and inspect how websites, search visibility, and email/account hardening come together.</p>
+            <p>Scroll through this section (or click any card or button) to stack each brand forward and inspect how websites, search visibility, and email/account hardening come together.</p>
             <div class="deck-controls">
               <button type="button" class="deck-btn active" onclick="setDeck(0)">Shoonaya</button>
               <button type="button" class="deck-btn" onclick="setDeck(1)">SaPrié</button>
@@ -369,7 +397,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
     <div class="head">
       <p class="tag">Growth Services</p>
       <h2>Three practical ways to grow online</h2>
-      <p>Clear scope, clear client inputs, and measurable reporting — without vanity metrics or inflated promises.</p>
+      <p>Clear scope, clear client inputs, and measurable reporting, without vanity metrics or inflated promises.</p>
     </div>
     <div class="grid">
       <article class="card door g">
@@ -468,7 +496,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
       <div class="head">
         <p class="tag g">Ongoing Care</p>
         <h2>Day-to-day support after launch</h2>
-        <p>Your website, search visibility, and business accounts stay looked after—with clear tracking in your client portal.</p>
+        <p>Your website, search visibility, and business accounts stay looked after, with clear tracking in your client portal.</p>
       </div>
       <div class="grid">
         <div class="card door g">
@@ -484,7 +512,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
         <div class="card door s">
           <p class="tag">Response</p>
           <h3>Rapid Incident Help</h3>
-          <p>Quick help when something looks off—suspicious logins, phishing or impersonation emails, compromised social/ad accounts, or accidental site breakage—tracked in your client portal.</p>
+          <p>Quick help when something looks off (suspicious logins, phishing or impersonation emails, compromised social or ad accounts, or accidental site breakage), tracked in your client portal.</p>
         </div>
       </div>
     </section>
@@ -626,6 +654,17 @@ function nextDeck() { setDeck((deckIdx + 1) % 4); }
     }
   }, { passive: true });
 })();
+
+const cliPanels = [
+  '<div class="dim">// SatyaDigi Grow Scope</div><div><span class="ok">[✓]</span> Custom mobile-first website</div><div><span class="ok">[✓]</span> SEO, AEO &amp; GEO structured markup</div><div><span class="ok">[✓]</span> Conversion-tracked ad campaigns</div>',
+  '<div class="dim">// SatyaDigi Secure Scope</div><div><span class="ok">[✓]</span> SPF, DKIM &amp; DMARC email authentication</div><div><span class="ok">[✓]</span> 2FA &amp; least-privilege access clean-up</div><div><span class="ok">[✓]</span> DPDPA 2023 safeguards review</div>',
+  '<div class="dim">// SatyaDigi Ongoing Care</div><div><span class="ok">[✓]</span> Routine updates &amp; uptime checks</div><div><span class="ok">[✓]</span> Versioned backups &amp; restore testing</div><div><span class="ok">[✓]</span> Quick incident help in client portal</div>'
+];
+function setCliTab(i, btn){
+  document.querySelectorAll('.cli-cmd').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cli-body').innerHTML = cliPanels[i];
+}
 </script>
 <script defer src="/assets/consent.js"></script>
 </body>

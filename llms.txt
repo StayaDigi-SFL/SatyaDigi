@@ -1,6 +1,6 @@
 # SatyaDigi Forensics Limited
 
-> Digital Forensics, Cyber Investigations, and Digital Security Audits serving individuals, law firms, and organisations across India (Chandigarh, Delhi, and pan-India).
+> Websites, SEO/AEO/GEO, Performance Marketing, and Digital Security Audits for businesses worldwide, paired with independent Digital Forensics and Section 63 BSA 2023 certification across India (Chandigarh, Delhi NCR, and pan-India).
 
 ## Services
 - [SatyaDigi Grow (Websites, SEO/AEO/GEO & Performance Marketing)](https://satyadigi.com/grow)
@@ -35,6 +35,7 @@
 - XML Sitemap: https://satyadigi.com/sitemap.xml
 
 ## Contact
+- Confidential Enquiry: https://satyadigi.com/contact
 - Email: info@satyadigi.com
 - X: https://x.com/SatyaDigi_SFL
 - LinkedIn: https://www.linkedin.com/company/satyadigi/
