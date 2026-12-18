@@ -103,6 +103,29 @@ function assert(cond, msg) {
     assert(r.status === 400, `Expected 400, got ${r.status}`);
   });
 
+  await check('public-config -> 200', async () => {
+    const r = await fetch(`${BASE}/.netlify/functions/public-config`);
+    assert(r.status === 200, `Expected 200, got ${r.status}`);
+  });
+
+  await check('auth-request-link invalid email -> 400', async () => {
+    const r = await fetch(`${BASE}/.netlify/functions/auth-request-link`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'not-an-email' }),
+    });
+    assert(r.status === 400, `Expected 400, got ${r.status}`);
+  });
+
+  await check('report-unlock unauthenticated -> 401', async () => {
+    const r = await fetch(`${BASE}/.netlify/functions/report-unlock`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scanId: 'scan_test' }),
+    });
+    assert(r.status === 401, `Expected 401, got ${r.status}`);
+  });
+
   console.log(`\nSummary: ${passed} passed, ${failed} failed`);
   process.exit(failed > 0 ? 1 : 0);
 })();
