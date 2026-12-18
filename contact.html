@@ -67,12 +67,16 @@ h1{font:700 clamp(34px,5vw,52px)/1.08 var(--sans);margin-bottom:10px}
 .lead{color:var(--muted);max-width:60ch;margin-bottom:32px}
 .form-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:780px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:16px}
-.field label{display:block;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--ivory);font:17px var(--serif)}
+.field{margin-bottom:16px;position:relative}
+.field label{display:flex;justify-content:space-between;align-items:center;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field .tick{color:var(--grow);font-weight:700;opacity:0;transform:scale(.5);transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.4,.4,1)}
+.field.is-valid .tick{opacity:1;transform:scale(1)}
+.field.is-valid input,.field.is-valid select,.field.is-valid textarea{border-color:rgba(155,227,176,.55)}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--ivory);font:17px var(--serif);transition:border-color .2s ease}
 .field textarea{min-height:110px;resize:vertical}
 .form-note{font:13px var(--mono);color:var(--muted);margin:14px 0 20px;line-height:1.55}
-.btn{font:14px var(--mono);padding:13px 22px;border-radius:999px;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#fff;color:#111;border-color:#fff;font-weight:500}
+.btn{font:14px var(--mono);padding:13px 22px;border-radius:999px;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#fff;color:#111;border-color:#fff;font-weight:500;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
+.btn:active,.nav-cta:active{transform:scale(.95)}
 .form-success{display:none;background:var(--bg);border:1px solid var(--grow);border-radius:14px;padding:24px;margin-top:16px}
 .form-success h3{color:var(--grow);font:600 26px var(--display)}
 footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);color:var(--muted)}
@@ -187,6 +191,22 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 </footer>
 
 <script>
+document.querySelectorAll('#query-form-fields .field').forEach(field => {
+  const input = field.querySelector('input,select,textarea');
+  const lbl = field.querySelector('label');
+  if(!input || !lbl) return;
+  const tick = document.createElement('span');
+  tick.className = 'tick';
+  tick.textContent = '✓';
+  lbl.appendChild(tick);
+  const validate = () => {
+    const v = input.value.trim();
+    const ok = input.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v.length >= (input.tagName === 'TEXTAREA' ? 10 : 2);
+    field.classList.toggle('is-valid', ok);
+  };
+  input.addEventListener('input', validate);
+  input.addEventListener('change', validate);
+});
 async function submitQuery() {
   const name = document.getElementById('f-name').value.trim();
   const org = document.getElementById('f-org').value.trim();
