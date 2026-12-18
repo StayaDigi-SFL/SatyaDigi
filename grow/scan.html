@@ -455,11 +455,15 @@ window.addEventListener('DOMContentLoaded', async () => {
   const token = qs.get('token');
   const scanId = qs.get('scanId');
   const share = qs.get('share');
+  const domainParam = qs.get('domain');
   try {
     if(share){
       await unlockWithParams({ share });
     } else if(token){
       await unlockWithParams({ token, scanId });
+    } else if(domainParam){
+      document.getElementById('s-domain').value = domainParam;
+      await runScan();
     }
   } catch(e) {
     const errBox = document.getElementById('err-box');

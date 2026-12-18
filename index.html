@@ -159,6 +159,28 @@ h2{font:600 clamp(30px,4.5vw,46px)/1.12 var(--display);margin-bottom:12px;text-w
 h3{font:600 28px/1.15 var(--display);margin-bottom:8px}
 .lead{color:var(--muted);max-width:58ch;margin:0 auto}
 .btns{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.hero-scan-form{
+  max-width:680px;margin:28px auto 0;padding:6px 6px 6px 24px;
+  border-radius:999px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(var(--bg2),var(--bg2)) padding-box,
+             linear-gradient(120deg,rgba(155,227,176,.55),rgba(143,199,255,.55),rgba(155,227,176,.55)) border-box;
+  border:1.5px solid transparent;
+  background-size:100% 100%,220% 220%;
+  box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 28px rgba(155,227,176,.08);
+  animation:scanBorderGlow 6s linear infinite;
+}
+.hero-scan-field{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}
+.hero-scan-lbl{font:600 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grow);line-height:1.1}
+.hero-scan-input{width:100%;background:transparent;border:none;color:var(--ivory);font:16px var(--serif);padding:3px 0 1px;outline:none}
+.hero-scan-input::placeholder{color:rgba(255,255,255,.45)}
+.hero-scan-btn{flex-shrink:0;border-radius:999px;padding:13px 22px;background:var(--grow);color:#111;border:none;font:700 12px var(--sans);letter-spacing:.04em;cursor:pointer;transition:transform .18s ease,opacity .18s ease}
+.hero-scan-btn:hover{opacity:.92;transform:translateY(-1px)}
+@keyframes scanBorderGlow{0%{background-position:0 0,0% 50%}100%{background-position:0 0,220% 50%}}
+@media(max-width:600px){
+  .hero-scan-form{flex-direction:column;border-radius:22px;padding:14px;align-items:stretch}
+  .hero-scan-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.hero-scan-form{animation:none}}
 .btn{font:600 13px var(--sans);letter-spacing:.04em;padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block;cursor:pointer;background:transparent;color:var(--ivory);transition:border-color .2s ease,background-color .2s ease,opacity .2s ease,translate .18s ease}
 .btn.solid{background:#fff;color:#111;border-color:#fff;font-weight:500}
 .btn.grow-solid{background:var(--grow);color:#111;border-color:var(--grow);font-weight:500}
@@ -320,6 +342,13 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
       <a class="btn" href="/dsa">Audit my security</a>
       <a class="btn" href="#investigate">I need an investigation</a>
     </div>
+    <form class="hero-scan-form" onsubmit="event.preventDefault();var d=document.getElementById('hero-domain').value.trim();if(d){location.href='/grow/scan?domain='+encodeURIComponent(d);}else{location.href='/grow/scan';}">
+      <div class="hero-scan-field">
+        <label class="hero-scan-lbl" for="hero-domain">Website Domain *</label>
+        <input class="hero-scan-input" id="hero-domain" type="text" placeholder="Enter your website (e.g. yourcompany.com)" autocomplete="off">
+      </div>
+      <button type="submit" class="hero-scan-btn">Free SEO &amp; Email Scan →</button>
+    </form>
   </div>
 
   <!-- THREE DOORS -->
