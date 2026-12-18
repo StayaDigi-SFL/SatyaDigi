@@ -1,6 +1,6 @@
 # Brief 12: Phase 0 — Stabilise Portal Foundation, Structured Logging & Smoke Tests
 
-Status: Done (implemented locally; live smoke test ran 9 passed, 2 failed due to missing CLIENT_PORTAL_JWT_SECRET on Netlify)
+Status: Done (verified live on satyadigi.com: 13/13 smoke tests passed)
 
 ## Goal
 Stabilise the existing Netlify Functions and Postgres portal before building the `/grow/scan` MVP.
