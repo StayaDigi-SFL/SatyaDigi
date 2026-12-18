@@ -27,7 +27,7 @@ function assert(cond, msg) {
 }
 
 (async () => {
-  for (const p of ['/', '/grow', '/contact', '/dsa', '/client.html', '/sd-ops-8f4k2m/dsa.html']) {
+  for (const p of ['/', '/grow', '/grow/scan', '/contact', '/dsa', '/client.html', '/sd-ops-8f4k2m/dsa.html']) {
     await check(`GET ${p} -> 200`, async () => {
       const r = await fetch(`${BASE}${p}`);
       assert(r.status === 200, `Expected 200, got ${r.status}`);
@@ -92,6 +92,15 @@ function assert(cond, msg) {
   await check('client-portal unauthenticated -> 401', async () => {
     const r = await fetch(`${BASE}/.netlify/functions/client-portal?action=overview`);
     assert(r.status === 401, `Expected 401, got ${r.status}`);
+  });
+
+  await check('site-scan blocks localhost SSRF -> 400', async () => {
+    const r = await fetch(`${BASE}/.netlify/functions/site-scan`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ domain: 'http://127.0.0.1:8080' }),
+    });
+    assert(r.status === 400, `Expected 400, got ${r.status}`);
   });
 
   console.log(`\nSummary: ${passed} passed, ${failed} failed`);
