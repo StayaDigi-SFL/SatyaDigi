@@ -25,23 +25,22 @@ exports.handler = async (event) => {
 
   if (!verifyAdminKey(event)) return err('Unauthorised', 401);
 
-  const sql = getSql();
-  await ensurePortalSchema(sql);
-
-  const clientIP = event.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
-
-  const logActivity = async (entityType, entityId, action, oldVal, newVal, description) => {
-    try {
-      await sql`
-        INSERT INTO dsa_activity_log (entity_type, entity_id, action, old_value, new_value, description, ip_address)
-        VALUES (${entityType}, ${entityId}, ${action}, ${oldVal}, ${newVal}, ${description}, ${clientIP})
-      `;
-    } catch {
-      // Logging should not block the primary operation.
-    }
-  };
-
   try {
+    const sql = getSql();
+    await ensurePortalSchema(sql);
+
+    const clientIP = event.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
+
+    const logActivity = async (entityType, entityId, action, oldVal, newVal, description) => {
+      try {
+        await sql`
+          INSERT INTO dsa_activity_log (entity_type, entity_id, action, old_value, new_value, description, ip_address)
+          VALUES (${entityType}, ${entityId}, ${action}, ${oldVal}, ${newVal}, ${description}, ${clientIP})
+        `;
+      } catch {
+        // Logging should not block the primary operation.
+      }
+    };
     if (event.httpMethod === 'GET') {
       const { action } = event.queryStringParameters || {};
 

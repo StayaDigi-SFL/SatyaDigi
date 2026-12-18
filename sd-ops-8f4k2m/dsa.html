@@ -9,21 +9,24 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --bg:#e8f4ff; --bg2:#d4eaf9; --bg3:#c0dff5; --bg4:#eef7ff;
-  --card:#ffffff;
-  --border:rgba(37,99,235,0.12); --border2:rgba(37,99,235,0.22);
-  --text:#0f1f3d; --text2:#374151; --text3:#6b7280;
-  --accent:#2563eb; --accent2:rgba(37,99,235,0.08);
-  --amber:#D4A020; --amber-bg:rgba(212,160,32,0.08);
-  --new:#059669; --new-bg:rgba(5,150,105,0.08);
-  --progress:#2563eb; --progress-bg:rgba(37,99,235,0.08);
-  --resolved:#7c3aed; --resolved-bg:rgba(124,58,237,0.08);
-  --critical:#dc2626; --critical-bg:rgba(220,38,38,0.08);
-  --muted:#6b7280; --dim:rgba(15,31,61,0.15); --faint:rgba(37,99,235,0.04);
+  --bg:#f4f0e6; --bg2:#ebe5d6; --bg3:#e1d9c5; --bg4:#faf7f0;
+  --card:rgba(255,253,249,0.88);
+  --border:rgba(42,107,74,0.14); --border2:rgba(197,160,89,0.34);
+  --text:#1E3A2F; --text2:#2D150B; --text3:#6b6257;
+  --accent:#2A6B4A; --dsa-accent:#1E3A2F; --accent2:rgba(42,107,74,0.09);
+  --amber:#D9822B; --amber-bg:rgba(217,130,43,0.1);
+  --new:#2A6B4A; --new-bg:rgba(42,107,74,0.1);
+  --progress:#1E3A2F; --progress-bg:rgba(30,58,47,0.08);
+  --resolved:#C5A059; --resolved-bg:rgba(197,160,89,0.12);
+  --critical:#B84A39; --critical-bg:rgba(184,74,57,0.1);
+  --muted:#6b6257; --dim:rgba(30,58,47,0.28); --faint:rgba(42,107,74,0.04);
+  --serif:'EB Garamond',Georgia,serif;
+  --mono:'DM Mono',monospace;
+  --sidebar:224px;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{height:100%;overflow:hidden;}
-body { background:var(--bg); color:var(--text); font-family:var(--mono),monospace; font-size:13px; margin:0; padding:0; }
+body { background:radial-gradient(circle at 15% 15%, rgba(42,107,74,0.08), transparent 45%), radial-gradient(circle at 85% 80%, rgba(197,160,89,0.10), transparent 50%), var(--bg); color:var(--text); font-family:var(--mono),monospace; font-size:13px; margin:0; padding:0; }
 
 /* ── LOGIN ── */
 #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:1000;}
@@ -43,7 +46,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 
 /* ── LAYOUT ── */
 #app{display:none;height:100vh;flex-direction:column;}
-.topbar{height:52px;background:rgba(255,255,255,0.85);border-bottom:1px solid #222;display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;}
+.topbar{height:52px;background:rgba(255,253,249,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;}
 .topbar-brand{font-family:var(--serif);font-size:16px;letter-spacing:4px;font-weight:400;margin-right:auto;}
 .topbar-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--bg);background:var(--dsa-accent);padding:2px 7px;text-transform:uppercase;}
 .topbar-btn{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;cursor:pointer;background:none;border:none;padding:6px 10px;transition:color .2s;}
@@ -51,7 +54,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 .main-area{display:flex;flex:1;overflow:hidden;}
 
 /* ── SIDEBAR ── */
-.sidebar{width:var(--sidebar);background:rgba(255,255,255,0.85);border-right:1px solid #1e1e1e;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.sidebar{width:var(--sidebar);background:rgba(255,253,249,0.82);backdrop-filter:blur(16px);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
 .sidebar-section{padding:16px 0 8px;}
 .sidebar-label{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;padding:0 16px 8px;}
 .nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent;}
@@ -71,8 +74,10 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 .page-view.active{display:block;}
 
 /* ── STAT CARDS ── */
-.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
-.stat-card{background:rgba(255,255,255,0.85);border:1px solid #222;padding:16px 20px;}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.stat-card{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(145deg,rgba(255,253,249,0.92),rgba(248,244,235,0.80));backdrop-filter:blur(16px) saturate(120%);border:1px solid var(--border);padding:18px 22px;box-shadow:0 12px 28px rgba(30,58,47,0.07),inset 0 1px 0 rgba(255,255,255,0.85);}
+.stat-card::before{content:"";position:absolute;top:-2rem;right:-1.4rem;width:6.5rem;height:6.5rem;border-radius:9999px;background:radial-gradient(circle,rgba(197,160,89,0.14) 0%,rgba(197,160,89,0) 72%);pointer-events:none;}
+.stat-card::after{content:"";position:absolute;bottom:-2.2rem;left:-1.4rem;width:5rem;height:5rem;border-radius:9999px;border:1px solid rgba(42,107,74,0.09);pointer-events:none;}
 .stat-num{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1;margin-bottom:4px;}
 .stat-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
 .stat-card.accent .stat-num{color:var(--dsa-accent);}
@@ -687,6 +692,11 @@ async function doLogin(){
       headers: {'x-admin-key': pw}
     });
     if(r.status === 401){ showErr('Incorrect password'); return; }
+    if(!r.ok){
+      const errData = await r.json().catch(()=>({}));
+      showErr(errData.error || `Server error (${r.status})`);
+      return;
+    }
     adminKey = pw;
     sessionStorage.setItem('dsa_key', pw);
     document.getElementById('login').style.display = 'none';
@@ -733,12 +743,22 @@ async function api(action, params={}){
 }
 
 async function post(action, payload={}){
-  const r = await fetch('/.netlify/functions/dsa-portal', {
-    method: 'POST',
-    headers: {'x-admin-key': adminKey, 'Content-Type': 'application/json'},
-    body: JSON.stringify({action, ...payload})
-  });
-  return r.json();
+  try {
+    const r = await fetch('/.netlify/functions/dsa-portal', {
+      method: 'POST',
+      headers: {'x-admin-key': adminKey, 'Content-Type': 'application/json'},
+      body: JSON.stringify({action, ...payload})
+    });
+    const data = await r.json().catch(()=>({ error: `Invalid server response (${r.status})` }));
+    if (!r.ok || data?.error) {
+      alert(data?.error || `Request failed (${r.status})`);
+      return null;
+    }
+    return data;
+  } catch (e) {
+    alert(e.message || 'Network error while saving.');
+    return null;
+  }
 }
 
 // ── VIEWS ─────────────────────────────────────────────────
