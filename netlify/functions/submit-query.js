@@ -1,4 +1,5 @@
 const { getDb } = require('./_db');
+const { createLogger } = require('./_logger');
 const { escapeHtml } = require('./_portal-auth');
 
 exports.handler = async (event) => {
@@ -6,6 +7,7 @@ exports.handler = async (event) => {
     return { statusCode: 200, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type' }, body: '' };
   }
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
+  const log = createLogger('submit-query', event);
 
   const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Content-Type': 'application/json' };
 
@@ -87,9 +89,9 @@ exports.handler = async (event) => {
       } catch(e) { console.error('Email failed:', e); }
     }
 
-    return { statusCode: 200, headers, body: JSON.stringify({ success: true, queryId }) };
+    return { statusCode: 200, headers, body: JSON.stringify({ success: true, queryId, requestId: log.requestId }) };
   } catch (err) {
-    console.error('Submit error:', err);
-    return { statusCode: 500, headers, body: JSON.stringify({ error: 'Failed to submit query. Please email us at info@satyadigi.com' }) };
+    log.error('Submit query failed', err);
+    return { statusCode: 500, headers, body: JSON.stringify({ error: 'Failed to submit query. Please email us at info@satyadigi.com', requestId: log.requestId }) };
   }
 };

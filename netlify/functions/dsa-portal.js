@@ -1,5 +1,6 @@
 const { getDb } = require('./_db');
 const { ensurePortalSchema } = require('./_portal-schema');
+const { createLogger } = require('./_logger');
 const { buildInviteUrl, createInviteToken, hashInviteToken, sendInviteEmail, verifyAdminKey } = require('./_portal-auth');
 
 const HEADERS = {
@@ -22,8 +23,12 @@ function inviteExpiryIso(hours = 72) {
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: HEADERS, body: '' };
+  const log = createLogger('dsa-portal', event);
 
-  if (!verifyAdminKey(event)) return err('Unauthorised', 401);
+  if (!verifyAdminKey(event)) {
+    log.warn('Unauthorised request');
+    return err('Unauthorised', 401);
+  }
 
   try {
     const sql = getSql();
@@ -543,7 +548,7 @@ exports.handler = async (event) => {
 
     return err('Method not allowed', 405);
   } catch (e) {
-    console.error('DSA portal error:', e);
-    return err(e.message || 'Internal error', 500);
+    log.error('DSA portal error', e);
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ error: e.message || 'Internal error', requestId: log.requestId }) };
   }
 };
