@@ -797,6 +797,20 @@ function refreshAll(){
 }
 
 // ── DASHBOARD ─────────────────────────────────────────────
+const growText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+async function manageAssessment(btn,action){
+  const plan=btn.closest('td').querySelector('textarea')?.value;
+  if(!confirm(action==='approve'?'Confirm the managed plan and activate monthly monitoring?':'Update the private client plan? An empty plan removes it.'))return;
+  const endpoint=action==='approve'?'report-monitor':'portal-scans';
+  btn.disabled=true;
+  try{
+    const res=await fetch('/.netlify/functions/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':adminKey},
+      body:JSON.stringify({action,id:btn.dataset.id,plan,email:btn.dataset.email,domain:btn.dataset.domain})});
+    const data=await res.json();
+    if(!res.ok)throw Error(data.error);
+    await loadGrowLeads();
+  }catch(e){alert(e.message);}finally{btn.disabled=false;}
+}
 async function loadGrowLeads(){
   const el = document.getElementById('grow-leads-table');
   el.innerHTML = '<div class="loading">Loading Grow Leads...</div>';
@@ -810,15 +824,20 @@ async function loadGrowLeads(){
     el.innerHTML = `<table><thead><tr><th>Domain</th><th>Email / Unlocked</th><th>SEO / Email</th><th>Status</th><th>Owner &amp; Notes</th><th>Action</th></tr></thead><tbody>${leads.map(l => {
       const id = l.id;
       return `<tr>
-        <td><strong>${l.domain}</strong><div style="font-size:10px;color:var(--text3)">${l.business_type || 'General'} · ${new Date(l.created_at).toLocaleDateString()}</div></td>
-        <td>${l.unlocked_by ? `<span style="color:#2A6B4A">✓ ${l.unlocked_by}</span>` : (l.business_email || '<span style="color:var(--text3)">Anonymous</span>')}</td>
+        <td><strong>${growText(l.domain)}</strong><div>${growText(l.summary_json?.reference||'Legacy')}</div><div style="font-size:10px;color:var(--text3)">${growText(l.business_type || 'General')} · ${new Date(l.created_at).toLocaleDateString()}</div></td>
+        <td>${l.unlocked_by ? `<span style="color:#2A6B4A">✓ ${growText(l.unlocked_by)}</span>` : (growText(l.business_email) || '<span style="color:var(--text3)">Anonymous</span>')}</td>
         <td><strong>${l.seo_score}</strong> / <strong>${l.email_score}</strong><div style="font-size:10px;color:var(--text3)">${l.readiness_label}</div></td>
         <td><select id="gl-st-${id}" style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:11px">${statuses.map(s => `<option ${l.lead_status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
         <td>
           <input id="gl-ow-${id}" placeholder="Owner" value="${(l.follow_up_owner || '').replace(/"/g,'&quot;')}" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;margin-bottom:4px"/>
           <input id="gl-nt-${id}" placeholder="Notes..." value="${(l.lead_notes || '').replace(/"/g,'&quot;')}" style="width:180px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px"/>
         </td>
-        <td><button class="btn-ghost btn-sm" onclick="saveGrowLead('${id}', this)">Save</button></td>
+        <td><button class="btn-ghost btn-sm" onclick="saveGrowLead('${id}', this)">Save</button>
+        ${l.unlocked_by && l.lead_status==='Converted'?`<details><summary>Private plan</summary>
+          <textarea maxlength="5000" aria-label="Private implementation plan">${growText(l.client_plan)}</textarea>
+          <button class="btn-ghost" data-id="${growText(id)}" onclick="manageAssessment(this,'publish_plan')">Publish to client</button></details>`:''}
+        ${l.monitoring==='Verified'?`<button class="btn-ghost" data-domain="${growText(l.domain)}" data-email="${growText(l.unlocked_by)}" onclick="manageAssessment(this,'approve')">Approve monitoring</button>`:growText(l.monitoring)}
+        </td>
       </tr>`;
     }).join('')}</tbody></table>`;
   } catch (e) {

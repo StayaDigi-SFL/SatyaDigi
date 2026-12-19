@@ -62,7 +62,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 .login-input{width:100%;background:rgba(255,255,255,0.07);border:1px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:13px;padding:12px 16px;border-radius:8px;outline:none;transition:border-color 0.2s;}
 .login-input:focus{border-color:var(--aurora-teal);background:rgba(255,255,255,0.10);}
 .login-input::placeholder{color:var(--dim);}
-.login-btn{width:100%;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;padding:14px;border-radius:8px;cursor:pointer;margin-top:8px;transition:opacity 0.2s;font-weight:500;}
+.login-btn{width:100%;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#fffdf9;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;padding:14px;border-radius:8px;cursor:pointer;margin-top:8px;transition:opacity 0.2s;font-weight:500;}
 .login-btn:hover{opacity:0.88;}
 .login-err{color:var(--critical);font-size:11px;margin-top:12px;display:none;}
 .login-privacy{font-size:10px;color:var(--dim);margin-top:20px;line-height:1.6;}
@@ -203,7 +203,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 .dpdpa-val-pass{color:var(--low);font-size:11px;letter-spacing:0.5px;}
 .dpdpa-val-fail{color:var(--critical);font-size:11px;letter-spacing:0.5px;}
 .dpdpa-val-warn{color:var(--medium);font-size:11px;letter-spacing:0.5px;}
-.download-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;transition:opacity 0.2s;margin-top:24px;font-weight:500;}
+.download-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#fffdf9;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;transition:opacity 0.2s;margin-top:24px;font-weight:500;}
 .download-btn:hover{opacity:0.88;}
 
 /* ── SECTION HEADER ── */
@@ -236,15 +236,82 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 .profile-help{font-size:11px;color:var(--text3);line-height:1.6;margin-top:10px;}
 .role-admin-only{display:none;}
 
+/* ── FORESTED GROW WORKSPACE ── */
+.fg-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 28px;margin-bottom:22px;}
+.fg-hero-title{font-family:var(--serif);font-size:28px;color:var(--text);line-height:1.15;margin-bottom:4px;}
+.fg-hero-sub{font-size:12px;color:var(--text3);}
+.fg-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:0.8px;border:1px solid rgba(42,107,74,0.22);background:rgba(42,107,74,0.08);color:var(--aurora-teal);}
+.fg-pill.warn{border-color:rgba(217,130,43,0.35);background:rgba(217,130,43,0.12);color:#9c530e;}
+.fg-rings{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;}
+.fg-ring-card{padding:20px 18px;display:flex;align-items:center;gap:16px;}
+.fg-ring-svg{position:relative;width:72px;height:72px;flex-shrink:0;display:grid;place-items:center;}
+.fg-ring-svg svg{transform:rotate(-90deg);}
+.fg-ring-val{position:absolute;font-family:var(--serif);font-size:20px;color:var(--text);}
+.fg-ring-label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.fg-ring-note{font-size:11px;color:var(--text2);}
+.fg-grid-2{display:grid;grid-template-columns:7fr 5fr;gap:18px;margin-bottom:22px;}
+.fg-panel{padding:22px 24px;}
+.fg-panel-hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:12px;}
+.fg-panel-title{font-family:var(--serif);font-size:20px;color:var(--text);}
+.fg-panel-meta{font-size:11px;color:var(--text3);}
+.fg-chart-wrap{position:relative;width:100%;height:170px;}
+.fg-chart-tip{position:absolute;top:6px;right:8px;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.94);border:1px solid var(--border2);font-size:11px;color:var(--text);pointer-events:none;opacity:0;transition:opacity 0.15s;}
+.fg-chart-tip.show{opacity:1;}
+.fg-setup-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;margin-bottom:20px;border-color:rgba(217,130,43,0.34);}
+.fg-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+.fg-toggle{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.45);cursor:pointer;font-size:12px;color:var(--text);}
+.fg-toggle input{accent-color:var(--aurora-teal);width:15px;height:15px;}
+.fg-status{font-size:11px;margin-top:10px;min-height:16px;color:var(--aurora-teal);}
+
 /* ── AURORA BADGE ── */
 .aurora-badge{background:linear-gradient(135deg,rgba(0,212,184,0.15),rgba(74,158,255,0.15));border:1px solid rgba(0,212,184,0.25);color:var(--aurora-teal);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
 
 @media(max-width:768px){
   .sidebar{display:none;}
   .main-content{margin-left:0;}
-  .dash-grid{grid-template-columns:1fr 1fr;}
+  .dash-grid,.fg-rings,.fg-grid-2,.fg-form-grid{grid-template-columns:1fr 1fr;}
+  .fg-grid-2,.fg-form-grid{grid-template-columns:1fr;}
   .report-stat-grid{grid-template-columns:1fr 1fr;}
   .team-form-grid{grid-template-columns:1fr;}
+}
+/* Keep workspace navigation accessible on small screens. */
+.main-content{flex:1;min-width:0;overflow-wrap:anywhere}
+.nav-client-name{max-width:35vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-item:focus-visible,.mini-btn:focus-visible,.profile-input:focus-visible{outline:2px solid var(--aurora-teal);outline-offset:-2px}
+.fg-form-grid>div,.fg-panel,.fg-ring-card{min-width:0}
+.fg-hero .mini-btn,.fg-panel .mini-btn,#profile-card .mini-btn,.scan-card .mini-btn{letter-spacing:.5px;font:500 13px Arial;border-radius:40px;padding:11px 15px;text-decoration:none;color:var(--aurora-teal)}
+.fg-hero .mini-btn:first-of-type:is(a){background:var(--text);color:var(--glass3)}
+.fg-panel-meta,.fg-ring-note,.fg-toggle,.fg-status{font:13px/1.5 Arial}
+#profile-card{margin-bottom:24px}
+#profile-card .profile-input{background:#fffdf9c9;border-radius:12px;font:15px Arial}
+#profile-card .login-label{line-height:1.4;letter-spacing:.8px}
+#profile-card .fg-toggle input{flex-shrink:0}
+#profile-card .fg-toggle{color:var(--text)}
+.fg-panel-hdr{flex-wrap:wrap}
+@media(max-width:1200px){.fg-rings{grid-template-columns:repeat(2,minmax(0,1fr))}.fg-grid-2{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .app-nav{padding:0 16px;height:56px}
+ .nav-client-name,.nav-client-badge,.sidebar-section,.sidebar-divider{display:none}
+ .nav-brand{font:19px Georgia;letter-spacing:0}
+ .nav-logo-wrap svg{display:none}
+ .app-layout{display:block;padding-top:56px}
+ .sidebar{position:sticky;display:flex;inset:56px auto auto;z-index:10;overflow-x:auto;width:100%;padding:0;border-bottom:1px solid var(--border)}
+ .sidebar-item{flex:1;justify-content:center;white-space:nowrap;min-height:46px;padding:10px 12px;border:0}
+ .sidebar-item.active{box-shadow:inset 0 -2px var(--aurora-teal)}
+ .sidebar-item svg{display:none}
+ .main-content{margin:0;padding:20px 16px}
+ .fg-hero,.fg-panel,#profile-card{padding:20px!important}
+ .fg-form-grid{grid-template-columns:minmax(0,1fr)}
+ #profile-card .profile-input{font-size:16px}
+}
+@media(max-width:560px){
+ .scan-rings{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:16px}
+ .fg-rings{gap:10px}
+ .fg-ring-card{padding:14px 10px;display:block;text-align:center}
+ .fg-ring-svg{margin:0 auto 8px}
+ .fg-ring-label{letter-spacing:.5px}
+ .fg-hero .mini-btn{padding:10px}
+ .profile-pair{flex-direction:column;gap:4px}
 }
 </style>
 </head>
@@ -326,7 +393,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
         <line x1="1" y1="20" x2="6" y2="20" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
         <line x1="34" y1="20" x2="39" y2="20" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <span class="nav-brand">SATYADIGI CLIENT PORTAL</span>
+      <span class="nav-brand">SatyaDigi Portal</span>
     </div>
     <div class="nav-right">
       <span class="nav-client-name" id="nav-client-name"></span>
@@ -376,22 +443,25 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 
       <!-- DASHBOARD VIEW -->
       <div class="view active" id="view-dashboard">
-        <div class="view-title">Dashboard</div>
-        <div class="view-sub" id="dash-greeting"></div>
-        <div class="dash-grid">
-          <div class="dash-card glass"><div class="dash-num" id="d-total-audits">—</div><div class="dash-label">Total Audits</div></div>
-          <div class="dash-card glass"><div class="dash-num amber" id="d-open-findings">—</div><div class="dash-label">Open Findings</div></div>
-          <div class="dash-card glass"><div class="dash-num violet" id="d-resolved">—</div><div class="dash-label">Resolved</div></div>
-          <div class="dash-card glass"><div class="dash-num green" id="d-next-review">—</div><div class="dash-label">Days to Review</div></div>
+        <div id="dsa-dashboard-panel">
+          <div class="view-title">Dashboard</div>
+          <div class="view-sub" id="dash-greeting"></div>
+          <div class="dash-grid">
+            <div class="dash-card glass"><div class="dash-num" id="d-total-audits">—</div><div class="dash-label">Total Audits</div></div>
+            <div class="dash-card glass"><div class="dash-num amber" id="d-open-findings">—</div><div class="dash-label">Open Findings</div></div>
+            <div class="dash-card glass"><div class="dash-num violet" id="d-resolved">—</div><div class="dash-label">Resolved</div></div>
+            <div class="dash-card glass"><div class="dash-num green" id="d-next-review">—</div><div class="dash-label">Days to Review</div></div>
+          </div>
+          <div class="section-header">
+            <div><div class="section-hdr-title">Recent Audits</div></div>
+          </div>
+          <div class="audit-list" id="dash-audits"></div>
+          <div class="section-header">
+            <div><div class="section-hdr-title">Open Findings</div><div class="section-hdr-sub">Requiring your attention</div></div>
+          </div>
+          <div class="findings-list" id="dash-findings"></div>
         </div>
-        <div class="section-header">
-          <div><div class="section-hdr-title">Recent Audits</div></div>
-        </div>
-        <div class="audit-list" id="dash-audits"></div>
-        <div class="section-header">
-          <div><div class="section-hdr-title">Open Findings</div><div class="section-hdr-sub">Requiring your attention</div></div>
-        </div>
-        <div class="findings-list" id="dash-findings"></div>
+        <div id="grow-dashboard-panel" style="display:none"></div>
       </div>
 
       <!-- AUDITS VIEW -->
@@ -411,7 +481,8 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       <!-- GROW SCANS VIEW -->
       <div class="view" id="view-scans">
         <div class="view-title">Grow Scans</div>
-        <div class="view-sub">Your domain SEO, AI discoverability, and email security history—scoped strictly to your verified email.</div>
+        <div class="view-sub">Your saved assessments for SEO, AI discoverability, web security and email security.</div>
+        <div id="grow-setup-banner"></div>
         <div style="margin-bottom:18px"><a class="nav-logout" href="/grow/scan" style="display:inline-block;text-decoration:none">+ Run New Domain Scan</a></div>
         <div id="grow-scans-list"></div>
       </div>
@@ -463,9 +534,9 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 
       <!-- PROFILE VIEW -->
       <div class="view" id="view-profile">
-        <div class="view-title">Profile</div>
-        <div class="view-sub">Your account details. Contact info@satyadigi.com to update your information.</div>
-        <div class="glass-strong" style="padding:32px;max-width:500px" id="profile-card"></div>
+        <div class="view-title">Account &amp; Setup</div>
+        <div class="view-sub">Your workspace profile, primary domain, and alert preferences.</div>
+        <div class="glass-strong" style="padding:32px;max-width:680px" id="profile-card"></div>
       </div>
 
     </main>
@@ -617,7 +688,12 @@ function doLogout(showLogin = true) {
   PORTAL_USERS = [];
   CURRENT_INVITE = '';
   ACTIVE_INVITE_TOKEN = '';
+  GROW_ACCOUNT_DATA=null;
+  for(const id of ['grow-dashboard-panel','profile-card','grow-scans-list','grow-setup-banner'])document.getElementById(id).replaceChildren();
+  document.getElementById('grow-dashboard-panel').style.display='none';
+  document.getElementById('dsa-dashboard-panel').style.display='block';
   sessionStorage.removeItem('sd_client_token');
+  localStorage.removeItem('sd_grow_token');
   if (!showLogin) return;
   document.getElementById('app').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
@@ -630,6 +706,7 @@ function doLogout(showLogin = true) {
 }
 
 function loadApp() {
+  setGrowSidebarMode(false);
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   document.getElementById('nav-client-name').textContent = `${CURRENT_USER.name} — ${CLIENT.org || CLIENT.name}`;
@@ -863,7 +940,7 @@ async function changePassword() {
 }
 
 function profileRow(key, value) {
-  return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">${key}</span><span style="color:var(--text)">${value}</span></div>`;
+  return `<div class="profile-pair" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">${escHtml(key)}</span><span style="color:var(--text)">${escHtml(value)}</span></div>`;
 }
 
 function auditRowHTML(a) {
@@ -997,7 +1074,15 @@ function emptyState(title, body) {
   return `<div class="empty-state"><div class="empty-icon">&#128274;</div><div class="empty-title">${title}</div><div class="empty-body">${body}</div></div>`;
 }
 
+document.querySelectorAll('.sidebar-item').forEach(item=>{
+  item.tabIndex=0;
+  item.setAttribute('role','button');
+  item.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();item.click();}};
+});
 function showView(id, el) {
+  if(!CLIENT_DATA && !['dashboard','profile','scans'].includes(id))return;
+  if(!CLIENT_DATA && AUTH_TOKEN)history.replaceState(null,'','#'+id);
+  window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
   document.querySelectorAll('.sidebar-item').forEach((item) => item.classList.remove('active'));
   document.getElementById(`view-${id}`).classList.add('active');
@@ -1041,6 +1126,21 @@ function downloadReport(auditId) {
 document.getElementById('l-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
 document.getElementById('invite-pass-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter') activateInvite(); });
 
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-monitor]');
+  if(!btn)return;
+  const action=btn.dataset.monitor;
+  if(action==='stop'&&!confirm('Stop monitoring for this domain?'))return;
+  const msg=btn.parentElement.querySelector('[role=status]');
+  btn.disabled=true;
+  try{
+    const r=await fetch('/.netlify/functions/report-monitor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+AUTH_TOKEN},body:JSON.stringify({action,domain:btn.dataset.domain})});
+    const d=await r.json();
+    if(r.ok && action!=='verify')await loadGrowScans();
+    const target=[...document.querySelectorAll('[data-monitor]')].find(x=>x.dataset.domain===btn.dataset.domain);
+    (target?.parentElement.querySelector('[role=status]')||msg).textContent=d.message||d.error;
+  }catch{msg.textContent='Please retry later.';}finally{btn.disabled=false;}
+});
 async function loadGrowScans() {
   const el = document.getElementById('grow-scans-list');
   if (!el) return;
@@ -1070,9 +1170,8 @@ async function loadGrowScans() {
             <div style="font-family:var(--serif);font-size:24px;color:var(--text)">${escHtml(dom.domain)}</div>
             <div style="font-size:11px;color:var(--text3)">Last scanned: ${formatDateTime(dom.lastScannedAt)} · ${dom.historyCount} scan(s) · ${escHtml(dom.readinessLabel)}</div>
           </div>
-          <div class="scan-rings">
-            <div style="text-align:center">${ringSvg(dom.seoScore, '#2A6B4A')}<div style="font-size:10px;color:var(--text3);margin-top:4px">SEO ${deltaHtml(dom.seoDelta)}</div></div>
-            <div style="text-align:center">${ringSvg(dom.emailScore, '#C5A059')}<div style="font-size:10px;color:var(--text3);margin-top:4px">Email ${deltaHtml(dom.emailDelta)}</div></div>
+          <div class="scan-rings" style="flex-wrap:wrap">
+            ${Object.entries(dom.summary?.categories||{website_seo:{score:dom.seoScore},email_security:{score:dom.emailScore}}).map(([key,item])=>`<div style="text-align:center">${item.score==null?'—':ringSvg(item.score,'#966e29')}<div>${({website_seo:'SEO',ai_discoverability:'AI',web_security:'Web',email_security:'Email'})[key]||''}</div></div>`).join('')}
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
@@ -1080,12 +1179,306 @@ async function loadGrowScans() {
           <a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(dom.latestScanId)}">Open Full Report / PDF</a>
           <span style="font-size:11px;color:var(--text3);align-self:center">Open: ${dom.openCount} · Resolved since last scan: ${dom.resolvedCount}</span>
         </div>
-        ${dom.recommendedServices.length ? `<div style="font-size:11px;color:var(--text2);padding-top:10px;border-top:1px solid var(--border)"><strong>Recommended:</strong> ${dom.recommendedServices.map(escHtml).join(' · ')}</div>` : ''}
+        <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--aurora-teal)">Assessment history · ${dom.history.length}</summary>
+         ${dom.history.map(h=>`<p><a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(h.id)}">${formatDateTime(h.createdAt)} · ${h.overall??'—'} · ${escHtml(h.version||'Legacy')} →</a></p>`).join('')}
+        </details>
+        <div style="margin-top:12px;color:var(--text2);font-size:14px">
+          <strong>Monthly monitoring</strong> · Managed plans only
+          <p>${escHtml(dom.monitor?.notice||'Verify domain ownership before activation.')}</p>
+          ${dom.monitor?.next_run?'Next review '+formatDateTime(dom.monitor.next_run):''}
+          ${(dom.monitor?['request','verify','stop']:['request']).map(action=>`<button class="mini-btn" data-monitor="${action}" data-domain="${escHtml(dom.domain)}">${({request:'Show verification record',verify:'Check ownership',stop:'Stop monitoring'})[action]}</button>`).join('')}
+          <p role="status" style="overflow-wrap:anywhere"></p>
+        </div>
       </div>
     `).join('');
   } catch (err) {
     el.innerHTML = emptyState('Unable to load Grow Scans', escHtml(err.message));
   }
+}
+
+let GROW_ACCOUNT_DATA = null;
+
+function fgProgressRing(pct, color, label, note, aria) {
+  const clean = pct === null || pct === undefined ? 0 : Math.max(0, Math.min(100, Number(pct) || 0));
+  const display = pct === null || pct === undefined ? '—' : `${clean}%`;
+  const r = 28, c = 2 * Math.PI * r, off = c - (clean / 100) * c;
+  return `<div class="glass fg-ring-card">
+    <div class="fg-ring-svg" role="img" aria-label="${escHtml(aria)}">
+      <svg width="72" height="72" viewBox="0 0 72 72">
+        <circle cx="36" cy="36" r="${r}" fill="none" stroke="rgba(42,107,74,0.12)" stroke-width="6"/>
+        <circle cx="36" cy="36" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+      </svg>
+      <span class="fg-ring-val">${display}</span>
+    </div>
+    <div>
+      <div class="fg-ring-label">${escHtml(label)}</div>
+      <div class="fg-ring-note">${escHtml(note)}</div>
+    </div>
+  </div>`;
+}
+
+function fgTrendSvg(trend) {
+  if (!trend || !trend.length) {
+    return '<div class="empty-body" style="padding:28px 0">Run at least one domain scan to plot your readiness trend.</div>';
+  }
+  const w = 520, h = 150, padX = 20, padY = 18;
+  const pts = trend.map((t, i) => {
+    const x = trend.length === 1 ? w / 2 : padX + (i * (w - padX * 2)) / (trend.length - 1);
+    const val = Math.max(0, Math.min(100, Number(t.overall) || 0));
+    const y = h - padY - (val / 100) * (h - padY * 2);
+    return { x, y, ...t };
+  });
+  let line = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const p0 = pts[i - 1], p1 = pts[i];
+    const cx = ((p0.x + p1.x) / 2).toFixed(1);
+    line += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+  }
+  const area = `${line} L ${pts[pts.length - 1].x.toFixed(1)} ${(h - padY).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(h - padY).toFixed(1)} Z`;
+  const dots = pts.map((p, idx) =>
+    `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#fffdf9" stroke="#2A6B4A" stroke-width="2" tabindex="0" data-tip="${escHtml(p.domain)} · ${p.overall}/100 · ${formatDateTime(p.date)}" onmouseenter="showFgTip(this)" onfocus="showFgTip(this)" onmouseleave="hideFgTip()" onblur="hideFgTip()"/>`
+  ).join('');
+  return `<div class="fg-chart-wrap">
+    <div id="fg-chart-tip" class="fg-chart-tip"></div>
+    <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none" role="img" aria-label="Domain readiness score trend">
+      <defs>
+        <linearGradient id="fgAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(42,107,74,0.24)"/>
+          <stop offset="100%" stop-color="rgba(42,107,74,0)"/>
+        </linearGradient>
+      </defs>
+      <path d="${area}" fill="url(#fgAreaGrad)"/>
+      <path d="${line}" fill="none" stroke="#2A6B4A" stroke-width="2.5" stroke-linecap="round"/>
+      ${dots}
+    </svg>
+  </div>`;
+}
+
+function showFgTip(el) {
+  const tip = document.getElementById('fg-chart-tip');
+  if (!tip) return;
+  tip.textContent = el.getAttribute('data-tip') || '';
+  tip.classList.add('show');
+}
+function hideFgTip() {
+  const tip = document.getElementById('fg-chart-tip');
+  if (tip) tip.classList.remove('show');
+}
+
+function computeSetupCompletion(acc) {
+  if (!acc) return 0;
+  const fields = [acc.full_name, acc.org_name, acc.primary_domain, acc.business_type];
+  const filled = fields.filter((v) => String(v || '').trim().length > 0).length;
+  return Math.round((filled / fields.length) * 100);
+}
+
+function renderSetupBanner(acc) {
+  const el = document.getElementById('grow-setup-banner');
+  if (!el || !acc) return;
+  if (acc.setup_completed) {
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = `<div class="glass-strong fg-setup-banner">
+    <div>
+      <div style="font-family:var(--serif);font-size:20px;color:var(--text)">Complete your workspace setup</div>
+      <div style="font-size:12px;color:var(--text3)">Add your organisation name, primary domain, and alert preferences to personalise your Grow workspace.</div>
+    </div>
+    <button class="mini-btn" onclick="showView('profile')">Set Up Account →</button>
+  </div>`;
+}
+
+function renderGrowDashboard(data) {
+  const panel = document.getElementById('grow-dashboard-panel');
+  const dsaPanel = document.getElementById('dsa-dashboard-panel');
+  if (!panel || !data?.account) return;
+  if (dsaPanel) dsaPanel.style.display = 'none';
+  panel.style.display = 'block';
+
+  const acc = data.account;
+  const m = data.metrics || {};
+  const setupPct = computeSetupCompletion(acc);
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const displayName = (acc.full_name || acc.email || '').split(' ')[0];
+  const monitorPct = m.domainsTracked ? Math.round((Math.min(m.monitoredCount, m.domainsTracked) / m.domainsTracked) * 100) : 0;
+
+  panel.innerHTML = `
+    <div class="glass-strong fg-hero">
+      <div>
+        <div class="fg-hero-title">${greeting}, ${escHtml(displayName)}</div>
+        <div class="fg-hero-sub">${escHtml(acc.org_name || 'Your SatyaDigi Grow Workspace')}${acc.primary_domain ? ' · ' + escHtml(acc.primary_domain) : ''}</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="fg-pill ${acc.setup_completed ? '' : 'warn'}">${acc.setup_completed ? 'Workspace Active' : 'Setup Incomplete · ' + setupPct + '%'}</span>
+        <a class="mini-btn" href="/grow/scan${acc.primary_domain ? '?domain=' + encodeURIComponent(acc.primary_domain) : ''}">+ Scan Domain</a>
+        <button class="mini-btn" onclick="showView('profile')">Account Setup</button>
+      </div>
+    </div>
+
+    <div class="fg-rings">
+      ${fgProgressRing(m.avgSeo, '#2A6B4A', 'Avg SEO Score', m.domainsTracked ? `${m.domainsTracked} domain(s) tracked` : 'No scans yet', `Average SEO score: ${m.avgSeo ?? 0}%`)}
+      ${fgProgressRing(m.avgEmail, '#C5A059', 'Avg Email Security', `${m.openFindings || 0} open finding(s)`, `Average email security: ${m.avgEmail ?? 0}%`)}
+      ${fgProgressRing(m.domainsTracked ? monitorPct : 0, '#D9822B', 'Monitoring Coverage', `${m.monitoredCount || 0} of ${m.domainsTracked || 0} active`, `Monitoring coverage: ${monitorPct}%`)}
+      ${fgProgressRing(setupPct, setupPct === 100 ? '#2A6B4A' : '#B84A39', 'Account Setup', acc.setup_completed ? 'Preferences saved' : 'Finish profile details', `Account setup: ${setupPct}%`)}
+    </div>
+
+    <div class="fg-grid-2">
+      <div class="glass fg-panel">
+        <div class="fg-panel-hdr">
+          <div class="fg-panel-title">Readiness Trend</div>
+          <div class="fg-panel-meta">${escHtml(data.trend?.[0]?.domain||"")} · ${data.trend?.length || 0} scored scans</div>
+        </div>
+        ${fgTrendSvg(data.trend)}
+      </div>
+      <div class="glass fg-panel">
+        <div class="fg-panel-hdr">
+          <div class="fg-panel-title">Workspace Checklist</div>
+          <div class="fg-panel-meta">Profile ${setupPct}% complete</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:12px">
+          <div style="display:flex;justify-content:space-between"><span>Verified sign-in (${escHtml(acc.auth_provider === 'magic_link' ? 'Magic Link' : acc.auth_provider==='google'?'Google':'Portal')})</span><span style="color:var(--aurora-teal)">Done</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Organisation &amp; primary domain</span><span style="color:${acc.org_name && acc.primary_domain ? 'var(--aurora-teal)' : 'var(--high)'}">${acc.org_name && acc.primary_domain ? 'Saved' : 'Pending'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span>First domain assessment</span><span style="color:${m.totalScans ? 'var(--aurora-teal)' : 'var(--high)'}">${m.totalScans ? m.totalScans + ' saved' : 'Run scan'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Alert email preference</span><span style="color:var(--aurora-teal)">${acc.security_alerts ? 'Requested' : 'Off'}</span></div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="mini-btn" onclick="showView('scans')">View All Scans →</button>
+          <button class="mini-btn" onclick="showView('profile')">Edit Setup</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderGrowProfile(acc) {
+  const card = document.getElementById('profile-card');
+  if (!card || !acc) return;
+  const types = ['', 'Local business', 'Professional services', 'E-commerce', 'B2B / Industrial', 'SaaS / Startup', 'Non-profit'];
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal)">Workspace &amp; Account Setup</div>
+        <div style="font-family:var(--serif);font-size:24px;color:var(--text);margin-top:4px">${escHtml(acc.org_name || acc.full_name || acc.email)}</div>
+      </div>
+      <span class="fg-pill ${acc.setup_completed ? '' : 'warn'}">${acc.setup_completed ? 'Setup Complete' : 'Action Needed'}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
+      ${profileRow('Signed-in Email', acc.email)}
+      ${profileRow('Sign-in Method', acc.auth_provider === 'magic_link' ? 'Passwordless Magic Link' : acc.auth_provider==='google'?'Google Sign-In':'Client portal')}
+      ${profileRow('Member Since', acc.created_at ? formatDateTime(acc.created_at) : 'Today')}
+    </div>
+    <div class="fg-form-grid">
+      <div>
+        <label class="login-label" for="ga-name">Full Name</label>
+        <input id="ga-name" class="profile-input" value="${escHtml(acc.full_name || '')}" placeholder="Your name"/>
+      </div>
+      <div>
+        <label class="login-label" for="ga-org">Organisation / Business Name</label>
+        <input id="ga-org" class="profile-input" value="${escHtml(acc.org_name || '')}" placeholder="Acme Pvt Ltd"/>
+      </div>
+      <div>
+        <label class="login-label" for="ga-domain">Primary Website Domain</label>
+        <input id="ga-domain" class="profile-input" value="${escHtml(acc.primary_domain || '')}" placeholder="example.com"/>
+      </div>
+      <div>
+        <label class="login-label" for="ga-type">Business Category</label>
+        <select id="ga-type" class="profile-input">
+          ${types.map((t) => `<option value="${escHtml(t)}" ${acc.business_type === t ? 'selected' : ''}>${escHtml(t || 'Select category...')}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <p class="profile-help">Email preferences are saved for future delivery. Monitoring updates currently appear in Grow Scans only.</p>
+    <div class="fg-form-grid" style="margin-top:14px">
+      <label class="fg-toggle"><input type="checkbox" id="ga-alerts" ${acc.security_alerts !== false ? 'checked' : ''}/><span>Domain and DNS alert emails</span></label>
+      <label class="fg-toggle"><input type="checkbox" id="ga-digest" ${acc.weekly_digest ? 'checked' : ''}/><span>Monthly readiness digest</span></label>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button class="login-btn" style="max-width:240px;margin-top:0" onclick="saveGrowAccountSetup()">Save Workspace Setup →</button>
+      ${acc.primary_domain ? `<a class="mini-btn" href="/grow/scan?domain=${encodeURIComponent(acc.primary_domain)}">Scan ${escHtml(acc.primary_domain)} ↗</a>` : ''}
+    </div>
+    <div id="ga-status" role="status" class="fg-status"></div>`;
+}
+
+async function saveGrowAccountSetup() {
+  const statusEl = document.getElementById('ga-status');
+  const tok = AUTH_TOKEN || localStorage.getItem('sd_grow_token');
+  if (!tok) return;
+  statusEl.textContent = 'Saving workspace setup...';
+  try {
+    const res = await fetch('/.netlify/functions/grow-account', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+      body: JSON.stringify({
+        fullName: document.getElementById('ga-name')?.value || '',
+        orgName: document.getElementById('ga-org')?.value || '',
+        primaryDomain: document.getElementById('ga-domain')?.value || '',
+        businessType: document.getElementById('ga-type')?.value || '',
+        securityAlerts: document.getElementById('ga-alerts')?.checked ?? true,
+        weeklyDigest: document.getElementById('ga-digest')?.checked ?? false,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok || !d.success) throw new Error(d.error || 'Could not save setup.');
+    await loadGrowAccount();
+    const s = document.getElementById('ga-status');
+    if (s) s.textContent=d.account.setup_completed?'Workspace saved.':'Progress saved. Complete all four profile fields to finish setup.';
+    if(d.account.setup_completed && s){
+      const link=document.createElement('button');
+      link.className='mini-btn';link.textContent='Open dashboard →';link.onclick=()=>showView('dashboard');
+      s.append(' ',link);
+    }
+  } catch (err) {
+    statusEl.style.color = 'var(--critical)';
+    statusEl.textContent = err.message || 'Unable to save setup.';
+  }
+}
+
+async function loadGrowAccount() {
+  const tok = AUTH_TOKEN || localStorage.getItem('sd_grow_token');
+  if (!tok) return null;
+  const res = await fetch('/.netlify/functions/grow-account', {
+    headers: { Authorization: `Bearer ${tok}` },
+  });
+  const d = await res.json();
+  if (!res.ok || !d.success) {
+    if(res.status===401)doLogout();
+    throw new Error(d.error || 'Unable to load account.');
+  }
+  if(tok!==AUTH_TOKEN)return null;
+  GROW_ACCOUNT_DATA = d;
+  const acc = d.account;
+  const navName = document.getElementById('nav-client-name');
+  if (navName && acc) navName.textContent = acc.org_name ? `${acc.full_name || acc.email} — ${acc.org_name}` : (acc.full_name || acc.email);
+  renderSetupBanner(acc);
+  if (!CLIENT_DATA) {
+    renderGrowDashboard(d);
+    renderGrowProfile(acc);
+  }
+  return d;
+}
+
+function setGrowSidebarMode(growOnly) {
+  ['audits', 'findings', 'reports'].forEach((v) => {
+    const item = document.querySelector(`.sidebar-item[onclick*="'${v}'"]`);
+    if (item) item.style.display = growOnly ? 'none' : 'flex';
+  });
+}
+
+async function enterGrowWorkspace(token, fallbackEmail = '') {
+  AUTH_TOKEN = token;
+  const workspace=await loadGrowAccount();
+  if(!workspace || AUTH_TOKEN!==token)return;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById("nav-team").style.display="none";
+  document.getElementById('nav-client-plan').textContent = 'GROW WORKSPACE';
+  setGrowSidebarMode(true);
+
+  const hashView = (location.hash || '').replace('#', '');
+  const target = ['dashboard', 'scans', 'profile'].includes(hashView)
+    ? hashView
+    : (GROW_ACCOUNT_DATA?.account && !GROW_ACCOUNT_DATA.account.setup_completed ? 'profile' : 'dashboard');
+  showView(target, document.querySelector(`.sidebar-item[onclick*="'${target}'"]`));
 }
 
 async function initClientGoogle() {
@@ -1100,6 +1493,7 @@ async function initClientGoogle() {
       window.google.accounts.id.initialize({
         client_id: cfg.googleClientId,
         callback: async (resp) => {
+          try {
           const d = await fetch('/.netlify/functions/auth-request-link', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1107,14 +1501,9 @@ async function initClientGoogle() {
           }).then(r => r.json());
           if (d.portalToken) {
             localStorage.setItem('sd_grow_token', d.portalToken);
-            AUTH_TOKEN = d.portalToken;
-            document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('app').style.display = 'block';
-            document.getElementById('nav-client-name').textContent = d.email;
-            document.getElementById('nav-client-plan').textContent = 'GROW SCANS';
-            showView('scans');
-            loadGrowScans();
-          }
+            await enterGrowWorkspace(d.portalToken, d.email);
+          } else throw Error(d.error||'Google sign-in failed.');
+          }catch(error){doLogout();setError('login-err',error.message);}
         }
       });
       const wrap = document.getElementById('client-google-btn');
@@ -1133,25 +1522,17 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (AUTH_TOKEN) {
       try {
         await bootstrapPortal();
+        setGrowSidebarMode(false);
       } catch {
-        // Fallback for Grow-only Google JWT sessions
-        document.getElementById('login-screen').style.display = 'none';
-        document.getElementById('app').style.display = 'block';
-        document.getElementById('nav-client-plan').textContent = 'GROW SCANS';
-        showView('scans');
-        await loadGrowScans();
+        // Fallback for Grow-only Google / Magic-Link JWT sessions
+        await enterGrowWorkspace(AUTH_TOKEN);
       }
     } else if (localStorage.getItem('sd_grow_token')) {
-      AUTH_TOKEN = localStorage.getItem('sd_grow_token');
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('app').style.display = 'block';
-      document.getElementById('nav-client-plan').textContent = 'GROW SCANS';
-      showView('scans');
-      await loadGrowScans();
+      await enterGrowWorkspace(localStorage.getItem('sd_grow_token'));
     }
   } catch (error) {
-    setError('login-err', error.message);
     doLogout();
+    setError('login-err', error.message);
   }
 });
 </script>

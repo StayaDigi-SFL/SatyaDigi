@@ -170,7 +170,10 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
   <a href="/plans">Plans</a><a href="/about">About</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav>
 
 <main class="wrap">
-  <span class="eyebrow"><a href="/grow">← Back to Grow</a> / Free scanner</span>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <span class="eyebrow"><a href="/grow">← Back to Grow</a> / Free scanner</span>
+    <span id="grow-account-pill" class="eyebrow" style="display:none;color:var(--ivory);text-transform:none;letter-spacing:.04em"></span>
+  </div>
   <h1>Check your website<br>and <em>email security.</em></h1>
   <p class="lead">See four category scores, see the evidence and find out what to fix first. Only your domain is required.</p>
 
@@ -441,6 +444,7 @@ async function initGoogleSignIn(){
             const d2 = await r2.json();
             if(!r2.ok || !d2.portalToken) throw new Error(d2.error || 'Google sign-in failed.');
             localStorage.setItem('sd_grow_token', d2.portalToken);
+            renderAccountPill();
             if(currentScanId){
               await unlockWithParams({ scanId: currentScanId }, d2.portalToken);
             } else {
@@ -459,7 +463,21 @@ async function initGoogleSignIn(){
   } catch{}
 }
 
+function renderAccountPill() {
+  const pill = document.getElementById('grow-account-pill');
+  const tok = localStorage.getItem('sd_grow_token');
+  if (!pill || !tok) return;
+  try {
+    const payload = JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (payload.exp && payload.exp * 1000 < Date.now()) return;
+    const label = esc(payload.name || payload.email || 'Signed in');
+    pill.innerHTML = `${label} · <a href="/client.html#dashboard" style="color:var(--grow)">Workspace</a> · <a href="/client.html#profile" style="color:var(--grow)">Account Setup ↗</a>`;
+    pill.style.display = 'inline-block';
+  } catch {}
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
+  renderAccountPill();
   initGoogleSignIn();
   const qs = new URLSearchParams(location.search);
   const token = qs.get('token');

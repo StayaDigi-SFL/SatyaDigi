@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify an assessment | SatyaDigi</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://satyadigi.com/verify">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/midnight.css">
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script></head><body class="sd-body"><nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
+  <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
+    <div class="sd-menu"><a href="/grow#launch">Websites</a><a href="/grow#seo">SEO &amp; AI visibility</a><a href="/grow#ads">Marketing</a><a href="/grow#fix">Technical support</a><a href="/grow#maintenance">Monthly support</a><a href="/grow/scan">Free domain scanner</a><a href="/grow#plans">Grow plans</a></div></div>
+  <div class="sd-drop"><a href="/secure">Secure</a><button aria-expanded="false" aria-label="Secure services">⌄</button>
+    <div class="sd-menu"><a href="/secure#audit">Security audit</a><a href="/secure#email">Email &amp; domains</a><a href="/secure#business">Business audit</a><a href="/secure#managed">Managed cyber hygiene</a><a href="/secure#plans">Secure plans</a></div></div>
+  <div class="sd-drop"><a href="/investigate">Investigate</a><button aria-expanded="false" aria-label="Investigate services">⌄</button>
+    <div class="sd-menu"><a href="/investigate#forensics">Digital forensics</a><a href="/investigate#cyber">Cyber investigations</a><a href="/investigate#evidence">Electronic evidence</a><a href="/investigate#plans">Confidential quotes</a></div></div>
+  <a href="/plans">Plans</a><a href="/about">About</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav>
+<main class="sd-page"><section class="sd-block">
+<span class="sd-kicker">Digital health assessment</span>
+<h1>Verify a <em>report.</em></h1>
+<p>Enter the reference printed on the report. Compare the returned domain, issue date and score with your copy. This confirms a record exists and does not authenticate an edited document.</p>
+<form id="lookup" class="sd-actions"><label>Report reference <input required maxlength="24" placeholder="SD-…" style="font:16px monospace;padding:12px;border:1px solid #dfbf89;border-radius:12px;max-width:100%;width:26ch"></label>
+<button class="sd-primary">Verify reference →</button></form>
+<p style="margin-top:32px" role="status"></p></section></main>
+<script>
+document.querySelector('#lookup').onsubmit=async e=>{
+  e.preventDefault();
+  const status=document.querySelector('[role=status]');
+  status.textContent='Checking reference…';
+  try{
+    const res=await fetch('/.netlify/functions/report-unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({verify:document.querySelector('#lookup input').value})});
+    const d=await res.json();
+    status.textContent=res.ok?[d.domain,new Date(d.date).toISOString().slice(0,10),'Method '+d.version,d.score==null?'Incomplete':d.score+'/100'].join(' · '):d.error;
+  }catch{status.textContent='Verification unavailable. Try again later.';}
+};
+</script><div class="sd-foot"><a href="/">SatyaDigi</a><a href="/grow/scan">Free scan</a><a href="/plans">Plans</a><a href="/insights">Insights</a><a href="/client.html">Client portal</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div><script defer src="/assets/consent.js"></script></body></html>

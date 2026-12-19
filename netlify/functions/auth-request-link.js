@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const { getDb } = require('./_db');
 const { createLogger } = require('./_logger');
 const { escapeHtml, signPortalToken } = require('./_portal-auth');
+const { upsertGrowUser } = require('./_grow-users');
 
 const HEADERS = {
   'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
@@ -39,18 +40,10 @@ exports.handler = async (event) => {
       }
 
       const email = String(gData.email).trim().toLowerCase();
-      if (scanId) {
-        await sql`
-          UPDATE grow_scans
-          SET unlocked_by = ${email},
-              business_email = COALESCE(business_email, ${email})
-          WHERE id = ${scanId}
-        `;
-      }
-
-      const portalToken = signPortalToken({ type: 'grow_user', email, name: gData.name || email }, secret, 60 * 60 * 24 * 7);
+      const user = await upsertGrowUser(sql, { email, fullName: gData.name || '', authProvider: 'google' });
+      const portalToken = signPortalToken({ type: 'grow_user', email, name: user.full_name || gData.name || email }, secret, 60 * 60 * 24 * 7);
       log.info('Google sign-in verified', { email, scanId });
-      return json(200, { success: true, email, portalToken });
+      return json(200, { success: true, email, name: user.full_name || '', setupCompleted: Boolean(user.setup_completed), portalToken });
     }
 
     // Mode 2: Passwordless Magic Link

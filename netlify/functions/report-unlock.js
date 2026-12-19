@@ -1,9 +1,12 @@
 const crypto = require('crypto');
 const { getDb } = require('./_db');
 const { createLogger } = require('./_logger');
-const { getBearerToken, signPortalToken, verifyPortalToken } = require('./_portal-auth');
+const { signPortalToken } = require('./_portal-auth');
 
+const { present, comparison, asArray, asObject } = require('./_assessment');
+const { upsertGrowUser } = require('./_grow-users');
 const HEADERS = {
+  'Cache-Control':'private, no-store',
   'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -12,12 +15,13 @@ const HEADERS = {
 
 const json = (code, body) => ({ statusCode: code, headers: HEADERS, body: JSON.stringify(body) });
 
-function enrichChecks(checks) {
-  return (checks || []).map((c) => {
-    const priority = c.status === 'fail' ? 'High' : c.status === 'warn' ? (c.maxPoints >= 15 ? 'High' : 'Medium') : 'Passed';
-    const effort = c.category === 'email_security' ? '15–30 min (DNS)' : '20–60 min (Web)';
-    return { ...c, priority, effort };
-  });
+function report(scan) {
+  const summary=asObject(scan.summary_json);
+  const checks=asArray(scan.checks_json);
+  return {success:true, scanId:scan.id, domain:scan.domain,
+    seoScore:scan.seo_score,emailScore:scan.email_score,readinessLabel:scan.readiness_label,
+    scannedAt:scan.created_at,summary,
+    checks:checks.map(c=>present(c,!summary.version))};
 }
 
 exports.handler = async (event) => {
@@ -40,76 +44,49 @@ exports.handler = async (event) => {
         FROM grow_reports r
         JOIN grow_scans s ON s.id = r.scan_id
         WHERE r.share_id = ${shareId}
-          AND r.expires_at > NOW()
+          AND lower(s.unlocked_by)=lower(r.owner_email) AND r.expires_at > NOW()
         LIMIT 1
       `;
       if (!rows.length) return json(404, { error: 'This shared report link is invalid or has expired.' });
       const scan = rows[0];
-      return json(200, {
-        success: true,
-        scanId: scan.id,
-        domain: scan.domain,
-        seoScore: scan.seo_score,
-        emailScore: scan.email_score,
-        readinessLabel: scan.readiness_label,
-        checks: enrichChecks(scan.checks_json),
-        summary: scan.summary_json,
-        scannedAt: scan.created_at,
-        shareExpiresAt: scan.expires_at,
-      });
+      return json(200,{...report(scan),shareExpiresAt:scan.expires_at});
+    }
+    if(body.verify) {
+      const [row]=await sql`SELECT domain, created_at, summary_json FROM grow_scans
+        WHERE summary_json->>'reference'=${String(body.verify).trim().toUpperCase()} AND unlocked_by IS NOT NULL LIMIT 1`;
+      if(!row)return json(404,{error:'No issued assessment matches that reference.'});
+      const vSummary = asObject(row.summary_json);
+      return json(200,{success:true,domain:row.domain,date:row.created_at,version:vSummary.version,score:vSummary.overall});
     }
 
-    let userEmail = null;
-    let portalToken = null;
-    let scanId = body.scanId ? String(body.scanId).trim() : null;
-
-    // Path B: Magic-link token verification
-    if (body.token) {
-      const tokenHash = crypto.createHash('sha256').update(String(body.token).trim()).digest('hex');
-      const tokRows = await sql`
-        SELECT * FROM grow_auth_tokens
-        WHERE token_hash = ${tokenHash}
-          AND used_at IS NULL
-          AND expires_at > NOW()
-        LIMIT 1
-      `;
-      if (!tokRows.length) return json(401, { error: 'Verification link is invalid or expired. Please request a new link.' });
-
-      const tok = tokRows[0];
-      userEmail = tok.email.toLowerCase();
-      scanId = scanId || tok.scan_id;
-
-      await sql`UPDATE grow_auth_tokens SET used_at = NOW() WHERE token_hash = ${tokenHash}`;
-      if (scanId) {
-        await sql`
-          UPDATE grow_scans
-          SET unlocked_by = ${userEmail},
-              business_email = COALESCE(business_email, ${userEmail})
-          WHERE id = ${scanId}
-        `;
-      }
-      portalToken = signPortalToken({ type: 'grow_user', email: userEmail }, secret, 60 * 60 * 24 * 7);
-    } else {
-      // Path C: Existing Bearer JWT session
-      const bearer = getBearerToken(event);
-      const payload = bearer ? verifyPortalToken(bearer, secret) : null;
-      if (!payload || !payload.email) return json(401, { error: 'Please sign in to unlock the full report.' });
-      userEmail = payload.email.toLowerCase();
-      if (scanId) {
-        await sql`
-          UPDATE grow_scans
-          SET unlocked_by = COALESCE(unlocked_by, ${userEmail})
-          WHERE id = ${scanId}
-        `;
-      }
+    const scanId=String(body.scanId||'').trim();
+    if(!scanId)return json(400,{error:'Scan ID required.'});
+    let userEmail,portalToken;
+    if(body.token){
+      const hash=crypto.createHash('sha256').update(String(body.token).trim()).digest('hex');
+      const [tok]=await sql`UPDATE grow_auth_tokens SET used_at=NOW()
+        WHERE token_hash=${hash} AND scan_id=${scanId} AND used_at IS NULL AND expires_at>NOW() RETURNING email`;
+      if(!tok)return json(401,{error:'Invalid or expired sign-in link.'});
+      userEmail=tok.email.toLowerCase();
+      await upsertGrowUser(sql, { email: userEmail, fullName: '', authProvider: 'magic_link' });
+      portalToken=signPortalToken({type:'grow_user',email:userEmail},secret,604800);
+    }else{
+      userEmail=await require('./_report-owner').identity(sql,event);
+      if(!userEmail)return json(401,{error:'Please sign in again.'});
     }
-
-    if (!scanId) return json(400, { error: 'Scan ID is required.' });
-
-    const scans = await sql`SELECT * FROM grow_scans WHERE id = ${scanId} LIMIT 1`;
-    if (!scans.length) return json(404, { error: 'Scan not found.' });
-    const scan = scans[0];
-
+    if(!body.revoke && !body.createShare){
+      await sql`UPDATE grow_scans SET unlocked_by=${userEmail}, business_email=COALESCE(business_email,${userEmail})
+        WHERE id=${scanId} AND unlocked_by IS NULL AND (business_email IS NULL OR lower(business_email)=${userEmail})`;
+    }
+    const [scan]=await sql`SELECT * FROM grow_scans WHERE id=${scanId} AND lower(unlocked_by)=${userEmail}`;
+    if(!scan)return json(403,{error:'Use the email associated with this report.'});
+    if(body.revoke){
+      await sql`DELETE FROM grow_reports WHERE scan_id=${scanId}`;
+      return json(200,{success:true});
+    }
+    const [prior]=await sql`SELECT created_at,summary_json,checks_json FROM grow_scans
+      WHERE lower(unlocked_by)=${userEmail} AND domain=${scan.domain} AND created_at<${scan.created_at}
+      ORDER BY created_at DESC LIMIT 1`;
     let shareUrl = null;
     if (body.createShare) {
       const newShareId = crypto.randomBytes(12).toString('hex');
@@ -122,23 +99,13 @@ exports.handler = async (event) => {
       shareUrl = `${base}/grow/scan?share=${newShareId}`;
     }
 
-    log.info('Full report unlocked', { scanId, userEmail });
-    return json(200, {
-      success: true,
-      email: userEmail,
-      portalToken,
-      scanId: scan.id,
-      domain: scan.domain,
-      seoScore: scan.seo_score,
-      emailScore: scan.email_score,
-      readinessLabel: scan.readiness_label,
-      checks: enrichChecks(scan.checks_json),
-      summary: scan.summary_json,
-      scannedAt: scan.created_at,
-      shareUrl,
-    });
+    // Only the authenticated owner gets personalisation. Shared reports return above.
+    const account=await upsertGrowUser(sql,{email:userEmail});
+    const preparedFor=account.full_name?.trim() || account.org_name?.trim() || userEmail;
+    log.info('Full report unlocked', { scanId });
+    return json(200,{...report(scan),preparedFor,clientPlan:scan.lead_status==='Converted'?scan.client_plan:null,email:userEmail,portalToken,shareUrl,comparison:comparison(prior,scan)});
   } catch (err) {
     log.error('report-unlock error', err);
-    return json(500, { error: err.message || 'Unable to unlock report.', requestId: log.requestId });
+    return json(500, { error: 'Unable to unlock report.', requestId: log.requestId });
   }
 };

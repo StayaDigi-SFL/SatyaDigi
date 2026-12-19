@@ -56,6 +56,7 @@
   window.addEventListener('hashchange',showGroup);
   const selects=document.querySelectorAll('.sd-region select');
   function region(currency) {
+    window.sdCurrency=currency;
     selects.forEach(select=>select.value=currency);
     document.querySelectorAll('[data-usd]').forEach(el=>el.textContent=el.dataset[currency.toLowerCase()]);
     document.querySelectorAll('.sd-list:not([data-group="investigate"]) article a').forEach(a=>{

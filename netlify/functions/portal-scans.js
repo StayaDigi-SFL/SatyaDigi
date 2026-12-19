@@ -1,28 +1,18 @@
+const {actionable,comparison,present,asArray,asObject}=require('./_assessment');
 const { getDb } = require('./_db');
 const { createLogger } = require('./_logger');
-const { getBearerToken, verifyAdminKey, verifyPortalToken } = require('./_portal-auth');
+const { verifyAdminKey } = require('./_portal-auth');
 
 const HEADERS = {
   'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-admin-key',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Content-Type': 'application/json',
+  'Content-Type': 'application/json', 'Cache-Control':'no-store',
 };
 
 const json = (code, body) => ({ statusCode: code, headers: HEADERS, body: JSON.stringify(body) });
 
 const ALLOWED_STATUSES = ['New', 'Report opened', 'Contacted', 'Consultation booked', 'Converted', 'Not a fit'];
-
-function recommendServices(checks) {
-  const recs = new Set();
-  for (const c of checks || []) {
-    if (c.status === 'pass') continue;
-    if (c.category === 'email_security') recs.add('Digital Security Audit ($149)');
-    else if (c.id === 'https' || c.id === 'viewport' || c.id === 'speed') recs.add('Secure Launch Website (from $499)');
-    else recs.add('Grow + Protect SEO/AEO/GEO ($199+/mo)');
-  }
-  return [...recs];
-}
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return json(200, '');
@@ -40,7 +30,9 @@ exports.handler = async (event) => {
         const rows = await sql`
           SELECT id, domain, business_email, business_type, seo_score, email_score,
                  readiness_label, findings_json, summary_json, unlocked_by,
-                 lead_status, follow_up_owner, lead_notes, last_activity_at, created_at
+                 lead_status, follow_up_owner, lead_notes, last_activity_at, created_at, client_plan,
+                 (SELECT CASE WHEN m.approved_at IS NOT NULL THEN 'Active' WHEN m.verified_at IS NOT NULL THEN 'Verified' ELSE 'Pending' END
+                   FROM grow_monitor m WHERE m.domain=grow_scans.domain AND m.owner_email=lower(grow_scans.unlocked_by)) AS monitoring
           FROM grow_scans
           ORDER BY created_at DESC
           LIMIT 150
@@ -50,6 +42,13 @@ exports.handler = async (event) => {
 
       if (event.httpMethod === 'POST') {
         const body = JSON.parse(event.body || '{}');
+        if(body.action==='publish_plan'){
+          const plan=String(body.plan||'').trim();
+          if(plan.length>5000)return json(400,{error:'Limit the plan to 5,000 characters.'});
+          const [row]=await sql`UPDATE grow_scans SET client_plan=${plan||null},last_activity_at=NOW()
+            WHERE id=${String(body.id||'')} AND unlocked_by IS NOT NULL AND lead_status='Converted' RETURNING id`;
+          return row ? json(200,{success:true}) : json(409,{error:'A converted, signed-in client is required.'});
+        }
         if (body.action === 'update_lead') {
           const id = String(body.id || '').trim();
           if (!id) return json(400, { error: 'Scan ID required.' });
@@ -75,26 +74,14 @@ exports.handler = async (event) => {
     // ── CLIENT PORTAL ENDPOINT (Bearer JWT, strictly scoped to email) ─────
     if (event.httpMethod !== 'GET') return json(405, { error: 'Method not allowed' });
 
-    const secret = process.env.CLIENT_PORTAL_JWT_SECRET;
-    if (!secret) return json(500, { error: 'Session secret not configured.' });
-
-    const bearer = getBearerToken(event);
-    const payload = bearer ? verifyPortalToken(bearer, secret) : null;
-    if (!payload) return json(401, { error: 'Please sign in to view your Grow Scans.' });
-
-    let userEmail = payload.email ? String(payload.email).trim().toLowerCase() : null;
-    if (!userEmail && payload.uid) {
-      const uRows = await sql`SELECT email FROM dsa_portal_users WHERE id = ${payload.uid} LIMIT 1`;
-      userEmail = uRows[0]?.email ? String(uRows[0].email).trim().toLowerCase() : null;
-    }
-    if (!userEmail) return json(401, { error: 'Unable to resolve signed-in account.' });
-
+    const userEmail=await require('./_report-owner').identity(sql,event);
+    if(!userEmail)return json(401,{error:'Sign in to view your assessments.'});
     const scans = await sql`
       SELECT id, domain, business_type, seo_score, email_score, readiness_label,
              findings_json, checks_json, summary_json, created_at
       FROM grow_scans
       WHERE LOWER(unlocked_by) = ${userEmail}
-         OR LOWER(business_email) = ${userEmail}
+         OR (unlocked_by IS NULL AND LOWER(business_email) = ${userEmail})
       ORDER BY created_at DESC
       LIMIT 60
     `;
@@ -106,20 +93,17 @@ exports.handler = async (event) => {
       byDomain.get(s.domain).push(s);
     }
 
+    const monitors=await sql`SELECT domain,notice,next_run,verified_at,approved_at FROM grow_monitor WHERE owner_email=${userEmail}`;
     const domains = [];
     for (const [domain, list] of byDomain.entries()) {
       const latest = list[0];
       const prev = list[1] || null;
-      const seoDelta = prev ? latest.seo_score - prev.seo_score : null;
-      const emailDelta = prev ? latest.email_score - prev.email_score : null;
-
-      const latestChecks = Array.isArray(latest.checks_json) ? latest.checks_json : [];
-      const prevChecks = prev && Array.isArray(prev.checks_json) ? prev.checks_json : [];
-      const prevFailedIds = new Set(prevChecks.filter((c) => c.status !== 'pass').map((c) => c.id));
-
-      const openFindings = latestChecks.filter((c) => c.status !== 'pass');
-      const resolvedFindings = latestChecks.filter((c) => c.status === 'pass' && prevFailedIds.has(c.id));
-
+      const diff=comparison(prev,latest);
+      const seoDelta=diff?.previous!=null?latest.seo_score-prev.seo_score:null;
+      const emailDelta=diff?.previous!=null?latest.email_score-prev.email_score:null;
+      const latestSummary=asObject(latest.summary_json);
+      const openFindings=asArray(latest.checks_json).filter(actionable).map(c=>present(c,!latestSummary.version));
+      const resolvedFindings=diff?.resolved||[];
       domains.push({
         domain,
         latestScanId: latest.id,
@@ -134,9 +118,10 @@ exports.handler = async (event) => {
         resolvedCount: resolvedFindings.length,
         openFindings: openFindings.slice(0, 6),
         resolvedFindings,
-        recommendedServices: recommendServices(latestChecks),
+        monitor:monitors.find(m=>m.domain===domain),
+        summary:latest.summary_json,
         history: list.map((h) => ({
-          id: h.id,
+          id: h.id, overall:h.summary_json.overall,version:h.summary_json.version,
           seoScore: h.seo_score,
           emailScore: h.email_score,
           readinessLabel: h.readiness_label,

@@ -76,3 +76,9 @@ for folder in ('', 'grow', 'services', 'guides'):
         updated = re.sub('<nav class="sd-nav".*?</nav>', nav, original, flags=re.S)
         if updated != original:
             page.write_text(updated)
+
+# Small read-only price index for assessment recommendations.
+import json
+offers={key:dict(group=group,title=title,unit=unit,USD=rate(usd,False),INR=rate(inr,True))
+        for group in ('grow','secure') for key,title,scope,usd,inr,unit in groups[group]}
+(ROOT/'assets/report-prices.js').write_text('window.sdOffers='+json.dumps(offers,indent=2,ensure_ascii=False)+';\n')

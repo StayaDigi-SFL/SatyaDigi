@@ -13,7 +13,7 @@ exports.handler = async (event) => {
 
   try {
     const data = JSON.parse(event.body || '{}');
-    const { name, org, email, phone, clientType, service, urgency, description, website, source, city, designation, plan, platformsList } = data;
+    let { name, org, email, phone, clientType, service, urgency, description, website, source, city, designation, plan, platformsList } = data;
 
     // Honeypot spam trap: silently succeed if bot filled hidden field
     if (website && String(website).trim().length > 0) {
@@ -33,6 +33,13 @@ exports.handler = async (event) => {
       return { statusCode: 500, headers, body: JSON.stringify({ error: 'Database not configured' }) };
 
     const sql = getDb('DATABASE_URL');
+    if(data.reportId){
+      const owner=await require('./_report-owner').identity(sql,event);
+      const [report]=owner?await sql`SELECT id,domain,summary_json FROM grow_scans WHERE id=${String(data.reportId)} AND lower(unlocked_by)=${owner}`:[];
+      if(!report)return {statusCode:403,headers,body:JSON.stringify({error:'Sign in to the report owner account before attaching a report.'})};
+      description='Assessment '+(report.summary_json.reference||report.id)+' · '+report.domain+'\n'+description;
+    }
+
 
     const result = await sql`
       INSERT INTO queries (contact_name, contact_org, contact_email, contact_phone, client_type, service, urgency, description, status, priority, source, created_at, updated_at)
