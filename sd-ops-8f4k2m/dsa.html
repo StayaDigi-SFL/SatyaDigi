@@ -258,6 +258,10 @@ tr.clickable{cursor:pointer;}
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
           <span class="nav-item-label">Clients</span>
         </div>
+        <div class="nav-item" id="nav-grow-leads" onclick="showView('grow-leads',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 9l2-2 1.5 1.5L10 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-item-label">Grow Leads</span>
+        </div>
         <div class="nav-item" id="nav-activity" onclick="showView('activity',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><path d="M1 7h2l2-4 2 8 2-4 1 2h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="nav-item-label">Activity Log</span>
@@ -363,6 +367,15 @@ tr.clickable{cursor:pointer;}
             <tbody id="clients-body"><tr><td colspan="8" class="loading">Loading...</td></tr></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- GROW LEADS -->
+      <div class="page-view" id="view-grow-leads">
+        <div class="section-head">
+          <div><div class="section-title">Grow Leads</div><div class="section-sub">Scanned domains, verification status &amp; CRM follow-up</div></div>
+          <button class="btn-ghost" onclick="loadGrowLeads()">Refresh</button>
+        </div>
+        <div class="table-wrap" id="grow-leads-table"><div class="loading">Loading...</div></div>
       </div>
 
       <!-- ACTIVITY -->
@@ -773,6 +786,7 @@ function showView(id, el){
   if(id==='invoices') loadInvoices();
   if(id==='clients') loadClients();
   if(id==='activity') loadActivity();
+  if(id==='grow-leads') loadGrowLeads();
 }
 
 function refreshAll(){
@@ -783,6 +797,56 @@ function refreshAll(){
 }
 
 // ── DASHBOARD ─────────────────────────────────────────────
+async function loadGrowLeads(){
+  const el = document.getElementById('grow-leads-table');
+  el.innerHTML = '<div class="loading">Loading Grow Leads...</div>';
+  try {
+    const r = await fetch('/.netlify/functions/portal-scans?scope=leads', { headers: { 'x-admin-key': adminKey } });
+    const d = await r.json();
+    if(!r.ok || !d.success) throw new Error(d.error || 'Failed to load leads');
+    const leads = d.leads || [];
+    if(!leads.length){ el.innerHTML = '<div class="empty"><div class="empty-text">No Grow scans yet</div></div>'; return; }
+    const statuses = ['New','Report opened','Contacted','Consultation booked','Converted','Not a fit'];
+    el.innerHTML = `<table><thead><tr><th>Domain</th><th>Email / Unlocked</th><th>SEO / Email</th><th>Status</th><th>Owner &amp; Notes</th><th>Action</th></tr></thead><tbody>${leads.map(l => {
+      const id = l.id;
+      return `<tr>
+        <td><strong>${l.domain}</strong><div style="font-size:10px;color:var(--text3)">${l.business_type || 'General'} · ${new Date(l.created_at).toLocaleDateString()}</div></td>
+        <td>${l.unlocked_by ? `<span style="color:#2A6B4A">✓ ${l.unlocked_by}</span>` : (l.business_email || '<span style="color:var(--text3)">Anonymous</span>')}</td>
+        <td><strong>${l.seo_score}</strong> / <strong>${l.email_score}</strong><div style="font-size:10px;color:var(--text3)">${l.readiness_label}</div></td>
+        <td><select id="gl-st-${id}" style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:11px">${statuses.map(s => `<option ${l.lead_status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+        <td>
+          <input id="gl-ow-${id}" placeholder="Owner" value="${(l.follow_up_owner || '').replace(/"/g,'&quot;')}" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;margin-bottom:4px"/>
+          <input id="gl-nt-${id}" placeholder="Notes..." value="${(l.lead_notes || '').replace(/"/g,'&quot;')}" style="width:180px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px"/>
+        </td>
+        <td><button class="btn-ghost btn-sm" onclick="saveGrowLead('${id}', this)">Save</button></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+  } catch (e) {
+    el.innerHTML = `<div class="empty"><div class="empty-text">${e.message}</div></div>`;
+  }
+}
+
+async function saveGrowLead(id, btn){
+  const lead_status = document.getElementById('gl-st-' + id).value;
+  const follow_up_owner = document.getElementById('gl-ow-' + id).value.trim();
+  const lead_notes = document.getElementById('gl-nt-' + id).value.trim();
+  btn.textContent = '...';
+  try {
+    const r = await fetch('/.netlify/functions/portal-scans', {
+      method: 'POST',
+      headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'update_lead', id, lead_status, follow_up_owner, lead_notes })
+    });
+    const d = await r.json();
+    if(!r.ok || !d.success) throw new Error(d.error || 'Save failed');
+    btn.textContent = 'Saved ✓';
+    setTimeout(() => btn.textContent = 'Save', 1500);
+  } catch (e) {
+    btn.textContent = 'Save';
+    alert(e.message);
+  }
+}
+
 async function loadDashboard(){
   const d = await api('dashboard');
   if(!d) return;

@@ -11,49 +11,43 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --bg:#060b18;
-  --glass:rgba(255,255,255,0.06);
-  --glass2:rgba(255,255,255,0.10);
-  --glass3:rgba(255,255,255,0.14);
-  --border:rgba(255,255,255,0.10);
-  --border2:rgba(255,255,255,0.18);
-  --text:#ffffff;
-  --text2:rgba(255,255,255,0.80);
-  --text3:rgba(255,255,255,0.55);
-  --dim:rgba(255,255,255,0.30);
-  --aurora-teal:#00d4b8;
-  --aurora-blue:#4a9eff;
-  --aurora-violet:#a855f7;
-  --aurora-green:#34d399;
-  --critical:#f87171;
-  --critical-bg:rgba(248,113,113,0.12);
-  --high:#fb923c;
-  --high-bg:rgba(251,146,60,0.12);
-  --medium:#facc15;
-  --medium-bg:rgba(250,204,21,0.10);
-  --low:#34d399;
-  --low-bg:rgba(52,211,153,0.10);
-  --resolved:#a855f7;
-  --resolved-bg:rgba(168,85,247,0.12);
+  --bg:#f4f0e6;
+  --glass:linear-gradient(145deg,rgba(255,253,249,0.90),rgba(248,244,235,0.78));
+  --glass2:linear-gradient(145deg,rgba(255,253,249,0.95),rgba(248,244,235,0.88));
+  --glass3:rgba(255,253,249,0.96);
+  --border:rgba(42,107,74,0.14);
+  --border2:rgba(197,160,89,0.34);
+  --text:#1E3A2F;
+  --text2:#2D150B;
+  --text3:#6b6257;
+  --dim:rgba(30,58,47,0.35);
+  --aurora-teal:#2A6B4A;
+  --aurora-blue:#1E3A2F;
+  --aurora-violet:#C5A059;
+  --aurora-green:#2A6B4A;
+  --critical:#B84A39;
+  --critical-bg:rgba(184,74,57,0.10);
+  --high:#D9822B;
+  --high-bg:rgba(217,130,43,0.12);
+  --medium:#C5A059;
+  --medium-bg:rgba(197,160,89,0.14);
+  --low:#2A6B4A;
+  --low-bg:rgba(42,107,74,0.10);
+  --resolved:#C5A059;
+  --resolved-bg:rgba(197,160,89,0.14);
   --mono:'DM Mono',monospace;
   --serif:'EB Garamond',Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6;overflow-x:hidden;min-height:100vh;}
+body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transparent 42%),radial-gradient(circle at 88% 82%,rgba(197,160,89,0.11),transparent 48%),var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6;overflow-x:hidden;min-height:100vh;}
 
-/* ── AURORA BACKGROUND ── */
-.aurora-bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;}
-.aurora-orb{position:absolute;border-radius:50%;filter:blur(120px);animation:drift 20s ease-in-out infinite;}
-.orb-1{width:700px;height:700px;background:radial-gradient(circle,rgba(0,212,184,0.18) 0%,transparent 70%);top:-200px;left:-150px;animation-delay:0s;}
-.orb-2{width:600px;height:600px;background:radial-gradient(circle,rgba(168,85,247,0.15) 0%,transparent 70%);top:30%;right:-100px;animation-delay:-7s;}
-.orb-3{width:500px;height:500px;background:radial-gradient(circle,rgba(74,158,255,0.12) 0%,transparent 70%);bottom:-100px;left:30%;animation-delay:-14s;}
-.orb-4{width:400px;height:400px;background:radial-gradient(circle,rgba(52,211,153,0.08) 0%,transparent 70%);top:60%;left:10%;animation-delay:-5s;}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(40px,-30px) scale(1.05);}66%{transform:translate(-30px,40px) scale(0.95);}}
-
-/* ── GLASS UTIL ── */
-.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:12px;}
-.glass-strong{background:var(--glass2);border:1px solid var(--border2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;}
+/* ── FORESTED GLASS UTIL ── */
+.aurora-bg{display:none;}
+.glass,.glass-strong{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);border-radius:14px;box-shadow:0 12px 28px rgba(30,58,47,0.07),inset 0 1px 0 rgba(255,255,255,0.85);}
+.glass::before,.glass-strong::before{content:"";position:absolute;top:-2.25rem;right:-1.5rem;width:7.5rem;height:7.5rem;border-radius:9999px;background:radial-gradient(circle,rgba(197,160,89,0.13) 0%,rgba(197,160,89,0) 72%);pointer-events:none;}
+.glass::after,.glass-strong::after{content:"";position:absolute;bottom:-2.5rem;left:-1.5rem;width:5.5rem;height:5.5rem;border-radius:9999px;border:1px solid rgba(42,107,74,0.09);pointer-events:none;}
+.glass-strong{background:var(--glass2);border-color:var(--border2);}
 
 /* ── LOGIN ── */
 #login-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:var(--bg);}
@@ -79,22 +73,30 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 #app{display:none;position:relative;z-index:1;min-height:100vh;}
 
 /* ── NAV ── */
-.app-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(6,11,24,0.80);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.app-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(255,253,249,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
 .nav-logo-wrap{display:flex;align-items:center;gap:10px;}
 .nav-brand{font-size:12px;letter-spacing:3px;color:var(--text);}
 .nav-right{display:flex;align-items:center;gap:20px;}
 .nav-client-name{font-size:11px;letter-spacing:1px;color:var(--text3);}
-.nav-client-badge{background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;font-weight:500;}
+.nav-client-badge{background:linear-gradient(135deg,#1E3A2F,#2A6B4A);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;font-weight:500;}
 .nav-logout{background:none;border:1px solid var(--border2);color:var(--text3);font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all 0.2s;}
 .nav-logout:hover{border-color:var(--aurora-teal);color:var(--aurora-teal);}
 
 /* ── SIDEBAR ── */
 .app-layout{display:flex;padding-top:64px;min-height:100vh;}
-.sidebar{width:220px;flex-shrink:0;background:rgba(6,11,24,0.60);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--border);padding:28px 0;position:fixed;top:64px;bottom:0;overflow-y:auto;}
+.sidebar{width:220px;flex-shrink:0;background:rgba(255,253,249,0.80);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--border);padding:28px 0;position:fixed;top:64px;bottom:0;overflow-y:auto;}
 .sidebar-section{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);padding:0 20px;margin:20px 0 8px;}
 .sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;color:var(--text3);cursor:pointer;transition:all 0.2s;border-left:2px solid transparent;font-size:12px;letter-spacing:0.5px;}
-.sidebar-item:hover{background:rgba(255,255,255,0.04);color:var(--text2);}
-.sidebar-item.active{background:rgba(0,212,184,0.08);color:var(--aurora-teal);border-left-color:var(--aurora-teal);}
+.sidebar-item:hover{background:rgba(42,107,74,0.06);color:var(--text);}
+.sidebar-item.active{background:rgba(42,107,74,0.10);color:#1E3A2F;border-left-color:#2A6B4A;font-weight:500;}
+.ring-wrap{display:grid;place-items:center;position:relative;width:76px;height:76px}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-val{position:absolute;font:600 18px var(--serif);color:var(--text)}
+.scan-card{padding:24px;margin-bottom:18px}
+.scan-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.scan-rings{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.delta-pill{font:500 10px var(--mono);padding:2px 8px;border-radius:999px;background:rgba(42,107,74,0.12);color:#2A6B4A}
+.delta-pill.neg{background:rgba(184,74,57,0.12);color:#B84A39}
 .sidebar-item svg{width:16px;height:16px;flex-shrink:0;}
 .sidebar-divider{height:1px;background:var(--border);margin:12px 20px;}
 
@@ -287,6 +289,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
         <input type="password" id="l-pass" class="login-input" placeholder="Your password" autocomplete="current-password"/>
       </div>
       <button class="login-btn" onclick="doLogin()">Sign In &rarr;</button>
+      <div id="client-google-btn" style="margin-top:12px;display:flex;justify-content:center"></div>
       <div class="login-err" id="login-err">Invalid credentials. Please try again or contact info@satyadigi.com</div>
     </div>
     <div id="invite-form" style="display:none">
@@ -348,6 +351,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4l3 2"/><circle cx="8" cy="8" r="6"/></svg>
         Findings
       </div>
+      <div class="sidebar-item" onclick="showView('scans',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5 10l2-2 2 1.5L12 6"/></svg>
+        Grow Scans
+      </div>
       <div class="sidebar-item" onclick="showView('reports',this)">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3M5 7h6M5 10h4"/></svg>
         Reports
@@ -399,6 +406,14 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
         <div class="view-title">Findings</div>
         <div class="view-sub">All findings across your audits. Sorted by severity. Resolved findings are shown at the bottom.</div>
         <div class="findings-list" id="all-findings-list"></div>
+      </div>
+
+      <!-- GROW SCANS VIEW -->
+      <div class="view" id="view-scans">
+        <div class="view-title">Grow Scans</div>
+        <div class="view-sub">Your domain SEO, AI discoverability, and email security history—scoped strictly to your verified email.</div>
+        <div style="margin-bottom:18px"><a class="nav-logout" href="/grow/scan" style="display:inline-block;text-decoration:none">+ Run New Domain Scan</a></div>
+        <div id="grow-scans-list"></div>
       </div>
 
       <!-- REPORTS VIEW -->
@@ -992,6 +1007,7 @@ function showView(id, el) {
     const match = document.querySelector(`.sidebar-item[onclick*="'${id}'"]`);
     if (match) match.classList.add('active');
   }
+  if (id === 'scans') loadGrowScans();
 }
 
 function formatDateTime(value) {
@@ -1025,12 +1041,114 @@ function downloadReport(auditId) {
 document.getElementById('l-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
 document.getElementById('invite-pass-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter') activateInvite(); });
 
+async function loadGrowScans() {
+  const el = document.getElementById('grow-scans-list');
+  if (!el) return;
+  const tok = AUTH_TOKEN || localStorage.getItem('sd_grow_token');
+  if (!tok) {
+    el.innerHTML = emptyState('No Grow scans linked yet', 'Run a free scan at /grow/scan and sign in to track your domain history here.');
+    return;
+  }
+  el.innerHTML = '<div class="empty-body">Loading Grow Scans...</div>';
+  try {
+    const r = await fetch('/.netlify/functions/portal-scans', { headers: { Authorization: `Bearer ${tok}` } });
+    const d = await r.json();
+    if (!r.ok || !d.success) throw new Error(d.error || 'Could not load Grow Scans.');
+    if (!d.domains || !d.domains.length) {
+      el.innerHTML = emptyState('No scans found for ' + escHtml(d.email), 'Scan your website at /grow/scan to start tracking SEO & email security scores.');
+      return;
+    }
+    const ringSvg = (score, color) => {
+      const r = 30, c = 2 * Math.PI * r, off = c - (Math.max(0, Math.min(100, score)) / 100) * c;
+      return `<div class="ring-wrap"><svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" fill="none" stroke="rgba(42,107,74,0.12)" stroke-width="6"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><span class="ring-val">${score}</span></div>`;
+    };
+    const deltaHtml = (v) => v === null ? '' : `<span class="delta-pill ${v < 0 ? 'neg' : ''}">${v >= 0 ? '+' : ''}${v} pts</span>`;
+    el.innerHTML = d.domains.map(dom => `
+      <div class="glass scan-card">
+        <div class="scan-top">
+          <div>
+            <div style="font-family:var(--serif);font-size:24px;color:var(--text)">${escHtml(dom.domain)}</div>
+            <div style="font-size:11px;color:var(--text3)">Last scanned: ${formatDateTime(dom.lastScannedAt)} · ${dom.historyCount} scan(s) · ${escHtml(dom.readinessLabel)}</div>
+          </div>
+          <div class="scan-rings">
+            <div style="text-align:center">${ringSvg(dom.seoScore, '#2A6B4A')}<div style="font-size:10px;color:var(--text3);margin-top:4px">SEO ${deltaHtml(dom.seoDelta)}</div></div>
+            <div style="text-align:center">${ringSvg(dom.emailScore, '#C5A059')}<div style="font-size:10px;color:var(--text3);margin-top:4px">Email ${deltaHtml(dom.emailDelta)}</div></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <a class="mini-btn" href="/grow/scan?domain=${encodeURIComponent(dom.domain)}">↻ Rescan</a>
+          <a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(dom.latestScanId)}">Open Full Report / PDF</a>
+          <span style="font-size:11px;color:var(--text3);align-self:center">Open: ${dom.openCount} · Resolved since last scan: ${dom.resolvedCount}</span>
+        </div>
+        ${dom.recommendedServices.length ? `<div style="font-size:11px;color:var(--text2);padding-top:10px;border-top:1px solid var(--border)"><strong>Recommended:</strong> ${dom.recommendedServices.map(escHtml).join(' · ')}</div>` : ''}
+      </div>
+    `).join('');
+  } catch (err) {
+    el.innerHTML = emptyState('Unable to load Grow Scans', escHtml(err.message));
+  }
+}
+
+async function initClientGoogle() {
+  try {
+    const cfg = await fetch('/.netlify/functions/public-config').then(r => r.json());
+    if (!cfg.googleClientId) return;
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.onload = () => {
+      if (!window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: cfg.googleClientId,
+        callback: async (resp) => {
+          const d = await fetch('/.netlify/functions/auth-request-link', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'google', credential: resp.credential }),
+          }).then(r => r.json());
+          if (d.portalToken) {
+            localStorage.setItem('sd_grow_token', d.portalToken);
+            AUTH_TOKEN = d.portalToken;
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('nav-client-name').textContent = d.email;
+            document.getElementById('nav-client-plan').textContent = 'GROW SCANS';
+            showView('scans');
+            loadGrowScans();
+          }
+        }
+      });
+      const wrap = document.getElementById('client-google-btn');
+      if (wrap) window.google.accounts.id.renderButton(wrap, { theme: 'outline', size: 'large', shape: 'pill' });
+    };
+    document.head.appendChild(s);
+  } catch {}
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
+  initClientGoogle();
   try {
     const inviteMode = await loadInviteFromUrl();
     if (inviteMode) return;
     showLoginForm();
-    if (AUTH_TOKEN) await bootstrapPortal();
+    if (AUTH_TOKEN) {
+      try {
+        await bootstrapPortal();
+      } catch {
+        // Fallback for Grow-only Google JWT sessions
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        document.getElementById('nav-client-plan').textContent = 'GROW SCANS';
+        showView('scans');
+        await loadGrowScans();
+      }
+    } else if (localStorage.getItem('sd_grow_token')) {
+      AUTH_TOKEN = localStorage.getItem('sd_grow_token');
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      document.getElementById('nav-client-plan').textContent = 'GROW SCANS';
+      showView('scans');
+      await loadGrowScans();
+    }
   } catch (error) {
     setError('login-err', error.message);
     doLogout();

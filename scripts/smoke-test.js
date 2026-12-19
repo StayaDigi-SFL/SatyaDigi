@@ -126,6 +126,11 @@ function assert(cond, msg) {
     assert(r.status === 401, `Expected 401, got ${r.status}`);
   });
 
+  await check('portal-scans unauthenticated -> 401', async () => {
+    const r = await fetch(`${BASE}/.netlify/functions/portal-scans`);
+    assert(r.status === 401, `Expected 401, got ${r.status}`);
+  });
+
   console.log(`\nSummary: ${passed} passed, ${failed} failed`);
   process.exit(failed > 0 ? 1 : 0);
 })();
