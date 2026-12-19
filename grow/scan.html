@@ -157,22 +157,19 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 @media print{#support,.help-path{display:none}}
 </style>
 <link rel="stylesheet" media="screen" href="../assets/midnight.css">
-</head>
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script></head>
 <body>
-<header>
-  <nav class="wrap" aria-label="Main navigation">
-    <a class="logo" href="/">SatyaDigi</a>
-    <div class="links">
-      <a href="/grow">Grow</a>
-      <a href="/dsa">Secure</a>
-      <a href="#support">Support &amp; plans</a>
-      <a class="nav-cta" href="/contact">Enquire</a>
-    </div>
-  </nav>
-</header>
+<nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
+  <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
+    <div class="sd-menu"><a href="/grow#launch">Websites</a><a href="/grow#seo">SEO &amp; AI visibility</a><a href="/grow#ads">Marketing</a><a href="/grow#fix">Technical support</a><a href="/grow#maintenance">Monthly support</a><a href="/grow/scan">Free domain scanner</a><a href="/grow#plans">Grow plans</a></div></div>
+  <div class="sd-drop"><a href="/secure">Secure</a><button aria-expanded="false" aria-label="Secure services">⌄</button>
+    <div class="sd-menu"><a href="/secure#audit">Security audit</a><a href="/secure#email">Email &amp; domains</a><a href="/secure#business">Business audit</a><a href="/secure#managed">Managed cyber hygiene</a><a href="/secure#plans">Secure plans</a></div></div>
+  <div class="sd-drop"><a href="/investigate">Investigate</a><button aria-expanded="false" aria-label="Investigate services">⌄</button>
+    <div class="sd-menu"><a href="/investigate#forensics">Digital forensics</a><a href="/investigate#cyber">Cyber investigations</a><a href="/investigate#evidence">Electronic evidence</a><a href="/investigate#plans">Confidential quotes</a></div></div>
+  <a href="/plans">Plans</a><a href="/about">About</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav>
 
 <main class="wrap">
-  <span class="eyebrow"><a href="/grow">Grow</a> / Free scanner</span>
+  <span class="eyebrow"><a href="/grow">← Back to Grow</a> / Free scanner</span>
   <h1>Check your website<br>and <em>email security.</em></h1>
   <p class="lead">Get two scores, see the evidence and find out what to fix first. Only your domain is required.</p>
 
@@ -230,7 +227,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
       <div class="findings" id="r-findings"></div>
     </div>
 
-    <p class="help-path"><a href="#support">Compare support options ↓</a> · <a href="/contact?service=review">Ask about these findings ↗</a></p>
+    <p class="help-path"><a href="#support">Compare support options ↓</a></p>
     <div class="unlock-box" id="unlock-box">
       <div class="unlock-row">
         <div>
@@ -257,6 +254,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
           <span class="tag" style="color:var(--grow)">Unlocked Full Report</span>
           <h2 style="font:600 30px var(--display)" id="fr-title">Complete Technical Breakdown</h2>
         </div>
+        <a href="/client.html">Client portal ↗</a>
         <div class="report-actions" style="display:flex;gap:10px;flex-wrap:wrap">
           <button type="button" class="btn sm" onclick="rescanCurrent()">↻ Rescan</button>
           <button type="button" class="btn ghost sm" onclick="window.print()">Download / Print PDF</button>
@@ -277,28 +275,8 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 
     <p class="disclaimer" id="r-meta"></p>
   </section>
-  <section id="support" aria-labelledby="support-title">
-    <small>TECHNICAL SUPPORT</small>
-    <h2 id="support-title">What do you need help with?</h2>
-    <p>Choose a starting point. Expand a service to see what to request and how pricing works.</p>
-    <details>
-      <summary><span>01</span><strong>Fix a specific issue</strong><b>Quoted per task</b></summary>
-      <div><h3>A contact form stopped delivering, a redirect broke, or business mail is failing.</h3><p>Share the affected page and what changed. Ask for troubleshooting, a scoped repair and a retest. For email, we can review DNS, SPF, DKIM and DMARC with your provider.</p><a href="/contact?service=fix">Request a fix ↗</a></div>
-    </details>
-    <details>
-      <summary><span>02</span><strong>Review account security</strong><b>$149 one-time</b></summary>
-      <div><h3>Check access to up to three business accounts.</h3><p>Includes two-factor authentication setup, a review of active sessions and a written findings report. This is a separate review from the free domain scan.</p><a href="/contact?service=audit">Ask about an audit ↗</a></div>
-    </details>
-    <details>
-      <summary><span>03</span><strong>Launch a website</strong><b>From $499 per site</b></summary>
-      <div><h3>Build a mobile-friendly site with secure email and backups.</h3><p>Secure Launch covers a custom website, basic search setup, email authentication, two-factor authentication and backups. Tell us which pages and forms you need for a site quote.</p><a href="/contact?service=launch">Request a launch quote ↗</a></div>
-    </details>
-    <details>
-      <summary><span>04</span><strong>Get ongoing care</strong><b>From $199 per month</b></summary>
-      <div><h3>Keep an existing site up to date and monitor account security.</h3><p>Grow + Protect combines routine website updates, broken-link and backup checks, monthly account hygiene, search visibility and ad management. Confirm your platforms, support hours and response times in the quote.</p><a href="/contact?service=care">Discuss monthly care ↗</a></div>
-    </details>
-    <p class="terms">Prices in USD. Taxes and ad spend are extra. Please leave passwords and recovery codes out of your enquiry.</p>
-    <div class="help-path"><a href="#scan">↑ Back to scanner</a> · <a href="/contact?service=review">Help me choose ↗</a></div>
+  <section id="support"><h2>Need help with a fix?</h2>
+    <div class="sd-actions"><a href="/grow#fix">One-time repair →</a><a href="/grow#maintenance">Monthly support →</a><a href="/secure#email">Email security →</a><a href="/plans">Compare all plans →</a></div>
   </section>
 </main>
 
@@ -317,6 +295,8 @@ let allUnlockedChecks = [];
 function esc(s){ return String(s || '').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function renderCheckCard(f){
+  const help = f.category === 'email_security' ? ['/secure#email','Email security'] :
+    ['website_seo','ai_discoverability'].includes(f.category) ? ['/grow#seo','Search visibility'] : null;
   const metaLine = f.priority ? `<span style="font:11.5px var(--mono);color:var(--muted)">Priority: ${esc(f.priority)} · Effort: ${esc(f.effort||'')}</span>` : '';
   return `
     <div class="finding ${esc(f.status)}">
@@ -327,6 +307,7 @@ function renderCheckCard(f){
       <p><strong>Evidence detected:</strong> <code>${esc(f.evidence)}</code></p>
       <p><strong>Why it matters:</strong> ${esc(f.why)}</p>
       <p><strong>Recommended fix:</strong> ${esc(f.fix)}</p>
+      ${help && ['fail','warn'].includes(f.status) ? '<a href="'+help[0]+'">'+help[1]+' options →</a>' : ''}
     </div>
   `;
 }

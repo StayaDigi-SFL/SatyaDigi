@@ -85,21 +85,16 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 @media(max-width:400px){.wrap{padding-left:16px;padding-right:16px}.form-box{padding:22px 18px}}
 </style>
 <link rel="stylesheet" media="screen" href="assets/midnight.css">
-</head>
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script></head>
 <body>
-<header>
-  <nav class="wrap" aria-label="Main navigation">
-    <a class="logo" href="/">SatyaDigi</a>
-    <div class="links">
-      <a href="/grow">Grow</a>
-      <a href="/dsa">Secure</a>
-      <a href="/#investigate">Investigate</a>
-      <a href="/#plans">Plans</a>
-      <a href="/about">About</a>
-      <a href="/grow/scan">Free scan</a><a class="nav-cta" href="/grow/scan#support">Support</a>
-    </div>
-  </nav>
-</header>
+<nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
+  <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
+    <div class="sd-menu"><a href="/grow#launch">Websites</a><a href="/grow#seo">SEO &amp; AI visibility</a><a href="/grow#ads">Marketing</a><a href="/grow#fix">Technical support</a><a href="/grow#maintenance">Monthly support</a><a href="/grow/scan">Free domain scanner</a><a href="/grow#plans">Grow plans</a></div></div>
+  <div class="sd-drop"><a href="/secure">Secure</a><button aria-expanded="false" aria-label="Secure services">⌄</button>
+    <div class="sd-menu"><a href="/secure#audit">Security audit</a><a href="/secure#email">Email &amp; domains</a><a href="/secure#business">Business audit</a><a href="/secure#managed">Managed cyber hygiene</a><a href="/secure#plans">Secure plans</a></div></div>
+  <div class="sd-drop"><a href="/investigate">Investigate</a><button aria-expanded="false" aria-label="Investigate services">⌄</button>
+    <div class="sd-menu"><a href="/investigate#forensics">Digital forensics</a><a href="/investigate#cyber">Cyber investigations</a><a href="/investigate#evidence">Electronic evidence</a><a href="/investigate#plans">Confidential quotes</a></div></div>
+  <a href="/plans">Plans</a><a href="/about">About</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav>
 
 <main class="wrap">
   <p class="tag">Confidential Enquiry</p>
@@ -144,18 +139,31 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
           <select id="f-service" required>
             <option value="">Select a service</option>
             <option data-key="review">Technical review — Scan findings</option>
-            <option data-key="fix">Technical support — One-off fix</option>
-            <option data-key="audit">One-Time Audit ($149 USD)</option>
-            <option data-key="launch">Grow — Secure Launch (Website + Security)</option>
-            <option>Grow — Search Visibility (SEO, AEO, GEO)</option>
-            <option>Grow — Performance Marketing</option>
-            <option data-key="care">Grow + Protect ($199+/mo)</option>
-            <option>Secure — Digital Security Audit</option>
-            <option>Investigate — Mobile Forensics</option>
-            <option>Investigate — UPI &amp; Financial Fraud</option>
-            <option>Investigate — Corporate IP Theft</option>
-            <option>Investigate — AI &amp; Deepfake Detection</option>
-            <option>Investigate — Section 63 BSA (65B) Certificate</option>
+            <!-- choices -->
+<option data-key="launch">Grow — Website development</option>
+<option data-key="seo">Grow — SEO &amp; AI visibility</option>
+<option data-key="ads">Grow — Performance marketing</option>
+<option data-key="fix">Grow — One-time technical support</option>
+<option data-key="maintenance">Grow — Monthly technical support</option>
+<option data-key="care">Grow — Grow + Protect</option>
+<option data-key="audit">Secure — Digital security audit</option>
+<option data-key="email">Secure — Email &amp; domain security</option>
+<option data-key="business">Secure — Business audit</option>
+<option data-key="managed">Secure — Managed cyber hygiene</option>
+<option data-key="forensics">Investigate — Digital forensics</option>
+<option data-key="cyber">Investigate — Cyber investigations</option>
+<option data-key="evidence">Investigate — Electronic evidence</option>
+<!-- /choices -->
+            <option data-key="computer-forensics">Investigate — Computer Forensics</option>
+            <option data-key="data-recovery">Investigate — Data Recovery</option>
+            <option data-key="drone-iot-forensics">Investigate — Drone &amp; IoT Forensics</option>
+            <option data-key="email-social-forensics">Investigate — Email &amp; Social Forensics</option>
+            <option data-key="vehicle-forensics">Investigate — Vehicle Forensics</option>
+            <option data-key="mobile-forensics">Investigate — Mobile Forensics</option>
+            <option data-key="upi-fraud">Investigate — UPI &amp; Financial Fraud</option>
+            <option data-key="corporate-ip-theft">Investigate — Corporate IP Theft</option>
+            <option data-key="ai-deepfake-detection">Investigate — AI &amp; Deepfake Detection</option>
+            <option data-key="section-63-bsa-certificate">Investigate — Section 63 BSA (65B) Certificate</option>
             <option>Not Sure — Please Advise</option>
           </select>
         </div>
@@ -201,7 +209,9 @@ const choice = [...serviceSelect.options].find(o => o.dataset.key === requestedS
 if(choice) {
   choice.selected = true;
   const note = document.createElement('p');
-  note.textContent = 'Enquiry for ' + choice.text + '. You can change the service below.';
+  const currency = new URLSearchParams(location.search).get('currency');
+  const region = /^(Grow|Secure) —/.test(choice.text) && ['USD','INR'].includes(currency) ? ' · ' + currency : '';
+  note.textContent = choice.text + region + '. You can change the service below.';
   document.querySelector('h1').after(note);
   serviceSelect.addEventListener('change', () => note.remove(), {once:true});
 }
@@ -227,7 +237,10 @@ async function submitQuery() {
   const email = document.getElementById('f-email').value.trim();
   const phone = document.getElementById('f-phone').value.trim();
   const clientType = document.getElementById('f-type').value;
-  const service = document.getElementById('f-service').value;
+  const currency = new URLSearchParams(location.search).get('currency');
+  const selected = serviceSelect.selectedOptions[0];
+  const priced = /^(Grow|Secure) —/.test(selected.text);
+  const service = serviceSelect.value + (priced && ['USD','INR'].includes(currency) ? ' ('+currency+')' : '');
   const urgency = document.getElementById('f-urgency').value;
   const description = document.getElementById('f-desc').value.trim();
   const website = document.getElementById('f-website')?.value || '';

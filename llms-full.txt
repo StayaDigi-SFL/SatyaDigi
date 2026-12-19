@@ -38,3 +38,9 @@
 - Email: info@satyadigi.com
 - X (Twitter): https://x.com/SatyaDigi_SFL
 - LinkedIn: https://www.linkedin.com/company/satyadigi/
+
+## Service directory
+- [Secure](https://satyadigi.com/secure)
+- [Investigate](https://satyadigi.com/investigate)
+- [Plans](https://satyadigi.com/plans)
+- [Insights](https://satyadigi.com/insights)

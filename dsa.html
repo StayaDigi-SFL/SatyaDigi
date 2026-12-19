@@ -232,8 +232,9 @@ textarea.form-input{resize:vertical;min-height:80px;}
 .quote-box{margin-top:28px;padding:22px 28px;background:var(--accent2);border:1px solid var(--border2);border-radius:12px;border-left:3px solid var(--accent);}
 .quote-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
 .quote-text{font-size:16px;color:var(--text2);line-height:1.8;font-style:italic;}
+@media(max-width:1120px){.nav-brand-sub{display:none}.nav-links{gap:14px}}
 @media(max-width:900px){
-  nav{padding:0 24px;} .nav-links{display:none;}
+  nav{padding:0 16px;} .nav-links{display:flex;} .nav-links :is(.nav-link,.nav-cta),.nav-brand-sub{display:none;} .nav-back{white-space:nowrap;letter-spacing:.5px;}
   .hero{padding:100px 24px 60px;} .section-wrap{padding:64px 24px;}
   .divider{margin:0 24px;}
   .plan-panel.active{grid-template-columns:1fr;} .plan-left{border-radius:0;min-height:auto;}
@@ -1067,6 +1068,7 @@ footer{
   margin-bottom:28px;
 }
 
+@media(max-width:1120px){.nav-brand-sub{display:none}.nav-links{gap:14px}}
 @media(max-width:900px){
   .hero{
     grid-template-columns:1fr;
@@ -1126,7 +1128,7 @@ footer{
 
 <!-- NAV -->
 <nav>
-  <a href="https://satyadigi.com" class="nav-logo">
+  <a href="/" class="nav-logo">
     <svg class="nav-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="20" cy="20" r="17" stroke="#FAF6EE" stroke-width="1.5"/>
       <circle cx="20" cy="20" r="10" stroke="#888070" stroke-width="1"/>
@@ -1138,15 +1140,15 @@ footer{
     </svg>
     <div class="nav-brand">
       <span class="nav-brand-name">SatyaDigi</span>
-      <span class="nav-brand-sub">Digital Forensics &amp; Cyber Investigations</span>
+      <span class="nav-brand-sub">Secure · India</span>
     </div>
   </a>
   <div class="nav-links">
     <a href="#pricing" class="nav-link">Pricing</a>
     <a href="#whats-included" class="nav-link">What&rsquo;s Included</a>
-    <a href="#dpdpa" class="nav-link">DPDPA 2023</a>
+    <a href="/secure" class="nav-link">Secure</a>
     <a href="#process" class="nav-link">Process</a>
-    <a href="https://satyadigi.com" class="nav-back">&#8592; Back to SatyaDigi</a>
+    <a href="/grow" class="nav-back">&#8592; Back to Grow</a>
     <a href="#get-started" class="nav-cta">Get Started</a>
   </div>
 </nav>
@@ -1206,7 +1208,7 @@ footer{
     </div>
   </div>
   <div class="hero-copy">
-    <div class="hero-tag">Digital Security Audit &mdash; Service No. 10</div>
+    <div class="hero-tag">Secure · Digital Security Audit · India</div>
     <h1 class="hero-title">Audit once.<br/><em>Or stay protected always.</em></h1>
     <p class="hero-sub">Systematic account audits and ongoing cyber hygiene for Indian SMEs. DPDPA 2023 safeguards review included. Written reports. No jargon.</p>
     <div class="hero-actions">
@@ -1286,7 +1288,7 @@ footer{
   <div class="section-wrap">
     <span class="section-tag">Pricing</span>
     <h2 class="section-title">Simple pricing.<br/><em>No surprises.</em></h2>
-    <p class="section-body">Every plan is fixed-fee, priced for Indian SMEs. All three options are shown here so you can compare them at a glance and select the one you want us to discuss.</p>
+    <p class="section-body">These plans are for Indian businesses. Prices are in INR, plus GST. For international pricing, <a href="/secure#plans">view Secure plans and choose Global · USD</a>.</p>
     <div class="plan-tabs">
       <button class="plan-tab active" onclick="selectPlan('one-time',this)">One-Time Audit</button>
       <button class="plan-tab" onclick="selectPlan('business',this)">Business Audit</button>
@@ -1296,7 +1298,7 @@ footer{
     <div class="plan-panel active" id="plan-one-time" onclick="choosePricingPlan('one-time')">
       <div class="plan-left">
         <div class="plan-name">One-Time Audit</div>
-        <div class="plan-price-num">&#8377;11,999</div>
+        <div class="plan-price-num">₹11,999</div>
         <div class="plan-price-sub">+ GST &nbsp;&middot;&nbsp; one-time</div>
         <p class="plan-tagline">For freelancers, solo founders, and micro-businesses who want to know where they stand.</p>
         <a href="#get-started" class="btn-cta" onclick="event.stopPropagation();choosePricingPlan('one-time', true)">Submit a Query &rarr;</a>
@@ -1319,7 +1321,7 @@ footer{
       <div class="plan-left">
         <div class="plan-badge">Most Popular</div>
         <div class="plan-name">Business Audit</div>
-        <div class="plan-price-num">&#8377;34,999</div>
+        <div class="plan-price-num">₹34,999</div>
         <div class="plan-price-sub">+ GST &nbsp;&middot;&nbsp; one-time</div>
         <p class="plan-tagline">For SMEs, law firms, and startups that handle client data and need documented compliance evidence.</p>
         <a href="#get-started" class="btn-cta" onclick="event.stopPropagation();choosePricingPlan('business', true)">Submit a Query &rarr;</a>
@@ -1343,7 +1345,7 @@ footer{
     <div class="plan-panel" id="plan-managed" onclick="choosePricingPlan('managed')">
       <div class="plan-left managed-left">
         <div class="plan-name">Managed Cyber Hygiene</div>
-        <div class="plan-price-num">&#8377;9,999</div>
+        <div class="plan-price-num">₹9,999</div>
         <div class="plan-price-sub">+ GST &nbsp;&middot;&nbsp; per month</div>
         <p class="plan-tagline">Ongoing protection for small businesses who want an expert watching their back every month.</p>
         <div style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.55);letter-spacing:1px;margin-bottom:16px">3-MONTH MINIMUM &nbsp;&middot;&nbsp; CANCEL ANYTIME</div>
@@ -1674,7 +1676,7 @@ footer{
               <div class="psc-radio"></div>
               <div>
                 <div class="psc-name">One-Time Audit</div>
-                <div class="psc-price">&#8377;11,999 + GST</div>
+                <div class="psc-price">₹11,999 + GST</div>
                 <div class="psc-desc">3 accounts · 1-page report · 48hr delivery</div>
               </div>
             </div>
@@ -1685,7 +1687,7 @@ footer{
                   <div class="psc-name">Business Audit</div>
                   <div style="font-family:var(--mono);font-size:8px;background:var(--ivory);color:#141414;padding:2px 8px;letter-spacing:1px">POPULAR</div>
                 </div>
-                <div class="psc-price">&#8377;34,999 + GST</div>
+                <div class="psc-price">₹34,999 + GST</div>
                 <div class="psc-desc">8 accounts · 5–8 page report · DPDPA review</div>
               </div>
             </div>
@@ -1693,7 +1695,7 @@ footer{
               <div class="psc-radio"></div>
               <div>
                 <div class="psc-name">Managed Cyber Hygiene</div>
-                <div class="psc-price">&#8377;9,999/month + GST</div>
+                <div class="psc-price">₹9,999/month + GST</div>
                 <div class="psc-desc">Monthly checklist · Staff training · Ongoing protection</div>
               </div>
             </div>
@@ -1769,7 +1771,7 @@ footer{
     <span class="footer-tagline">Truth in the Digital Age</span>
   </div>
   <div class="footer-links">
-    <a href="/">Main Site</a>
+    <a href="/secure">Secure overview</a>
     <a href="/services/corporate-ip-theft">Corporate IP Theft</a>
     <a href="/services/computer-forensics">Computer Forensics</a>
     <a href="/guides/dpdpa-2023-sme-checklist">DPDPA 2023 Checklist</a>

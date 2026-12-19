@@ -172,11 +172,17 @@ article:last-child{margin-bottom:8vh}
  .stage{height:calc(100svh - 96px)}
 }
 </style>
-<link rel="stylesheet" href="assets/offers.css">
-</head>
+
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script></head>
 <body>
-<a class="skip" href="#top">Skip to content</a><header><strong>SatyaDigi</strong><nav aria-label="Main navigation"><a href="/grow">Grow</a><a href="/dsa">Secure</a><a href="#investigate">Investigate</a><a href="/grow/scan#support">Support</a><a href="#plans">Plans</a><a href="/about">About</a><a href="/contact">Contact ↗</a></nav></header>
-<main id="top"><div class="story"><div class="stage"><div>
+<a class="skip" href="#top">Skip to content</a><nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
+  <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
+    <div class="sd-menu"><a href="/grow#launch">Websites</a><a href="/grow#seo">SEO &amp; AI visibility</a><a href="/grow#ads">Marketing</a><a href="/grow#fix">Technical support</a><a href="/grow#maintenance">Monthly support</a><a href="/grow/scan">Free domain scanner</a><a href="/grow#plans">Grow plans</a></div></div>
+  <div class="sd-drop"><a href="/secure">Secure</a><button aria-expanded="false" aria-label="Secure services">⌄</button>
+    <div class="sd-menu"><a href="/secure#audit">Security audit</a><a href="/secure#email">Email &amp; domains</a><a href="/secure#business">Business audit</a><a href="/secure#managed">Managed cyber hygiene</a><a href="/secure#plans">Secure plans</a></div></div>
+  <div class="sd-drop"><a href="/investigate">Investigate</a><button aria-expanded="false" aria-label="Investigate services">⌄</button>
+    <div class="sd-menu"><a href="/investigate#forensics">Digital forensics</a><a href="/investigate#cyber">Cyber investigations</a><a href="/investigate#evidence">Electronic evidence</a><a href="/investigate#plans">Confidential quotes</a></div></div>
+  <a href="/plans">Plans</a><a href="/about">About</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav><main id="top"><div class="story"><div class="stage"><div>
 <small id="chapter">01 / Discoverability</small>
 <h1>Grow online.<br><em>Stay secure.</em></h1>
 <p>See how search engines read your website and check your domain’s email protection.</p>
@@ -184,16 +190,16 @@ article:last-child{margin-bottom:8vh}
 <input id="domain" aria-label="Website domain" name="domain" placeholder="yourdomain.com" required maxlength="2048" autocapitalize="none" spellcheck="false" inputmode="url">
 <button>Scan my domain ↗</button></form>
 
-<a id="more" hidden href="/contact">Discuss a case ↗</a>
+<a id="more" hidden href="/investigate">Explore investigations ↗</a>
 </div><canvas aria-hidden="true" width="1200" height="1200"></canvas>
 <div class="rail"><button><small>01</small>Grow<span>↓</span></button><button><small>02</small>Secure<span>↓</span></button><button><small>03</small>Investigate<span>↓</span></button></div>
 </div></div>
 
 <div class="rest">
 <section id="services"><div class="grid">
-<a class="card" href="/grow"><h3>Grow ↗</h3><p>Websites, search visibility and paid campaigns.</p></a>
-<a class="card" href="/dsa"><h3>Secure ↗</h3><p>Account protection and business email audits.</p></a>
-<a class="card" href="#investigate"><h3>Investigate ↗</h3><p>Independent digital forensics and evidence review.</p></a>
+<a class="card" href="/grow"><h3>Grow ↗</h3><p>Websites, search, marketing and technical support.</p></a>
+<a class="card" href="/secure"><h3>Secure ↗</h3><p>Account protection and business email audits.</p></a>
+<a class="card" href="/investigate"><h3>Investigate ↗</h3><p>Independent digital forensics and evidence review.</p></a>
 </div></section>
 <section class="clients"><div class="head"><span class="tag">Platforms &amp; businesses</span><h2>Built for real brands.</h2><p>Scroll through four client projects.</p></div><div>
 <article class="brand-scroll-card" style="--n:0"><span class="scroll-index">01 · Digital Platform</span><h3>Shoonaya</h3><p>Technical SEO/AEO architecture, structured knowledge pages, domain email authentication, and cloud console hardening.</p><ul><li>SEO, AEO &amp; structured JSON-LD knowledge graph</li><li>SPF, DKIM &amp; DMARC + cloud 2FA</li></ul><a class="deck-url" href="https://shoonaya.com" target="_blank" rel="noopener">shoonaya.com ↗</a></article>
@@ -201,60 +207,7 @@ article:last-child{margin-bottom:8vh}
 <article class="brand-scroll-card" style="--n:2"><span class="scroll-index">03 · Industrial &amp; Panels</span><h3>Om Electrical Works</h3><p>PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p><ul><li>PAN-India B2B search visibility &amp; lead capture</li><li>Business email &amp; account protection</li></ul><a class="deck-url" href="https://omelectricalworks.in" target="_blank" rel="noopener">omelectricalworks.in ↗</a></article>
 <article class="brand-scroll-card" style="--n:3"><span class="scroll-index">04 · Food &amp; Delivery</span><h3>Khana Peena Ghar Se</h3><p>Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p><ul><li>Local discovery &amp; mobile-first ordering</li><li>Account access controls &amp; clean backups</li></ul><a class="deck-url" href="https://khanapeenagharse.in" target="_blank" rel="noopener">khanapeenagharse.in ↗</a></article>
 </div></section>
-<section id="plans" class="wrap offerings">
-  <small>Services &amp; plans · USD</small>
-  <h2>Build. Protect. <em>Maintain.</em></h2>
-  <div class="offers">
-    <article>
-      <small>01 / Build</small><h3>Secure Launch</h3>
-      <div class="cost">From $499 <span>per site</span></div>
-      <ul><li>Mobile-first website</li><li>Search setup and enquiry forms</li><li>Email authentication and backups</li></ul>
-      <details><summary>Scope and details</summary><p>We set up structured data, Search Console, SPF, DKIM, DMARC and two-factor authentication. We agree on pages, content and launch checks before quoting.</p></details>
-      <a href="/contact?service=launch">Request a launch quote ↗</a>
-    </article>
-    <article id="security">
-      <small>02 / Protect</small><h3>One-Time Audit</h3>
-      <div class="cost">$149 <span>one time</span></div>
-      <ul><li>Up to three business accounts</li><li>Two-factor authentication</li><li>Session review and written findings</li></ul>
-      <details><summary>Scope and details</summary><p>Choose the accounts to review. We check access and active sessions with you and document the next steps. Website development and ongoing monitoring are separate.</p></details>
-      <a href="/contact?service=audit">Ask about an audit ↗</a>
-    </article>
-    <article id="support">
-      <small>03 / Maintain</small><h3>Grow + Protect</h3>
-      <div class="cost">From $199 <span>per month</span></div>
-      <ul><li>Site updates and backup checks</li><li>Search visibility and ad management</li><li>Monthly account security review</li></ul>
-      <details><summary>Scope and details</summary><p>We can check broken links, form delivery and DNS changes. Agree on platforms, support hours, response times and reporting before monthly work begins.</p></details>
-      <a href="/contact?service=care">Discuss monthly care ↗</a>
-    </article>
-  </div>
-  <p>Taxes and advertising spend are extra. <a href="/grow/scan#support">Need a one-off technical fix? →</a></p>
-</section>
-  <!-- INVESTIGATE (SEPARATE FORENSICS) -->
-  <section class="wrap i deferred-section" id="investigate">
-    <div class="card door">
-      <p class="tag">Investigate · Independent Forensics Practice</p>
-      <h2>Digital forensics and cyber investigation</h2>
-      <p>ISO/IEC 27037 and NIST SP 800-72 evidence handling, SHA-256 hash verification, and Section 63(4)(c) BSA 2023 (formerly Sec 65B) certification for advocates, individuals, and organisations. Forensic engagements are handled separately from growth and marketing work, with a conflict check before we accept a case.</p>
-      <div class="pill-links">
-        <a href="/services/mobile-forensics">Mobile Forensics</a>
-        <a href="/services/upi-fraud">UPI &amp; Financial Fraud</a>
-        <a href="/services/corporate-ip-theft">Corporate IP Theft</a>
-        <a href="/services/email-social-forensics">Email &amp; Social Forensics</a>
-        <a href="/services/computer-forensics">Computer Forensics</a>
-        <a href="/services/data-recovery">Data Recovery</a>
-        <a href="/services/drone-iot-forensics">Drone &amp; IoT Forensics</a>
-        <a href="/services/vehicle-forensics">Vehicle Forensics</a>
-        <a href="/services/ai-deepfake-detection">AI &amp; Deepfake Detection</a>
-        <a href="/services/section-63-bsa-certificate">Section 63 BSA Certificate</a>
-      </div>
-      <div class="pill-links" style="margin-top:12px">
-        <a href="/guides/section-63-bsa-2023">Guide: Section 63 BSA 2023</a>
-        <a href="/guides/chain-of-custody-hashes">Guide: Chain of Custody &amp; Hashes</a>
-        <a href="/guides/bnss-2023-digital-evidence">Guide: BNSS 2023 Evidence</a>
-      </div>
-    </div>
-  </section>
-
+<section class="wrap" style="padding:56px 0"><small>Why SatyaDigi</small><h2>One team, clear responsibilities.</h2><p>Keep ownership of your accounts as we build and protect your online presence. Forensic work follows a separate, confidential intake process.</p><div class="btns"><a class="btn" href="/plans">Compare plans →</a><a class="btn" href="/insights">Read our guides →</a></div></section>
   <!-- ENQUIRY CTA -->
   <section class="wrap deferred-section" id="contact">
     <div class="card" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
@@ -282,8 +235,8 @@ article:last-child{margin-bottom:8vh}
         <div class="foot-title">Grow &amp; Secure</div>
         <div class="foot-links">
           <a href="/grow">SatyaDigi Grow</a>
-          <a href="/dsa">Digital Security Audit</a>
-          <a href="/guides/dpdpa-2023-sme-checklist">DPDPA 2023 Checklist</a>
+          <a href="/secure">Security services</a>
+          <a href="/insights">Insights &amp; guides</a>
           <a href="/client.html">Client Portal</a>
         </div>
       </div>
@@ -336,53 +289,14 @@ domainField.form.addEventListener('submit',event=>{
     domainField.reportValidity()
   }
 })
-let particle='#f3d5a0',lineColor='#e3c48c',halo='#c39853'
+import {createArtwork} from '/assets/gold-art.js'
 const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),buttons=[...document.querySelectorAll('.rail button')]
 const staticView=matchMedia('(prefers-reduced-motion:reduce), (max-height:610px)')
 const chapters=[
  ['01 / Discoverability','Grow online.','Stay secure.','See how search engines read your website and check your domain’s email protection.'],
  ['02 / Email security','Protect your','domain.','Check the public DNS records that help mail providers recognise messages from your business.'],
  ['03 / Digital forensics','Trace the','evidence.','When something goes wrong, our forensic team can help preserve digital evidence and reconstruct what happened.']]
-const points=[],pi=Math.PI
-for(let j=0;j<64;j++)for(let i=0;i<120;i++){
- const u=i/120,v=(j+.5)/64,t=u*2*pi,r=Math.sin(pi*v),a=Math.cos(t),b=Math.sin(t)
- const globe=[r*a,Math.cos(pi*v),r*b]
- const width=.81*(1-Math.pow(v,3.4))**.78
- const shield=[width*a,1.13-2.1*v-.32*Math.abs(a)*(1-v)**6,.27*b+.15*(1-a*a)]
- const angle=t*120/119,radius=.04+.94*v
- const X=radius*Math.cos(angle),Y=radius*Math.sin(angle)
- const print=[.84*X+.16*Y,1.07*Y+.12*Math.sin(4*X+Y)-.04,.46*(1-radius*radius)]
- points.push([globe,shield,print,j,i])
-}
-// Simplified coastlines in longitude / latitude for the decorative globe.
-const atlas=new Path2D([
-'M-17 15L-16 28 -6 36 11 37 12 32 24 31 33 30 43 12 51 12 42 1 40 -13 34 -19 35 -25 26 -34 18 -35 11 -17 13 -5 9 4 1 6 -9 4Z',
-'M-10 36L-9 44 -1 44 -5 49 9 54 20 55 13 58 5 58 7 64 25 71 36 68 32 61 42 65 61 69 70 66 83 73 106 77 123 71 142 73 166 68 180 65 174 56 160 62 157 51 150 59 139 54 134 43 128 34 122 37 120 26 108 21 109 12 104 9 100 16 103 2 96 10 93 22 88 22 80 9 77 8 72 21 66 25 57 25 56 28 48 30 55 22 60 22 54 16 43 12 35 31 36 36 26 36 29 41 39 42 34 46 28 45 24 39 23 36 16 44 12 45 18 38 15 37 8 44 3 42 0 38Z',
-'M-8 50L1 52 -5 59 -7 56Z M-11 51L-6 52 -7 55 -10 55Z M44 -25L49 -18 50 -12 46 -16Z M112 -22L122 -16 131 -12 138 -17 143 -11 153 -28 146 -39 132 -32 116 -35Z M95 6L107 -6 102 -5Z M109 2L116 7 119 -4 111 -3Z M130 32L141 44 142 39 136 34Z',
-'M-81 9L-69 12 -49 0 -35 -7 -42 -22 -52 -32 -68 -55 -75 -47 -70 -25 -81 -6Z M-168 66L-140 70 -93 73 -58 52 -79 34 -81 25 -97 27 -86 16 -78 9 -91 14 -117 31 -126 51 -150 60Z M-52 60L-72 77 -21 83 -25 68Z'
-].join(' '))
-const land=[]
-for(let lat=-80;lat<80;lat+=1.35){
- const y=lat*pi/180,r=Math.cos(y)
- for(let lon=-180;lon<180;lon+=1.35/r){
-  if(atlas && c.isPointInPath(atlas,lon,lat))land.push([r*Math.sin((lon-38)*pi/180),Math.sin(y),r*Math.cos((lon-38)*pi/180)])
- }
-}
-function earth(turn,opacity){
- const co=Math.cos(turn),si=Math.sin(turn)
- c.save();c.rotate(-.19)
- c.strokeStyle=lineColor;c.fillStyle=particle
- c.globalAlpha=.5*opacity;c.lineWidth=.002
- c.beginPath();c.arc(0,0,.902,0,2*pi);c.stroke()
- for(const [x,y,z] of land){
-   const d=z*co+x*si
-   if(d<.16)continue
-   const scale=.89/(1-.16*d)
-   c.globalAlpha=opacity*(.35+.62*d)
-   c.fillRect((x*co-z*si)*scale,-y*scale,.009,.009)
- }
- c.restore()
-}
+const paint=createArtwork(c)
 let active=-1
 function draw(progress){
  const current=Math.round(progress)
@@ -395,47 +309,7 @@ function draw(progress){
  $('#more').hidden=current!==2
  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
  }
- const index=Math.min(1,Math.floor(progress)),f=progress-index,k=f*f*(3-2*f)
- const turn=progress*pi*2+.15*Math.sin(progress*pi/2),cos=Math.cos(turn),sin=Math.sin(turn)
- const pixels=Math.min(1800,Math.ceil(Math.min(c.canvas.clientWidth,c.canvas.clientHeight)*Math.max(2,devicePixelRatio)))
- if(pixels && pixels!==c.canvas.width)c.canvas.width=c.canvas.height=pixels
- const half=c.canvas.width/2
- c.setTransform(half*.9,0,0,half*.9,half,half);c.clearRect(-2,-2,4,4)
- const glow=c.createRadialGradient(0,0,0,0,0,1.1)
- glow.addColorStop(0,halo+'20');glow.addColorStop(1,halo+'00');c.fillStyle=glow;c.fillRect(-2,-2,4,4)
- c.fillStyle=particle
- let lastX,lastY
- for(const point of points){
- const j=point[3],i=point[4]
- const from=point[index],to=point[index+1]
- const x=from[0]+(to[0]-from[0])*k,y=from[1]+(to[1]-from[1])*k,z=from[2]+(to[2]-from[2])*k
- const depth=z*cos+x*sin,scale=.89/(1-.16*depth)
- const X=(x*cos-z*sin)*scale,Y=-y*scale
- const fade=progress>1 && (j%2 || (i+j*7)%119===0)?1-k:1
- c.globalAlpha=Math.max(0,Math.min(1,.49+.42*depth+.14*Math.cos(j*.31+i*.11)))*fade*(index===0?.17+.83*k:1)
- const size=.005+depth*.002
- c.fillRect(X,Y,size,size)
- if(index===1 && k>.01 && i>0 && fade===1){
-   c.globalAlpha=k*.78;c.strokeStyle=lineColor;c.lineWidth=.005
-   c.beginPath();c.moveTo(lastX,lastY);c.lineTo(X,Y);c.stroke()
- }
- lastX=X;lastY=Y
- }
- if(progress<1)earth(turn,1-k)
- const edge=1-Math.min(1,Math.abs(progress-1)*4)
- if(edge>0){
-   c.save();c.globalAlpha=edge*.84;c.strokeStyle=lineColor;c.lineWidth=.005
-   const outline=new Path2D('M0 -1.01 Q.38 -.81 .73 -.73 C.73 .36 .56 .64 0 .91 C-.56 .64 -.73 .36 -.73 -.73 Q-.38 -.81 0 -1.01Z')
-   c.stroke(outline);c.scale(.93,.93);c.lineWidth=.002;c.stroke(outline);c.restore()
- }
- c.globalAlpha=Math.max(0,1-progress*2)
- c.strokeStyle=lineColor;c.lineWidth=.002
- for(let i=0;i<3;i++){
- c.beginPath();c.ellipse(0,0,1.08,.29,-.54+i*.27,0,2*pi);c.stroke()
- const t=.6+i*2.4-progress*4,angle=-.54+i*.27
- c.beginPath();c.arc(1.08*Math.cos(t)*Math.cos(angle)-.29*Math.sin(t)*Math.sin(angle),1.08*Math.cos(t)*Math.sin(angle)+.29*Math.sin(t)*Math.cos(angle),.014,0,2*pi);c.fill()
- }
- c.globalAlpha=1
+ paint(progress)
 }
 const track=$('.story'),stage=$('.stage')
 function range(){return track.offsetHeight-stage.offsetHeight}

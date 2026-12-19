@@ -3,7 +3,9 @@
 > Websites, SEO/AEO/GEO, Performance Marketing, and Digital Security Audits for businesses worldwide, paired with independent Digital Forensics and Section 63 BSA 2023 certification across India.
 
 ## Services
-- [SatyaDigi Grow (Websites, SEO/AEO/GEO & Performance Marketing)](https://satyadigi.com/grow)
+- [SatyaDigi Grow (Websites, SEO/AEO/GEO, Performance Marketing & Technical Support)](https://satyadigi.com/grow)
+- [One-time technical support](https://satyadigi.com/grow#fix)
+- [Monthly technical support](https://satyadigi.com/grow#maintenance)
 - [Mobile Forensics](https://satyadigi.com/services/mobile-forensics)
 - [UPI & Financial Fraud Investigation](https://satyadigi.com/services/upi-fraud)
 - [Corporate IP Theft & Insider Threat](https://satyadigi.com/services/corporate-ip-theft)
@@ -37,3 +39,9 @@
 - Email: info@satyadigi.com
 - X: https://x.com/SatyaDigi_SFL
 - LinkedIn: https://www.linkedin.com/company/satyadigi/
+
+## Service directory
+- [Secure](https://satyadigi.com/secure)
+- [Investigate](https://satyadigi.com/investigate)
+- [Plans](https://satyadigi.com/plans)
+- [Insights](https://satyadigi.com/insights)
