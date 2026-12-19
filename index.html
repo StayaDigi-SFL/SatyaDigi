@@ -118,283 +118,92 @@
 }
 </script>
 <style>
-:root{
-  color-scheme:dark;
-  scrollbar-color:#555555 #1a1a1a;
-  --bg:#1a1a1a;
-  --bg2:#222222;
-  --border:rgba(255,255,255,.10);
-  --border2:rgba(255,255,255,.20);
-  --ivory:#ffffff;
-  --muted:rgba(255,255,255,.66);
-  --grow:#9BE3B0;
-  --secure:#8FC7FF;
-  --inv:#B7ABFF;
-  --serif:'EB Garamond',Georgia,serif;
-  --display:'Cormorant Garamond',Georgia,serif;
-  --sans:'Montserrat',system-ui,sans-serif;
-  --mono:'DM Mono',monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--ivory);font:19px/1.6 var(--serif)}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--secure);outline-offset:3px}
-.skip-link{position:absolute;left:-9999px;top:8px;background:var(--secure);color:#111;padding:10px 16px;border-radius:8px;font:13px var(--mono);z-index:30}
-.skip-link:focus{left:16px}
+*{box-sizing:border-box}body{margin:0;background:#0c1119;color:#f6f2ea;font:16px/1.5 Arial,sans-serif;--gold:#dfbf89}
+header,main,footer{width:min(88%,1440px);margin:auto}header,nav,form,footer{display:flex;align-items:center;gap:2vw}
+header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff20}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible,em{color:var(--gold)}
+header strong{font:32px Georgia;letter-spacing:-1.6px}nav{font-size:14px}
+.story{height:300vh}.stage{position:sticky;top:0;height:calc(100svh - 88px);min-height:540px;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto;align-items:center}
+canvas{width:112%;margin-left:-6%;aspect-ratio:1;max-height:67vh;object-fit:contain;pointer-events:none}
+h1{font:normal min(6.5vw,106px)/1.01 Georgia;letter-spacing:-.054em;margin:18px 0}
+.stage p{font-size:clamp(16px,1.4vw,21px);color:#c7c8ca;max-width:42ch;margin:22px 0 32px}
+small{font:11px monospace;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+form{gap:4px;padding:5px;border:1px solid #ad996f88;border-radius:999px;background:#141b25;padding-left:14px;max-width:550px}
+form:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #dfbf8922}input::placeholder{color:#adb2bc}input,button{background:none;color:inherit;border:none;font:inherit;cursor:pointer}
+input{flex:1;min-width:0;cursor:text;padding:10px;outline:none}form button{background:var(--gold);color:#141922;border-radius:999px;padding:14px 18px}
 
-.wrap{max-width:100%;margin:0;padding-left:24px;padding-right:24px}
-header{position:sticky;top:0;background:rgba(26,26,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:20}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
-.logo{font:700 18px var(--sans);letter-spacing:.2em}
-.links{display:flex;gap:24px;font:500 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap;align-items:center}
-.links a:hover{color:#fff}
-.nav-cta{background:#fff;color:#111;padding:9px 18px;border-radius:999px;font-weight:500}
-.nav-cta:hover{background:var(--secure);color:#111}
+.rail{grid-column:1/-1;display:flex;gap:3vw;padding-bottom:30px}
+.rail button{flex:1;border-top:1px solid #ffffff38;text-align:left;padding:17px 0;font:clamp(20px,2vw,34px) Georgia;color:#aaa}
+.rail button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.rail small{margin-right:12px}.rail span{float:right;font:14px Arial}
+footer{border-top:1px solid #ffffff30;padding:8vh 0;flex-wrap:wrap}
+@media(max-width:760px){
+header{padding:14px 0}header strong{font-size:24px}nav a:not(:last-child){display:none}
+.stage{height:calc(100svh - 60px);min-height:560px;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;padding-top:4vh}
+h1{font-size:11vw;margin:10px 0}.stage p{margin:12px 0 18px;font-size:15px}canvas{height:100%;width:100%;margin:0}
+.rail span{display:none}.rail small{display:block;margin-bottom:6px}.rail{padding-bottom:4px}
+form button{font-size:14px;padding:12px 13px}label{font-size:12px}}
+@media(prefers-reduced-motion:reduce),(max-height:610px){.story{height:auto}.stage{position:relative}}
 
-.hero{padding-top:72px;padding-bottom:52px;text-align:center}
-.eyebrow{display:inline-block;width:fit-content;margin:0 auto;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
-h1{font:700 clamp(38px,6vw,68px)/1.06 var(--sans);letter-spacing:-.01em;margin:18px auto 20px;max-width:16ch;text-wrap:balance}
-h2{font:600 clamp(30px,4.5vw,46px)/1.12 var(--display);margin-bottom:12px;text-wrap:balance}
-h3{font:600 28px/1.15 var(--display);margin-bottom:8px}
-.lead{color:var(--muted);max-width:58ch;margin:0 auto}
-.btns{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.hero-scan-form{
-  max-width:680px;margin:28px auto 0;padding:6px 6px 6px 24px;
-  border-radius:999px;display:flex;align-items:center;gap:12px;
-  background:linear-gradient(var(--bg2),var(--bg2)) padding-box,
-             linear-gradient(120deg,rgba(155,227,176,.55),rgba(143,199,255,.55),rgba(155,227,176,.55)) border-box;
-  border:1.5px solid transparent;
-  background-size:100% 100%,220% 220%;
-  box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 28px rgba(155,227,176,.08);
-  animation:scanBorderGlow 6s linear infinite;
-}
-.hero-scan-field{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;position:relative;padding-right:26px}
-.hero-scan-lbl{font:600 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grow);line-height:1.1}
-.hero-scan-input{width:100%;background:transparent;border:none;color:var(--ivory);font:16px var(--serif);padding:3px 0 1px;outline:none}
-.hero-scan-input::placeholder{color:rgba(255,255,255,.45)}
-.form-tick{position:absolute;right:2px;top:50%;transform:translateY(-50%) scale(.5);width:20px;height:20px;border-radius:50%;background:rgba(155,227,176,.18);border:1px solid var(--grow);color:var(--grow);display:grid;place-items:center;font:700 11px var(--mono);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .28s cubic-bezier(.2,1.4,.4,1)}
-.form-tick.valid{opacity:1;transform:translateY(-50%) scale(1)}
-.hero-scan-btn{flex-shrink:0;border-radius:999px;padding:13px 22px;background:var(--grow);color:#111;border:none;font:700 12px var(--sans);letter-spacing:.04em;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
-.hero-scan-btn:hover{opacity:.92;transform:translateY(-1px)}
-.hero-scan-btn:active,.nav-cta:active,.btn:active,.tab-btn:active{transform:scale(.95)!important}
-@keyframes scanBorderGlow{0%{background-position:0 0,0% 50%}100%{background-position:0 0,220% 50%}}
-@media(max-width:600px){
-  .hero-scan-form{flex-direction:column;border-radius:22px;padding:14px;align-items:stretch}
-  .hero-scan-btn{width:100%}
-}
-@media(prefers-reduced-motion:reduce){.hero-scan-form{animation:none}}
-.btn{font:600 13px var(--sans);letter-spacing:.04em;padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block;cursor:pointer;background:transparent;color:var(--ivory);transition:border-color .2s ease,background-color .2s ease,opacity .2s ease,translate .18s ease}
-.btn.solid{background:#fff;color:#111;border-color:#fff;font-weight:500}
-.btn.grow-solid{background:var(--grow);color:#111;border-color:var(--grow);font-weight:500}
-.btn:hover{opacity:.92;border-color:var(--ivory)}
-@media(prefers-reduced-motion:no-preference){
-  .btn:hover{translate:0 -1px}
-  .btn:active{translate:0 0;transform:scale(.985)}
-}
-
-section{padding-top:56px;padding-bottom:56px}
-.head{margin-bottom:30px}
-.head p{color:var(--muted);max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:border-color .22s ease,box-shadow .22s ease,translate .22s ease}
-.card:hover{border-color:var(--c,var(--border2));box-shadow:0 12px 30px rgba(0,0,0,.28)}
-.more{margin-top:auto;font:13px var(--mono);color:var(--c,var(--secure));display:inline-flex;align-items:center;gap:6px;transition:translate .2s ease}
-@media(prefers-reduced-motion:no-preference){
-  .card:hover{translate:0 -3px}
-  .card:hover .more{translate:3px 0}
-}
-.card p,.card li{color:var(--muted)}
-.card ul{list-style:none;margin:16px 0 22px}
-.card li{border-top:1px solid var(--border);padding:9px 0;font-size:17px}
-.tag{display:inline-block;width:fit-content;padding:5px 13px;border-radius:999px;background:color-mix(in srgb, var(--c,var(--secure)) 11%, rgba(255,255,255,.03));border:1px solid color-mix(in srgb, var(--c,var(--secure)) 30%, rgba(255,255,255,.1));font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--secure));margin-bottom:14px}
-.card .tag{background:none;border:none;padding:0;margin-bottom:10px}
-.door{border-top:1px solid var(--border)}
-.more{margin-top:auto;font:13px var(--mono);color:var(--c,var(--secure))}
-.g{--c:var(--grow)}
-.s{--c:var(--secure)}
-.i{--c:var(--inv)}
-
-.price{font:600 34px/1.1 var(--display);color:var(--ivory);margin:6px 0 4px;display:flex;flex-direction:column;gap:4px;min-height:62px}
-.price small{font:13px var(--mono);color:var(--muted)}
-#plans .card > .btn{margin-top:auto;align-self:flex-start}
-.feature{border-color:var(--grow)}
-.steps{counter-reset:n}
-.steps .card{background:var(--bg)}
-.steps .card:before{counter-increment:n;content:"0" counter(n);font:13px var(--mono);color:var(--secure);margin-bottom:12px}
-.band{background:var(--bg2);border-block:1px solid var(--border)}
-
-.clients-band{border-block:1px solid var(--border);background:radial-gradient(circle at 80% 25%,rgba(155,227,176,.07),transparent 50%),var(--bg2);padding:56px 0}
-.brand-split{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:36px;align-items:center}
-.tab-track{position:relative;display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-top:18px}
-.tab-slider{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:999px;background:var(--grow);transition:transform .32s cubic-bezier(.2,.85,.25,1),width .32s cubic-bezier(.2,.85,.25,1);z-index:0;pointer-events:none}
-.tab-btn{position:relative;z-index:1;font:600 11.5px var(--mono);padding:8px 15px;border-radius:999px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:color .2s ease,transform .16s ease}
-.tab-btn.active{color:#111}
-.brand-panel{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:34px 36px;transition:border-color .25s ease}
-.brand-panel h3{font-size:34px;margin-bottom:8px}
-.brand-panel p{color:var(--muted);font-size:18px}
-.brand-panel ul{list-style:none;margin:16px 0 18px}
-.brand-panel li{border-top:1px solid var(--border);padding:8px 0;font-size:16px;color:var(--muted)}
-.deck-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font:11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grow)}
-.deck-url{font:13px var(--mono);color:var(--secure);display:inline-block}
-.deck-url:hover{text-decoration:underline}
-@media(max-width:860px){.brand-split{grid-template-columns:1fr}}
-
-.pill-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pill-links a{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:12px var(--mono);color:var(--ivory);transition:border-color .2s ease,color .2s ease,translate .18s ease}
-.pill-links a:hover{border-color:var(--inv);color:var(--inv)}
-@keyframes heroRise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
-@keyframes scrollReveal{from{opacity:.45;translate:0 18px}to{opacity:1;translate:0 0}}
-@media(prefers-reduced-motion:no-preference){
-  .pill-links a:hover{translate:0 -1px}
-  .hero .eyebrow,.hero h1,.hero .lead,.hero .btns{animation:heroRise .55s cubic-bezier(.2,.7,.2,1) both}
-  .hero h1{animation-delay:.06s}
-  .hero .lead{animation-delay:.12s}
-  .hero .btns{animation-delay:.18s}
-  @supports(animation-timeline:view()){
-    section .card,section .head{animation:scrollReveal linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
-  }
-}
-
-.deferred-section{content-visibility:auto;contain-intrinsic-size:auto none auto 380px}
-footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);color:var(--muted)}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
-.foot-title{color:var(--ivory);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;font-size:12px}
-.foot-links{display:flex;flex-direction:column;gap:8px}
-.foot-links a:hover{color:#fff}
-.foot-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-@media(max-width:960px){
-  .grid,.foot-grid,.deck-split{grid-template-columns:1fr}
-  .deck-stage{min-height:460px;padding-bottom:64px}
-  .deck-card{padding:28px 24px}
-  .deck-card[data-pos="1"]{transform:translate3d(12px,18px,0) scale(.97)}
-  .deck-card[data-pos="2"]{transform:translate3d(24px,36px,0) scale(.94)}
-  .deck-card[data-pos="3"]{transform:translate3d(36px,54px,0) scale(.91)}
-}
-@media(max-width:720px),(prefers-reduced-motion:reduce){
-  .deck-scroll-track{min-height:auto}
-  .deck-sticky{position:static;min-height:auto;padding:48px 0}
-}
-@media(max-width:720px){
-  .grid,.grid-2,.foot-grid{grid-template-columns:1fr}
-  .hero{padding-top:48px}
-  section{padding-top:44px;padding-bottom:44px}
-  .links{gap:14px;width:100%}
-  header{position:static}
-}
-@media(max-width:400px){
-  .wrap{padding-left:16px;padding-right:16px}
-  .card{padding:22px 18px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .marquee{overflow:visible;-webkit-mask-image:none;mask-image:none}
-  .marquee-track{width:auto;flex-wrap:wrap;animation:none}
-  .marquee-dup{display:none}
+.skip{position:absolute;left:-9999px}.skip:focus{left:4px}
+.story{width:100%}
+.rest,footer{line-height:1.6;overflow-wrap:anywhere}
+.rest section{padding:64px 0;border-top:1px solid #ffffff24}
+.rest h2,.rest h3{font:normal clamp(34px,4vw,60px)/1.1 Georgia;letter-spacing:-.04em;margin:14px 0 22px}
+.rest h3{font-size:32px}
+.rest p,.rest li,footer{color:#c5c7cc}
+.rest .tag,.scroll-index,.foot-title{font:12px monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.grid,.foot-grid,.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid{margin-top:32px}.grid .card,article{padding:clamp(22px,3vw,44px);border:1px solid #dfbf8938;border-radius:18px;background:#111923;display:flex;flex-direction:column}
+.rest ul{list-style:none;padding:0;margin:22px 0}
+.rest li{padding:9px 0;border-top:1px solid #ffffff18}
+.rest .price{font:28px Georgia;color:var(--gold)}.price small{display:block;margin-top:8px}
+.btn,.pill-links a{display:inline-block;border:1px solid #dfbf8977;padding:10px 18px;border-radius:99px;align-self:start;margin-top:auto}
+.btn:hover,.pill-links a:hover{background:var(--gold);color:#111}
+.pill-links,.btns,.foot-bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.clients{grid-template-columns:2fr 3fr;align-items:start}
+.clients .head,article{position:sticky;top:12vh}
+article{top:calc(12vh + var(--n)*22px);margin-bottom:18vh;box-shadow:0 -18px 40px #080e1744;background:color-mix(in srgb,#111923, #43392e calc(var(--n)*12%))}
+article:last-child{margin-bottom:8vh}
+.deck-url,.rest .more{color:var(--gold)}
+.foot-grid{grid-template-columns:2fr repeat(3,1fr)}.foot-links{display:grid;gap:7px}footer{display:block;font-size:14px}.foot-bottom{justify-content:space-between}
+@media(max-width:900px){.grid,.clients,.foot-grid{grid-template-columns:100%}.clients .head{position:static}}
+@media(prefers-reduced-motion:reduce),(max-height:640px){article,.clients .head{position:static;margin-bottom:16px}}
+@media(max-width:760px){
+ header{flex-wrap:wrap;gap:8px}
+ header nav{width:100%;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:6px 10px}
+ header nav a:not(:last-child){display:block}
+ .stage{height:calc(100svh - 96px)}
 }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#top">Skip to main content</a>
-<header>
-  <nav class="wrap" aria-label="Main navigation">
-    <a class="logo" href="/">SATYADIGI</a>
-    <div class="links">
-      <a href="/grow">Grow</a>
-      <a href="/dsa">Secure</a>
-      <a href="#investigate">Investigate</a>
-      <a href="#plans">Plans</a>
-      <a href="/about">About</a>
-      <a class="nav-cta" href="/contact">Enquire</a>
-    </div>
-  </nav>
-</header>
+<a class="skip" href="#top">Skip to content</a><header><strong>SatyaDigi</strong><nav aria-label="Main navigation"><a href="/grow">Grow</a><a href="/dsa">Secure</a><a href="#investigate">Investigate</a><a href="#plans">Plans</a><a href="/about">About</a><a href="/contact">Contact ↗</a></nav></header>
+<main id="top"><div class="story"><div class="stage"><div>
+<small id="chapter">01 / Discoverability</small>
+<h1>Grow online.<br><em>Stay secure.</em></h1>
+<p>See how search engines read your website and check your domain’s email protection.</p>
+<form action="/grow/scan" >
+<input id="domain" aria-label="Website domain" name="domain" placeholder="yourdomain.com" required maxlength="2048" autocapitalize="none" spellcheck="false" inputmode="url">
+<button>Scan my domain ↗</button></form>
 
-<main id="top">
-  <!-- HERO -->
-  <div class="wrap hero">
-    <p class="eyebrow">Growth · Security · Forensics</p>
-    <h1>Grow online. Stay secure.</h1>
-    <p class="lead">We build websites and help businesses get discovered on search and AI assistants, harden accounts and email, and provide independent digital forensics when an incident occurs.</p>
-    <form class="hero-scan-form" onsubmit="event.preventDefault();var d=document.getElementById('hero-domain').value.trim();if(d){location.href='/grow/scan?domain='+encodeURIComponent(d);}else{location.href='/grow/scan';}">
-      <div class="hero-scan-field">
-        <label class="hero-scan-lbl" for="hero-domain">Website Domain *</label>
-        <input class="hero-scan-input" id="hero-domain" type="text" placeholder="Enter your website (e.g. yourcompany.com)" autocomplete="off" oninput="checkHeroDomain(this)">
-        <span class="form-tick" id="hero-tick" aria-hidden="true">✓</span>
-      </div>
-      <button type="submit" class="hero-scan-btn">Free SEO &amp; Email Scan →</button>
-    </form>
-  </div>
+<a id="more" hidden href="/contact">Discuss a case ↗</a>
+</div><canvas aria-hidden="true" width="1200" height="1200"></canvas>
+<div class="rail"><button><small>01</small>Grow<span>↓</span></button><button><small>02</small>Secure<span>↓</span></button><button><small>03</small>Investigate<span>↓</span></button></div>
+</div></div>
 
-  <!-- THREE DOORS -->
-  <section class="wrap" style="padding-top:16px">
-    <div class="grid">
-      <a class="card door g" href="/grow">
-        <span class="tag">Grow</span>
-        <h3>Be the business people find</h3>
-        <p>Websites, search visibility and paid campaigns for businesses worldwide.</p>
-        <ul>
-          <li>Website design and build</li>
-          <li>SEO, AEO and GEO</li>
-          <li>Performance marketing</li>
-        </ul>
-        <span class="more">Explore Grow →</span>
-      </a>
-      <a class="card door s" href="/dsa">
-        <span class="tag">Secure</span>
-        <h3>Protect what you build</h3>
-        <p>Digital Security Audits and ongoing cyber hygiene for SMEs and teams.</p>
-        <ul>
-          <li>Account &amp; 2FA hardening</li>
-          <li>Email protection: SPF, DKIM, DMARC</li>
-          <li>DPDPA 2023 safeguards review</li>
-        </ul>
-        <span class="more">Explore Security Audits →</span>
-      </a>
-      <a class="card door i" href="#investigate">
-        <span class="tag">Investigate</span>
-        <h3>Find out what happened</h3>
-        <p>Independent digital forensics and court-ready evidence certification.</p>
-        <ul>
-          <li>Mobile, computer &amp; cloud forensics</li>
-          <li>UPI fraud, IP theft &amp; deepfakes</li>
-          <li>Section 63 BSA 2023 (65B) reports</li>
-        </ul>
-        <span class="more">Explore Forensics →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- PLATFORMS & BUSINESSES (SLIDING TABS) -->
-  <section class="clients-band" aria-label="Platforms and businesses">
-    <div class="wrap brand-split">
-      <div>
-        <p class="tag g">Platforms &amp; Businesses</p>
-        <h2>Built for real brands.</h2>
-        <p style="color:var(--muted)">Select a brand to see how websites, search visibility, and email/account security come together.</p>
-        <div class="tab-track" id="brand-tabs">
-          <div class="tab-slider" id="brand-slider"></div>
-          <button type="button" class="tab-btn active" onclick="setBrand(0,this)">Shoonaya</button>
-          <button type="button" class="tab-btn" onclick="setBrand(1,this)">SaPrié</button>
-          <button type="button" class="tab-btn" onclick="setBrand(2,this)">Om Electrical</button>
-          <button type="button" class="tab-btn" onclick="setBrand(3,this)">Khana Peena</button>
-        </div>
-      </div>
-      <article class="brand-panel" id="brand-panel">
-        <div class="deck-meta"><span>01 · Digital Platform</span><span>Grow + Secure</span></div>
-        <h3>Shoonaya</h3>
-        <p>Technical SEO/AEO architecture, structured knowledge pages, domain email authentication, and cloud console hardening.</p>
-        <ul>
-          <li>SEO, AEO &amp; structured JSON-LD knowledge graph</li>
-          <li>SPF, DKIM &amp; DMARC email protection + cloud 2FA</li>
-        </ul>
-        <a class="deck-url" href="https://shoonaya.com" target="_blank" rel="noopener">shoonaya.com ↗</a>
-      </article>
-    </div>
-  </section>
-
+<div class="rest">
+<section id="services"><div class="grid">
+<a class="card" href="/grow"><h3>Grow ↗</h3><p>Websites, search visibility and paid campaigns.</p></a>
+<a class="card" href="/dsa"><h3>Secure ↗</h3><p>Account protection and business email audits.</p></a>
+<a class="card" href="#investigate"><h3>Investigate ↗</h3><p>Independent digital forensics and evidence review.</p></a>
+</div></section>
+<section class="clients"><div class="head"><span class="tag">Platforms &amp; businesses</span><h2>Built for real brands.</h2><p>Scroll through four client projects.</p></div><div>
+<article class="brand-scroll-card" style="--n:0"><span class="scroll-index">01 · Digital Platform</span><h3>Shoonaya</h3><p>Technical SEO/AEO architecture, structured knowledge pages, domain email authentication, and cloud console hardening.</p><ul><li>SEO, AEO &amp; structured JSON-LD knowledge graph</li><li>SPF, DKIM &amp; DMARC + cloud 2FA</li></ul><a class="deck-url" href="https://shoonaya.com" target="_blank" rel="noopener">shoonaya.com ↗</a></article>
+<article class="brand-scroll-card" style="--n:1"><span class="scroll-index">02 · Handmade E-Commerce</span><h3>SaPrié</h3><p>Mobile-first storefront setup, clean product discovery metadata, admin 2FA enforcement, and DNS/domain protection.</p><ul><li>Fast mobile storefront &amp; product search metadata</li><li>Admin 2FA &amp; registrar/DNS hygiene</li></ul><a class="deck-url" href="https://saprie.in" target="_blank" rel="noopener">saprie.in ↗</a></article>
+<article class="brand-scroll-card" style="--n:2"><span class="scroll-index">03 · Industrial &amp; Panels</span><h3>Om Electrical Works</h3><p>PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p><ul><li>PAN-India B2B search visibility &amp; lead capture</li><li>Business email &amp; account protection</li></ul><a class="deck-url" href="https://omelectricalworks.in" target="_blank" rel="noopener">omelectricalworks.in ↗</a></article>
+<article class="brand-scroll-card" style="--n:3"><span class="scroll-index">04 · Food &amp; Delivery</span><h3>Khana Peena Ghar Se</h3><p>Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p><ul><li>Local discovery &amp; mobile-first ordering</li><li>Account access controls &amp; clean backups</li></ul><a class="deck-url" href="https://khanapeenagharse.in" target="_blank" rel="noopener">khanapeenagharse.in ↗</a></article>
+</div></section>
   <!-- PLANS (USD) -->
   <section class="wrap deferred-section" id="plans">
     <div class="head">
@@ -482,7 +291,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
       </div>
     </div>
   </section>
-</main>
+</div></main>
 
 <footer>
   <div class="wrap">
@@ -526,45 +335,103 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
   </div>
 </footer>
 
-<script>
-const brands = [
-  { meta:'01 · Digital Platform', name:'Shoonaya', desc:'Technical SEO/AEO architecture, structured knowledge pages, domain email authentication, and cloud console hardening.', items:['SEO, AEO & structured JSON-LD knowledge graph','SPF, DKIM & DMARC email protection + cloud 2FA'], url:'https://shoonaya.com', label:'shoonaya.com ↗' },
-  { meta:'02 · Handmade E-Commerce', name:'SaPrié', desc:'Mobile-first storefront setup, clean product discovery metadata, admin 2FA enforcement, and DNS/domain protection.', items:['Fast mobile storefront & product search metadata','Admin 2FA & registrar/DNS security hygiene'], url:'https://saprie.in', label:'saprie.in ↗' },
-  { meta:'03 · Industrial & Panels', name:'Om Electrical Works', desc:'PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.', items:['PAN-India B2B search visibility & lead capture','Business email & account protection baseline'], url:'https://omelectricalworks.in', label:'omelectricalworks.in ↗' },
-  { meta:'04 · Food & Delivery', name:'Khana Peena Ghar Se', desc:'Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.', items:['Local discovery & mobile-first ordering flow','Account access controls & clean backups'], url:'https://khanapeenagharse.in', label:'khanapeenagharse.in ↗' }
-];
-function moveSlider(sliderId, btn){
-  const slider = document.getElementById(sliderId);
-  if(!slider || !btn) return;
-  slider.style.width = btn.offsetWidth + 'px';
-  slider.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+
+<script type="module">
+if(location.protocol==='file:'){
+  document.querySelector('form').action='https://satyadigi.com/grow/scan'
+  for(const link of document.querySelectorAll('a[href^="/"]')){
+    const [path,anchor]=link.getAttribute('href').split('#')
+    link.href=(path==='/'?'index.html':path.slice(1)+(path.endsWith('.html')?'':'.html'))+(anchor?'#'+anchor:'')
+  }
 }
-function setBrand(i, btn){
-  document.querySelectorAll('#brand-tabs .tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  moveSlider('brand-slider', btn);
-  const b = brands[i];
-  document.getElementById('brand-panel').innerHTML = `
-    <div class="deck-meta"><span>${b.meta}</span><span>Grow + Secure</span></div>
-    <h3>${b.name}</h3>
-    <p>${b.desc}</p>
-    <ul>${b.items.map(x => `<li>${x}</li>`).join('')}</ul>
-    <a class="deck-url" href="${b.url}" target="_blank" rel="noopener">${b.label}</a>
-  `;
+const domainField=document.getElementById('domain')
+domainField.addEventListener('input',()=>domainField.setCustomValidity(''))
+domainField.form.addEventListener('submit',event=>{
+  const raw=domainField.value.trim()
+  try{
+    const url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)
+    const host=url.hostname.replace(/\.$/,'')
+    if(url.username || url.password || host.length>253 ||
+       !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(host)) throw Error()
+    domainField.value=host
+  }catch{
+    event.preventDefault()
+    domainField.setCustomValidity('Enter a website domain like example.com or paste its full URL.')
+    domainField.reportValidity()
+  }
+})
+let particle='#f3d5a0',lineColor='#e3c48c',halo='#c39853'
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),buttons=[...document.querySelectorAll('.rail button')]
+const staticView=matchMedia('(prefers-reduced-motion:reduce), (max-height:610px)')
+const chapters=[
+ ['01 / Discoverability','Grow online.','Stay secure.','See how search engines read your website and check your domain’s email protection.'],
+ ['02 / Email security','Protect your','domain.','Check the public DNS records that help mail providers recognise messages from your business.'],
+ ['03 / Digital forensics','Trace the','evidence.','When something goes wrong, our forensic team can help preserve digital evidence and reconstruct what happened.']]
+const points=[],pi=Math.PI
+for(let j=0;j<64;j++)for(let i=0;i<120;i++){
+ const u=i/120,v=(j+.5)/64,t=u*2*pi,r=Math.sin(pi*v),a=Math.cos(t),b=Math.sin(t)
+ const globe=[r*a,Math.cos(pi*v),r*b]
+ const width=.81*(1-Math.pow(v,4))**.65
+ const shield=[width*a,1.13-2.1*v-.32*Math.abs(a)*(1-v)**6,.27*b+.15*(1-a*a)]
+ const angle=t,radius=.04+.94*v
+ const X=radius*Math.cos(angle),Y=radius*Math.sin(angle)
+ const print=[.84*X+.16*Y,1.07*Y+.12*Math.sin(4*X+Y)-.04,.46*(1-radius*radius)]
+ points.push([globe,shield,print,j,i])
 }
-function checkHeroDomain(el){
-  const v = el.value.trim().replace(/^https?:\/\//,'').split('/')[0];
-  const ok = /^(?:[a-z0-9-]+\.)+[a-z]{2,24}$/i.test(v);
-  document.getElementById('hero-tick').classList.toggle('valid', ok);
+let active=-1
+function draw(progress){
+ const current=Math.round(progress)
+ if(active!==current){
+ active=current
+ const [label,title,line,copy]=chapters[current]
+ $('#chapter').textContent=label;$('h1').innerHTML=title+'<br><em>'+line+'</em>';$('p').textContent=copy
+ $('form').hidden=current===2
+ $('form').style.display=current===2?'none':'flex';
+ $('#more').hidden=current!==2
+ buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
+ }
+ const index=Math.min(1,Math.floor(progress)),f=progress-index,k=f*f*(3-2*f)
+ const turn=progress*pi*2+.25*Math.sin(progress*pi/2),cos=Math.cos(turn),sin=Math.sin(turn)
+ c.setTransform(540,0,0,540,600,600);c.clearRect(-2,-2,4,4)
+ const glow=c.createRadialGradient(0,0,0,0,0,1.1)
+ glow.addColorStop(0,halo+'20');glow.addColorStop(1,halo+'00');c.fillStyle=glow;c.fillRect(-2,-2,4,4)
+ c.fillStyle=particle
+ let lastX,lastY
+ for(const point of points){
+ const j=point[3],i=point[4]
+ const [x,y,z]=point[index].map((value,n)=>value*(1-k)+point[index+1][n]*k)
+ const depth=z*cos+x*sin,scale=.89/(1-.16*depth)
+ const X=(x*cos-z*sin)*scale,Y=-y*scale
+ const fade=progress>1 && (j%2 || (i+Math.round(6*Math.sin(j*.18)))%43<4)?1-k:1
+ c.globalAlpha=Math.min(1,.49+.42*depth+.14*Math.cos(j*.31+i*.11))*fade
+ const size=.005+depth*.002
+ c.fillRect(X,Y,size,size)
+ if(index===1 && k>.01 && i>0 && fade===1){
+   c.globalAlpha=k*.78;c.strokeStyle=lineColor;c.lineWidth=.005
+   c.beginPath();c.moveTo(lastX,lastY);c.lineTo(X,Y);c.stroke()
+ }
+ lastX=X;lastY=Y
+ }
+ c.globalAlpha=Math.max(0,1-progress*2)
+ c.strokeStyle=lineColor;c.lineWidth=.002
+ for(let i=0;i<3;i++){
+ c.beginPath();c.ellipse(0,0,1.08,.29,-.54+i*.27,0,2*pi);c.stroke()
+ const t=.6+i*2.4-progress*4,angle=-.54+i*.27
+ c.beginPath();c.arc(1.08*Math.cos(t)*Math.cos(angle)-.29*Math.sin(t)*Math.sin(angle),1.08*Math.cos(t)*Math.sin(angle)+.29*Math.sin(t)*Math.cos(angle),.014,0,2*pi);c.fill()
+ }
+ c.globalAlpha=1
 }
-window.addEventListener('DOMContentLoaded', () => {
-  const active = document.querySelector('#brand-tabs .tab-btn.active');
-  if(active) moveSlider('brand-slider', active);
-});
-window.addEventListener('resize', () => {
-  const active = document.querySelector('#brand-tabs .tab-btn.active');
-  if(active) moveSlider('brand-slider', active);
-});
+const track=$('.story'),stage=$('.stage')
+function range(){return track.offsetHeight-stage.offsetHeight}
+let pending=false
+function update(){
+ pending=false
+ if(staticView.matches){draw(Math.max(0,active));return}
+ draw(Math.min(2,Math.max(0,-2*track.getBoundingClientRect().top/range())))
+}
+buttons.forEach((el,i)=>el.onclick=()=>staticView.matches?draw(i):scrollTo({top:track.offsetTop+range()*i/2,behavior:'smooth'}))
+addEventListener('scroll',()=>{if(!pending&&!staticView.matches){pending=true;requestAnimationFrame(update)}})
+addEventListener('resize',update);staticView.onchange=update;update()
 </script>
 <script defer src="/assets/consent.js"></script>
 </body>
