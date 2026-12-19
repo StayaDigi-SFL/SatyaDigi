@@ -75,8 +75,8 @@ h1 em{font:italic 600 1.06em var(--display);color:var(--grow)}
 .field .tick{color:var(--grow);font-weight:700;opacity:0;transform:scale(.5);transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.4,.4,1)}
 .field.is-valid .tick{opacity:1;transform:scale(1)}
 .field.is-valid input,.field.is-valid select{border-color:rgba(155,227,176,.55)}
-.field input,.field select{width:100%;height:46px;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:0 14px;color:var(--ivory);font:16px/44px var(--serif);transition:border-color .2s ease;-webkit-appearance:none;appearance:none}
-.field select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23ffffff' stroke-opacity='.65' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.field input,.field select{width:100%;height:46px;background:var(--bg);border:1px solid var(--border2);border-radius:999px;padding:0 20px;color:var(--ivory);font:16px/44px var(--serif);transition:border-color .2s ease;-webkit-appearance:none;appearance:none}
+.field select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23ffffff' stroke-opacity='.65' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 .btn{font:600 13px var(--sans);letter-spacing:.04em;height:46px;padding:0 22px;border-radius:999px;border:none;background:var(--grow);color:#111;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
 .btn:active,.nav-cta:active,.f-btn:active{transform:scale(.95)}
 .btn.ghost{background:transparent;color:#fff;border:1px solid var(--border2)}
@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
       </div>
       <div class="ok-box" id="share-ok"></div>
       <div class="filters" id="f-tabs" style="margin-bottom:16px">
-        
+
         <button type="button" class="f-btn active" onclick="filterChecks('all',this)">All</button>
         <button type="button" class="f-btn" onclick="filterChecks('fail',this)">Failed</button>
         <button type="button" class="f-btn" onclick="filterChecks('warn',this)">Warnings</button>
