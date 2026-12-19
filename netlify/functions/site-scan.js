@@ -1,3 +1,4 @@
+const { assess } = require('./_assessment');
 const crypto = require('crypto');
 const dns = require('dns').promises;
 const net = require('net');
@@ -103,7 +104,11 @@ async function safeFetchText(url, maxBytes = MAX_HTML_BYTES) {
     } else {
       text = (await res.text()).slice(0, maxBytes);
     }
-    return { status: res.status, finalUrl: currentUrl, redirects, elapsedMs, text };
+    const headers = {};
+    if (res.headers && typeof res.headers.forEach === 'function') {
+      res.headers.forEach((v, k) => { headers[String(k).toLowerCase()] = v; });
+    }
+    return { status: res.status, finalUrl: currentUrl, redirects, elapsedMs, headers, text };
   } finally {
     clearTimeout(timer);
   }
@@ -115,8 +120,8 @@ async function dnsWithTimeout(fn) {
       fn(),
       new Promise((_, rej) => setTimeout(() => rej(new Error('DNS timeout')), DNS_TIMEOUT_MS)),
     ]);
-  } catch {
-    return null;
+  } catch (error) {
+    return ['ENODATA','ENOTFOUND'].includes(error.code) ? [] : null;
   }
 }
 
@@ -201,12 +206,16 @@ function analyzeHtml(html, meta) {
   const ldBlocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   let validLd = 0;
   let hasOrgSchema = false;
+  let hasSameAs = false;
+  let hasRichEntity = false;
   for (const b of ldBlocks) {
     try {
       const parsed = JSON.parse(b[1]);
       validLd++;
       const str = JSON.stringify(parsed);
       if (/"Organization"|"LocalBusiness"|"ProfessionalService"/i.test(str)) hasOrgSchema = true;
+      if (/"sameAs"\s*:/i.test(str)) hasSameAs = true;
+      if (/"FAQPage"|"Service"|"Product"|"Article"|"HowTo"/i.test(str)) hasRichEntity = true;
     } catch {}
   }
   add('jsonld', 'Structured Data (JSON-LD)', validLd > 0 ? (hasOrgSchema ? 'pass' : 'warn') : 'fail', validLd > 0 ? (hasOrgSchema ? 12 : 7) : 0, 12,
@@ -220,11 +229,90 @@ function analyzeHtml(html, meta) {
     'A stray noindex tag keeps your homepage out of Google completely.',
     'Remove noindex from public marketing pages.');
 
+  const xRobots = String(meta.headers?.['x-robots-tag'] || '').trim();
+  const xRobotsBlocked = /\b(noindex|none)\b/i.test(xRobots);
+  add('x_robots_tag', 'X-Robots-Tag Header', xRobotsBlocked ? 'fail' : 'pass', xRobotsBlocked ? 0 : 4, 4,
+    xRobots ? `X-Robots-Tag: ${xRobots.slice(0, 80)}` : 'No blocking X-Robots-Tag HTTP header',
+    'Server-level X-Robots-Tag headers override HTML meta tags and can silently deindex pages.',
+    'Remove noindex/none from X-Robots-Tag headers on public pages.');
+
+  const hasLang = /<html[^>]*\blang\s*=\s*["'][a-z]{2,}(?:-[a-z0-9]+)?["']/i.test(html);
+  add('html_lang', 'HTML Language Attribute', hasLang ? 'pass' : 'warn', hasLang ? 3 : 0, 3,
+    hasLang ? 'Valid <html lang="..."> attribute present' : 'Missing lang attribute on <html>',
+    'Search engines and screen readers use the lang attribute to identify page language and region.',
+    'Add lang="en" (or your primary language code) to the opening <html> tag.');
+
+  const hasFavicon = /<link[^>]*rel=["'][^"']*(?:icon|apple-touch-icon)[^"']*["']/i.test(html);
+  add('favicon', 'SERP Favicon', hasFavicon ? 'pass' : 'warn', hasFavicon ? 3 : 0, 3,
+    hasFavicon ? 'Favicon / touch-icon link tag present' : 'No favicon <link rel="icon"> found in HTML',
+    'Google Search displays your favicon next to search results, improving brand recognition and CTR.',
+    'Add <link rel="icon" href="/favicon.ico"> (and a PNG/SVG icon) in the document head.');
+
   const fastTtfb = meta.elapsedMs <= 1500;
   add('speed', 'Initial Response Time', fastTtfb ? 'pass' : 'warn', fastTtfb ? 5 : 2, 5,
     `Fetched in ${meta.elapsedMs} ms`,
     'Slow initial server responses hurt Core Web Vitals and crawl efficiency.',
     'Enable CDN/edge caching and minimize blocking server-side work.');
+
+  // AI Discoverability checks derived from homepage HTML
+  checks.push({
+    id: 'entity_sameas', category: 'ai_discoverability', label: 'Entity & Rich Schema (sameAs / FAQ)',
+    status: (hasSameAs && hasRichEntity) ? 'pass' : (hasSameAs || hasRichEntity) ? 'warn' : 'fail',
+    points: (hasSameAs && hasRichEntity) ? 5 : (hasSameAs || hasRichEntity) ? 3 : 0, maxPoints: 5,
+    evidence: `sameAs=${hasSameAs}, FAQ/Service/Product schema=${hasRichEntity}`,
+    why: 'AI answer engines rely on sameAs links and FAQ/Service schema to disambiguate your brand and cite services accurately.',
+    fix: 'Add official social/directory URLs to sameAs and mark up key services or FAQs with Service/FAQPage JSON-LD.',
+  });
+
+  const visibleText = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const wordCount = visibleText ? visibleText.split(' ').filter((w) => w.length > 1).length : 0;
+  const subHeadings = (html.match(/<h[23][\s>]/gi) || []).length;
+  const depthStatus = wordCount >= 180 && subHeadings >= 2 ? 'pass' : wordCount >= 60 ? 'warn' : 'fail';
+  checks.push({
+    id: 'content_depth', category: 'ai_discoverability', label: 'Server-Rendered Content Depth',
+    status: depthStatus,
+    points: depthStatus === 'pass' ? 5 : depthStatus === 'warn' ? 3 : 0, maxPoints: 5,
+    evidence: `${wordCount} visible words, ${subHeadings} H2/H3 heading(s) in initial HTML`,
+    why: 'Many AI crawlers do not execute heavy client-side JavaScript; thin HTML shells leave assistants with nothing to cite.',
+    fix: 'Ensure core service explanations and structured H2/H3 sections are rendered directly in initial HTML.',
+  });
+
+  // Web Security Header checks derived from HTTP response headers
+  const h = meta.headers || {};
+  const hasHsts = Boolean(h['strict-transport-security']);
+  checks.push({
+    id: 'hsts', category: 'web_security', label: 'HSTS (Strict-Transport-Security)',
+    status: hasHsts ? 'pass' : 'warn', points: hasHsts ? 5 : 0, maxPoints: 5,
+    evidence: hasHsts ? h['strict-transport-security'].slice(0, 80) : 'Missing Strict-Transport-Security header',
+    why: 'HSTS instructs browsers to always connect over HTTPS, preventing protocol downgrade attacks.',
+    fix: 'Send Strict-Transport-Security: max-age=31536000; includeSubDomains over HTTPS.',
+  });
+
+  const hasXfo = Boolean(h['x-frame-options']) || /frame-ancestors\b/i.test(h['content-security-policy'] || '');
+  const hasNosniff = /nosniff/i.test(h['x-content-type-options'] || '');
+  const secHdrStatus = (hasXfo && hasNosniff) ? 'pass' : (hasXfo || hasNosniff) ? 'warn' : 'fail';
+  checks.push({
+    id: 'sec_headers', category: 'web_security', label: 'Clickjacking & MIME Headers',
+    status: secHdrStatus, points: secHdrStatus === 'pass' ? 5 : secHdrStatus === 'warn' ? 3 : 0, maxPoints: 5,
+    evidence: `X-Frame-Options/frame-ancestors=${hasXfo}, nosniff=${hasNosniff}`,
+    why: 'X-Frame-Options and X-Content-Type-Options: nosniff prevent clickjacking overlays and MIME-sniffing exploits.',
+    fix: 'Add X-Frame-Options: DENY (or SAMEORIGIN) and X-Content-Type-Options: nosniff to HTTP responses.',
+  });
+
+  const hasCsp = Boolean(h['content-security-policy']);
+  checks.push({
+    id: 'csp', category: 'web_security', label: 'Content Security Policy (CSP)',
+    status: hasCsp ? 'pass' : 'warn', points: hasCsp ? 4 : 0, maxPoints: 4,
+    evidence: hasCsp ? 'Content-Security-Policy header present' : 'No Content-Security-Policy header detected',
+    why: 'CSP restricts where scripts and frames can load from, reducing cross-site scripting (XSS) impact.',
+    fix: 'Define a baseline Content-Security-Policy header restricting script-src, object-src, and frame-ancestors.',
+  });
 
   return checks;
 }
@@ -235,12 +323,14 @@ async function analyzeEmailDns(domain) {
     checks.push({ id, category: 'email_security', label, status, points, maxPoints, evidence, why, fix });
   };
 
-  const [mx, txt, dmarcTxt, mtaStsTxt, tlsRptTxt] = await Promise.all([
+  const [mx, txt, dmarcTxt, mtaStsTxt, tlsRptTxt, caaRecs, bimiTxt] = await Promise.all([
     dnsWithTimeout(() => dns.resolveMx(domain)),
     dnsWithTimeout(() => dns.resolveTxt(domain)),
     dnsWithTimeout(() => dns.resolveTxt(`_dmarc.${domain}`)),
     dnsWithTimeout(() => dns.resolveTxt(`_mta-sts.${domain}`)),
     dnsWithTimeout(() => dns.resolveTxt(`_smtp._tls.${domain}`)),
+    dnsWithTimeout(() => dns.resolveCaa(domain)),
+    dnsWithTimeout(() => dns.resolveTxt(`default._bimi.${domain}`)),
   ]);
 
   const mxList = (mx || []).map((r) => `${r.exchange} (prio ${r.priority})`);
@@ -290,6 +380,20 @@ async function analyzeEmailDns(domain) {
     'TLS-RPT alerts you when mail delivery TLS negotiations fail.',
     'Optionally add a _smtp._tls TXT record with rua=mailto:... for delivery reports.');
 
+  const hasCaa = Array.isArray(caaRecs) && caaRecs.length > 0;
+  add('caa', 'CAA Certificate Authority Record', hasCaa ? 'pass' : 'warn', hasCaa ? 5 : 0, 5,
+    hasCaa ? `${caaRecs.length} CAA record(s) configured` : 'No DNS CAA record found',
+    'CAA records restrict which Certificate Authorities are allowed to issue SSL certificates for your domain.',
+    'Publish DNS CAA records authorizing only your SSL certificate issuer (e.g. letsencrypt.org).');
+
+  const bimi = (bimiTxt || []).map((c) => c.join('')).find((t) => /v=BIMI1/i.test(t));
+  add('bimi', 'BIMI Brand Logo Record (Optional)', bimi ? 'pass' : 'info', bimi ? 3 : 0, 3,
+    bimi || `No default._bimi.${domain} record (optional)`,
+    'BIMI displays your verified brand logo next to emails in supported inboxes once DMARC is at quarantine or reject.',
+    'Once DMARC is enforced and you have an SVG Tiny-PS logo, publish a default._bimi TXT record.');
+
+  const results={mx,spf:txt,dmarc:dmarcTxt,mta_sts:mtaStsTxt,tls_rpt:tlsRptTxt,caa:caaRecs};
+  for(const c of checks) if(results[c.id]===null)c.status='unknown';
   return checks;
 }
 
@@ -374,39 +478,39 @@ exports.handler = async (event) => {
       fix: 'Optionally add a concise /llms.txt listing your core services and contact URL.',
     });
 
-    const seoMax = webChecks.reduce((s, c) => s + c.maxPoints, 0);
-    const seoPts = webChecks.reduce((s, c) => s + c.points, 0);
-    const seoScore = Math.min(100, Math.round((seoPts / seoMax) * 100));
+    const robotsText = hasRobots ? robotsRes.text : '';
+    const aiBotMatches = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'OAI-SearchBot']
+      .filter((bot) => new RegExp(`User-agent:\\s*${bot}[\\s\\S]{0,160}?Disallow:\\s*\\/\\s*$`, 'im').test(robotsText));
+    const hasContentSignal = /Content-Signal\s*:/i.test(robotsText);
+    webChecks.push({
+      id: 'ai_crawlers', category: 'ai_discoverability', label: 'AI Crawler Access (robots.txt)',
+      status: aiBotMatches.length ? 'warn' : 'pass',
+      points: aiBotMatches.length ? 1 : 4, maxPoints: 4,
+      evidence: aiBotMatches.length
+        ? `Blocked in robots.txt: ${aiBotMatches.join(', ')}`
+        : (hasRobots ? `No blanket AI crawler blocks${hasContentSignal ? ' · Content-Signal present' : ''}` : 'No robots.txt blocking AI crawlers'),
+      why: 'Blanket Disallow rules for GPTBot, ClaudeBot, or PerplexityBot prevent AI search assistants from indexing your pages.',
+      fix: 'Allow public marketing pages for AI search bots in /robots.txt (and optionally set Content-Signal directives).',
+    });
 
-    const emailMax = emailChecks.reduce((s, c) => s + c.maxPoints, 0);
-    const emailPts = emailChecks.reduce((s, c) => s + c.points, 0);
-    const emailScore = Math.min(100, Math.round((emailPts / emailMax) * 100));
-
-    const avg = Math.round((seoScore + emailScore) / 2);
-    const readinessLabel = avg >= 80 ? 'Strong Foundation' : avg >= 55 ? 'Needs Attention' : 'High Exposure';
-
-    const allChecks = [...webChecks, ...emailChecks];
-    const priorityOrder = { fail: 0, warn: 1, pass: 2 };
-    const topFindings = allChecks
-      .filter((c) => c.status !== 'pass')
-      .sort((a, b) => (priorityOrder[a.status] - priorityOrder[b.status]) || (b.maxPoints - a.maxPoints))
-      .slice(0, 3);
-
-    const scanId = `scan_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`;
+    const files={robots:robotsRes,ai_crawlers:robotsRes,sitemap:sitemapRes,llms:llmsRes};
+    for(const c of webChecks) {
+      if(Object.hasOwn(files,c.id)) {
+        if(![200,404,410].includes(files[c.id]?.status)) c.status='unknown';
+      } else if(siteRes.status!==200 || !siteRes.text.trim()) c.status='unknown';
+    }
+    const {checks:allChecks,summary,seoScore,emailScore,readinessLabel,topFindings}=assess([...webChecks,...emailChecks]);
+    const scanId='scan_'+crypto.randomUUID().replace(/-/g,'');
     const scannedAt = new Date().toISOString();
-    const summary = {
-      checksCount: allChecks.length,
-      passCount: allChecks.filter((c) => c.status === 'pass').length,
-      warnCount: allChecks.filter((c) => c.status === 'warn').length,
-      failCount: allChecks.filter((c) => c.status === 'fail').length,
-    };
-
+    summary.reference='SD-'+crypto.randomBytes(10).toString('hex').toUpperCase();
+    let saved=false;
     if (sql) {
       try {
         await sql`
           INSERT INTO grow_scans (id, domain, business_email, business_type, location, seo_score, email_score, readiness_label, findings_json, checks_json, summary_json, ip_hash)
-          VALUES (${scanId}, ${domain}, ${email}, ${businessType}, ${location}, ${seoScore}, ${emailScore}, ${readinessLabel}, ${JSON.stringify(topFindings)}::jsonb, ${JSON.stringify(allChecks)}::jsonb, ${JSON.stringify(summary)}::jsonb, ${ipHash})
+          VALUES (${scanId}, ${domain}, ${email}, ${businessType}, ${location}, ${seoScore}, ${emailScore}, ${readinessLabel}, ${sql.json(topFindings)}, ${sql.json(allChecks)}, ${sql.json(summary)}, ${ipHash})
         `;
+        saved=true;
       } catch (dbErr) {
         log.warn('Failed to persist grow_scan', { reason: dbErr.message });
       }
@@ -422,7 +526,7 @@ exports.handler = async (event) => {
       emailScore,
       readinessLabel,
       topFindings,
-      ...summary,
+      saved, summary, ...summary,
       scannedAt,
     });
   } catch (err) {
