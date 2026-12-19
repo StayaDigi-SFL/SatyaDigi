@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "@neon/auth": "^0.9.0",
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27",
     "postgres": "^4.3.0"
   }
 }
