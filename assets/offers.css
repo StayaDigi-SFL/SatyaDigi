@@ -1,0 +1,17 @@
+#plans{--gold:#dfbf89;padding-block:clamp(42px,6vw,90px);scroll-margin-top:60px}
+#plans small{font:12px monospace;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+#plans h2{margin:14px 0 36px;font:clamp(36px,4vw,60px)/1.1 Georgia;letter-spacing:-.04em}
+#plans em,#plans a,#plans summary{color:var(--gold)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw;align-items:start}
+#plans article{position:static;display:block;background:none;box-shadow:none;margin:0;padding:24px 0;border:0;border-radius:0;border-top:1px solid #dfbf8977}
+#plans h3{font:clamp(25px,2.3vw,36px) Georgia;margin:14px 0;letter-spacing:-.03em}
+.cost{font:24px Georgia}.cost span{font:14px Arial;color:#b5b9bf}
+#plans p,#plans li{font:16px/1.55 Arial;color:#c7c8ca}
+#plans ul{padding:0;list-style:none;margin:22px 0}
+#plans li{border-top:1px solid #ffffff18;padding:8px 0}
+#plans summary{cursor:pointer;padding:10px 0;font-size:15px}
+#plans a{display:inline-block;margin:12px 0;font-size:16px}
+#plans a:hover{text-decoration:underline}
+#plans>p{border-top:1px solid #ffffff28;padding-top:12px}
+#plans>p a{margin-left:8px}
+@media(max-width:900px){.offers{grid-template-columns:1fr}#plans>p a{margin-left:0}}

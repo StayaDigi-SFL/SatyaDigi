@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
       <a href="/#investigate">Investigate</a>
       <a href="/#plans">Plans</a>
       <a href="/about">About</a>
-      <a class="nav-cta" href="/contact">Enquire</a>
+      <a href="/grow/scan">Free scan</a><a class="nav-cta" href="/grow/scan#support">Support</a>
     </div>
   </nav>
 </header>
@@ -143,10 +143,13 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
           <label for="f-service">Area / Service *</label>
           <select id="f-service" required>
             <option value="">Select a service</option>
-            <option>Grow — Secure Launch (Website + Security)</option>
+            <option data-key="review">Technical review — Scan findings</option>
+            <option data-key="fix">Technical support — One-off fix</option>
+            <option data-key="audit">One-Time Audit ($149 USD)</option>
+            <option data-key="launch">Grow — Secure Launch (Website + Security)</option>
             <option>Grow — Search Visibility (SEO, AEO, GEO)</option>
             <option>Grow — Performance Marketing</option>
-            <option>Grow + Protect ($199+/mo)</option>
+            <option data-key="care">Grow + Protect ($199+/mo)</option>
             <option>Secure — Digital Security Audit</option>
             <option>Investigate — Mobile Forensics</option>
             <option>Investigate — UPI &amp; Financial Fraud</option>
@@ -192,6 +195,16 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 </footer>
 
 <script>
+const requestedService = new URLSearchParams(location.search).get('service');
+const serviceSelect = document.getElementById('f-service');
+const choice = [...serviceSelect.options].find(o => o.dataset.key === requestedService);
+if(choice) {
+  choice.selected = true;
+  const note = document.createElement('p');
+  note.textContent = 'Enquiry for ' + choice.text + '. You can change the service below.';
+  document.querySelector('h1').after(note);
+  serviceSelect.addEventListener('change', () => note.remove(), {once:true});
+}
 document.querySelectorAll('#query-form-fields .field').forEach(field => {
   const input = field.querySelector('input,select,textarea');
   const lbl = field.querySelector('label');

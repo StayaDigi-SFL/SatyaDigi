@@ -1,6 +1,6 @@
 # SatyaDigi Forensics Limited
 
-> Websites, SEO/AEO/GEO, Performance Marketing, and Digital Security Audits for businesses worldwide, paired with independent Digital Forensics and Section 63 BSA 2023 certification across India (Chandigarh, Delhi NCR, and pan-India).
+> Websites, SEO/AEO/GEO, Performance Marketing, and Digital Security Audits for businesses worldwide, paired with independent Digital Forensics and Section 63 BSA 2023 certification across India.
 
 ## Services
 - [SatyaDigi Grow (Websites, SEO/AEO/GEO & Performance Marketing)](https://satyadigi.com/grow)
@@ -22,10 +22,8 @@
 - [BNSS 2023 & BNS 2023 Digital Evidence Rules](https://satyadigi.com/guides/bnss-2023-digital-evidence)
 - [DPDPA 2023 SME Security Safeguards Checklist](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
 
-## Regional Practices & Policies
+## Policies
 - [About SatyaDigi Forensics Limited (Standards & Leadership)](https://satyadigi.com/about)
-- [Digital Forensics in Chandigarh & Tricity](https://satyadigi.com/chandigarh)
-- [Digital Forensics in Delhi NCR](https://satyadigi.com/delhi)
 - [Privacy Policy (DPDPA 2023)](https://satyadigi.com/privacy)
 - [Terms of Engagement](https://satyadigi.com/terms)
 

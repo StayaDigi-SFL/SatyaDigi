@@ -66,7 +66,7 @@
       "founder": {
         "@type": "Person",
         "name": "Prince Sharma",
-        "jobTitle": "Founder & Lead Examiner (CHFI)"
+        "jobTitle": "Founder & Lead Examiner"
       },
       "sameAs": [
         "https://x.com/SatyaDigi_SFL",
@@ -97,10 +97,6 @@
         "areaServed": "Worldwide",
         "availableLanguage": ["English", "Hindi"]
       },
-      "address": [
-        { "@type": "PostalAddress", "addressLocality": "Chandigarh", "addressCountry": "IN" },
-        { "@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN" }
-      ],
       "areaServed": ["Worldwide", "India"],
       "serviceType": [
         "Website Creation",
@@ -123,7 +119,7 @@ header,main,footer{width:min(88%,1440px);margin:auto}header,nav,form,footer{disp
 header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff20}
 a{color:inherit;text-decoration:none}a:hover,a:focus-visible,em{color:var(--gold)}
 header strong{font:32px Georgia;letter-spacing:-1.6px}nav{font-size:14px}
-.story{height:300vh}.stage{position:sticky;top:0;height:calc(100svh - 88px);min-height:540px;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto;align-items:center}
+.story{height:245vh}.stage{position:sticky;top:0;height:calc(100svh - 88px);min-height:540px;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto;align-items:center}
 canvas{width:112%;margin-left:-6%;aspect-ratio:1;max-height:67vh;object-fit:contain;pointer-events:none}
 h1{font:normal min(6.5vw,106px)/1.01 Georgia;letter-spacing:-.054em;margin:18px 0}
 .stage p{font-size:clamp(16px,1.4vw,21px);color:#c7c8ca;max-width:42ch;margin:22px 0 32px}
@@ -176,9 +172,10 @@ article:last-child{margin-bottom:8vh}
  .stage{height:calc(100svh - 96px)}
 }
 </style>
+<link rel="stylesheet" href="assets/offers.css">
 </head>
 <body>
-<a class="skip" href="#top">Skip to content</a><header><strong>SatyaDigi</strong><nav aria-label="Main navigation"><a href="/grow">Grow</a><a href="/dsa">Secure</a><a href="#investigate">Investigate</a><a href="#plans">Plans</a><a href="/about">About</a><a href="/contact">Contact ↗</a></nav></header>
+<a class="skip" href="#top">Skip to content</a><header><strong>SatyaDigi</strong><nav aria-label="Main navigation"><a href="/grow">Grow</a><a href="/dsa">Secure</a><a href="#investigate">Investigate</a><a href="/grow/scan#support">Support</a><a href="#plans">Plans</a><a href="/about">About</a><a href="/contact">Contact ↗</a></nav></header>
 <main id="top"><div class="story"><div class="stage"><div>
 <small id="chapter">01 / Discoverability</small>
 <h1>Grow online.<br><em>Stay secure.</em></h1>
@@ -204,51 +201,34 @@ article:last-child{margin-bottom:8vh}
 <article class="brand-scroll-card" style="--n:2"><span class="scroll-index">03 · Industrial &amp; Panels</span><h3>Om Electrical Works</h3><p>PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p><ul><li>PAN-India B2B search visibility &amp; lead capture</li><li>Business email &amp; account protection</li></ul><a class="deck-url" href="https://omelectricalworks.in" target="_blank" rel="noopener">omelectricalworks.in ↗</a></article>
 <article class="brand-scroll-card" style="--n:3"><span class="scroll-index">04 · Food &amp; Delivery</span><h3>Khana Peena Ghar Se</h3><p>Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p><ul><li>Local discovery &amp; mobile-first ordering</li><li>Account access controls &amp; clean backups</li></ul><a class="deck-url" href="https://khanapeenagharse.in" target="_blank" rel="noopener">khanapeenagharse.in ↗</a></article>
 </div></section>
-  <!-- PLANS (USD) -->
-  <section class="wrap deferred-section" id="plans">
-    <div class="head">
-      <p class="tag g">Plans (USD)</p>
-      <h2>Start where you are</h2>
-      <p>Billed in USD for worldwide clients. Direct ad spend and applicable taxes are extra.</p>
-    </div>
-    <div class="grid">
-      <div class="card door s">
-        <p class="tag">Security check</p>
-        <h3>One-Time Audit</h3>
-        <p class="price">$149 <small>one-time</small></p>
-        <ul>
-          <li>Up to 3 business accounts</li>
-          <li>2FA setup and session review</li>
-          <li>Written findings report</li>
-        </ul>
-        <a class="btn" href="/dsa">Get started</a>
-      </div>
-      <div class="card door feature g">
-        <p class="tag">New business</p>
-        <h3>Secure Launch</h3>
-        <p class="price">Custom <small>from $499 · quoted per site</small></p>
-        <ul>
-          <li>Custom mobile-first website</li>
-          <li>SPF, DKIM, DMARC email protection</li>
-          <li>2FA, backups, and SEO basics</li>
-        </ul>
-        <a class="btn grow-solid" href="/contact">Request a quote</a>
-      </div>
-      <div class="card door g">
-        <p class="tag">Ongoing</p>
-        <h3>Grow + Protect</h3>
-        <p class="price">$199+ <small>per month</small></p>
-        <ul>
-          <li>Search visibility (SEO, AEO, GEO)</li>
-          <li>Performance ad management</li>
-          <li>Monthly security hygiene</li>
-          <li>Day-to-day site &amp; security support</li>
-        </ul>
-        <a class="btn" href="/contact">Talk to us</a>
-      </div>
-    </div>
-  </section>
-
+<section id="plans" class="wrap offerings">
+  <small>Services &amp; plans · USD</small>
+  <h2>Build. Protect. <em>Maintain.</em></h2>
+  <div class="offers">
+    <article>
+      <small>01 / Build</small><h3>Secure Launch</h3>
+      <div class="cost">From $499 <span>per site</span></div>
+      <ul><li>Mobile-first website</li><li>Search setup and enquiry forms</li><li>Email authentication and backups</li></ul>
+      <details><summary>Scope and details</summary><p>We set up structured data, Search Console, SPF, DKIM, DMARC and two-factor authentication. We agree on pages, content and launch checks before quoting.</p></details>
+      <a href="/contact?service=launch">Request a launch quote ↗</a>
+    </article>
+    <article id="security">
+      <small>02 / Protect</small><h3>One-Time Audit</h3>
+      <div class="cost">$149 <span>one time</span></div>
+      <ul><li>Up to three business accounts</li><li>Two-factor authentication</li><li>Session review and written findings</li></ul>
+      <details><summary>Scope and details</summary><p>Choose the accounts to review. We check access and active sessions with you and document the next steps. Website development and ongoing monitoring are separate.</p></details>
+      <a href="/contact?service=audit">Ask about an audit ↗</a>
+    </article>
+    <article id="support">
+      <small>03 / Maintain</small><h3>Grow + Protect</h3>
+      <div class="cost">From $199 <span>per month</span></div>
+      <ul><li>Site updates and backup checks</li><li>Search visibility and ad management</li><li>Monthly account security review</li></ul>
+      <details><summary>Scope and details</summary><p>We can check broken links, form delivery and DNS changes. Agree on platforms, support hours, response times and reporting before monthly work begins.</p></details>
+      <a href="/contact?service=care">Discuss monthly care ↗</a>
+    </article>
+  </div>
+  <p>Taxes and advertising spend are extra. <a href="/grow/scan#support">Need a one-off technical fix? →</a></p>
+</section>
   <!-- INVESTIGATE (SEPARATE FORENSICS) -->
   <section class="wrap i deferred-section" id="investigate">
     <div class="card door">
@@ -271,8 +251,6 @@ article:last-child{margin-bottom:8vh}
         <a href="/guides/section-63-bsa-2023">Guide: Section 63 BSA 2023</a>
         <a href="/guides/chain-of-custody-hashes">Guide: Chain of Custody &amp; Hashes</a>
         <a href="/guides/bnss-2023-digital-evidence">Guide: BNSS 2023 Evidence</a>
-        <a href="/chandigarh">Chandigarh Practice</a>
-        <a href="/delhi">Delhi NCR Practice</a>
       </div>
     </div>
   </section>
@@ -298,7 +276,7 @@ article:last-child{margin-bottom:8vh}
     <div class="foot-grid">
       <div>
         <div class="foot-title">SatyaDigi Forensics Limited</div>
-        <p>Grow online, stay secure, and investigate with court-ready digital forensics. Serving businesses worldwide and legal clients across Chandigarh, Delhi NCR, and pan-India.</p>
+        <p>Grow online, stay secure, and investigate with court-ready digital forensics. Serving businesses worldwide and legal clients across India.</p>
       </div>
       <div>
         <div class="foot-title">Grow &amp; Secure</div>
@@ -322,8 +300,6 @@ article:last-child{margin-bottom:8vh}
         <div class="foot-title">Company</div>
         <div class="foot-links">
           <a href="/about">About &amp; Standards</a>
-          <a href="/chandigarh">Chandigarh</a>
-          <a href="/delhi">Delhi NCR</a>
           <a href="mailto:info@satyadigi.com">info@satyadigi.com</a>
         </div>
       </div>
@@ -371,12 +347,41 @@ const points=[],pi=Math.PI
 for(let j=0;j<64;j++)for(let i=0;i<120;i++){
  const u=i/120,v=(j+.5)/64,t=u*2*pi,r=Math.sin(pi*v),a=Math.cos(t),b=Math.sin(t)
  const globe=[r*a,Math.cos(pi*v),r*b]
- const width=.81*(1-Math.pow(v,4))**.65
+ const width=.81*(1-Math.pow(v,3.4))**.78
  const shield=[width*a,1.13-2.1*v-.32*Math.abs(a)*(1-v)**6,.27*b+.15*(1-a*a)]
- const angle=t,radius=.04+.94*v
+ const angle=t*120/119,radius=.04+.94*v
  const X=radius*Math.cos(angle),Y=radius*Math.sin(angle)
  const print=[.84*X+.16*Y,1.07*Y+.12*Math.sin(4*X+Y)-.04,.46*(1-radius*radius)]
  points.push([globe,shield,print,j,i])
+}
+// Simplified coastlines in longitude / latitude for the decorative globe.
+const atlas=new Path2D([
+'M-17 15L-16 28 -6 36 11 37 12 32 24 31 33 30 43 12 51 12 42 1 40 -13 34 -19 35 -25 26 -34 18 -35 11 -17 13 -5 9 4 1 6 -9 4Z',
+'M-10 36L-9 44 -1 44 -5 49 9 54 20 55 13 58 5 58 7 64 25 71 36 68 32 61 42 65 61 69 70 66 83 73 106 77 123 71 142 73 166 68 180 65 174 56 160 62 157 51 150 59 139 54 134 43 128 34 122 37 120 26 108 21 109 12 104 9 100 16 103 2 96 10 93 22 88 22 80 9 77 8 72 21 66 25 57 25 56 28 48 30 55 22 60 22 54 16 43 12 35 31 36 36 26 36 29 41 39 42 34 46 28 45 24 39 23 36 16 44 12 45 18 38 15 37 8 44 3 42 0 38Z',
+'M-8 50L1 52 -5 59 -7 56Z M-11 51L-6 52 -7 55 -10 55Z M44 -25L49 -18 50 -12 46 -16Z M112 -22L122 -16 131 -12 138 -17 143 -11 153 -28 146 -39 132 -32 116 -35Z M95 6L107 -6 102 -5Z M109 2L116 7 119 -4 111 -3Z M130 32L141 44 142 39 136 34Z',
+'M-81 9L-69 12 -49 0 -35 -7 -42 -22 -52 -32 -68 -55 -75 -47 -70 -25 -81 -6Z M-168 66L-140 70 -93 73 -58 52 -79 34 -81 25 -97 27 -86 16 -78 9 -91 14 -117 31 -126 51 -150 60Z M-52 60L-72 77 -21 83 -25 68Z'
+].join(' '))
+const land=[]
+for(let lat=-80;lat<80;lat+=1.35){
+ const y=lat*pi/180,r=Math.cos(y)
+ for(let lon=-180;lon<180;lon+=1.35/r){
+  if(atlas && c.isPointInPath(atlas,lon,lat))land.push([r*Math.sin((lon-38)*pi/180),Math.sin(y),r*Math.cos((lon-38)*pi/180)])
+ }
+}
+function earth(turn,opacity){
+ const co=Math.cos(turn),si=Math.sin(turn)
+ c.save();c.rotate(-.19)
+ c.strokeStyle=lineColor;c.fillStyle=particle
+ c.globalAlpha=.5*opacity;c.lineWidth=.002
+ c.beginPath();c.arc(0,0,.902,0,2*pi);c.stroke()
+ for(const [x,y,z] of land){
+   const d=z*co+x*si
+   if(d<.16)continue
+   const scale=.89/(1-.16*d)
+   c.globalAlpha=opacity*(.35+.62*d)
+   c.fillRect((x*co-z*si)*scale,-y*scale,.009,.009)
+ }
+ c.restore()
 }
 let active=-1
 function draw(progress){
@@ -391,19 +396,23 @@ function draw(progress){
  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
  }
  const index=Math.min(1,Math.floor(progress)),f=progress-index,k=f*f*(3-2*f)
- const turn=progress*pi*2+.25*Math.sin(progress*pi/2),cos=Math.cos(turn),sin=Math.sin(turn)
- c.setTransform(540,0,0,540,600,600);c.clearRect(-2,-2,4,4)
+ const turn=progress*pi*2+.15*Math.sin(progress*pi/2),cos=Math.cos(turn),sin=Math.sin(turn)
+ const pixels=Math.min(1800,Math.ceil(Math.min(c.canvas.clientWidth,c.canvas.clientHeight)*Math.max(2,devicePixelRatio)))
+ if(pixels && pixels!==c.canvas.width)c.canvas.width=c.canvas.height=pixels
+ const half=c.canvas.width/2
+ c.setTransform(half*.9,0,0,half*.9,half,half);c.clearRect(-2,-2,4,4)
  const glow=c.createRadialGradient(0,0,0,0,0,1.1)
  glow.addColorStop(0,halo+'20');glow.addColorStop(1,halo+'00');c.fillStyle=glow;c.fillRect(-2,-2,4,4)
  c.fillStyle=particle
  let lastX,lastY
  for(const point of points){
  const j=point[3],i=point[4]
- const [x,y,z]=point[index].map((value,n)=>value*(1-k)+point[index+1][n]*k)
+ const from=point[index],to=point[index+1]
+ const x=from[0]+(to[0]-from[0])*k,y=from[1]+(to[1]-from[1])*k,z=from[2]+(to[2]-from[2])*k
  const depth=z*cos+x*sin,scale=.89/(1-.16*depth)
  const X=(x*cos-z*sin)*scale,Y=-y*scale
- const fade=progress>1 && (j%2 || (i+Math.round(6*Math.sin(j*.18)))%43<4)?1-k:1
- c.globalAlpha=Math.min(1,.49+.42*depth+.14*Math.cos(j*.31+i*.11))*fade
+ const fade=progress>1 && (j%2 || (i+j*7)%119===0)?1-k:1
+ c.globalAlpha=Math.max(0,Math.min(1,.49+.42*depth+.14*Math.cos(j*.31+i*.11)))*fade*(index===0?.17+.83*k:1)
  const size=.005+depth*.002
  c.fillRect(X,Y,size,size)
  if(index===1 && k>.01 && i>0 && fade===1){
@@ -411,6 +420,13 @@ function draw(progress){
    c.beginPath();c.moveTo(lastX,lastY);c.lineTo(X,Y);c.stroke()
  }
  lastX=X;lastY=Y
+ }
+ if(progress<1)earth(turn,1-k)
+ const edge=1-Math.min(1,Math.abs(progress-1)*4)
+ if(edge>0){
+   c.save();c.globalAlpha=edge*.84;c.strokeStyle=lineColor;c.lineWidth=.005
+   const outline=new Path2D('M0 -1.01 Q.38 -.81 .73 -.73 C.73 .36 .56 .64 0 .91 C-.56 .64 -.73 .36 -.73 -.73 Q-.38 -.81 0 -1.01Z')
+   c.stroke(outline);c.scale(.93,.93);c.lineWidth=.002;c.stroke(outline);c.restore()
  }
  c.globalAlpha=Math.max(0,1-progress*2)
  c.strokeStyle=lineColor;c.lineWidth=.002
@@ -423,11 +439,14 @@ function draw(progress){
 }
 const track=$('.story'),stage=$('.stage')
 function range(){return track.offsetHeight-stage.offsetHeight}
-let pending=false
+let pending=false,shown=0
 function update(){
  pending=false
  if(staticView.matches){draw(Math.max(0,active));return}
- draw(Math.min(2,Math.max(0,-2*track.getBoundingClientRect().top/range())))
+ const goal=Math.min(2,Math.max(0,-2*track.getBoundingClientRect().top/range()))
+ shown=Math.abs(goal-shown)<.002?goal:shown+(goal-shown)*.24
+ draw(shown)
+ if(shown!==goal){pending=true;requestAnimationFrame(update)}
 }
 buttons.forEach((el,i)=>el.onclick=()=>staticView.matches?draw(i):scrollTo({top:track.offsetTop+range()*i/2,behavior:'smooth'}))
 addEventListener('scroll',()=>{if(!pending&&!staticView.matches){pending=true;requestAnimationFrame(update)}})

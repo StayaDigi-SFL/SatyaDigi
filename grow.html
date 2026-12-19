@@ -286,19 +286,20 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 }
 </style>
 <link rel="stylesheet" media="screen" href="assets/midnight.css">
+<link rel="stylesheet" href="assets/offers.css">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to main content</a>
 <header>
   <nav class="wrap" aria-label="Main navigation">
-    <a class="logo" href="/index.html">SatyaDigi</a>
+    <a class="logo" href="/">SatyaDigi</a>
     <div class="links">
-      <a href="#services">Services</a>
       <a href="#process">How we work</a>
-      <a href="#security">Security included</a>
+      <a href="/grow/scan">Free scan</a>
+      <a href="/grow/scan#support">Technical support</a>
       <a href="#plans">Plans</a>
       <a href="#faq">Questions</a>
-      <a href="/dsa.html">Digital Security Audit</a>
+      <a href="/dsa">Digital Security Audit</a>
       <a href="/contact">Enquire</a>
     </div>
   </nav>
@@ -334,46 +335,36 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
     </div>
   </section>
 
-  <!-- 2. WHAT YOU GET (UNIFIED SCOPE) -->
-  <section class="wrap g" id="services">
-    <div class="head">
-      <p class="tag">What You Get</p>
-      <h2>Build, protect, and maintain</h2>
-      <p>Clear scope and measurable reporting, without vanity metrics or ranking promises.</p>
-    </div>
-    <div class="grid">
-      <article class="card g">
-        <p class="tag">01 · Build &amp; Search</p>
-        <h3>Websites &amp; Visibility</h3>
-        <p>Fast, mobile-first websites paired with technical SEO, AEO/GEO structured markup, and conversion-tracked ads.</p>
-        <ul>
-          <li><strong>Included</strong>Custom build, schema, Search Console setup, and clear enquiry paths.</li>
-          <li><strong>Reported</strong>Speed checks, indexing coverage, enquiries, and ad spend ROI.</li>
-        </ul>
-      </article>
-
-      <article class="card s" id="security">
-        <p class="tag">02 · Security Baseline</p>
-        <h3>Accounts &amp; Email Locked Down</h3>
-        <p>Every build includes baseline safeguards against domain spoofing, phishing, and account hijacking.</p>
-        <ul>
-          <li><strong>Email DNS</strong>SPF, DKIM, and DMARC checks on your business domain.</li>
-          <li><strong>Access &amp; Recovery</strong>2FA setup, least-privilege roles, and versioned backups.</li>
-        </ul>
-      </article>
-
-      <article class="card g" id="support">
-        <p class="tag">03 · Ongoing Care</p>
-        <h3>Day-to-Day Support</h3>
-        <p>Your website and accounts stay looked after after launch, with clear tracking in your client portal.</p>
-        <ul>
-          <li><strong>Site &amp; Hygiene</strong>Routine updates, broken-link checks, and verified backups.</li>
-          <li><strong>Incident Help</strong>Quick help if logins, emails, or ad accounts look suspicious.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
+  <div id="services">
+<section id="plans" class="wrap offerings">
+  <small>Services &amp; plans · USD</small>
+  <h2>Build. Protect. <em>Maintain.</em></h2>
+  <div class="offers">
+    <article>
+      <small>01 / Build</small><h3>Secure Launch</h3>
+      <div class="cost">From $499 <span>per site</span></div>
+      <ul><li>Mobile-first website</li><li>Search setup and enquiry forms</li><li>Email authentication and backups</li></ul>
+      <details><summary>Scope and details</summary><p>We set up structured data, Search Console, SPF, DKIM, DMARC and two-factor authentication. We agree on pages, content and launch checks before quoting.</p></details>
+      <a href="/contact?service=launch">Request a launch quote ↗</a>
+    </article>
+    <article id="security">
+      <small>02 / Protect</small><h3>One-Time Audit</h3>
+      <div class="cost">$149 <span>one time</span></div>
+      <ul><li>Up to three business accounts</li><li>Two-factor authentication</li><li>Session review and written findings</li></ul>
+      <details><summary>Scope and details</summary><p>Choose the accounts to review. We check access and active sessions with you and document the next steps. Website development and ongoing monitoring are separate.</p></details>
+      <a href="/contact?service=audit">Ask about an audit ↗</a>
+    </article>
+    <article id="support">
+      <small>03 / Maintain</small><h3>Grow + Protect</h3>
+      <div class="cost">From $199 <span>per month</span></div>
+      <ul><li>Site updates and backup checks</li><li>Search visibility and ad management</li><li>Monthly account security review</li></ul>
+      <details><summary>Scope and details</summary><p>We can check broken links, form delivery and DNS changes. Agree on platforms, support hours, response times and reporting before monthly work begins.</p></details>
+      <a href="/contact?service=care">Discuss monthly care ↗</a>
+    </article>
+  </div>
+  <p>Taxes and advertising spend are extra. <a href="/grow/scan#support">Need a one-off technical fix? →</a></p>
+</section>
+  </div>
   <!-- 3. HOW WE WORK -->
   <div class="band" id="process">
     <section class="wrap">
@@ -389,51 +380,6 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
       </div>
     </section>
   </div>
-
-  <!-- 5. PLANS (USD) -->
-  <section class="wrap deferred-section" id="plans">
-    <div class="head">
-      <p class="tag">Plans (USD)</p>
-      <h2>Start where you are</h2>
-      <p>Billed in USD for worldwide clients. Direct ad spend and applicable taxes are extra.</p>
-    </div>
-    <div class="grid">
-      <div class="card door s">
-        <p class="tag">Security check</p>
-        <h3>One-Time Audit</h3>
-        <p class="price">$149 <small>one-time</small></p>
-        <ul>
-          <li>Up to 3 business accounts</li>
-          <li>2FA setup and session review</li>
-          <li>Written findings report</li>
-        </ul>
-        <div class="plan-cta"><a class="btn" href="/contact">Get started</a></div>
-      </div>
-      <div class="card door feature g">
-        <p class="tag">New business</p>
-        <h3>Secure Launch</h3>
-        <p class="price">Custom <small>from $499 · quoted per site</small></p>
-        <ul>
-          <li>Custom mobile-first website</li>
-          <li>SPF, DKIM, DMARC email protection</li>
-          <li>2FA, backups, and SEO basics</li>
-        </ul>
-        <div class="plan-cta"><a class="btn solid" href="/contact">Request a quote</a></div>
-      </div>
-      <div class="card door g">
-        <p class="tag">Ongoing</p>
-        <h3>Grow + Protect</h3>
-        <p class="price">$199+ <small>per month</small></p>
-        <ul>
-          <li>Search visibility (SEO, AEO, GEO)</li>
-          <li>Performance ad management</li>
-          <li>Monthly security hygiene</li>
-          <li>Day-to-day site &amp; security support</li>
-        </ul>
-        <div class="plan-cta"><a class="btn" href="/contact">Talk to us</a></div>
-      </div>
-    </div>
-  </section>
 
   <!-- 5. COMMON QUESTIONS -->
   <div class="band deferred-section" id="faq">
@@ -484,7 +430,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 
 <footer>
   <div class="wrap foot-row">
-    <div>SatyaDigi · Worldwide · Chandigarh · Delhi NCR</div>
+    <div>SatyaDigi · Worldwide</div>
     <div class="foot-links">
       <a href="/index.html">Forensics</a>
       <a href="/dsa.html">Security Audit</a>
