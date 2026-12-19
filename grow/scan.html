@@ -494,16 +494,31 @@ async function initGoogleSignIn(){
       if(!window.google?.accounts?.id) return;
       window.google.accounts.id.initialize({
         client_id: cfg.googleClientId,
+        ux_mode: 'popup',
         callback: async (resp) => {
-          const r2 = await fetch('/.netlify/functions/auth-request-link', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'google', credential: resp.credential, scanId: currentScanId })
-          });
-          const d2 = await r2.json();
-          if(d2.portalToken){
+          const okEl = document.getElementById('u-ok');
+          const errEl = document.getElementById('u-err');
+          okEl.style.display = 'none'; errEl.style.display = 'none';
+          try {
+            okEl.textContent = 'Verifying Google sign-in...';
+            okEl.style.display = 'block';
+            const r2 = await fetch('/.netlify/functions/auth-request-link', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'google', credential: resp.credential, scanId: currentScanId })
+            });
+            const d2 = await r2.json();
+            if(!r2.ok || !d2.portalToken) throw new Error(d2.error || 'Google sign-in failed.');
             localStorage.setItem('sd_grow_token', d2.portalToken);
-            if(currentScanId) await unlockWithParams({ scanId: currentScanId }, d2.portalToken);
+            if(currentScanId){
+              await unlockWithParams({ scanId: currentScanId }, d2.portalToken);
+            } else {
+              okEl.textContent = `Signed in as ${d2.email}. Enter a domain above to scan and view your full report.`;
+            }
+          } catch(err) {
+            okEl.style.display = 'none';
+            errEl.textContent = err.message || 'Google sign-in could not be completed.';
+            errEl.style.display = 'block';
           }
         }
       });
