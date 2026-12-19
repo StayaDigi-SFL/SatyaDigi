@@ -70,13 +70,14 @@ h1 em{font:italic 600 1.06em var(--display);color:var(--grow)}
 .lead{color:var(--muted);max-width:60ch;margin-bottom:32px}
 
 .scan-box{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:32px}
-.form-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px;align-items:end}
-.field label{display:flex;justify-content:space-between;align-items:center;font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:1.35fr 1.15fr 1fr auto;gap:14px;align-items:end}
+.field label{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap;font:11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;height:16px}
 .field .tick{color:var(--grow);font-weight:700;opacity:0;transform:scale(.5);transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.4,.4,1)}
 .field.is-valid .tick{opacity:1;transform:scale(1)}
 .field.is-valid input,.field.is-valid select{border-color:rgba(155,227,176,.55)}
-.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--ivory);font:16px var(--serif);transition:border-color .2s ease}
-.btn{font:600 13px var(--sans);letter-spacing:.04em;padding:13px 22px;border-radius:999px;border:none;background:var(--grow);color:#111;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
+.field input,.field select{width:100%;height:46px;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:0 14px;color:var(--ivory);font:16px/44px var(--serif);transition:border-color .2s ease;-webkit-appearance:none;appearance:none}
+.field select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23ffffff' stroke-opacity='.65' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.btn{font:600 13px var(--sans);letter-spacing:.04em;height:46px;padding:0 22px;border-radius:999px;border:none;background:var(--grow);color:#111;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
 .btn:active,.nav-cta:active,.f-btn:active{transform:scale(.95)}
 .btn.ghost{background:transparent;color:#fff;border:1px solid var(--border2)}
 .btn.sm{padding:8px 14px;font-size:11.5px}
@@ -157,7 +158,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 @media print{#support,.help-path{display:none}}
 </style>
 <link rel="stylesheet" media="screen" href="../assets/midnight.css">
-<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script></head>
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/assets/assessment.css"></head>
 <body>
 <nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
   <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
@@ -171,7 +172,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 <main class="wrap">
   <span class="eyebrow"><a href="/grow">← Back to Grow</a> / Free scanner</span>
   <h1>Check your website<br>and <em>email security.</em></h1>
-  <p class="lead">Get two scores, see the evidence and find out what to fix first. Only your domain is required.</p>
+  <p class="lead">See four category scores, see the evidence and find out what to fix first. Only your domain is required.</p>
 
   <section id="scan" class="scan-box" aria-label="Domain scanner">
     <div class="form-grid">
@@ -204,36 +205,20 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
   </section>
 
   <section class="results" id="results" aria-live="polite">
-    <div class="score-grid">
-      <div class="score-card">
-        <span class="tag" style="color:var(--grow)">SEO &amp; Discoverability</span>
-        <div class="score-num" id="r-seo">--<small>/100</small></div>
-        <p style="color:var(--muted);font-size:15px">HTTPS, meta tags, schema, sitemaps, and crawlability.</p>
-      </div>
-      <div class="score-card">
-        <span class="tag">Domain Email Security</span>
-        <div class="score-num" id="r-email">--<small>/100</small></div>
-        <p style="color:var(--muted);font-size:15px">MX, SPF, DMARC spoofing policy, DKIM, and TLS records.</p>
-      </div>
-      <div class="score-card">
-        <span class="tag" style="color:#fff">Overall Readiness</span>
-        <div class="score-num" id="r-label" style="font-size:28px;line-height:1.2">--</div>
-        <p id="r-counts" style="color:var(--muted);font:13px var(--mono);margin-top:8px"></p>
-      </div>
-    </div>
-
+    <div id="health"></div>
+    <div id="proposal"></div>
     <div id="teaser-wrap">
       <h2 style="font:600 28px var(--display);margin-bottom:14px">What to fix first</h2>
       <div class="findings" id="r-findings"></div>
     </div>
 
-    <p class="help-path"><a href="#support">Compare support options ↓</a></p>
+
     <div class="unlock-box" id="unlock-box">
       <div class="unlock-row">
         <div>
           <span class="tag" style="color:var(--grow)">Complete Technical Report</span>
-          <h3 style="font:600 26px var(--display);margin-bottom:6px">Unlock all 20 checks, priority &amp; fix instructions</h3>
-          <p style="color:var(--muted);font-size:16px">Sign in with Google or request a passwordless magic link to view every pass/warn/fail check, export PDF, or share a 7-day report link.</p>
+          <h3 style="font:600 26px var(--display);margin-bottom:6px"><span id="unlock-count">View the complete assessment</span></h3>
+          <p style="color:var(--muted);font-size:16px">Sign in with Google or request a passwordless magic link to view the evidence and recommended outcomes, export PDF, or share a 7-day report link.</p>
           <div class="magic-form">
             <input type="email" id="u-email" placeholder="you@company.com">
             <button type="button" class="btn" id="magic-btn" onclick="requestMagicLink()">Send Magic Link →</button>
@@ -253,24 +238,27 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
         <div>
           <span class="tag" style="color:var(--grow)">Unlocked Full Report</span>
           <h2 style="font:600 30px var(--display)" id="fr-title">Complete Technical Breakdown</h2>
+          <p id="fr-cat-summary" style="color:var(--muted);font:12.5px var(--mono);margin-top:6px"></p>
         </div>
-        <a href="/client.html">Client portal ↗</a>
+        <a data-owner href="/client.html">Client portal ↗</a>
         <div class="report-actions" style="display:flex;gap:10px;flex-wrap:wrap">
-          <button type="button" class="btn sm" onclick="rescanCurrent()">↻ Rescan</button>
+          <button type="button" class="btn sm" data-owner onclick="rescanCurrent()">↻ Rescan</button>
           <button type="button" class="btn ghost sm" onclick="window.print()">Download / Print PDF</button>
-          <button type="button" class="btn ghost sm" id="share-btn" onclick="createShareLink()">Share 7-Day Link</button>
-          <a class="btn ghost sm" href="/contact?service=review">Request a technical review →</a>
+          <button type="button" class="btn ghost sm" id="share-btn" data-owner onclick="shareAction()">Share 7-Day Link</button>
+          <button type="button" data-owner class="btn ghost sm" onclick="shareAction(true)">Revoke all links</button>
         </div>
       </div>
       <div class="ok-box" id="share-ok"></div>
       <div class="filters" id="f-tabs" style="margin-bottom:16px">
-        <div class="f-slider" id="f-slider"></div>
+        
         <button type="button" class="f-btn active" onclick="filterChecks('all',this)">All</button>
         <button type="button" class="f-btn" onclick="filterChecks('fail',this)">Failed</button>
         <button type="button" class="f-btn" onclick="filterChecks('warn',this)">Warnings</button>
         <button type="button" class="f-btn" onclick="filterChecks('pass',this)">Passed</button>
+        <button class="f-btn" onclick="filterChecks('unknown',this)">Unable to verify</button>
+        <button class="f-btn" onclick="filterChecks('info',this)">Optional</button>
       </div>
-      <div class="findings" id="fr-checks"></div>
+      <p id="filter-empty" hidden>No checks match this filter.</p><div class="findings" id="fr-checks"></div>
     </div>
 
     <p class="disclaimer" id="r-meta"></p>
@@ -287,44 +275,19 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
   </div>
 </footer>
 
+<script src="/assets/report-prices.js"></script><script src="/assets/assessment.js"></script>
 <script>
 let currentScanId = null;
 let currentDomain = '';
 let allUnlockedChecks = [];
 
-function esc(s){ return String(s || '').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-function renderCheckCard(f){
-  const help = f.category === 'email_security' ? ['/secure#email','Email security'] :
-    ['website_seo','ai_discoverability'].includes(f.category) ? ['/grow#seo','Search visibility'] : null;
-  const metaLine = f.priority ? `<span style="font:11.5px var(--mono);color:var(--muted)">Priority: ${esc(f.priority)} · Effort: ${esc(f.effort||'')}</span>` : '';
-  return `
-    <div class="finding ${esc(f.status)}">
-      <div class="finding-head">
-        <h3>${esc(f.label)}</h3>
-        <div style="display:flex;gap:10px;align-items:center">${metaLine}<span class="badge ${esc(f.status)}">${esc(f.status)}</span></div>
-      </div>
-      <p><strong>Evidence detected:</strong> <code>${esc(f.evidence)}</code></p>
-      <p><strong>Why it matters:</strong> ${esc(f.why)}</p>
-      <p><strong>Recommended fix:</strong> ${esc(f.fix)}</p>
-      ${help && ['fail','warn'].includes(f.status) ? '<a href="'+help[0]+'">'+help[1]+' options →</a>' : ''}
-    </div>
-  `;
-}
-
-function showScoreHeader(d){
-  currentScanId = d.scanId;
-  currentDomain = d.domain;
-  document.getElementById('s-domain').value = d.domain;
-  document.getElementById('r-seo').innerHTML = `${d.seoScore}<small>/100</small>`;
-  document.getElementById('r-email').innerHTML = `${d.emailScore}<small>/100</small>`;
-  document.getElementById('r-label').textContent = d.readinessLabel;
-  const sum = d.summary || d;
-  document.getElementById('r-counts').textContent = `${sum.passCount} passed · ${sum.warnCount} warnings · ${sum.failCount} failed (${sum.checksCount} checks)`;
-  document.getElementById('r-meta').textContent =
-    `Last scanned: ${new Date(d.scannedAt).toLocaleString()} · Scan ID: ${d.scanId} · Disclaimer: Automated technical snapshot, not a full manual audit. No ranking or AI citation guarantee is implied.`;
-  document.getElementById('results').style.display = 'block';
-}
+function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');}
+const CAT_LABELS = {
+  website_seo: 'Website SEO',
+  ai_discoverability: 'AI Discoverability',
+  web_security: 'Web Security',
+  email_security: 'Email Security',
+};
 
 async function runScan(){
   const domain = document.getElementById('s-domain').value.trim();
@@ -351,19 +314,23 @@ async function runScan(){
     if(email) document.getElementById('u-email').value = email;
     showScoreHeader(d);
 
-    const savedJwt = localStorage.getItem('sd_grow_token');
+    byId('proposal').replaceChildren();
+    byId('full-report').style.display='none';
+    byId('unlock-count').textContent='View all '+d.checksCount+' checks and recommended outcomes';
+    const savedJwt = d.saved && sessionToken();
     if(savedJwt){
-      await unlockWithParams({ scanId: d.scanId }, savedJwt);
-      return;
+      try {await unlockWithParams({scanId:d.scanId},savedJwt);return;}
+      catch(e){errBox.textContent=e.message;errBox.style.display='block';}
     }
 
     document.getElementById('teaser-wrap').style.display = 'block';
-    document.getElementById('unlock-box').style.display = 'block';
+    byId('unlock-box').style.display = d.saved?'block':'none';
+    if(!d.saved)byId('r-meta').textContent='Preview only. This report could not be saved. Please retry later.';
     document.getElementById('full-report').style.display = 'none';
 
     const fEl = document.getElementById('r-findings');
     fEl.innerHTML = (!d.topFindings || !d.topFindings.length)
-      ? '<div class="finding pass"><h3>No critical issues detected in this snapshot</h3><p>Unlock the full report below to inspect all 20 checks.</p></div>'
+      ? '<div class="finding pass"><h3>No confirmed priority findings</h3><p>Review any unverified checks before drawing conclusions.</p></div>'
       : d.topFindings.map(renderCheckCard).join('');
 
     document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -417,27 +384,8 @@ async function unlockWithParams(payload, bearer){
     throw new Error(d.error || 'Could not unlock report.');
   }
   if(d.portalToken) localStorage.setItem('sd_grow_token', d.portalToken);
-  showScoreHeader(d);
-  allUnlockedChecks = d.checks || [];
-  document.getElementById('teaser-wrap').style.display = 'none';
-  document.getElementById('unlock-box').style.display = 'none';
-  document.getElementById('full-report').style.display = 'block';
-  document.getElementById('fr-title').textContent = `Complete Technical Breakdown · ${d.domain}`;
-  filterChecks('all', document.querySelector('.filters .f-btn'));
+  fullReport(d);
   return d;
-}
-
-function filterChecks(status, btn){
-  document.querySelectorAll('.filters .f-btn').forEach(b => b.classList.remove('active'));
-  if(btn){
-    btn.classList.add('active');
-    const sl = document.getElementById('f-slider');
-    if(sl){ sl.style.width = btn.offsetWidth + 'px'; sl.style.transform = `translateX(${btn.offsetLeft - 4}px)`; }
-  }
-  const list = status === 'all' ? allUnlockedChecks : allUnlockedChecks.filter(c => c.status === status);
-  document.getElementById('fr-checks').innerHTML = list.length
-    ? list.map(renderCheckCard).join('')
-    : '<p style="color:var(--muted)">No checks in this category.</p>';
 }
 
 document.querySelectorAll('.scan-box .field').forEach(field => {
@@ -463,23 +411,6 @@ async function rescanCurrent(){
   if(!currentDomain) return;
   document.getElementById('s-domain').value = currentDomain;
   await runScan();
-}
-
-async function createShareLink(){
-  const jwt = localStorage.getItem('sd_grow_token');
-  const okEl = document.getElementById('share-ok');
-  if(!jwt || !currentScanId) return;
-  const r = await fetch('/.netlify/functions/report-unlock', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
-    body: JSON.stringify({ scanId: currentScanId, createShare: true })
-  });
-  const d = await r.json();
-  if(d.shareUrl){
-    try { await navigator.clipboard.writeText(d.shareUrl); } catch{}
-    okEl.textContent = `Shareable link (valid 7 days, copied): ${d.shareUrl}`;
-    okEl.style.display = 'block';
-  }
 }
 
 async function initGoogleSignIn(){
@@ -540,6 +471,14 @@ window.addEventListener('DOMContentLoaded', async () => {
       await unlockWithParams({ share });
     } else if(token){
       await unlockWithParams({ token, scanId });
+      history.replaceState(null,'','/grow/scan?scanId='+encodeURIComponent(scanId));
+    } else if(scanId && sessionToken()){
+      await unlockWithParams({scanId},sessionToken());
+    } else if(scanId){
+      currentScanId=scanId;
+      byId('results').style.display='block';
+      byId('teaser-wrap').style.display='none';
+      byId('unlock-box').style.display='block';
     } else if(domainParam){
       document.getElementById('s-domain').value = domainParam;
       await runScan();
