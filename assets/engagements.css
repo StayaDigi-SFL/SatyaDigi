@@ -38,3 +38,35 @@
   #app .topbar-brand{font-size:15px;letter-spacing:2px}
   #app .topbar .topbar-btn{padding:8px;white-space:nowrap}
 }
+.wf-hub,#work-home{margin:14px 0 24px}
+.wf-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 13px}
+.wf-tabs button{background:transparent;padding:7px 13px;border-radius:24px;font-size:13px}
+.wf-tabs button[aria-pressed=true]{background:#193f34;color:#fffaf0}
+.wf-stats,.wf-catalogue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.wf-stats>div,.wf-catalogue article,.wf-profile-card,.wf details{background:#fffefaab;border:1px solid var(--edge);border-radius:15px;padding:14px 18px}
+.wf-stats>div:first-child,.wf-next{background:linear-gradient(120deg,#f6edd5,#fff9ee);border:1px solid #e6dabc}
+.wf-stats strong{display:block;font:500 clamp(20px,3cqw,30px) Georgia;margin-top:4px}
+.wf :is(.wf-stats,.wf-next,.wf-catalogue,.wf-profile-card)>small,.wf-stats small,.wf-catalogue small{display:block;letter-spacing:.09em;text-transform:uppercase;font:600 10px/1.7 system-ui;color:#75613a}
+.wf button.wf-task{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;margin:6px 0;background:#fffefaab;font-weight:400}
+.wf-task small,.wf-catalogue b{display:block;margin:3px 0}
+.wf-task small{color:#526d5f;font-weight:400}
+.wf-task strong{color:#286345;text-align:right;font-size:13px}
+.wf button.wf-task:hover{background:#e5f2e9}
+.wf-next{border-radius:12px;padding:12px 16px;margin:15px 0}
+.wf-profile-card>button:first-child{float:right}
+.wf details{margin-top:10px;padding:10px 14px}
+.wf summary{cursor:pointer;font-weight:600}
+.wf details article{border-top:1px solid var(--edge);padding-top:10px;margin-top:10px}
+.wf-grid,.wf-profile{scroll-margin-top:86px}
+.wf-editor form{background:#faf8ef}
+@container(max-width:620px){
+ .wf-stats,.wf-catalogue{gap:5px}
+ .wf-stats>div{padding:10px}
+ .wf-stats{grid-template-columns:1fr 1fr}
+ .wf-stats>div:last-child{grid-column:1/-1}
+ .wf-catalogue{grid-template-columns:1fr}
+ .wf button.wf-task{display:grid}
+ .wf-task strong{text-align:left}
+ .wf-profile-card>button:first-child{float:none;margin-bottom:12px}
+}
+.wf-history{max-height:320px;overflow:auto;overscroll-behavior:contain}

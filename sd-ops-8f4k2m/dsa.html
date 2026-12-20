@@ -198,6 +198,7 @@ tr.clickable{cursor:pointer;}
 .portal-output-link{font-family:var(--mono);font-size:11px;word-break:break-all;color:var(--text);}
 </style>
 <link rel="stylesheet" href="/assets/engagements.css">
+<script src="/assets/report-prices.js"></script>
 <script src="/assets/engagements.js"></script>
 </head>
 <body>
@@ -219,7 +220,7 @@ tr.clickable{cursor:pointer;}
 <!-- ── APP ── -->
 <div id="app">
   <div class="topbar">
-    <div class="topbar-brand">SATYADIGI <span class="topbar-badge">DSA</span></div>
+    <div class="topbar-brand">SATYADIGI <span class="topbar-badge">Operations</span></div>
     <button class="topbar-btn" onclick="refreshAll()">↻ Refresh</button>
     <button class="topbar-btn" onclick="showPanel('new-audit-panel')">+ New Audit</button>
     <button class="topbar-btn" onclick="showPanel('new-client-panel')">+ New Client</button>
@@ -231,9 +232,10 @@ tr.clickable{cursor:pointer;}
     <div class="sidebar">
       <div class="sidebar-section">
         <div class="sidebar-label">Overview</div>
+        <div class="nav-item" id="nav-work" onclick="showView('work',this)">Engagements<span id="work-count"></span></div>
         <div class="nav-item active" id="nav-dashboard" onclick="showView('dashboard',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/></svg>
-          <span class="nav-item-label">Dashboard</span>
+          <span class="nav-item-label">Audit dashboard</span>
         </div>
       </div>
       <div class="sidebar-section">
@@ -258,9 +260,8 @@ tr.clickable{cursor:pointer;}
         <div class="sidebar-label">Records</div>
         <div class="nav-item" id="nav-clients" onclick="showView('clients',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <span class="nav-item-label">Clients</span>
+          <span class="nav-item-label">Audit clients</span>
         </div>
-        <div class="nav-item" id="nav-work" onclick="showView('work',this)">Engagements</div>
         <div class="nav-item" id="nav-grow-leads" onclick="showView('grow-leads',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 9l2-2 1.5 1.5L10 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="nav-item-label">Grow Leads</span>

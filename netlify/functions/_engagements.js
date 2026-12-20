@@ -73,25 +73,27 @@ async function advance(tx,input,user){
     if(!states.includes(row.stage))throw new Problem('Action unavailable at this stage.',409);
   };
   const action=input.action;
-  if(admin===['accept','decline','confirm','renew','finish'].includes(action))
+  if(admin===['accept','decline','correct','confirm','renew','finish'].includes(action))
     throw new Problem('This action belongs to the other workspace.',403);
   let stage=row.stage, detail, internal=false;
   const patch={};
   switch(action){
     case 'assign':
-      allow('Lead','Quotation','Client','Project','Delivery','Monitoring','Renewal');
+      allow('Lead','Quotation','Revision','Client','Renewed','Project','Delivery','Corrections','Monitoring','Renewal');
       patch.assigned_to=field(input.assignee,90);
       patch.next_on=date(input.due);
       internal=true;
       detail=patch.assigned_to+' · Follow up '+patch.next_on+' · '+String(input.note||'').slice(0,800);
       break;
     case 'quote':{
-      allow('Lead','Renewal','Quotation');
+      allow('Lead','Renewal','Quotation','Revision');
       if(!['USD','INR'].includes(input.currency)||!/^[1-9]\d{0,8}(\.\d{1,2})?$/.test(String(input.amount)))throw new Problem('Choose a currency and a positive price.');
       if(!['One time','Monthly','Annual'].includes(input.term))throw new Problem('Choose the billing frequency.');
-      const quote={scope:field(input.scope,2400),currency:input.currency,amount:input.amount,term:input.term,
-        validUntil:date(input.due),renewal:row.stage==='Renewal'||(row.stage==='Quotation'&&!!row.quote?.renewal)};
+      const quote={version:row.proposals.length+1,publishedAt:new Date().toISOString(),scope:field(input.scope,2400),currency:input.currency,amount:input.amount,term:input.term,
+        validUntil:date(input.due),renewal:row.stage==='Renewal'||(['Quotation','Revision'].includes(row.stage)&&!!row.quote?.renewal)};
       patch.quote=tx.json(quote);
+      patch.proposals=tx.json([...row.proposals,quote]);
+      patch.feedback=null;
       patch.next_on=quote.validUntil;
       stage='Quotation';
       detail=`${quote.currency} ${quote.amount} · ${quote.term} · Valid through ${quote.validUntil} · ${quote.scope}`;
@@ -103,21 +105,31 @@ async function advance(tx,input,user){
       const [client]=await tx`INSERT INTO commercial_clients(email,name,organisation) VALUES(${row.email},${row.name},${row.organisation})
         ON CONFLICT(email) DO UPDATE SET email=EXCLUDED.email RETURNING id`;
       patch.client_id=client.id;
-      stage='Client';detail=(row.quote.renewal?'Renewal':'Quotation')+' accepted in the client portal';
+      if(row.quote.renewal){
+        patch.periods=tx.json([...row.periods,{terms:row.accepted_terms,project:row.project,
+          delivery:row.delivery,started:row.started_at,ended:new Date().toISOString(),target:row.target_date}]);
+      }
+      patch.accepted_terms=tx.json(row.quote);
+      patch.started_at=new Date();
+      patch.project=patch.delivery=patch.renewal_on=patch.target_date=null;
+      stage=row.quote.renewal?'Renewed':'Client';detail=(row.quote.renewal?'Renewal':'Quotation')+' accepted in the client portal';
       patch.next_on=null;
       await tx`UPDATE grow_scans SET lead_status='Converted',last_activity_at=now() WHERE id IN
         (SELECT scan_id FROM engagement_scans WHERE engagement_id=${row.id})`;
       break;
     }
     case 'decline':
-      allow('Quotation');stage=row.quote.renewal?'Renewal':'Lead';detail='Changes requested · '+field(input.note,1000);patch.next_on=null;break;
+      allow('Quotation');stage='Revision';patch.feedback=field(input.note,1000);detail='Changes requested · '+patch.feedback;patch.next_on=null;break;
     case 'start':
-      allow('Client');stage='Project';patch.project=field(input.note,1600);patch.next_on=date(input.due);
+      allow('Client','Renewed');patch.target_date=date(input.due);stage='Project';patch.project=field(input.note,1600);patch.next_on=date(input.due);
       detail=patch.project+' · Target '+patch.next_on;break;
     case 'progress':
-      allow('Project');detail=field(input.note,1600);break;
+      allow('Project','Corrections');detail=field(input.note,1600);break;
     case 'deliver':
-      allow('Project');stage='Delivery';patch.delivery=field(input.note,2400);detail=patch.delivery;patch.next_on=null;break;
+      allow('Project','Corrections');patch.feedback=null;stage='Delivery';patch.delivery=field(input.note,2400);detail=patch.delivery;patch.next_on=null;break;
+    case 'correct':
+      allow('Delivery');stage='Corrections';patch.feedback=field(input.note,1000);
+      detail='Delivery changes requested · '+patch.feedback;break;
     case 'confirm':
       allow('Delivery');stage='Monitoring';detail='Delivery accepted. Monitoring is optional and requires separate activation.';break;
     case 'schedule':
@@ -130,10 +142,10 @@ async function advance(tx,input,user){
     case 'finish':
       allow('Monitoring','Renewal');stage='Closed';detail='Client completed the engagement without renewal';patch.next_on=null;break;
     case 'close':
-      allow('Lead','Quotation','Monitoring','Renewal');stage='Closed';detail=field(input.note,500);patch.next_on=null;break;
+      allow('Lead','Quotation','Revision','Monitoring','Renewal');stage='Closed';detail=field(input.note,500);patch.next_on=null;break;
     default:throw new Problem('Unknown action.');
   }
-  if(stage==='Client'){patch.delivery=null;patch.project=null;patch.renewal_on=null;}
+
   patch.stage=stage;
   await tx`UPDATE engagements SET ${tx(patch)},revision=revision+1,updated_at=now() WHERE id=${row.id}`;
   await record(tx,row.id,stage,actor,detail,internal);

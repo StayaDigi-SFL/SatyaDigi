@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-<title>Client Portal — SatyaDigi Forensics</title>
+<title>Client Workspace — SatyaDigi</title>
 <meta name="robots" content="noindex,nofollow"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -319,6 +319,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 }
 </style>
 <link rel="stylesheet" href="/assets/engagements.css">
+<script src="/assets/report-prices.js"></script>
 <script src="/assets/engagements.js"></script>
 </head>
 <body>
@@ -426,7 +427,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4l3 2"/><circle cx="8" cy="8" r="6"/></svg>
         Findings
       </div>
-      <div class="sidebar-item" onclick="showView('work',this)">Projects</div>
+      <div class="sidebar-item" onclick="showView('work',this)">Projects<span id="work-count"></span></div>
       <div class="sidebar-item" onclick="showView('scans',this)">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5 10l2-2 2 1.5L12 6"/></svg>
         Grow Scans
@@ -452,6 +453,8 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 
       <!-- DASHBOARD VIEW -->
       <div class="view active" id="view-dashboard">
+        <div id="workspace-greeting"></div>
+        <div class="wf" id="work-home"></div>
         <div id="dsa-dashboard-panel">
           <div class="view-title">Dashboard</div>
           <div class="view-sub" id="dash-greeting"></div>
@@ -701,8 +704,9 @@ function doLogout(showLogin = true) {
   CURRENT_INVITE = '';
   ACTIVE_INVITE_TOKEN = '';
   GROW_ACCOUNT_DATA=null;
+  loadWork.dispose();
   loadWork=mountWork();
-  for(const id of ['grow-dashboard-panel','profile-card','grow-scans-list','grow-setup-banner'])document.getElementById(id).replaceChildren();
+  for(const id of ['workspace-greeting','grow-dashboard-panel','profile-card','grow-scans-list','grow-setup-banner'])document.getElementById(id).replaceChildren();
   document.getElementById('grow-dashboard-panel').style.display='none';
   document.getElementById('dsa-dashboard-panel').style.display='block';
   sessionStorage.removeItem('sd_client_token');
@@ -1106,7 +1110,7 @@ function showView(id, el) {
     const match = document.querySelector(`.sidebar-item[onclick*="'${id}'"]`);
     if (match) match.classList.add('active');
   }
-  if(id==='work')loadWork();
+  if(id==='work'||id==='dashboard')loadWork();
   if (id === 'scans') loadGrowScans();
 }
 
@@ -1318,7 +1322,7 @@ function renderGrowDashboard(data) {
   const displayName = (acc.full_name || acc.email || '').split(' ')[0];
   const monitorPct = m.domainsTracked ? Math.round((Math.min(m.monitoredCount, m.domainsTracked) / m.domainsTracked) * 100) : 0;
 
-  panel.innerHTML = `
+  document.getElementById("workspace-greeting").innerHTML = `
     <div class="glass-strong fg-hero">
       <div>
         <div class="fg-hero-title">${greeting}, ${escHtml(displayName)}</div>
@@ -1329,8 +1333,8 @@ function renderGrowDashboard(data) {
         <a class="mini-btn" href="/grow/scan${acc.primary_domain ? '?domain=' + encodeURIComponent(acc.primary_domain) : ''}">+ Scan Domain</a>
         <button class="mini-btn" onclick="showView('profile')">Account Setup</button>
       </div>
-    </div>
-
+    </div>`;
+  panel.innerHTML = `
     <div class="fg-rings">
       ${fgProgressRing(m.avgSeo, '#2A6B4A', 'Avg SEO Score', m.domainsTracked ? `${m.domainsTracked} domain(s) tracked` : 'No scans yet', `Average SEO score: ${m.avgSeo ?? 0}%`)}
       ${fgProgressRing(m.avgEmail, '#C5A059', 'Avg Email Security', `${m.openFindings || 0} open finding(s)`, `Average email security: ${m.avgEmail ?? 0}%`)}

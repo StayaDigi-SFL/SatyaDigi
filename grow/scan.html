@@ -479,7 +479,7 @@ function renderAccountPill() {
     const payload = JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
     if (payload.exp && payload.exp * 1000 < Date.now()) return;
     const label = esc(payload.name || payload.email || 'Signed in');
-    pill.innerHTML = `${label} · <a href="/client.html#dashboard" style="color:var(--grow)">Workspace</a> · <a href="/client.html#profile" style="color:var(--grow)">Account Setup ↗</a>`;
+    pill.innerHTML = `${label} · <a href="/client.html#work" style="color:var(--grow)">Workspace</a> · <a href="/client.html#profile" style="color:var(--grow)">Account Setup ↗</a>`;
     pill.style.display = 'inline-block';
   } catch {}
 }
