@@ -781,7 +781,7 @@ async function post(action, payload={}){
 }
 
 // ── VIEWS ─────────────────────────────────────────────────
-function showView(id, el){
+function showView(id, el, reference=''){
   document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('view-'+id).classList.add('active');
@@ -792,7 +792,11 @@ function showView(id, el){
   if(id==='invoices') loadInvoices();
   if(id==='clients') loadClients();
   if(id==='activity') loadActivity();
-  if(id==='work')loadWork();
+  if(id==='work'){
+    if(el)loadWork.resetFilters();
+    if(reference)document.querySelector('#work-area input[type=search]').value='SD-'+reference;
+    loadWork(reference);
+  }
   if(id==='grow-leads') loadGrowLeads();
 }
 
@@ -820,12 +824,7 @@ async function manageAssessment(btn,action){
   }catch(e){alert(e.message);}finally{btn.disabled=false;}
 }
 function openEngagement(id){
-  const root=document.getElementById('work-area');
-  root.querySelector('select').value='';
-  const search=root.querySelector('input');
-  search.value='SD-'+id;
-  search.dispatchEvent(new Event('input'));
-  showView('work',document.getElementById('nav-work'));
+  showView('work',document.getElementById('nav-work'),String(id));
 }
 async function loadGrowLeads(){
   const el = document.getElementById('grow-leads-table');

@@ -73,17 +73,20 @@ async function advance(tx,input,user){
     if(!states.includes(row.stage))throw new Problem('Action unavailable at this stage.',409);
   };
   const action=input.action;
-  if(admin===['accept','decline','correct','confirm','renew','finish'].includes(action))
+  if(admin===['accept','decline','reject','correct','confirm','renew','finish'].includes(action))
     throw new Problem('This action belongs to the other workspace.',403);
   let stage=row.stage, detail, internal=false;
   const patch={};
   switch(action){
+    case 'completeFollowup':
+      if(!row.followup_on||row.stage==='Closed')throw new Problem('No open follow-up.',409);
+      internal=true;patch.followup_on=null;detail='Follow-up completed';break;
     case 'assign':
       allow('Lead','Quotation','Revision','Client','Renewed','Project','Delivery','Corrections','Monitoring','Renewal');
       patch.assigned_to=field(input.assignee,90);
-      patch.next_on=date(input.due);
+      patch.followup_on=date(input.due);
       internal=true;
-      detail=patch.assigned_to+' · Follow up '+patch.next_on+' · '+String(input.note||'').slice(0,800);
+      detail=patch.assigned_to+' · Follow up '+patch.followup_on+' · '+String(input.note||'').slice(0,800);
       break;
     case 'quote':{
       allow('Lead','Renewal','Quotation','Revision');
@@ -120,6 +123,8 @@ async function advance(tx,input,user){
     }
     case 'decline':
       allow('Quotation');stage='Revision';patch.feedback=field(input.note,1000);detail='Changes requested · '+patch.feedback;patch.next_on=null;break;
+    case 'reject':
+      allow('Quotation');stage='Closed';patch.feedback=field(input.note,1000);detail='Quotation declined by client · '+patch.feedback;patch.next_on=null;break;
     case 'start':
       allow('Client','Renewed');patch.target_date=date(input.due);stage='Project';patch.project=field(input.note,1600);patch.next_on=date(input.due);
       detail=patch.project+' · Target '+patch.next_on;break;
@@ -146,6 +151,7 @@ async function advance(tx,input,user){
     default:throw new Problem('Unknown action.');
   }
 
+  if(stage==='Closed')patch.followup_on=null;
   patch.stage=stage;
   await tx`UPDATE engagements SET ${tx(patch)},revision=revision+1,updated_at=now() WHERE id=${row.id}`;
   await record(tx,row.id,stage,actor,detail,internal);

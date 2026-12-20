@@ -454,7 +454,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       <!-- DASHBOARD VIEW -->
       <div class="view active" id="view-dashboard">
         <div id="workspace-greeting"></div>
-        <div class="wf" id="work-home"></div>
+        <div class="wf" id="work-home"></div><small id="dashboard-sync" class="wf-sync" aria-live="polite"></small>
         <div id="dsa-dashboard-panel">
           <div class="view-title">Dashboard</div>
           <div class="view-sub" id="dash-greeting"></div>
@@ -495,7 +495,6 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       <div class="view" id="view-scans">
         <div class="view-title">Grow Scans</div>
         <div class="view-sub">Your saved assessments for SEO, AI discoverability, web security and email security.</div>
-        <div id="grow-setup-banner"></div>
         <div style="margin-bottom:18px"><a class="nav-logout" href="/grow/scan" style="display:inline-block;text-decoration:none">+ Run New Domain Scan</a></div>
         <div id="grow-scans-list"></div>
       </div>
@@ -706,7 +705,7 @@ function doLogout(showLogin = true) {
   GROW_ACCOUNT_DATA=null;
   loadWork.dispose();
   loadWork=mountWork();
-  for(const id of ['workspace-greeting','grow-dashboard-panel','profile-card','grow-scans-list','grow-setup-banner'])document.getElementById(id).replaceChildren();
+  for(const id of ['workspace-greeting','grow-dashboard-panel','profile-card','grow-scans-list'])document.getElementById(id).replaceChildren();
   document.getElementById('grow-dashboard-panel').style.display='none';
   document.getElementById('dsa-dashboard-panel').style.display='block';
   sessionStorage.removeItem('sd_client_token');
@@ -1110,7 +1109,10 @@ function showView(id, el) {
     const match = document.querySelector(`.sidebar-item[onclick*="'${id}'"]`);
     if (match) match.classList.add('active');
   }
-  if(id==='work'||id==='dashboard')loadWork();
+  if(id==='work'||id==='dashboard'){
+    if(id==='work'&&el)loadWork?.resetFilters?.();
+    loadWork?.();
+  }
   if (id === 'scans') loadGrowScans();
 }
 
@@ -1291,20 +1293,12 @@ function computeSetupCompletion(acc) {
   return Math.round((filled / fields.length) * 100);
 }
 
-function renderSetupBanner(acc) {
-  const el = document.getElementById('grow-setup-banner');
-  if (!el || !acc) return;
-  if (acc.setup_completed) {
-    el.innerHTML = '';
-    return;
-  }
-  el.innerHTML = `<div class="glass-strong fg-setup-banner">
-    <div>
-      <div style="font-family:var(--serif);font-size:20px;color:var(--text)">Complete your workspace setup</div>
-      <div style="font-size:12px;color:var(--text3)">Add your organisation name, primary domain, and alert preferences to personalise your Grow workspace.</div>
-    </div>
-    <button class="mini-btn" onclick="showView('profile')">Set Up Account →</button>
-  </div>`;
+function onboardingKey(acc){
+  return 'sd_onboarding_dismissed:'+acc.email.trim().toLowerCase();
+}
+function dismissOnboarding() {
+  try { localStorage.setItem(onboardingKey(GROW_ACCOUNT_DATA.account), '1'); } catch {}
+  document.getElementById('grow-onboarding-card')?.remove();
 }
 
 function renderGrowDashboard(data) {
@@ -1317,6 +1311,9 @@ function renderGrowDashboard(data) {
   const acc = data.account;
   const m = data.metrics || {};
   const setupPct = computeSetupCompletion(acc);
+  let onboardingDismissed = false;
+  try { onboardingDismissed = localStorage.getItem(onboardingKey(acc)) === '1'; } catch {}
+  const showOnboarding = !acc.setup_completed && !onboardingDismissed;
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const displayName = (acc.full_name || acc.email || '').split(' ')[0];
@@ -1335,6 +1332,16 @@ function renderGrowDashboard(data) {
       </div>
     </div>`;
   panel.innerHTML = `
+    ${showOnboarding ? `<div id="grow-onboarding-card" class="glass-strong fg-setup-banner" style="margin-bottom:18px">
+      <div>
+        <div style="font-family:var(--serif);font-size:20px;color:var(--text)">Complete your workspace setup (${setupPct}%)</div>
+        <div style="font-size:12px;color:var(--text3)">Add your organisation name, primary domain, and alert preferences to personalise your Grow workspace.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="mini-btn" onclick="showView('profile')">Set Up Account →</button>
+        <button class="mini-btn" type="button" onclick="dismissOnboarding()">Dismiss</button>
+      </div>
+    </div>` : ''}
     <div class="fg-rings">
       ${fgProgressRing(m.avgSeo, '#2A6B4A', 'Avg SEO Score', m.domainsTracked ? `${m.domainsTracked} domain(s) tracked` : 'No scans yet', `Average SEO score: ${m.avgSeo ?? 0}%`)}
       ${fgProgressRing(m.avgEmail, '#C5A059', 'Avg Email Security', `${m.openFindings || 0} open finding(s)`, `Average email security: ${m.avgEmail ?? 0}%`)}
@@ -1342,29 +1349,15 @@ function renderGrowDashboard(data) {
       ${fgProgressRing(setupPct, setupPct === 100 ? '#2A6B4A' : '#B84A39', 'Account Setup', acc.setup_completed ? 'Preferences saved' : 'Finish profile details', `Account setup: ${setupPct}%`)}
     </div>
 
-    <div class="fg-grid-2">
-      <div class="glass fg-panel">
-        <div class="fg-panel-hdr">
-          <div class="fg-panel-title">Readiness Trend</div>
-          <div class="fg-panel-meta">${escHtml(data.trend?.[0]?.domain||"")} · ${data.trend?.length || 0} scored scans</div>
-        </div>
-        ${fgTrendSvg(data.trend)}
+    <div class="glass fg-panel">
+      <div class="fg-panel-hdr">
+        <div class="fg-panel-title">Readiness Trend</div>
+        <div class="fg-panel-meta">${escHtml(data.trend?.[0]?.domain||"")} · ${data.trend?.length || 0} scored scans</div>
       </div>
-      <div class="glass fg-panel">
-        <div class="fg-panel-hdr">
-          <div class="fg-panel-title">Workspace Checklist</div>
-          <div class="fg-panel-meta">Profile ${setupPct}% complete</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-size:12px">
-          <div style="display:flex;justify-content:space-between"><span>Verified sign-in (${escHtml(acc.auth_provider === 'magic_link' ? 'Magic Link' : acc.auth_provider==='google'?'Google':'Portal')})</span><span style="color:var(--aurora-teal)">Done</span></div>
-          <div style="display:flex;justify-content:space-between"><span>Organisation &amp; primary domain</span><span style="color:${acc.org_name && acc.primary_domain ? 'var(--aurora-teal)' : 'var(--high)'}">${acc.org_name && acc.primary_domain ? 'Saved' : 'Pending'}</span></div>
-          <div style="display:flex;justify-content:space-between"><span>First domain assessment</span><span style="color:${m.totalScans ? 'var(--aurora-teal)' : 'var(--high)'}">${m.totalScans ? m.totalScans + ' saved' : 'Run scan'}</span></div>
-          <div style="display:flex;justify-content:space-between"><span>Alert email preference</span><span style="color:var(--aurora-teal)">${acc.security_alerts ? 'Requested' : 'Off'}</span></div>
-        </div>
-        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="mini-btn" onclick="showView('scans')">View All Scans →</button>
-          <button class="mini-btn" onclick="showView('profile')">Edit Setup</button>
-        </div>
+      ${fgTrendSvg(data.trend)}
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="mini-btn" onclick="showView('scans')">View All Scans →</button>
+        <button class="mini-btn" onclick="showView('profile')">Edit Setup</button>
       </div>
     </div>`;
 }
@@ -1468,7 +1461,6 @@ async function loadGrowAccount() {
   const acc = d.account;
   const navName = document.getElementById('nav-client-name');
   if (navName && acc) navName.textContent = acc.org_name ? `${acc.full_name || acc.email} — ${acc.org_name}` : (acc.full_name || acc.email);
-  renderSetupBanner(acc);
   if (!CLIENT_DATA) {
     renderGrowDashboard(d);
     renderGrowProfile(acc);
