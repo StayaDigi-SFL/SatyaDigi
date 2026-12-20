@@ -69,3 +69,6 @@ body .sd-nav .sd-links a,body .sd-nav .sd-brand{display:block}
 .sd-nav .sd-links a{letter-spacing:normal;text-transform:none;font:15px Arial}
 .sd-nav .sd-links .sd-contact{font-weight:600}
 @media print{.sd-nav,.sd-foot{display:none!important}}
+
+.sd-nav .sd-menu{max-height:calc(100dvh - 108px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:950px){.sd-nav .sd-menu{max-height:none;overflow:visible}}

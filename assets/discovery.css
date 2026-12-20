@@ -1,0 +1,31 @@
+.discovery{padding-top:32px;padding-bottom:64px}
+.discovery .sd-hero{min-height:unset}
+.discovery .sd-kicker{display:block;margin-bottom:16px}
+.discovery .price{margin-top:22px;color:var(--brass);font-size:15px}
+.discovery .sd-actions{margin:22px 0}
+.discovery .sd-actions a.sd-primary{color:#10151c}
+.discovery .steps,.discovery .tiles,.discovery .tool-layout{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.discovery .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.discovery .tiles a,.discovery form{border:1px solid var(--rule);border-radius:22px;background:linear-gradient(125deg,#192432,#101721);padding:clamp(20px,3vw,38px)}
+.discovery .tiles a:hover{border-color:var(--brass);text-decoration:none}
+.discovery .tiles h3{color:var(--brass);margin-bottom:16px}
+.discovery .tiles p,.discovery .steps p{margin:0}
+.discovery .steps article{border-left:1px solid var(--rule);padding-left:20px}
+.discovery .tool-layout{grid-template-columns:1fr 1.1fr;align-items:center;gap:5vw;padding:48px 0 70px}
+.discovery .tool-layout h1,.discovery .sd-hero h1{font-size:clamp(42px,5vw,75px);text-wrap:balance}
+.discovery form label{display:block;color:var(--brass)}
+.discovery form :is(input,textarea){display:block;width:100%;box-sizing:border-box;background:#0c1119;color:var(--paper);border:1px solid var(--rule);border-radius:24px;padding:14px 19px;font:16px/1.5 Arial;margin-top:12px}
+.discovery form textarea{font:14px/1.6 monospace;resize:vertical}
+.discovery button{cursor:pointer;border:none;font:inherit}
+.discovery .example{background:none;color:var(--brass)}
+.discovery form small{display:block;color:var(--dim);line-height:1.5}
+.discovery [role=status]:not(:empty){border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.discovery [role=status] p{margin-bottom:8px}
+.discovery [role=status] a{display:inline-block;color:var(--brass);margin-top:14px}
+.discovery :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.discovery .reading{max-width:800px;margin:auto}
+.discovery .reading h2{font-size:clamp(30px,4vw,46px)}
+.discovery .reading p{max-width:72ch}
+.discovery .reading .sd-block{padding:25px 0}
+@media(max-width:780px){.discovery .tool-layout,.discovery .tiles,.discovery .steps{grid-template-columns:1fr}.discovery .tool-layout{padding:10px 0 32px}.discovery .sd-hero canvas{max-width:270px}}
+

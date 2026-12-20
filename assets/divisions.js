@@ -59,7 +59,7 @@
     window.sdCurrency=currency;
     selects.forEach(select=>select.value=currency);
     document.querySelectorAll('[data-usd]').forEach(el=>el.textContent=el.dataset[currency.toLowerCase()]);
-    document.querySelectorAll('.sd-list:not([data-group="investigate"]) article a').forEach(a=>{
+    document.querySelectorAll('.sd-list:not([data-group="investigate"]) article a[href^="/contact"]').forEach(a=>{
       const url=new URL(a.href);
       url.searchParams.set('currency',currency);
       a.href=url.pathname+url.search;

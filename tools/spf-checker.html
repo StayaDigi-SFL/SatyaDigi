@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>SPF record checker | SatyaDigi</title>
+<meta name="description" content="Inspect one public SPF policy for its version, sender mechanisms, includes and final handling of unmatched senders.">
+<link rel="canonical" href="https://satyadigi.com/tools/spf-checker">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="SPF record checker | SatyaDigi">
+<meta property="og:description" content="Inspect one public SPF policy for its version, sender mechanisms, includes and final handling of unmatched senders.">
+<meta property="og:url" content="https://satyadigi.com/tools/spf-checker">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://satyadigi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPF record checker | SatyaDigi">
+<meta name="twitter:description" content="Inspect one public SPF policy for its version, sender mechanisms, includes and final handling of unmatched senders.">
+<meta name="twitter:image" content="https://satyadigi.com/og-image.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://satyadigi.com/#organization",
+      "name": "SatyaDigi Forensics Limited",
+      "url": "https://satyadigi.com/"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://satyadigi.com/tools/spf-checker#main",
+      "name": "SPF record checker",
+      "url": "https://satyadigi.com/tools/spf-checker",
+      "description": "Inspect one public SPF policy for its version, sender mechanisms, includes and final handling of unmatched senders.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SatyaDigi",
+          "item": "https://satyadigi.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free tools",
+          "item": "https://satyadigi.com/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SPF record checker",
+          "item": "https://satyadigi.com/tools/spf-checker"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://satyadigi.com/tools/spf-checker#questions",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this calculate the full DNS lookup count?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nested records can change the count. This local check reports the terms in your pasted value without querying external servers."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/assets/midnight.css">
+<link rel="stylesheet" href="/assets/offers.css">
+<link rel="stylesheet" href="/assets/discovery.css">
+<script defer src="/assets/divisions.js"></script>
+<script defer src="/assets/discovery.js"></script>
+</head><body class="sd-body"><nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
+  <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
+    <div class="sd-menu"><a href="/grow/website-development">Websites</a><a href="/grow/seo-services">SEO services</a><a href="/grow/ai-search-optimisation">AI visibility</a><a href="/grow/performance-marketing">Marketing</a><a href="/grow/technical-support">Technical support</a><a href="/grow/website-maintenance">Monthly support</a><a href="/grow/scan">Free domain scanner</a><a href="/tools">All free tools</a><a href="/grow#plans">Grow plans</a></div></div>
+  <div class="sd-drop"><a href="/secure">Secure</a><button aria-expanded="false" aria-label="Secure services">⌄</button>
+    <div class="sd-menu"><a href="/secure/digital-security-audit">Security audit</a><a href="/secure/email-security">Email security</a><a href="/secure/domain-protection">Domain protection</a><a href="/secure/business-security-audit">Business audit</a><a href="/secure/managed-cyber-hygiene">Managed cyber hygiene</a><a href="/secure#plans">Secure plans</a></div></div>
+  <div class="sd-drop"><a href="/investigate">Investigate</a><button aria-expanded="false" aria-label="Investigate services">⌄</button>
+    <div class="sd-menu"><a href="/investigate#forensics">Digital forensics</a><a href="/investigate#cyber">Cyber investigations</a><a href="/investigate#evidence">Electronic evidence</a><a href="/investigate#plans">Confidential quotes</a></div></div>
+  <a href="/plans">Plans</a><a href="/about">About</a><a href="/client.html">Login</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav>
+<main class="sd-page discovery" id="top">
+<div class="sd-kicker"><a href="/">Home</a> / <a href="/tools">Free tools</a></div>
+<section class="tool-layout"><div><h1>SPF record checker</h1><p>Inspect one public SPF policy for its version, sender mechanisms, includes and final handling of unmatched senders.</p><a href="/tools">All free tools ↗</a></div>
+ <form autocomplete="off" data-tool="spf-checker" action="/grow/scan" method="post"><label>SPF TXT value<textarea required id="public-text" spellcheck="false" maxlength="80000" rows="6"></textarea></label>
+ <div class="sd-actions"><button class="sd-primary" type="submit">Review text →</button><button type="button" class="example">Use example</button></div>
+ <small>Processed locally in your browser. Paste public information only.</small><div role="status" aria-live="polite"></div></form></section><section class="sd-block"><h2>What is the difference between softfail and fail?</h2><p>Softfail signals a weaker negative result. Fail states that the sender is unauthorised by that policy. The receiver decides how to handle the message.</p><div class="sd-actions"><a href="/secure/domain-protection">Domain protection and ownership review ↗</a><a href="/methodology">How the checks work ↗</a><a href="https://www.rfc-editor.org/rfc/rfc7208">SPF standard ↗</a></div></section><section class="sd-block"><h2>Related checks</h2><div class="sd-actions"><a href="/tools/email-security">Email security checker ↗</a><a href="/tools/dmarc-checker">DMARC record checker ↗</a></div></section><section class="sd-block" id="questions"><h2>Common <em>questions</em></h2><details><summary>Does this calculate the full DNS lookup count?</summary><p>No. Nested records can change the count. This local check reports the terms in your pasted value without querying external servers.</p></details></section>
+</main><div class="sd-foot"><a href="/">SatyaDigi</a><a href="/grow/scan">Free scan</a><a href="/plans">Plans</a><a href="/insights">Insights</a><a href="/client.html">Client portal</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div><script defer src="/assets/consent.js"></script></body></html>

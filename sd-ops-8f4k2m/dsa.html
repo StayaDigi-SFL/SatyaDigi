@@ -200,6 +200,8 @@ tr.clickable{cursor:pointer;}
 <link rel="stylesheet" href="/assets/engagements.css">
 <script src="/assets/report-prices.js"></script>
 <script src="/assets/engagements.js"></script>
+<style>#search-reports .wf-detail{margin:16px 0}#search-reports .table-wrap{max-height:420px;overflow:auto}#search-reports td{max-width:360px;white-space:normal}</style>
+<script defer src="/assets/search-intelligence.js"></script>
 </head>
 <body>
 
@@ -232,7 +234,8 @@ tr.clickable{cursor:pointer;}
     <div class="sidebar">
       <div class="sidebar-section">
         <div class="sidebar-label">Overview</div>
-        <div class="nav-item" id="nav-work" onclick="showView('work',this)">Engagements<span id="work-count"></span></div>
+        <div class="nav-item" id="nav-search" onclick="showView('search',this)">Search intelligence</div>
+        <div class="nav-item" id="nav-work"  onclick="showView('work',this)">Engagements<span id="work-count"></span></div>
         <div class="nav-item active" id="nav-dashboard" onclick="showView('dashboard',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/></svg>
           <span class="nav-item-label">Audit dashboard</span>
@@ -374,6 +377,44 @@ tr.clickable{cursor:pointer;}
       </div>
 
       <!-- GROW LEADS -->
+      <div class="page-view" id="view-search">
+  <div class="section-title">Search intelligence</div>
+  <div class="wf" id="search-reports">
+    <section class="wf-detail">
+      <div class="wf-meta">Google Search Console · CSV import</div>
+      <h2>Organic search</h2>
+      <p>Export Queries, Pages or Dates from <a href="https://search.google.com/search-console/performance/search-analytics" target="_blank" rel="noopener">Search Console ↗</a>. Select an English CSV to inspect average positions. Totals cover the filtered export only.</p>
+      <div class="wf-tools">
+        <input type="file" id="si-file" accept=".csv" aria-label="Search Console CSV">
+        <input id="si-search" type="search" placeholder="Filter by query or URL" aria-label="Filter search data">
+        <select id="si-sort" aria-label="Sort search data"><option value="1">Most clicks</option><option value="2">Most impressions</option><option value="4">Best average position</option></select>
+      </div>
+      <p id="si-totals" role="status">No search export loaded.</p><div class="table-wrap" id="si-table"></div>
+    </section>
+    <section class="wf-detail">
+      <div class="wf-meta">Saved assessments · Last 30 days</div>
+      <h2>Scanner conversions</h2>
+      <p>Quoted and converted count distinct linked engagements per entry point. One engagement can appear under several sources. An accepted quote does not confirm payment.</p>
+      <div class="table-wrap" id="si-scans" role="status"></div>
+    </section>
+    <section class="wf-detail">
+      <div class="wf-meta">Manual observations</div><h2>Visibility and outcomes</h2>
+      <p>Use a dated source for each observation. For AI answers enter Citation, Mention or Absent and include the platform and market. For revenue record a currency and verified source, without customer information.</p>
+      <form id="si-observations" class="wf-tools">
+        <input type="date" name="date" required aria-label="Observation date">
+        <select name="metric" aria-label="Measure"><option>AI answer</option><option>Indexed pages</option><option>Organic sessions</option><option>LCP (s)</option><option>INP (ms)</option><option>CLS</option><option>Organic revenue</option></select>
+        <input name="subject" required aria-label="Page or prompt" placeholder="Page or prompt">
+        <input name="value" required aria-label="Value" placeholder="Value">
+        <input name="source" required aria-label="Source" placeholder="Source or evidence URL">
+        <button type="submit">Record</button>
+      </form>
+      <p id="si-summary" role="status">No observations recorded.</p>
+      <div class="table-wrap" id="si-log"></div>
+      <div class="wf-tools"><button id="si-export">Save observations</button><label>Restore <input type="file" accept=".json" id="si-restore"></label></div>
+      <p>Files and manual entries stay in this tab. Save your observations before reloading or signing out.</p>
+    </section>
+  </div>
+</div>
       <div class="page-view" id="view-work"><div class="section-title">Client engagements</div><div class="wf" id="work-area"></div></div>
       <div class="page-view" id="view-grow-leads">
         <div class="section-head">
@@ -786,6 +827,7 @@ function showView(id, el, reference=''){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('view-'+id).classList.add('active');
   if(el) el.classList.add('active');
+  if(id==='search')loadIntelligence(adminKey);
   if(id==='dashboard') loadDashboard();
   if(id==='audits') loadAudits();
   if(id==='retainers') loadRetainers();
@@ -801,6 +843,7 @@ function showView(id, el, reference=''){
 }
 
 function refreshAll(){
+  if(document.getElementById('view-search').classList.contains('active'))return loadIntelligence(adminKey);
   if(document.getElementById('view-work').classList.contains('active'))loadWork();
   loadDashboard();
   loadAudits();
