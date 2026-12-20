@@ -166,7 +166,11 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 @media print{#support,.help-path{display:none}}
 </style>
 <link rel="stylesheet" media="screen" href="../assets/midnight.css">
-<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/assets/assessment.css"></head>
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/assets/assessment.css"><style>
+.staff-preview .sd-nav,.staff-preview main> :not(#results),.staff-preview footer,.staff-preview [data-owner],.staff-preview #proposal{display:none!important}
+.staff-preview main.wrap{padding-top:20px}
+</style>
+</head>
 <body>
 <nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
   <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
@@ -485,6 +489,10 @@ function renderAccountPill() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+  if(location.hash==='#staff-preview'&&window.parent!==window){
+    document.body.classList.add('staff-preview');
+    return;
+  }
   renderAccountPill();
   initGoogleSignIn();
   const qs = new URLSearchParams(location.search);

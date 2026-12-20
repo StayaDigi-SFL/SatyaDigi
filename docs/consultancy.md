@@ -2,7 +2,7 @@
 
 ## Installation
 
-Apply database/consultancy.sql to DATABASE_URL after the Grow phase 1–3, health and user schemas. Then apply database/workspace.sql before serving the updated functions. Run node scripts/test-engagements.js against a migrated local test database. The test rolls back its own rows. Existing scans and enquiries stay in their current systems. The trigger handles new verified unlocks. No bulk migration runs.
+Apply database/consultancy.sql to DATABASE_URL after the Grow phase 1–3, health and user schemas. Then apply database/workspace.sql followed by database/reminders.sql before serving the updated functions. Run node scripts/test-engagements.js against a migrated local test database. The test rolls back its own rows. Existing scans and enquiries stay in their current systems. The trigger handles new verified unlocks. No bulk migration runs.
 
 Set COMMERCIAL_ADMIN_PASSWORD for /sd-ops-8f4k2m/dsa.html, DSA operations, Grow leads and monitoring approval. Set a different ADMIN_PASSWORD for the forensic console. Rotate the former shared password before rollout and issue the new secrets separately. Both consoles use shared staff credentials within their own area. Events identify a role, not an individually authenticated operator. The tables share a database connection. Restrict database access accordingly.
 
