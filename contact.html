@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
             <option value="">Select a service</option>
             <option data-key="review">Technical review — Scan findings</option>
             <!-- choices -->
-<option data-key="launch">Grow — Website development</option>
+<option data-key="launch">Grow — Website &amp; Business Launch</option>
 <option data-key="seo">Grow — SEO &amp; AI visibility</option>
 <option data-key="ads">Grow — Performance marketing</option>
 <option data-key="fix">Grow — One-time technical support</option>
@@ -177,6 +177,10 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
           </select>
         </div>
       </div>
+      <div class="field" hidden id="commerce-domain">
+        <label for="customer-site">Website (optional)</label>
+        <input type="text" id="customer-site" maxlength="253" placeholder="example.com">
+      </div>
       <div class="field">
         <label for="f-urgency">Timeline</label>
         <select id="f-urgency">
@@ -198,6 +202,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
       <button type="button" class="btn form-submit" onclick="submitQuery()">Submit Enquiry →</button>
     </div>
     <div class="form-success" id="form-success">
+      <a href="/client.html#work" id="enquiry-reference" hidden></a>
       <h3>Enquiry received.</h3>
       <p style="margin-top:8px;color:var(--muted)">Thank you. We will respond to <strong id="success-email" style="color:#fff"></strong> within 24 hours, or email <a href="mailto:info@satyadigi.com" style="color:var(--secure)">info@satyadigi.com</a> directly.</p>
     </div>
@@ -243,6 +248,11 @@ document.querySelectorAll('#query-form-fields .field').forEach(field => {
   input.addEventListener('input', validate);
   input.addEventListener('change', validate);
 });
+function toggleDomain(){
+  document.getElementById('commerce-domain').hidden=!/^(Grow|Secure|Technical review) —/.test(serviceSelect.value)||!!attachReport;
+}
+serviceSelect.addEventListener('change',toggleDomain);
+toggleDomain();
 async function submitQuery() {
   const name = document.getElementById('f-name').value.trim();
   const org = document.getElementById('f-org').value.trim();
@@ -273,14 +283,18 @@ async function submitQuery() {
   try {
     const res = await fetch('/.netlify/functions/submit-query', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(attachReport?{Authorization:'Bearer '+reportToken}:{}) },
-      body: JSON.stringify({ name, org, email, phone, clientType, service, urgency, description, website, reportId:attachReport&&serviceSelect.selectedOptions[0].dataset.key==='review'?reportId:null })
+      headers: { 'Content-Type': 'application/json', ...(reportToken&&/^(Grow|Secure|Technical review) —/.test(service)?{Authorization:'Bearer '+reportToken}:{}) },
+      body: JSON.stringify({ name, org, email, phone, clientType, service, urgency, description, website, domain:document.getElementById('customer-site').value, reportId:attachReport&&/^(Grow|Secure|Technical review) —/.test(service)?reportId:null })
     });
     const data = await res.json();
     if (data.success) {
       document.getElementById('query-form-fields').style.display = 'none';
       document.getElementById('success-email').textContent = email;
       document.getElementById('form-success').style.display = 'block';
+      if(String(data.queryId).startsWith('SD-')){
+        const link=document.getElementById('enquiry-reference');
+        link.hidden=false;link.textContent='Enquiry '+data.queryId+' · View quotations in the client portal →';
+      }
     } else {
       throw new Error(data.error || 'Submission failed');
     }

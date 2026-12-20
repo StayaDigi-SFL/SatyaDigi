@@ -262,6 +262,10 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 .fg-toggle{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.45);cursor:pointer;font-size:12px;color:var(--text);}
 .fg-toggle input{accent-color:var(--aurora-teal);width:15px;height:15px;}
 .fg-status{font-size:11px;margin-top:10px;min-height:16px;color:var(--aurora-teal);}
+.dash-card,.scan-card,.fg-ring-card,.fg-panel,.finding-card{transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s ease,box-shadow .18s ease;}
+@media(hover:hover){.dash-card:hover,.scan-card:hover,.fg-ring-card:hover,.fg-panel:hover,.finding-card:hover{transform:scale(.984);}}
+.dash-card:active,.scan-card:active,.fg-ring-card:active,.fg-panel:active,.finding-card:active{transform:scale(.962);}
+@media(prefers-reduced-motion:reduce){.dash-card,.scan-card,.fg-ring-card,.fg-panel,.finding-card{transition:none;}.dash-card:hover,.scan-card:hover,.fg-ring-card:hover,.fg-panel:hover,.finding-card:hover,.dash-card:active,.scan-card:active,.fg-ring-card:active,.fg-panel:active,.finding-card:active{transform:none;}}
 
 /* ── AURORA BADGE ── */
 .aurora-badge{background:linear-gradient(135deg,rgba(0,212,184,0.15),rgba(74,158,255,0.15));border:1px solid rgba(0,212,184,0.25);color:var(--aurora-teal);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
@@ -314,6 +318,8 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
  .profile-pair{flex-direction:column;gap:4px}
 }
 </style>
+<link rel="stylesheet" href="/assets/engagements.css">
+<script src="/assets/engagements.js"></script>
 </head>
 <body>
 
@@ -356,7 +362,9 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
         <input type="password" id="l-pass" class="login-input" placeholder="Your password" autocomplete="current-password"/>
       </div>
       <button class="login-btn" onclick="doLogin()">Sign In &rarr;</button>
-      <div id="client-google-btn" style="margin-top:12px;display:flex;justify-content:center"></div>
+      <button type="button" class="login-btn" onclick="requestWorkspace(this)">Email me a workspace link</button>
+      <div role="status" id="link-message"></div>
+      <div id="client-google-btn"  style="margin-top:12px;display:flex;justify-content:center"></div>
       <div class="login-err" id="login-err">Invalid credentials. Please try again or contact info@satyadigi.com</div>
     </div>
     <div id="invite-form" style="display:none">
@@ -418,6 +426,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4l3 2"/><circle cx="8" cy="8" r="6"/></svg>
         Findings
       </div>
+      <div class="sidebar-item" onclick="showView('work',this)">Projects</div>
       <div class="sidebar-item" onclick="showView('scans',this)">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5 10l2-2 2 1.5L12 6"/></svg>
         Grow Scans
@@ -479,6 +488,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       </div>
 
       <!-- GROW SCANS VIEW -->
+      <div class="view" id="view-work"><h2>Projects &amp; quotations</h2><div class="wf" id="work-area"></div></div>
       <div class="view" id="view-scans">
         <div class="view-title">Grow Scans</div>
         <div class="view-sub">Your saved assessments for SEO, AI discoverability, web security and email security.</div>
@@ -544,6 +554,8 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
 </div>
 
 <script>
+const mountWork=()=>createEngagements(document.getElementById('work-area'),false,()=>({Authorization:'Bearer '+AUTH_TOKEN}));
+let loadWork=mountWork();
 let AUTH_TOKEN = sessionStorage.getItem('sd_client_token') || '';
 let CLIENT = null;
 let CURRENT_USER = null;
@@ -689,6 +701,7 @@ function doLogout(showLogin = true) {
   CURRENT_INVITE = '';
   ACTIVE_INVITE_TOKEN = '';
   GROW_ACCOUNT_DATA=null;
+  loadWork=mountWork();
   for(const id of ['grow-dashboard-panel','profile-card','grow-scans-list','grow-setup-banner'])document.getElementById(id).replaceChildren();
   document.getElementById('grow-dashboard-panel').style.display='none';
   document.getElementById('dsa-dashboard-panel').style.display='block';
@@ -721,6 +734,7 @@ function loadApp() {
   loadReports();
   loadProfile();
   if (isAdmin) loadTeam();
+  if(location.hash==='#work')return showView('work');
   showView('dashboard', document.querySelector(`.sidebar-item[onclick*="'dashboard'"]`));
 }
 
@@ -1080,7 +1094,7 @@ document.querySelectorAll('.sidebar-item').forEach(item=>{
   item.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();item.click();}};
 });
 function showView(id, el) {
-  if(!CLIENT_DATA && !['dashboard','profile','scans'].includes(id))return;
+  if(!CLIENT_DATA && !['dashboard','profile','scans','work'].includes(id))return;
   if(!CLIENT_DATA && AUTH_TOKEN)history.replaceState(null,'','#'+id);
   window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
@@ -1092,6 +1106,7 @@ function showView(id, el) {
     const match = document.querySelector(`.sidebar-item[onclick*="'${id}'"]`);
     if (match) match.classList.add('active');
   }
+  if(id==='work')loadWork();
   if (id === 'scans') loadGrowScans();
 }
 
@@ -1475,12 +1490,25 @@ async function enterGrowWorkspace(token, fallbackEmail = '') {
   setGrowSidebarMode(true);
 
   const hashView = (location.hash || '').replace('#', '');
-  const target = ['dashboard', 'scans', 'profile'].includes(hashView)
+  const target = ['dashboard', 'scans', 'profile','work'].includes(hashView)
     ? hashView
     : (GROW_ACCOUNT_DATA?.account && !GROW_ACCOUNT_DATA.account.setup_completed ? 'profile' : 'dashboard');
   showView(target, document.querySelector(`.sidebar-item[onclick*="'${target}'"]`));
 }
 
+async function workspaceLink(body){
+  const response=await fetch('/.netlify/functions/auth-request-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error);
+  return data;
+}
+async function requestWorkspace(button){
+  const message=document.getElementById('link-message');
+  button.disabled=true;
+  try{message.textContent=(await workspaceLink({email:document.getElementById('l-email').value})).message;}
+  catch(error){message.textContent=error.message;}
+  finally{button.disabled=false;}
+}
 async function initClientGoogle() {
   try {
     const cfg = await fetch('/.netlify/functions/public-config').then(r => r.json());
@@ -1516,6 +1544,15 @@ async function initClientGoogle() {
 window.addEventListener('DOMContentLoaded', async () => {
   initClientGoogle();
   try {
+    const access=new URLSearchParams(location.hash.slice(1)).get('access');
+    if(access){
+      history.replaceState(null,'','#work');
+      const {portalToken}=await workspaceLink({action:'workspace-login',token:access});
+      sessionStorage.removeItem('sd_client_token');
+      localStorage.setItem('sd_grow_token',portalToken);
+      await enterGrowWorkspace(portalToken);
+      return;
+    }
     const inviteMode = await loadInviteFromUrl();
     if (inviteMode) return;
     showLoginForm();

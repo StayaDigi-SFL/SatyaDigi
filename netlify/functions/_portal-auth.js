@@ -57,8 +57,9 @@ function timingSafeStringEqual(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-function verifyAdminKey(event) {
-  const expected = process.env.ADMIN_PASSWORD;
+function verifyAdminKey(event, area='commercial') {
+  const expected = area==='forensics'?process.env.ADMIN_PASSWORD:process.env.COMMERCIAL_ADMIN_PASSWORD;
+  if(area!=='forensics' && expected===process.env.ADMIN_PASSWORD)return false;
   const provided = event.headers?.['x-admin-key'] || event.headers?.['X-Admin-Key'];
   if (!expected || !provided) return false;
   return timingSafeStringEqual(String(provided), String(expected));

@@ -23,6 +23,17 @@ exports.handler = async (event) => {
     const body = JSON.parse(event.body || '{}');
     const sql = getDb('DATABASE_URL');
 
+    if(body.action==='workspace-login'){
+      const secret=process.env.CLIENT_PORTAL_JWT_SECRET;
+      if(!secret)return json(500,{error:'Session secret not configured.'});
+      const hash=crypto.createHash('sha256').update(String(body.token||'')).digest('hex');
+      const [link]=await sql`UPDATE grow_auth_tokens SET used_at=NOW()
+        WHERE token_hash=${hash} AND scan_id IS NULL AND used_at IS NULL AND expires_at>NOW() RETURNING email`;
+      if(!link)return json(401,{error:'Link expired or already used. Request a new link.'});
+      await upsertGrowUser(sql,{email:link.email,authProvider:'magic_link'});
+      return json(200,{portalToken:signPortalToken({type:'grow_user',email:link.email},secret,604800)});
+    }
+
     // Mode 1: Google Sign-In ID token verification
     if (body.action === 'google') {
       const credential = String(body.credential || '').trim();
@@ -63,7 +74,7 @@ exports.handler = async (event) => {
     `;
 
     const baseUrl = (process.env.URL || 'https://satyadigi.com').replace(/\/$/, '');
-    const magicUrl = `${baseUrl}/grow/scan?scanId=${encodeURIComponent(scanId || '')}&token=${encodeURIComponent(rawToken)}`;
+    const magicUrl = !scanId ? `${baseUrl}/client.html#access=${rawToken}` : `${baseUrl}/grow/scan?scanId=${encodeURIComponent(scanId || '')}&token=${encodeURIComponent(rawToken)}`;
 
     let emailSent = false;
     if (process.env.RESEND_API_KEY) {
@@ -77,8 +88,8 @@ exports.handler = async (event) => {
           body: JSON.stringify({
             from: 'SatyaDigi Grow <alerts@satyadigi.com>',
             to: [email],
-            subject: 'Your SatyaDigi Technical Scan Report Link',
-            html: `<div style="font-family:Georgia,serif;max-width:560px;background:#1a1a1a;color:#fff;padding:36px;border-radius:12px"><h2 style="letter-spacing:3px;color:#9BE3B0">SATYADIGI</h2><p>Click below to unlock your complete SEO &amp; Email Security technical report (valid for 30 minutes):</p><p style="margin:24px 0"><a href="${escapeHtml(magicUrl)}" style="background:#9BE3B0;color:#111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Unlock Full Report →</a></p><p style="font-size:13px;color:#aaa">If you did not request this report, you can ignore this email.</p></div>`,
+            subject: !scanId ? 'Access your SatyaDigi workspace' : 'Your SatyaDigi Technical Scan Report Link',
+            html: `<div style="font-family:Georgia,serif;max-width:560px;background:#1a1a1a;color:#fff;padding:36px;border-radius:12px"><h2 style="letter-spacing:3px;color:#9BE3B0">SATYADIGI</h2><p>Your secure SatyaDigi link (valid for 30 minutes):</p><p style="margin:24px 0"><a href="${escapeHtml(magicUrl)}" style="background:#9BE3B0;color:#111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${scanId?'Unlock Full Report':'Open Workspace'} →</a></p><p style="font-size:13px;color:#aaa">If you did not request this link, you can ignore this email.</p></div>`,
           }),
         });
         emailSent = res.ok;
@@ -92,7 +103,7 @@ exports.handler = async (event) => {
       success: true,
       emailSent,
       message: emailSent
-        ? `Verification link sent to ${email}. Check your inbox to unlock the full report.`
+        ? `Verification link sent to ${email}. Check your inbox to continue.`
         : 'Verification email is not configured on this environment yet. Use Google Sign-In or contact info@satyadigi.com.',
     });
   } catch (err) {

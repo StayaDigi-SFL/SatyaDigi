@@ -317,7 +317,7 @@ async function runScan(){
     const r = await fetch('/.netlify/functions/site-scan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ domain, email: email || undefined, businessType: businessType || undefined })
+      body: JSON.stringify({ domain, entry:new URLSearchParams(location.search).get("entry"), email: email || undefined, businessType: businessType || undefined })
     });
     const d = await r.json();
     if(!r.ok || !d.success) throw new Error(d.error || 'Unable to scan this domain right now.');

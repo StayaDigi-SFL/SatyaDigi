@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-<title>SatyaDigi — Digital Security Audit Portal</title>
+<title>SatyaDigi — Grow &amp; Secure Operations</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root {
@@ -197,6 +197,8 @@ tr.clickable{cursor:pointer;}
 .portal-output-title{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:6px;}
 .portal-output-link{font-family:var(--mono);font-size:11px;word-break:break-all;color:var(--text);}
 </style>
+<link rel="stylesheet" href="/assets/engagements.css">
+<script src="/assets/engagements.js"></script>
 </head>
 <body>
 
@@ -205,7 +207,7 @@ tr.clickable{cursor:pointer;}
   <div class="login-wrap">
     <div class="login-logo">🔐</div>
     <div class="login-title">SATYADIGI</div>
-    <div class="login-sub">Digital Security Audit Portal</div>
+    <div class="login-sub">Grow &amp; Secure Operations</div>
     <div class="login-badge">DSA Operations</div>
     <input class="login-input" id="login-pw" type="password" placeholder="••••••••" maxlength="64" onkeydown="if(event.key==='Enter')doLogin()"/>
     <button class="login-btn" onclick="doLogin()">Enter Portal</button>
@@ -258,6 +260,7 @@ tr.clickable{cursor:pointer;}
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
           <span class="nav-item-label">Clients</span>
         </div>
+        <div class="nav-item" id="nav-work" onclick="showView('work',this)">Engagements</div>
         <div class="nav-item" id="nav-grow-leads" onclick="showView('grow-leads',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 9l2-2 1.5 1.5L10 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="nav-item-label">Grow Leads</span>
@@ -370,6 +373,7 @@ tr.clickable{cursor:pointer;}
       </div>
 
       <!-- GROW LEADS -->
+      <div class="page-view" id="view-work"><div class="section-title">Client engagements</div><div class="wf" id="work-area"></div></div>
       <div class="page-view" id="view-grow-leads">
         <div class="section-head">
           <div><div class="section-title">Grow Leads</div><div class="section-sub">Scanned domains, verification status &amp; CRM follow-up</div></div>
@@ -689,6 +693,7 @@ tr.clickable{cursor:pointer;}
 <script>
 // ── STATE ─────────────────────────────────────────────────
 let adminKey = '';
+const loadWork=createEngagements(document.getElementById('work-area'),true,()=>({'x-admin-key':adminKey}));
 let allAudits = [];
 let allClients = [];
 let allInvoices = [];
@@ -699,9 +704,9 @@ let currentPortalInvite = '';
 async function doLogin(){
   const pw = document.getElementById('login-pw').value.trim();
   if(!pw) return;
-  // Test against dsa-portal
+  // Commercial workspace can operate independently of the audit database.
   try {
-    const r = await fetch('/.netlify/functions/dsa-portal?action=dashboard', {
+    const r = await fetch('/.netlify/functions/engagements', {
       headers: {'x-admin-key': pw}
     });
     if(r.status === 401){ showErr('Incorrect password'); return; }
@@ -714,7 +719,7 @@ async function doLogin(){
     sessionStorage.setItem('dsa_key', pw);
     document.getElementById('login').style.display = 'none';
     document.getElementById('app').style.display = 'flex';
-    refreshAll();
+    showView('work',document.getElementById('nav-work'));
   } catch(e){ showErr('Connection error'); }
 }
 
@@ -737,7 +742,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
     adminKey = saved;
     document.getElementById('login').style.display = 'none';
     document.getElementById('app').style.display = 'flex';
-    refreshAll();
+    showView('work',document.getElementById('nav-work'));
   }
   document.getElementById('login-pw').focus();
   document.getElementById('login-pw').addEventListener('keydown', e => {
@@ -786,10 +791,12 @@ function showView(id, el){
   if(id==='invoices') loadInvoices();
   if(id==='clients') loadClients();
   if(id==='activity') loadActivity();
+  if(id==='work')loadWork();
   if(id==='grow-leads') loadGrowLeads();
 }
 
 function refreshAll(){
+  if(document.getElementById('view-work').classList.contains('active'))loadWork();
   loadDashboard();
   loadAudits();
   loadClients();
@@ -811,6 +818,14 @@ async function manageAssessment(btn,action){
     await loadGrowLeads();
   }catch(e){alert(e.message);}finally{btn.disabled=false;}
 }
+function openEngagement(id){
+  const root=document.getElementById('work-area');
+  root.querySelector('select').value='';
+  const search=root.querySelector('input');
+  search.value='SD-'+id;
+  search.dispatchEvent(new Event('input'));
+  showView('work',document.getElementById('nav-work'));
+}
 async function loadGrowLeads(){
   const el = document.getElementById('grow-leads-table');
   el.innerHTML = '<div class="loading">Loading Grow Leads...</div>';
@@ -824,10 +839,10 @@ async function loadGrowLeads(){
     el.innerHTML = `<table><thead><tr><th>Domain</th><th>Email / Unlocked</th><th>SEO / Email</th><th>Status</th><th>Owner &amp; Notes</th><th>Action</th></tr></thead><tbody>${leads.map(l => {
       const id = l.id;
       return `<tr>
-        <td><strong>${growText(l.domain)}</strong><div>${growText(l.summary_json?.reference||'Legacy')}</div><div style="font-size:10px;color:var(--text3)">${growText(l.business_type || 'General')} · ${new Date(l.created_at).toLocaleDateString()}</div></td>
+        <td><strong>${growText(l.domain)}</strong>${l.engagement_id?`<div><button class="topbar-btn" onclick="openEngagement('${l.engagement_id}')">Open SD-${l.engagement_id} →</button></div>`:''}<div>${growText(l.summary_json?.reference||'Legacy')}</div><div style="font-size:10px;color:var(--text3)">${growText(l.business_type || 'General')} · ${new Date(l.created_at).toLocaleDateString()}</div></td>
         <td>${l.unlocked_by ? `<span style="color:#2A6B4A">✓ ${growText(l.unlocked_by)}</span>` : (growText(l.business_email) || '<span style="color:var(--text3)">Anonymous</span>')}</td>
         <td><strong>${l.seo_score}</strong> / <strong>${l.email_score}</strong><div style="font-size:10px;color:var(--text3)">${l.readiness_label}</div></td>
-        <td><select id="gl-st-${id}" style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:11px">${statuses.map(s => `<option ${l.lead_status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+        <td><select id="gl-st-${id}" style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:11px">${statuses.map(s => `<option ${l.engagement_id && (s==='Converted'||l.lead_status==='Converted')?'disabled':''} ${l.lead_status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
         <td>
           <input id="gl-ow-${id}" placeholder="Owner" value="${(l.follow_up_owner || '').replace(/"/g,'&quot;')}" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;margin-bottom:4px"/>
           <input id="gl-nt-${id}" placeholder="Notes..." value="${(l.lead_notes || '').replace(/"/g,'&quot;')}" style="width:180px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px"/>

@@ -1,10 +1,10 @@
 window.sdOffers={
   "launch": {
     "group": "grow",
-    "title": "Website development",
-    "unit": "per site",
-    "USD": "$499",
-    "INR": "₹39,999"
+    "title": "Website & Business Launch",
+    "unit": "per package",
+    "USD": "$599",
+    "INR": "₹49,999"
   },
   "seo": {
     "group": "grow",

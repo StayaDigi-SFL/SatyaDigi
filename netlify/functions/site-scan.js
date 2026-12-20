@@ -471,6 +471,7 @@ exports.handler = async (event) => {
     const {checks:allChecks,summary,seoScore,emailScore,readinessLabel,topFindings}=assess([...webChecks,...emailChecks]);
     const scanId='scan_'+crypto.randomUUID().replace(/-/g,'');
     const scannedAt = new Date().toISOString();
+    summary.entry=body.entry==='home'?'Homepage domain form':'Domain scanner';
     summary.reference='SD-'+crypto.randomBytes(10).toString('hex').toUpperCase();
     let saved=false;
     if (sql) {

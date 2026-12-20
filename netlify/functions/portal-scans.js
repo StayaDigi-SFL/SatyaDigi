@@ -28,7 +28,7 @@ exports.handler = async (event) => {
 
       if (event.httpMethod === 'GET') {
         const rows = await sql`
-          SELECT id, domain, business_email, business_type, seo_score, email_score,
+          SELECT (SELECT engagement_id FROM engagement_scans WHERE scan_id=grow_scans.id) AS engagement_id, id, domain, business_email, business_type, seo_score, email_score,
                  readiness_label, findings_json, summary_json, unlocked_by,
                  lead_status, follow_up_owner, lead_notes, last_activity_at, created_at, client_plan,
                  (SELECT CASE WHEN m.approved_at IS NOT NULL THEN 'Active' WHEN m.verified_at IS NOT NULL THEN 'Verified' ELSE 'Pending' END
@@ -58,7 +58,8 @@ exports.handler = async (event) => {
 
           await sql`
             UPDATE grow_scans
-            SET lead_status = ${status},
+            SET lead_status = CASE WHEN EXISTS(SELECT FROM engagement_scans WHERE scan_id=grow_scans.id)
+                  AND (lead_status='Converted' OR ${status}='Converted') THEN lead_status ELSE ${status} END,
                 follow_up_owner = ${owner},
                 lead_notes = ${notes},
                 last_activity_at = NOW()

@@ -33,24 +33,18 @@ exports.handler = async (event) => {
       return { statusCode: 500, headers, body: JSON.stringify({ error: 'Database not configured' }) };
 
     const sql = getDb('DATABASE_URL');
-    if(data.reportId){
-      const owner=await require('./_report-owner').identity(sql,event);
-      const [report]=owner?await sql`SELECT id,domain,summary_json FROM grow_scans WHERE id=${String(data.reportId)} AND lower(unlocked_by)=${owner}`:[];
-      if(!report)return {statusCode:403,headers,body:JSON.stringify({error:'Sign in to the report owner account before attaching a report.'})};
-      description='Assessment '+(report.summary_json.reference||report.id)+' · '+report.domain+'\n'+description;
-    }
-
-
-    const result = await sql`
+    const audit=source==='dsa-page' && service.startsWith('Digital Security Audit — ');
+    const commercial=audit || /^(Grow — |Secure — |Technical review — Scan findings)/.test(service);
+    if(data.reportId&&!commercial)return {statusCode:400,headers,body:JSON.stringify({error:'Reports can only be linked to Grow or Secure requests.'})};
+    const result=commercial ? [await require('./_engagements').enquiry(sql,event,data)] : await sql`
       INSERT INTO queries (contact_name, contact_org, contact_email, contact_phone, client_type, service, urgency, description, status, priority, source, created_at, updated_at)
-      VALUES (${name}, ${org||null}, ${email}, ${phone||null}, ${clientType}, ${service}, ${urgency||null}, ${description}, 'new', 'normal', ${source || 'website'}, NOW(), NOW())
+      VALUES (${name}, ${org||null}, ${email}, ${phone||null}, ${clientType}, ${service}, ${urgency||null}, ${description}, 'new', 'normal', 'website', NOW(), NOW())
       RETURNING id, created_at`;
-
-    const queryId = result[0].id;
+    const queryId=commercial?'SD-'+result[0].id:result[0].id;
     const createdAt = new Date(result[0].created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
     // Dual-log DSA landing page enquiries directly into dsa_clients & dsa_audits
-    if (source === 'dsa-page' && process.env.DSA_DATABASE_URL) {
+    if (audit && process.env.DSA_DATABASE_URL) {
       try {
         const dsaSql = getDb('DSA_DATABASE_URL');
         const cleanEmail = String(email).trim().toLowerCase();
@@ -98,6 +92,7 @@ exports.handler = async (event) => {
 
     return { statusCode: 200, headers, body: JSON.stringify({ success: true, queryId, requestId: log.requestId }) };
   } catch (err) {
+    if(err instanceof require('./_engagements').Problem)return {statusCode:err.status,headers,body:JSON.stringify({error:err.message})};
     log.error('Submit query failed', err);
     return { statusCode: 500, headers, body: JSON.stringify({ error: 'Failed to submit query. Please email us at info@satyadigi.com', requestId: log.requestId }) };
   }
