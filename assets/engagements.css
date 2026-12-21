@@ -1,13 +1,20 @@
 .wf{--ink:#183f32;--edge:#d7e1d8;color:var(--ink);font:14px/1.55 system-ui,sans-serif;container-type:inline-size;overflow-wrap:anywhere}
 .wf-tools,.wf-actions,.wf-paging{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
-.wf :is(button,input,select,textarea){color:inherit;background:#fffefa;border:1px solid var(--edge);border-radius:12px;padding:11px 14px;font:inherit;min-width:0;max-width:100%}
+.wf :is(button,input,select,textarea){color:inherit;background:#fffefa;border:1px solid var(--edge);border-radius:12px;padding:11px 14px;font:inherit;min-width:0;max-width:100%;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.wf :is(input,select,textarea):focus{outline:none;border-color:#2A6B4A;box-shadow:0 0 0 3px rgba(42,107,74,0.14)}
 .wf button{cursor:pointer;font-weight:600;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .16s ease,border-color .16s ease,box-shadow .16s ease}
 .wf button:hover,.wf button[aria-pressed=true]{background:#e5f2e9;border-color:#679579}
 .wf button:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.986)}
 .wf button:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.945)}
-.wf-detail,.wf-profile-card{animation:wfEnter .24s cubic-bezier(.2,.8,.2,1)}
-@keyframes wfEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.wf button,.wf-detail,.wf-profile-card{transition:none;animation:none}.wf button:is(:hover,:active){transform:none}}
+.wf-detail,.wf-profile-card,.wf-editor form{animation:wfEnter .26s cubic-bezier(.2,.8,.2,1)}
+.wf-stats>div,.wf-catalogue article,.wf-list button{animation:wfEnter .28s cubic-bezier(.2,.8,.2,1) both}
+.wf-stats>div:nth-child(2),.wf-catalogue article:nth-child(2),.wf-list button:nth-child(2){animation-delay:40ms}
+.wf-stats>div:nth-child(3),.wf-catalogue article:nth-child(3),.wf-list button:nth-child(3){animation-delay:80ms}
+.wf-list button:nth-child(4){animation-delay:120ms}
+.wf-event{transition:background .16s ease}
+.wf-event:hover{background:rgba(42,107,74,0.035)}
+@keyframes wfEnter{from{opacity:0;transform:translateY(8px) scale(.992)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wf button,.wf-detail,.wf-profile-card,.wf-editor form,.wf-stats>div,.wf-catalogue article,.wf-list button{transition:none;animation:none}.wf button:is(:hover,:active){transform:none}}
 .wf-tools input{flex:1 1 210px}
 .wf-grid{display:grid;grid-template-columns:minmax(190px,26%) minmax(0,1fr);gap:20px;align-items:start}
 .wf-list button{display:grid;text-align:left;width:100%;margin-bottom:8px;font-weight:400;font-size:13px}
