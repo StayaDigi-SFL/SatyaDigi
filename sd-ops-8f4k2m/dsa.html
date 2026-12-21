@@ -430,7 +430,7 @@ tr.clickable{cursor:pointer;}
 
       <div class="page-view" id="view-prospects">
         <div class="section-head">
-          <div><div class="section-title">Lead Prospects</div><div class="section-sub">Manage direct enquiries, saved discovery batches, and filtered CSV exports</div></div>
+          <div><div class="section-title">Lead Prospects</div><div class="section-sub">Manage direct enquiries, referrals, and filtered CSV exports</div></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn-ghost" onclick="exportProspectsCsv()">Export Filtered CSV</button>
             <button class="btn-ghost" onclick="loadProspects()">Refresh</button>
@@ -449,7 +449,7 @@ tr.clickable{cursor:pointer;}
                 <option value="Dental Clinics"></option><option value="Law Firms"></option><option value="Chartered Accountants"></option>
                 <option value="Real Estate Agencies"></option><option value="Manufacturers"></option><option value="Restaurants"></option><option value="Salons"></option>
               </datalist>
-              <input id="pr-city" placeholder="City (e.g. Chandigarh, London)" style="flex:1 1 160px"/>
+              <input id="pr-city" placeholder="City (optional)" style="flex:1 1 160px"/>
               <input id="pr-country" placeholder="Country (e.g. India, UK, USA)" list="pr-country-list" style="flex:1 1 150px"/>
               <datalist id="pr-country-list">
                 <option value="India"></option><option value="United Kingdom"></option><option value="United States"></option>
@@ -464,20 +464,13 @@ tr.clickable{cursor:pointer;}
         </div>
         <div class="wf">
           <div class="wf-tools">
-            <select id="pf-collection" onchange="document.getElementById('pf-bucket').value='';loadProspects(0)">
-              <option value="places">Saved Discovery Batches (Krishna Nagar / Places)</option>
-              <option value="direct">Direct Enquiries &amp; Referrals</option>
-            </select>
             <select id="pf-country" onchange="loadProspects(0)"><option value="">All countries</option></select>
             <select id="pf-city" onchange="loadProspects(0)"><option value="">All cities</option></select>
             <select id="pf-cat" onchange="loadProspects(0)"><option value="">All categories</option></select>
             <select id="pf-bucket" onchange="loadProspects(0)">
               <option value="">All buckets</option>
-              <option value="no_website">No website</option>
-              <option value="broken_site">Broken / No HTTPS</option>
-              <option value="weak_seo">Weak SEO</option>
-              <option value="weak_email">Missing Email Sec</option>
-              <option value="healthy">Healthy</option>
+              <option value="weak_seo">SEO review</option>
+              <option value="weak_email">Email review</option>
               <option value="unassessed">Not assessed</option>
               <option value="review">Manual review</option>
               <option value="clear">No gaps detected</option>
@@ -1603,7 +1596,6 @@ function fmtINR(v){ return Number(v||0).toLocaleString('en-IN',{maximumFractionD
 function fmtDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
 function fmtTime(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' '+new Date(d).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
 // Direct enquiries and referrals
-// ── LEAD PROSPECTS (GOOGLE PLACES + AUDIT) ────────────────
 let PROSPECT_ITEMS = [];
 let PROSPECT_OFFSET=0, prospectRequest=0;
 
@@ -1617,7 +1609,7 @@ function fillFacet(selId, items, allLabel) {
 
 function prospectFilterQs(offset = 0, extra = {}) {
   return new URLSearchParams({
-    collection: document.getElementById('pf-collection')?.value || 'places',
+    collection: 'direct',
     country: document.getElementById('pf-country')?.value || '',
     city: document.getElementById('pf-city')?.value || '',
     category: document.getElementById('pf-cat')?.value || '',
@@ -1635,7 +1627,6 @@ async function loadProspects(offset = PROSPECT_OFFSET) {
   const sum = document.getElementById('pf-summary');
   if (!wrap) return;
   wrap.innerHTML = '<div class="loading">Loading prospects...</div>';
-  const collection = document.getElementById('pf-collection')?.value || 'places';
   const qs = prospectFilterQs(offset);
   try {
     const res = await fetch('/.netlify/functions/prospects?' + qs, { headers: { 'x-admin-key': adminKey } });
@@ -1647,27 +1638,21 @@ async function loadProspects(offset = PROSPECT_OFFSET) {
     fillFacet('pf-city', d.facets?.cities, 'All cities');
     fillFacet('pf-cat', d.facets?.categories, 'All categories');
     const c = d.counts || {};
-    const bucketNames = collection === 'places'
-      ? {no_website:'No website',broken_site:'Broken / No HTTPS',weak_seo:'Weak SEO',weak_email:'Missing Email Sec',healthy:'Healthy'}
-      : {unassessed:'Not assessed',review:'Manual review',weak_seo:'SEO review',weak_email:'Email review',clear:'No gaps detected'};
-    if(sum) sum.textContent=(collection==='places'?'Saved batches · ':'Direct enquiries · ')+Object.entries(bucketNames).map(([k,v])=>v+' '+(c[k]||0)).join(' · ');
+    const bucketNames = {unassessed:'Not assessed',review:'Manual review',weak_seo:'SEO review',weak_email:'Email review',clear:'No gaps detected'};
+    if(sum) sum.textContent='All prospects · '+Object.entries(bucketNames).map(([k,v])=>v+' '+(c[k]||0)).join(' · ');
     if (!PROSPECT_ITEMS.length) {
       wrap.innerHTML = '<div class="empty"><div class="empty-text">No prospects match these filters.</div></div>';
       return;
     }
 
-    wrap.innerHTML = `<table><thead><tr><th>Business</th><th>Location</th><th>${collection==='places'?'GBP &amp; Score':'Source'}</th><th>Assessment</th><th>Evidence &amp; Offer</th><th>Status</th><th>Actions</th></tr></thead><tbody>` +
+    wrap.innerHTML = `<table><thead><tr><th>Business</th><th>Location</th><th>Source</th><th>Assessment</th><th>Evidence &amp; Offer</th><th>Status</th><th>Actions</th></tr></thead><tbody>` +
       PROSPECT_ITEMS.map(p => {
         const ev = Array.isArray(p.evidence_json) ? p.evidence_json : [];
-        const site = p.domain ? `<a href="/grow/scan?domain=${encodeURIComponent(p.domain)}" target="_blank" rel="noopener">Scan ${growText(p.domain)} ↗</a>` : '—';
-        const maps = p.google_maps_url ? ` · <a href="${growText(p.google_maps_url)}" target="_blank" rel="noopener">Maps ↗</a>` : '';
-        const sourceOrGbp = collection === 'places'
-          ? `${p.gbp_rating || '—'} ★ (${p.gbp_reviews || 0})<div style="font-family:var(--mono);font-size:11px;color:var(--dim)">Score ${p.opportunity_score || 0}/100</div>`
-          : growText(p.origin);
+        const site = growText(p.domain || '—');
         return `<tr>
-          <td><strong>${growText(p.business_name)}</strong><div style="font-size:11px;color:var(--dim)">${growText(p.category)} · ${growText(p.phone || 'No phone')}${maps}</div></td>
+          <td><strong>${growText(p.business_name)}</strong><div style="font-size:11px;color:var(--dim)">${growText(p.category)} · ${growText(p.phone || 'No phone')}</div></td>
           <td>${[p.city,p.country].filter(Boolean).map(growText).join(", ")||"—"}</td>
-          <td>${sourceOrGbp}</td>
+          <td>${growText(p.origin)}</td>
           <td><span class="badge badge-${p.bucket==="clear"||p.bucket==="healthy"?"resolved":"high"}">${growText(bucketNames[p.bucket] || p.bucket)}</span></td>
           <td style="max-width:260px"><strong>${growText(p.recommended_offer)}</strong><div style="font-size:11px;color:var(--dim)">${ev.map(growText).join(' · ')}</div><div style="margin-top:4px">${site}</div></td>
           <td><select ${p.engagement_id?"disabled":""} onchange="updateProspectStatus(${p.id}, this.value)" style="font-size:11px;padding:4px 6px">
@@ -1718,7 +1703,7 @@ async function addProspect(ev) {
 }
 
 async function updateProspectStatus(id, status) {
-  const collection = document.getElementById('pf-collection')?.value || 'places';
+  const collection = 'direct';
   const res=await fetch('/.netlify/functions/prospects', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
@@ -1729,7 +1714,7 @@ async function updateProspectStatus(id, status) {
 }
 
 async function promoteProspect(id) {
-  const collection = document.getElementById('pf-collection')?.value || 'places';
+  const collection = 'direct';
   const email = prompt('Contact email for Engagement (leave blank to auto-generate placeholder):', '') ?? null;
   if (email === null) return;
   const res = await fetch('/.netlify/functions/prospects', {
@@ -1743,41 +1728,29 @@ async function promoteProspect(id) {
 }
 
 function prospectCsv(rows) {
-  const columns=['business_name','origin','category','city','country','phone','domain','gbp_rating','gbp_reviews','bucket','opportunity_score','recommended_offer','evidence','status','google_maps_url'];
+  const columns=['business_name','origin','category','city','country','phone','domain','bucket','recommended_offer','status'];
   function cell(value) {
     let text=String(value ?? '').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ');
     if (/^[\s\p{Cf}]*[=+@-]/u.test(text.normalize('NFKC'))) text="'"+text;
     return '"'+text.replaceAll('"','""')+'"';
   }
-  const normalized = rows.map(r => ({
-    ...r,
-    origin: r.origin || 'saved_batch',
-    evidence: Array.isArray(r.evidence_json) ? r.evidence_json.join(' | ') : '',
-  }));
-  return [columns,...normalized.map(r=>columns.map(k=>r[k]))].map(row=>row.map(cell).join(',')).join('\r\n');
+  const allowed=rows.filter(r=>['enquiry','referral'].includes(r.origin) && !('place_id' in r));
+  return [columns,...allowed.map(r=>columns.map(k=>r[k]))].map(row=>row.map(cell).join(',')).join('\r\n');
 }
 
 async function exportProspectsCsv() {
-  const qs = prospectFilterQs(0, { export: '1' });
-  const res = await fetch('/.netlify/functions/prospects?' + qs, { headers: { 'x-admin-key': adminKey } });
-  const d = await res.json();
-  if (!res.ok || !d.success) { alert(d.error || 'Could not export prospects'); return; }
-  const rows = d.items || [];
-  if (!rows.length) { alert('No matching prospects to export.'); return; }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([prospectCsv(rows)], { type: 'text/csv;charset=utf-8' }));
-  a.download = `satyadigi-prospects-${d.collection || 'filtered'}-${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-}
-
-function exportProspectsCsv() {
-  if (!PROSPECT_ITEMS.length) { alert('No prospects loaded to export.'); return; }
-  const csv=prospectCsv(PROSPECT_ITEMS);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `satyadigi-prospects-${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  try {
+    const qs = prospectFilterQs(0, {export:'1'});
+    const res = await fetch('/.netlify/functions/prospects?' + qs, {headers:{'x-admin-key':adminKey}});
+    const d = await res.json();
+    if (!res.ok || !d.success) throw new Error(d.error || 'Could not export prospects');
+    if (!d.items?.length) return alert('No matching prospects to export.');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff',prospectCsv(d.items)], {type:'text/csv;charset=utf-8'}));
+    a.download = 'satyadigi-prospects-direct-'+new Date().toISOString().slice(0,10)+'.csv';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  } catch (err) { alert(err.message); }
 }
 </script>
 </body>
