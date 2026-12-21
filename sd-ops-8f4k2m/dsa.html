@@ -269,6 +269,10 @@ tr.clickable{cursor:pointer;}
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 9l2-2 1.5 1.5L10 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="nav-item-label">Grow Leads</span>
         </div>
+        <div class="nav-item" id="nav-prospects" onclick="showView('prospects',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Lead Prospects</span>
+        </div>
         <div class="nav-item" id="nav-activity" onclick="showView('activity',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><path d="M1 7h2l2-4 2 8 2-4 1 2h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="nav-item-label">Activity Log</span>
@@ -422,6 +426,68 @@ tr.clickable{cursor:pointer;}
           <button class="btn-ghost" onclick="loadGrowLeads()">Refresh</button>
         </div>
         <div class="table-wrap" id="grow-leads-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <div class="page-view" id="view-prospects">
+        <div class="section-head">
+          <div><div class="section-title">Lead Prospects</div><div class="section-sub">Discover businesses via Google Places API and qualify missing websites, weak SEO, or missing DMARC</div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-ghost" onclick="exportProspectsCsv()">Export CSV</button>
+            <button class="btn-ghost" onclick="loadProspects()">Refresh</button>
+          </div>
+        </div>
+        <div class="wf" style="margin-bottom:16px">
+          <form class="wf-detail" onsubmit="runProspectDiscovery(event)" style="padding:18px 20px">
+            <div class="wf-meta">Google Places Discovery Batch (up to 20 per run)</div>
+            <div class="wf-tools" style="margin:10px 0 0">
+              <input id="pr-cat" placeholder="Business category (e.g. Dental Clinics, Law Firms)" list="pr-cat-list" required style="flex:1 1 210px"/>
+              <datalist id="pr-cat-list">
+                <option value="Dental Clinics"></option><option value="Law Firms"></option><option value="Chartered Accountants"></option>
+                <option value="Real Estate Agencies"></option><option value="Manufacturers"></option><option value="Restaurants"></option><option value="Salons"></option>
+              </datalist>
+              <input id="pr-city" placeholder="City (e.g. Chandigarh, London)" required style="flex:1 1 160px"/>
+              <input id="pr-country" placeholder="Country (e.g. India, UK, USA)" list="pr-country-list" required style="flex:1 1 150px"/>
+              <datalist id="pr-country-list">
+                <option value="India"></option><option value="United Kingdom"></option><option value="United States"></option>
+                <option value="United Arab Emirates"></option><option value="Singapore"></option><option value="Canada"></option><option value="Australia"></option>
+              </datalist>
+              <select id="pr-min-rev" aria-label="Minimum reviews">
+                <option value="0">Any reviews</option><option value="10">10+ reviews</option><option value="20" selected>20+ reviews</option><option value="50">50+ reviews</option>
+              </select>
+              <button type="submit" id="pr-run-btn">Discover &amp; Audit →</button>
+            </div>
+            <p id="pr-run-status" role="status" style="margin:8px 0 0"></p>
+          </form>
+        </div>
+        <div class="wf">
+          <div class="wf-tools">
+            <select id="pf-country" onchange="loadProspects(0)"><option value="">All countries</option></select>
+            <select id="pf-city" onchange="loadProspects(0)"><option value="">All cities</option></select>
+            <select id="pf-cat" onchange="loadProspects(0)"><option value="">All categories</option></select>
+            <select id="pf-bucket" onchange="loadProspects(0)">
+              <option value="">All buckets</option>
+              <option value="no_website">No website</option>
+              <option value="broken_site">Broken / No HTTPS</option>
+              <option value="weak_seo">Weak SEO / Mobile</option>
+              <option value="weak_email">Missing Email Security</option>
+              <option value="healthy">Healthy</option>
+            </select>
+            <select id="pf-status" onchange="loadProspects(0)">
+              <option value="">All statuses</option>
+              <option value="new">New</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="contacted">Contacted</option>
+              <option value="promoted">Promoted</option>
+              <option value="ignored">Ignored</option>
+            </select>
+            <select id="pf-min-rev" onchange="loadProspects(0)">
+              <option value="0">All reviews</option><option value="10">10+ reviews</option><option value="20">20+ reviews</option><option value="50">50+ reviews</option>
+            </select>
+            <input id="pf-search" type="search" placeholder="Search business, domain or phone" oninput="clearTimeout(window._prTimer);window._prTimer=setTimeout(()=>loadProspects(0),250)"/>
+          </div>
+          <p id="pf-summary" role="status" style="margin-bottom:10px"></p>
+        </div>
+        <div class="table-wrap" id="prospects-table"><div class="loading">Open Lead Prospects to load...</div></div>
       </div>
 
       <!-- ACTIVITY -->
@@ -840,6 +906,7 @@ function showView(id, el, reference=''){
     loadWork(reference);
   }
   if(id==='grow-leads') loadGrowLeads();
+  if(id==='prospects') loadProspects(0);
 }
 
 function refreshAll(){
@@ -1528,6 +1595,137 @@ function payBadge(s){
 function fmtINR(v){ return Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0}); }
 function fmtDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
 function fmtTime(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' '+new Date(d).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+
+// ── LEAD PROSPECTS (GOOGLE PLACES + AUDIT) ────────────────
+let PROSPECT_ITEMS = [];
+let PROSPECT_OFFSET = 0;
+
+function fillFacet(selId, items, allLabel) {
+  const sel = document.getElementById(selId);
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">${allLabel}</option>` + (items || []).map(v => `<option value="${growText(v)}">${growText(v)}</option>`).join('');
+  if (items && items.includes(cur)) sel.value = cur;
+}
+
+async function loadProspects(offset = PROSPECT_OFFSET) {
+  PROSPECT_OFFSET = offset;
+  const wrap = document.getElementById('prospects-table');
+  const sum = document.getElementById('pf-summary');
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="loading">Loading prospects...</div>';
+  const qs = new URLSearchParams({
+    country: document.getElementById('pf-country')?.value || '',
+    city: document.getElementById('pf-city')?.value || '',
+    category: document.getElementById('pf-cat')?.value || '',
+    bucket: document.getElementById('pf-bucket')?.value || '',
+    status: document.getElementById('pf-status')?.value || '',
+    minReviews: document.getElementById('pf-min-rev')?.value || '0',
+    search: document.getElementById('pf-search')?.value || '',
+    offset: String(offset),
+  });
+  try {
+    const res = await fetch('/.netlify/functions/prospects?' + qs, { headers: { 'x-admin-key': adminKey } });
+    const d = await res.json();
+    if (!res.ok || !d.success) throw new Error(d.error || 'Failed to load prospects');
+    PROSPECT_ITEMS = d.items || [];
+    fillFacet('pf-country', d.facets?.countries, 'All countries');
+    fillFacet('pf-city', d.facets?.cities, 'All cities');
+    fillFacet('pf-cat', d.facets?.categories, 'All categories');
+    const c = d.counts || {};
+    if (sum) sum.textContent = `No website: ${c.no_website||0} · Broken/No HTTPS: ${c.broken_site||0} · Weak SEO: ${c.weak_seo||0} · Missing Email Sec: ${c.weak_email||0} · Healthy: ${c.healthy||0}`;
+    if (!PROSPECT_ITEMS.length) {
+      wrap.innerHTML = '<div class="empty"><div class="empty-text">No prospects match these filters. Run a Google Places discovery above.</div></div>';
+      return;
+    }
+    const bucketNames = { no_website: 'No Website', broken_site: 'Broken / No HTTPS', weak_seo: 'Weak SEO', weak_email: 'Missing Email Sec', healthy: 'Healthy' };
+    wrap.innerHTML = `<table><thead><tr><th>Business</th><th>Location</th><th>GBP</th><th>Bucket &amp; Score</th><th>Evidence &amp; Offer</th><th>Status</th><th>Actions</th></tr></thead><tbody>` +
+      PROSPECT_ITEMS.map(p => {
+        const ev = Array.isArray(p.evidence_json) ? p.evidence_json : [];
+        const maps = p.google_maps_url ? `<a href="${growText(p.google_maps_url)}" target="_blank" rel="noopener">Maps ↗</a>` : '';
+        const site = p.domain ? `<a href="/grow/scan?domain=${encodeURIComponent(p.domain)}" target="_blank" rel="noopener">Scan ${growText(p.domain)} ↗</a>` : '—';
+        return `<tr>
+          <td><strong>${growText(p.business_name)}</strong><div style="font-size:11px;color:var(--dim)">${growText(p.category)} · ${growText(p.phone || 'No phone')}</div>${maps}</td>
+          <td>${growText(p.city)}, ${growText(p.country)}<div style="font-size:11px;color:var(--dim)">${growText(p.address)}</div></td>
+          <td>${p.gbp_rating || '—'} ★<div style="font-size:11px;color:var(--dim)">${p.gbp_reviews || 0} reviews</div></td>
+          <td><span class="badge badge-${p.bucket==='no_website'||p.bucket==='broken_site'?'critical':p.bucket==='healthy'?'resolved':'high'}">${growText(bucketNames[p.bucket] || p.bucket)}</span><div style="font-family:var(--mono);font-size:11px;margin-top:4px">Score ${p.opportunity_score}/100</div></td>
+          <td style="max-width:260px"><strong>${growText(p.recommended_offer)}</strong><div style="font-size:11px;color:var(--dim)">${ev.map(growText).join(' · ')}</div><div style="margin-top:4px">${site}</div></td>
+          <td><select onchange="updateProspectStatus(${p.id}, this.value)" style="font-size:11px;padding:4px 6px">
+            ${['new','reviewed','contacted','promoted','ignored'].map(s => `<option value="${s}" ${p.status===s?'selected':''}>${s}</option>`).join('')}
+          </select></td>
+          <td>${p.engagement_id
+            ? `<button class="btn-ghost" onclick="showView('work',document.getElementById('nav-work'),${p.engagement_id})">SD-${p.engagement_id} →</button>`
+            : `<button class="btn-ghost" onclick="promoteProspect(${p.id})">Promote →</button>`}</td>
+        </tr>`;
+      }).join('') + `</tbody></table>` +
+      `<div style="display:flex;gap:10px;margin-top:12px">${offset > 0 ? `<button class="btn-ghost" onclick="loadProspects(${Math.max(0, offset - 50)})">← Previous</button>` : ''}${d.more ? `<button class="btn-ghost" onclick="loadProspects(${offset + 50})">Next →</button>` : ''}</div>`;
+  } catch (err) {
+    wrap.innerHTML = `<div class="empty"><div class="empty-text">${growText(err.message)}</div></div>`;
+  }
+}
+
+async function runProspectDiscovery(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById('pr-run-btn');
+  const status = document.getElementById('pr-run-status');
+  btn.disabled = true;
+  status.textContent = 'Querying Google Places & auditing websites/DNS...';
+  try {
+    const res = await fetch('/.netlify/functions/prospects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+      body: JSON.stringify({
+        action: 'discover',
+        category: document.getElementById('pr-cat').value,
+        city: document.getElementById('pr-city').value,
+        country: document.getElementById('pr-country').value,
+        minReviews: document.getElementById('pr-min-rev').value,
+        limit: 15,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok || !d.success) throw new Error(d.error || 'Discovery failed');
+    status.textContent = `Found ${d.found} businesses, qualified & saved ${d.saved}.`;
+    await loadProspects(0);
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function updateProspectStatus(id, status) {
+  await fetch('/.netlify/functions/prospects', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+    body: JSON.stringify({ action: 'status', id, status }),
+  });
+}
+
+async function promoteProspect(id) {
+  const email = prompt('Contact email for Engagement (leave blank to auto-generate placeholder):', '') ?? null;
+  if (email === null) return;
+  const res = await fetch('/.netlify/functions/prospects', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+    body: JSON.stringify({ action: 'promote', id, email }),
+  });
+  const d = await res.json();
+  if (!res.ok || !d.success) { alert(d.error || 'Could not promote'); return; }
+  await loadProspects();
+}
+
+function exportProspectsCsv() {
+  if (!PROSPECT_ITEMS.length) { alert('No prospects loaded to export.'); return; }
+  const cols = ['business_name','category','city','country','phone','domain','website_url','gbp_rating','gbp_reviews','bucket','opportunity_score','recommended_offer','status'];
+  // Listing text is third-party. A leading =, +, - or @ would run as a spreadsheet formula.
+  const esc = v => `"${String(v ?? '').replace(/^(?=[=+\-@\t\r])/, "'").replaceAll('"', '""')}"`;
+  const csv = [cols.join(','), ...PROSPECT_ITEMS.map(r => cols.map(c => esc(r[c])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `satyadigi-prospects-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
 </script>
 </body>
 </html>
