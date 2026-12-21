@@ -35,9 +35,9 @@ body { background:radial-gradient(circle at 15% 15%, rgba(42,107,74,0.08), trans
 .login-title{font-size:20px;font-weight:400;letter-spacing:4px;margin-bottom:4px;}
 .login-sub{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
 .login-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--dsa-accent);border:1px solid var(--dsa-accent);padding:3px 10px;display:inline-block;margin-bottom:32px;}
-.login-input{width:100%;background:rgba(255,255,255,0.60);border:1px solid #333;color:var(--text);font-family:var(--mono);font-size:16px;padding:14px;text-align:center;letter-spacing:6px;outline:none;transition:border .2s;margin-bottom:12px;}
+.login-input{width:100%;background:rgba(255,253,249,0.85);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-family:var(--mono);font-size:16px;padding:14px;text-align:center;letter-spacing:6px;outline:none;transition:border .2s;margin-bottom:12px;}
 .login-input:focus{border-color:var(--dsa-accent);}
-.login-btn{width:100%;background:var(--dsa-accent);color:var(--bg);border:none;padding:13px;font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+.login-btn{width:100%;background:var(--dsa-accent);color:var(--bg);border:none;border-radius:999px;padding:13px;font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .2s;}
 .login-btn:hover{opacity:0.85;}
 .login-err{font-family:var(--mono);font-size:10px;color:#c05050;margin-top:10px;display:none;}
 .login-switch{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:20px;letter-spacing:1px;}
@@ -86,13 +86,23 @@ body { background:radial-gradient(circle at 15% 15%, rgba(42,107,74,0.08), trans
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
 .section-title{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:1px;}
 .section-sub{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
-.btn-primary { background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border-radius:6px; transition:opacity 0.2s; }
-.btn-primary:hover{opacity:0.85;}
-.btn-ghost{background:none;color:var(--text3);border:1px solid #333;padding:7px 14px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
-.btn-ghost:hover{border-color:var(--text3);color:var(--text);}
+.btn-primary { background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border-radius:999px; transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .2s; }
+.btn-primary:hover{opacity:0.88;}
+.btn-ghost{background:rgba(255,253,249,0.72);color:var(--text);border:1px solid var(--border2);border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;}
+.btn-ghost:hover{border-color:var(--accent);background:rgba(42,107,74,0.08);}
 .btn-sm{padding:5px 12px;font-size:8px;}
-.btn-danger{background:none;color:var(--critical);border:1px solid var(--critical);padding:5px 12px;font-family:var(--mono);font-size:8px;letter-spacing:1px;cursor:pointer;transition:all .2s;}
+.btn-danger{background:rgba(184,74,57,0.08);color:var(--critical);border:1px solid rgba(184,74,57,0.35);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:8px;letter-spacing:1px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s;}
 .btn-danger:hover{background:var(--critical-bg);}
+.stat-card,.topbar-btn,.nav-item{transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s ease,background .18s ease,color .18s ease;}
+@media(hover:hover){
+  .stat-card:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.985);}
+  .btn-primary:hover,.btn-ghost:hover,.btn-danger:hover,.login-btn:hover,.topbar-btn:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.982);}
+}
+.stat-card:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.962);}
+.btn-primary:active,.btn-ghost:active,.btn-danger:active,.login-btn:active,.topbar-btn:active,.nav-item:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.942);}
+.page-view.active{animation:dsaViewEnter .26s cubic-bezier(.2,.8,.2,1);}
+@keyframes dsaViewEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.stat-card,.btn-primary,.btn-ghost,.btn-danger,.login-btn,.topbar-btn,.nav-item,.page-view.active{transition:none;animation:none;}.stat-card:is(:hover,:active),.btn-primary:is(:hover,:active),.btn-ghost:is(:hover,:active),.btn-danger:is(:hover,:active),.login-btn:is(:hover,:active),.topbar-btn:is(:hover,:active),.nav-item:active{transform:none;}}
 
 /* ── TABLE ── */
 .table-wrap{overflow-x:auto;}
@@ -1753,5 +1763,6 @@ async function exportProspectsCsv() {
   } catch (err) { alert(err.message); }
 }
 </script>
+<script defer src="/assets/portal-motion.js"></script>
 </body>
 </html>
