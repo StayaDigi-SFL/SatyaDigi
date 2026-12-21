@@ -75,21 +75,6 @@ exports.handler = async (event) => {
       }
     }
 
-    if (process.env.RESEND_API_KEY) {
-      try {
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            from: 'SatyaDigi Alerts <alerts@satyadigi.com>',
-            to: ['info@satyadigi.com'],
-            subject: `[SatyaDigi] New Query #${queryId} — ${String(service).slice(0, 80)}`,
-            html: `<div style="font-family:Georgia,serif;max-width:600px;background:#1e1e1e;color:#faf6ee;padding:40px;"><h2 style="letter-spacing:4px;">SATYADIGI</h2><p style="color:#888">New Enquiry #${queryId} · ${escapeHtml(createdAt)} IST</p><p><b>Name:</b> ${escapeHtml(name)}<br/>${org?`<b>Org:</b> ${escapeHtml(org)}<br/>`:''}  <b>Email:</b> ${escapeHtml(email)}<br/>${phone?`<b>Phone:</b> ${escapeHtml(phone)}<br/>`:''}  <b>Type:</b> ${escapeHtml(clientType)}<br/>  <b>Service:</b> ${escapeHtml(service)}<br/>  <b>Urgency:</b> ${escapeHtml(urgency||'Not specified')}</p><p><b>Description:</b><br/>${escapeHtml(description).replace(/\n/g, '<br/>')}</p></div>`
-          })
-        });
-      } catch(e) { console.error('Email failed:', e); }
-    }
-
     return { statusCode: 200, headers, body: JSON.stringify({ success: true, queryId, requestId: log.requestId }) };
   } catch (err) {
     if(err instanceof require('./_engagements').Problem)return {statusCode:err.status,headers,body:JSON.stringify({error:err.message})};

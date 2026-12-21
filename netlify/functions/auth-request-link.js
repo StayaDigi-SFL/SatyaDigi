@@ -76,35 +76,13 @@ exports.handler = async (event) => {
     const baseUrl = (process.env.URL || 'https://satyadigi.com').replace(/\/$/, '');
     const magicUrl = !scanId ? `${baseUrl}/client.html#access=${rawToken}` : `${baseUrl}/grow/scan?scanId=${encodeURIComponent(scanId || '')}&token=${encodeURIComponent(rawToken)}`;
 
-    let emailSent = false;
-    if (process.env.RESEND_API_KEY) {
-      try {
-        const res = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: 'SatyaDigi Grow <alerts@satyadigi.com>',
-            to: [email],
-            subject: !scanId ? 'Access your SatyaDigi workspace' : 'Your SatyaDigi Technical Scan Report Link',
-            html: `<div style="font-family:Georgia,serif;max-width:560px;background:#1a1a1a;color:#fff;padding:36px;border-radius:12px"><h2 style="letter-spacing:3px;color:#9BE3B0">SATYADIGI</h2><p>Your secure SatyaDigi link (valid for 30 minutes):</p><p style="margin:24px 0"><a href="${escapeHtml(magicUrl)}" style="background:#9BE3B0;color:#111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${scanId?'Unlock Full Report':'Open Workspace'} →</a></p><p style="font-size:13px;color:#aaa">If you did not request this link, you can ignore this email.</p></div>`,
-          }),
-        });
-        emailSent = res.ok;
-      } catch (mailErr) {
-        log.warn('Magic-link email failed', { reason: mailErr.message });
-      }
-    }
+    const emailSent = false;
 
     log.info('Magic link generated', { email, scanId, emailSent });
     return json(200, {
       success: true,
       emailSent,
-      message: emailSent
-        ? `Verification link sent to ${email}. Check your inbox to continue.`
-        : 'Verification email is not configured on this environment yet. Use Google Sign-In or contact info@satyadigi.com.',
+      message: 'Verification email is not configured. Use Google Sign-In or contact info@satyadigi.com.',
     });
   } catch (err) {
     log.error('auth-request-link error', err);
