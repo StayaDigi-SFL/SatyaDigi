@@ -30,3 +30,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 - Does the company's objects clause cover marketing and web work? Check with the CA.
 - Who delivers ads, content and web work?
 - Verify DPDP dates against the official notification before publishing them.
+
+## Assessment engine
+
+[Phase 0 · Scanner safeguards](briefs/18-scan-safety.md) is implemented and tested locally. Phase 1 is pending review.

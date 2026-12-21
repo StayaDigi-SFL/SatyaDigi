@@ -86,6 +86,13 @@ if(typeof document!=='undefined')(()=>{
       if(!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain))throw Error('Enter a domain such as example.org without a path or email address.');
       btn.disabled=true;form.elements.domain.readOnly=true;line('Checking public signals…');
       const res=await fetch('/.netlify/functions/site-scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain,entry:tool}),signal:AbortSignal.timeout(30000)});
+      if(res.status===503){
+        status.replaceChildren();
+        line('Assessment temporarily unavailable','h3');
+        line('Please try again shortly.');
+        line('Contact SatyaDigi ↗','a').href='/contact';
+        return;
+      }
       const d=await res.json();
       status.replaceChildren();
       if(!res.ok||!d.success)throw Error(d.error||'The assessment could not be completed.');

@@ -3,7 +3,7 @@ const {getDb}=require('./_db');
 const {comparison}=require('./_assessment');
 const {verified}=require('./report-monitor');
 const scanner=require('./site-scan');
-async function run(sql=getDb(), owns=verified, scan=scanner.handler) {
+async function run(sql=getDb(), owns=verified, scan=scanner.monitorScan) {
   const rows=await sql`WITH due AS (SELECT domain,owner_email FROM grow_monitor WHERE next_run<=NOW()
     AND approved_at IS NOT NULL AND verified_at IS NOT NULL ORDER BY next_run LIMIT 10 FOR UPDATE SKIP LOCKED)
     UPDATE grow_monitor m SET next_run=NOW()+interval '1 day' FROM due

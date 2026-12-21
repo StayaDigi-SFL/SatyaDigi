@@ -12,28 +12,29 @@ const HEADERS = {
   'Content-Type': 'application/json',
 };
 
-const MAX_HTML_BYTES = 512 * 1024;
-const FETCH_TIMEOUT_MS = 6000;
+const {safeFetchText, bounded, certificateProblem, connectionProblem} = require('./_scan-network');
 const DNS_TIMEOUT_MS = 3500;
 
 function json(statusCode, body) {
   return { statusCode, headers: HEADERS, body: JSON.stringify(body) };
 }
 
-function isPrivateIp(ip) {
-  if (!ip) return true;
-  if (net.isIPv4(ip)) {
-    const [a, b] = ip.split('.').map(Number);
-    if (a === 10 || a === 127 || a === 0) return true;
-    if (a === 169 && b === 254) return true;
-    if (a === 172 && b >= 16 && b <= 31) return true;
-    if (a === 192 && b === 168) return true;
-    if (a === 100 && b >= 64 && b <= 127) return true;
-    return false;
+function rateIdentity(headers) {
+  // Netlify's connection header only. Never accept a caller's forwarding chain.
+  const ip = headers?.['x-nf-client-connection-ip'];
+  if (typeof ip !== 'string' || ip.includes('%') || !net.isIP(ip)) return null;
+  if (net.isIPv4(ip)) return ip;
+  const canonical = new URL('http://['+ip+']/').hostname.slice(1,-1);
+  if (canonical.startsWith('::ffff:')) {
+    const n = parseInt(canonical.split(':').slice(-2).map(x=>x.padStart(4,'0')).join(''),16);
+    return [n>>>24,n>>>16&255,n>>>8&255,n&255].join('.');
   }
-  const low = ip.toLowerCase();
-  if (low === '::1' || low === '::' || low.startsWith('fc') || low.startsWith('fd') || low.startsWith('fe80:')) return true;
-  return false;
+  // One connection usually holds a whole /64, so the allowance belongs to the block.
+  const [head, tail] = canonical.split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = tail === undefined ? left : [...left, ...Array(8-left.length-right.length).fill('0'), ...right];
+  return groups.slice(0,4).join(':') + '::/64';
 }
 
 function normalizeDomain(raw) {
@@ -47,79 +48,9 @@ function normalizeDomain(raw) {
   return d;
 }
 
-async function assertPublicHost(hostname) {
-  const records = await Promise.race([
-    dns.lookup(hostname, { all: true }),
-    new Promise((_, rej) => setTimeout(() => rej(new Error('DNS lookup timed out')), DNS_TIMEOUT_MS)),
-  ]);
-  if (!records || !records.length) throw new Error('Domain did not resolve to an IP address');
-  for (const r of records) {
-    if (isPrivateIp(r.address)) throw new Error('Blocked private or reserved network target');
-  }
-}
-
-async function safeFetchText(url, maxBytes = MAX_HTML_BYTES) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-  const start = Date.now();
-  try {
-    let currentUrl = url;
-    let redirects = 0;
-    let res;
-    while (redirects <= 4) {
-      const parsed = new URL(currentUrl);
-      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-        throw new Error('Unsupported protocol');
-      }
-      await assertPublicHost(parsed.hostname);
-      res = await fetch(currentUrl, {
-        method: 'GET',
-        redirect: 'manual',
-        signal: ctrl.signal,
-        headers: { 'User-Agent': 'SatyaDigi-GrowScan/1.0 (+https://satyadigi.com/grow/scan)' },
-      });
-      if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
-        currentUrl = new URL(res.headers.get('location'), currentUrl).toString();
-        redirects++;
-        continue;
-      }
-      break;
-    }
-    const elapsedMs = Date.now() - start;
-    const reader = res.body?.getReader ? res.body.getReader() : null;
-    let text = '';
-    if (reader) {
-      let received = 0;
-      const dec = new TextDecoder();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        received += value.byteLength;
-        text += dec.decode(value, { stream: true });
-        if (received >= maxBytes) {
-          await reader.cancel();
-          break;
-        }
-      }
-    } else {
-      text = (await res.text()).slice(0, maxBytes);
-    }
-    const headers = {};
-    if (res.headers && typeof res.headers.forEach === 'function') {
-      res.headers.forEach((v, k) => { headers[String(k).toLowerCase()] = v; });
-    }
-    return { status: res.status, finalUrl: currentUrl, redirects, elapsedMs, headers, text };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 async function dnsWithTimeout(fn) {
   try {
-    return await Promise.race([
-      fn(),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('DNS timeout')), DNS_TIMEOUT_MS)),
-    ]);
+    return await bounded(fn(), DNS_TIMEOUT_MS);
   } catch (error) {
     return ['ENODATA','ENOTFOUND'].includes(error.code) ? [] : null;
   }
@@ -141,7 +72,9 @@ async function checkRateLimit(sql, key, limit, windowMinutes) {
         END
     RETURNING hit_count
   `;
-  return (rows[0]?.hit_count || 1) <= limit;
+  const count = rows[0]?.hit_count;
+  if (!Number.isSafeInteger(count) || count < 1) throw Error('Invalid limit response');
+  return count <= limit;
 }
 
 function analyzeHtml(html, meta) {
@@ -370,14 +303,23 @@ async function analyzeEmailDns(domain) {
   return checks;
 }
 
-exports.handler = async (event) => {
+exports.handler = event => scan(event, rateIdentity(event.headers));
+// A separate in-process entry, never selected by an HTTP header or request body.
+exports.monitorScan = event => scan(event, 'scheduled-monitor');
+
+async function scan(event, ip) {
   if (event.httpMethod === 'OPTIONS') return json(200, '');
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
 
-  const log = createLogger('site-scan', event);
+  const log = createLogger('site-scan', {httpMethod:event.httpMethod, headers:{'x-nf-request-id':event.headers?.['x-nf-request-id']}});
+  const unavailable = () => ({...json(503, {error:'Assessment temporarily unavailable. Please try again shortly.'}),
+    headers:{...HEADERS,'Retry-After':'60','Cache-Control':'no-store'}});
+  if (typeof event.body !== 'string' || Buffer.byteLength(event.body)>8192) return json(400,{error:'Invalid scan request.'});
 
   try {
-    const body = JSON.parse(event.body || '{}');
+    let body;
+    try { body = JSON.parse(event.body); } catch { return json(400,{error:'Invalid scan request.'}); }
+    if (typeof body?.domain !== 'string') return json(400,{error:'Please enter a valid domain.'});
     const domain = normalizeDomain(body.domain);
     if (!domain) {
       return json(400, { error: 'Please enter a valid public domain (e.g. example.com).' });
@@ -390,35 +332,37 @@ exports.handler = async (event) => {
     const businessType = body.businessType ? String(body.businessType).trim().slice(0, 60) : null;
     const location = body.location ? String(body.location).trim().slice(0, 80) : null;
 
-    const ip = event.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
+    if (!ip) return unavailable();
     const ipHash = crypto.createHash('sha256').update(ip).digest('hex');
-
-    let sql = null;
-    if (process.env.DATABASE_URL || process.env.DSA_DATABASE_URL) {
+    let sql;
+    try {
       sql = getDb('DATABASE_URL');
-      try {
-        const ipAllowed = await checkRateLimit(sql, `ip:${ip}`, 15, 60);
-        if (!ipAllowed) return json(429, { error: 'Rate limit reached. Please try again in a little while.' });
-        const domAllowed = await checkRateLimit(sql, `dom:${domain}`, 5, 10);
-        if (!domAllowed) return json(429, { error: 'This domain was scanned recently. Please wait a few minutes.' });
-      } catch (rlErr) {
-        log.warn('Rate limit check skipped', { reason: rlErr.message });
-      }
+      if (!await bounded(checkRateLimit(sql, 'ip:'+ip, 15, 60), 2000))
+        return json(429,{error:'Rate limit reached. Please try again in a little while.'});
+      if (!await bounded(checkRateLimit(sql, 'dom:'+domain, 5, 10), 2000))
+        return json(429,{error:'This domain was scanned recently. Please wait a few minutes.'});
+    } catch {
+      log.warn('Scan paused because rate limiting is unavailable');
+      return unavailable();
     }
 
-    await assertPublicHost(domain);
-
-    let siteRes;
+    let siteRes, certificateError = null;
     try {
       siteRes = await safeFetchText(`https://${domain}/`);
-    } catch {
-      siteRes = await safeFetchText(`http://${domain}/`);
+    } catch (err) {
+      if (certificateProblem(err)) {
+        // Verification stays on. The failure itself is the finding.
+        certificateError = err.code;
+        siteRes = {status:0, finalUrl:`https://${domain}/`, redirects:0, elapsedMs:0, headers:{}, text:''};
+      } else if (connectionProblem(err)) {
+        siteRes = await safeFetchText(`http://${domain}/`);
+      } else throw err;
     }
 
     const [robotsRes, sitemapRes, llmsRes, emailChecks] = await Promise.all([
-      safeFetchText(`https://${domain}/robots.txt`, 32 * 1024).catch(() => null),
-      safeFetchText(`https://${domain}/sitemap.xml`, 64 * 1024).catch(() => null),
-      safeFetchText(`https://${domain}/llms.txt`, 32 * 1024).catch(() => null),
+      safeFetchText(`https://${domain}/robots.txt`, 512 * 1024).catch(() => null),
+      safeFetchText(`https://${domain}/sitemap.xml`, 64 * 1024, {truncate:true}).catch(() => null),
+      safeFetchText(`https://${domain}/llms.txt`, 32 * 1024, {truncate:true}).catch(() => null),
       analyzeEmailDns(domain),
     ]);
 
@@ -466,9 +410,21 @@ exports.handler = async (event) => {
     for(const c of webChecks) {
       if(Object.hasOwn(files,c.id)) {
         if(![200,404,410].includes(files[c.id]?.status)) c.status='unknown';
+      } else if(certificateError && c.id==='https') {
+        c.evidence=`The security certificate could not be verified (${certificateError}).`;
+        c.why='Browsers warn or block visitors when a site or its redirect presents a certificate that cannot be verified.';
       } else if(siteRes.status!==200 || !siteRes.text.trim()) c.status='unknown';
     }
-    const {checks:allChecks,summary,seoScore,emailScore,readinessLabel,topFindings}=assess([...webChecks,...emailChecks]);
+    let {checks:allChecks,summary,seoScore,emailScore,readinessLabel,topFindings}=assess([...webChecks,...emailChecks]);
+    if(certificateError) {
+      // The page was never read, so one failed check must not become a website score.
+      for(const name of ['website_seo','ai_discoverability','web_security']) summary.categories[name].score=null;
+      summary.overall=null;
+      seoScore=null;
+      readinessLabel='Incomplete';
+      // Visitors are stopped by this first, whatever its point weight.
+      topFindings=[allChecks.find(c=>c.id==='https'),...topFindings.filter(c=>c.id!=='https')].slice(0,3);
+    }
     const scanId='scan_'+crypto.randomUUID().replace(/-/g,'');
     const scannedAt = new Date().toISOString();
     const toolEntries=['seo-checker','ai-visibility','email-security','website-health'];
@@ -480,13 +436,13 @@ exports.handler = async (event) => {
     let saved=false;
     if (sql) {
       try {
-        await sql`
+        await bounded(sql`
           INSERT INTO grow_scans (id, domain, business_email, business_type, location, seo_score, email_score, readiness_label, findings_json, checks_json, summary_json, ip_hash)
           VALUES (${scanId}, ${domain}, ${email}, ${businessType}, ${location}, ${seoScore}, ${emailScore}, ${readinessLabel}, ${sql.json(topFindings)}, ${sql.json(allChecks)}, ${sql.json(summary)}, ${ipHash})
-        `;
+        `, 2000);
         saved=true;
-      } catch (dbErr) {
-        log.warn('Failed to persist grow_scan', { reason: dbErr.message });
+      } catch {
+        log.warn('Failed to persist grow_scan');
       }
     }
 
@@ -504,9 +460,10 @@ exports.handler = async (event) => {
       scannedAt,
     });
   } catch (err) {
-    log.error('site-scan failed', err);
+    // Server log only. The caller never receives the reason.
+    log.warn('Public assessment unavailable', {reason:String(err?.code || err?.message || 'unknown').slice(0,200)});
     return json(400, {
-      error: err.message || 'Unable to scan this domain right now.',
+      error: 'Unable to assess this domain. Check the address or try again later.',
       requestId: log.requestId,
     });
   }
