@@ -22,7 +22,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 | 1 | Sample homepage | Done (sample only) |
 | 2 | Grow page (`docs/briefs/01-grow-page.md`) | Done (drafted with `noindex`, awaiting review) |
 | 3 | Replace live homepage with the approved design (`docs/briefs/02-home-upgrade.md`) | Done |
-| 4 | Service pages: websites, search visibility, performance marketing | No brief yet |
+| 4 | Service pages: websites, search visibility, performance marketing | Implemented locally · [Search visibility](briefs/17-search-visibility.md) |
 | 5 | Update sitemap, `llms.txt`, `llms-full.txt` and structured data | No brief yet |
 
 ## Open questions for the owner

@@ -74,3 +74,9 @@
 - [A structural review of 26 SatyaDigi pages](https://satyadigi.com/research/site-structure)
 - [Worked examples for website and email projects](https://satyadigi.com/case-studies)
 - [Prince Sharma, founder of SatyaDigi](https://satyadigi.com/founder)
+
+## Additional public pages
+- [Free Website SEO & Email Security Scan | SatyaDigi](https://satyadigi.com/grow/scan)
+- [Free DMARC, SPF, DKIM & BIMI Checker | SatyaDigi](https://satyadigi.com/grow/dmarc-spf-dkim-checker)
+- [Website SEO & AI Visibility Checker | SatyaDigi](https://satyadigi.com/grow/seo-ai-visibility-checker)
+- [Website, GBP & Email Launch Checklist | SatyaDigi](https://satyadigi.com/grow/business-launch-checklist)

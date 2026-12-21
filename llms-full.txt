@@ -73,3 +73,26 @@
 - [A structural review of 26 SatyaDigi pages](https://satyadigi.com/research/site-structure) — Our review of the original sitemap found a gap between technical consistency and dedicated coverage of the services a buyer could search for.
 - [Worked examples for website and email projects](https://satyadigi.com/case-studies) — These fictional scenarios show how to scope a project, choose evidence and verify completion. They describe no actual client or measured result.
 - [Prince Sharma, founder of SatyaDigi](https://satyadigi.com/founder) — Prince Sharma leads SatyaDigi Forensics Limited, connecting website consultancy and business security with a separately managed forensic practice.
+
+## Additional public pages
+- [Free Website SEO & Email Security Scan | SatyaDigi](https://satyadigi.com/grow/scan)
+- [Free DMARC, SPF, DKIM & BIMI Checker | SatyaDigi](https://satyadigi.com/grow/dmarc-spf-dkim-checker)
+- [Website SEO & AI Visibility Checker | SatyaDigi](https://satyadigi.com/grow/seo-ai-visibility-checker)
+- [Website, GBP & Email Launch Checklist | SatyaDigi](https://satyadigi.com/grow/business-launch-checklist)
+- [About SatyaDigi | Digital consultancy and forensics](https://satyadigi.com/about)
+- [Mobile Forensics India | SatyaDigi Forensics](https://satyadigi.com/services/mobile-forensics)
+- [UPI & Financial Fraud Investigation | SatyaDigi](https://satyadigi.com/services/upi-fraud)
+- [Corporate IP Theft & Insider Threat | SatyaDigi](https://satyadigi.com/services/corporate-ip-theft)
+- [Email & Social Media Forensics | SatyaDigi](https://satyadigi.com/services/email-social-forensics)
+- [Computer & Disk Forensics India | SatyaDigi](https://satyadigi.com/services/computer-forensics)
+- [Forensic Data Recovery India | SatyaDigi](https://satyadigi.com/services/data-recovery)
+- [Drone & IoT Forensics India | SatyaDigi](https://satyadigi.com/services/drone-iot-forensics)
+- [Vehicle & Infotainment Forensics | SatyaDigi](https://satyadigi.com/services/vehicle-forensics)
+- [AI & Deepfake Detection India | SatyaDigi](https://satyadigi.com/services/ai-deepfake-detection)
+- [Section 63 BSA 2023 (65B) Certificate | SatyaDigi](https://satyadigi.com/services/section-63-bsa-certificate)
+- [Section 63 BSA 2023 (65B) Guide | SatyaDigi](https://satyadigi.com/guides/section-63-bsa-2023)
+- [Hash Values & Chain of Custody | SatyaDigi](https://satyadigi.com/guides/chain-of-custody-hashes)
+- [BNSS 2023 Digital Evidence Rules | SatyaDigi](https://satyadigi.com/guides/bnss-2023-digital-evidence)
+- [DPDPA 2023 SME Security Checklist | SatyaDigi](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
+- [Privacy & Cookie Policy | SatyaDigi](https://satyadigi.com/privacy)
+- [Terms of Engagement | SatyaDigi Forensics Limited](https://satyadigi.com/terms)

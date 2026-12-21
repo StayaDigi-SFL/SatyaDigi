@@ -472,7 +472,10 @@ exports.handler = async (event) => {
     const scanId='scan_'+crypto.randomUUID().replace(/-/g,'');
     const scannedAt = new Date().toISOString();
     const toolEntries=['seo-checker','ai-visibility','email-security','website-health'];
-    summary.entry=toolEntries.includes(body.entry)?'/tools/'+body.entry:body.entry==='home'?'Homepage domain form':'Domain scanner';
+    const guideEntries=['seo-ai-visibility-checker','dmarc-spf-dkim-checker'];
+    summary.entry=toolEntries.includes(body.entry)?'/tools/'+body.entry:
+      guideEntries.includes(body.entry)?'/grow/'+body.entry:
+      body.entry==='home'?'Homepage domain form':'Domain scanner';
     summary.reference='SD-'+crypto.randomBytes(10).toString('hex').toUpperCase();
     let saved=false;
     if (sql) {
