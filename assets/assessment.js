@@ -49,7 +49,7 @@ function showScoreHeader(d){
     ${legacy?'':`<small class="score-detail"><span>${g.passed} of ${g.counted} passed</span><span>${g.weight}% weight</span></small>`}</div>`).join('')}</div>
     <div class="health-counts">${Object.entries(statuses).map(([k,v])=>`<span><b>${s[k+'Count']??d.checks?.filter(c=>c.status===k).length??0}</b>${v}</span>`).join('')}</div>
     <div class="health-meta">This snapshot covers public website and DNS records. It does not certify security, email delivery or rankings. ${legacy?'':s.version==='3.0'?'Unavailable essential checks withhold the category and overall scores. Informational and unverified supporting checks are excluded.':'Optional and unverified checks are excluded from scoring.'}</div>`;
-  byId('r-meta').innerHTML=s.reference&&!d.sample&&d.checks?`Verify the report reference at <a href="/verify">satyadigi.com/verify</a> using ${esc(s.reference)}.`:'';
+  byId('r-meta').innerHTML=s.reference&&!d.sample&&d.checks&&/^SD-[0-9a-f]{20}$/i.test(s.reference)?`Verify the report reference at <a href="/verify">satyadigi.com/verify</a> using ${esc(s.reference)}.`:'';
   byId('results').style.display='block';
 }
 function renderProposal(d) {

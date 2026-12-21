@@ -191,3 +191,49 @@ test('phase 1: the monthly notice after a method change reports a new baseline',
   await require('../netlify/functions/_monthly').run(sql,async()=>true,async()=>({body:'{"saved":true,"scanId":"s"}'}));
   assert.match(notice,/new baseline/);
 });
+
+test('phase 1.1: malformed SPF names, addresses and prefixes receive no points',async()=>{
+  for(const term of ['include:invalid..example.org','include:example.org/24','ip4:192.0.2.1/024','ip4:192.0.2.01','ip6:2001:db8::/064','a:example.org/00','mx:example.org//129','redirect=bad..example.org','exists:bad..example.org']){
+    const c=(await scan(spf(['v=spf1 '+term+' -all']))).check('spf');
+    assert.equal(c.status,'fail',term);assert.equal(c.points,0,term);
+  }
+});
+test('phase 1.1: unrestricted positive ranges fail and negative or unreachable matches are distinct',async()=>{
+  for(const term of ['ip4:0.0.0.0/0','+ip6:::/0','ip4:192.0.2.1/0']){
+    const c=(await scan(spf(['v=spf1 '+term+' -all']))).check('spf');
+    assert.equal(c.priority,'High');assert.equal(c.points,0);assert.match(c.evidence,/entire IP/);
+  }
+  const check=require('../assets/email-policy').spf;
+  assert.equal(check(['v=spf1 -ip4:0.0.0.0/0 -all']).status,'pass');
+  assert.equal(check(['v=spf1 -all ip4:0.0.0.0/0']).status,'warn');
+});
+test('phase 1.1: valid SPF macros, modifiers and dual prefixes remain accepted',()=>{
+  const check=require('../assets/email-policy').spf;
+  for(const term of ['include:_spf.example.org.','ip4=192.0.2.1','ip4:192.0.2.0/24','ip6:2001:db8::/32','exists:%{ir}.%{v}._spf.%{d2}','mx:example.org/24//64','a:%{d}//64','exp=why.example.org'])
+    assert.equal(check(['v=spf1 '+term+' -all']).status,'pass',term);
+});
+test('phase 1.1: review unreadable DMARC destinations, allow common reporting mailboxes',async()=>{
+  const {inspectPublicText}=require('../assets/discovery');
+  for(const rua of ['bad','mailto:broken','mailto:missing@','mailto:a@invalid..example.org','mailto:good@example.org,bad']){
+    const record='v=DMARC1; p=reject; rua='+rua;
+    const c=(await scan(dmarc([record]))).check('dmarc');
+    assert.equal(c.status,'warn',rua);assert.equal(c.points,16);
+    assert.match(inspectPublicText('dmarc-checker',record)[0],/Review.*rua/);
+  }
+  for(const rua of ['mailto:reports+team@example.org','mailto:r@example.org!10m, mailto:a@other.example.org']){
+    assert.equal((await scan(dmarc(['v=DMARC1; p=reject; rua='+rua]))).check('dmarc').status,'pass');
+  }
+});
+test('phase 1.1: distinguish non-existent subdomain policy from domain and subdomain defaults',async()=>{
+  for(const [tags,status] of [['np=none','warn'],['np=invalid','warn'],['np=reject','pass'],['sp=none; np=reject','warn']]){
+    const c=(await scan(dmarc(['v=DMARC1; p=reject; '+tags]))).check('dmarc');
+    assert.equal(c.status,status,tags);
+    if(tags==='np=none')assert.match(c.evidence,/non-existent/);
+  }
+});
+test('phase 1.1: standalone reports separate empty reporting addresses from unrelated warnings',()=>{
+  const {inspectPublicText}=require('../assets/discovery');
+  assert.match(inspectPublicText('dmarc-checker','v=DMARC1; p=reject; rua=')[1],/Review the destination/);
+  assert.match(inspectPublicText('dmarc-checker','v=DMARC1; p=reject; np=none; rua=mailto:reports@example.org')[1],/delivery unverified/);
+  assert.match(inspectPublicText('spf-checker','v=spf1 ip4:192.0.2.01 -all')[0],/Failed/);
+});

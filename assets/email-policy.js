@@ -2,21 +2,50 @@
 const emailPolicy = (() => {
   const result = (status, evidence) => ({status, evidence});
   const fail = reason => result('fail', reason);
-  // RFC 7208 term grammar. An unreadable term makes receivers reject the whole record.
-  const ip4 = v => /^((25[0-5]|2[0-4]\d|1?\d?\d)(\.|$)){4}(?<!\.)$/.test(v);
-  const ip6 = v => { try { return /^[0-9a-f:.]+$/i.test(v) && Boolean(new URL('http://['+v+']/')); } catch { return false; } };
+  // RFC 7208 sections 5 and 7. Check literal labels without expanding DNS macros.
+  const ip4 = value => {
+    const parts = value.split('.');
+    return parts.length === 4 && parts.every(v => /^(0|[1-9]\d{0,2})$/.test(v) && Number(v) <= 255);
+  };
+  const ip6 = value => {
+    if (!/^[a-f0-9:.]+$/i.test(value)) return false;
+    try { return Boolean(new URL('http://['+value+']/')); } catch { return false; }
+  };
+  const prefix = (value, max) => value === undefined ||
+    (/^(0|[1-9]\d{0,2})$/.test(value) && Number(value) <= max);
+  function domainSpec(value) {
+    const literal = value.replace(/%\{[slodipvh]\d*r?[.\-+,/_=]*\}/gi,'x');
+    const host = literal.replace(/\.$/,'');
+    const labels = host.split('.');
+    if (!host || host.length>253 || labels.some(label=>!label || label.length>63 ||
+        !/^[a-z0-9_-]+$/i.test(label) || /^-|-$/.test(label))) return false;
+    return value.endsWith('}') || (labels.length>1 && /^[a-z0-9-]*[a-z][a-z0-9-]*$/i.test(labels.at(-1)));
+  }
   function spfTerm(term) {
-    if (/^[a-z][a-z0-9_.-]*=/i.test(term)) return !/^(redirect|exp)=$/i.test(term);
+    const modifier = term.match(/^([a-z][a-z0-9_.-]*)=(.*)$/i);
+    if (modifier) return !/^(redirect|exp)$/i.test(modifier[1]) || domainSpec(modifier[2]);
     const body = term.replace(/^[+?~-]/, '');
-    if (/^all$/i.test(body)) return true;
-    if (/^(include|exists):\S+$/i.test(body) || /^ptr(:\S+)?$/i.test(body)) return true;
-    if (/^(a|mx)(:(%\{[^}]*\}|[^/\s])+)?(\/(3[0-2]|[12]?\d))?(\/\/(12[0-8]|1[01]\d|[1-9]?\d))?$/i.test(body)) return true;
+    if (/^(all|ptr)$/i.test(body)) return true;
+    const domain = body.match(/^(?:include|exists|ptr):(.+)$/i);
+    if (domain) return domainSpec(domain[1]);
+    const route = body.match(/^(?:a|mx)(?::([^:]+?))?(?:\/(\d{1,3}))?(?:\/\/(\d{1,3}))?$/i);
+    if (route) return (!route[1] || domainSpec(route[1])) && prefix(route[2],32) && prefix(route[3],128);
     const address = body.match(/^(ip4|ip6):([^/]+)(?:\/(\d{1,3}))?$/i);
     if (!address) return false;
     const four = address[1].toLowerCase() === 'ip4';
-    return (four ? ip4 : ip6)(address[2]) && (address[3] === undefined || Number(address[3]) <= (four ? 32 : 128));
+    return (four ? ip4 : ip6)(address[2]) && prefix(address[3],four ? 32 : 128);
   }
 
+  // Only assess reporting address syntax. Delivery and external authorisation need separate checks.
+  function reportMailbox(uri) {
+    const match = uri.trim().match(/^mailto:([^@\s]+)@([^!@\s]+)(?:!\d+[kmgt]?)?$/i);
+    if (!match || !domainSpec(match[2]) || /[%_]/.test(match[2])) return false;
+    try {
+      const local = decodeURIComponent(match[1]);
+      return /^[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+$/i.test(local) &&
+        !/^\.|\.$|\.\./.test(local) && local.length<=64;
+    } catch { return false; }
+  }
   function spf(records) {
     const policies = records.filter(s => /^v=spf1(?:\s|$)/i.test(s));
     if (!policies.length) return fail('No SPF record found at the checked domain.');
@@ -26,6 +55,9 @@ const emailPolicy = (() => {
     if (['redirect','exp'].some(name => terms.filter(t => t.toLowerCase().startsWith(name+'=')).length > 1))
       return fail('A repeated SPF modifier causes an SPF error.');
     const index = terms.findIndex(t => /^[+?~-]?all$/i.test(t));
+    const active = index < 0 ? terms : terms.slice(0,index);
+    if (active.some(t=>/^\+?ip[46]:[^/]+\/0$/i.test(t)))
+      return fail('SPF authorises an entire IP address family for unmatched senders. Review this unrestricted range.');
     if (index < 0) return result('warn', terms.some(t => /^redirect=./i.test(t))
       ? 'SPF redirects to another policy. The destination was not evaluated.'
       : 'No explicit SPF fallback for unmatched senders.');
@@ -59,6 +91,12 @@ const emailPolicy = (() => {
     const sub = tags.get('sp');
     if (sub !== undefined && !['none','quarantine','reject'].includes(sub)) notes.push('Invalid subdomain policy (sp)');
     else if (sub === 'none' && policy !== 'none') notes.push('Subdomains are monitoring only');
+    const np = tags.get('np');
+    if (np !== undefined && !['none','quarantine','reject'].includes(np)) notes.push('Invalid non-existent subdomain policy (np)');
+    else if (np === 'none' && (sub || policy) !== 'none') notes.push('Mail claiming non-existent subdomains is set to monitoring only (np=none)');
+    const reviewDestination = tags.has('rua') && !tags.get('rua').split(',').every(reportMailbox);
+    if (reviewDestination)
+      notes.push('Check the aggregate reporting destination (rua). At least one address could not be confirmed');
     if (unreadable) notes.push('An unreadable tag is ignored by receivers');
     if (tags.get('t') === 'y') notes.push('Testing requested. Full enforcement cannot be assumed');
     if (tags.has('pct')) {
@@ -66,7 +104,7 @@ const emailPolicy = (() => {
       if (!/^\d{1,3}$/.test(pct) || Number(pct)>100) notes.push('Invalid legacy percentage');
       else if (Number(pct)<100) notes.push('Legacy pct='+pct+'. Behaviour depends on the receiving provider');
     }
-    return result(notes.length>1 ? 'warn' : 'pass', notes.join('. '));
+    return {...result(notes.length>1 ? 'warn' : 'pass', notes.join('. ')), reviewDestination:reviewDestination || (!tags.has('rua') && /;\s*rua\s*=/i.test(policies[0]))};
   }
   return {spf,dmarc};
 })();

@@ -33,4 +33,4 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 
 ## Assessment engine
 
-[Phase 0 · Scanner safeguards](briefs/18-scan-safety.md) is implemented and tested locally. [Phase 1 · Email and scoring](briefs/19-email-scoring.md) is implemented locally for review. Phase 2 has not started.
+[Phase 0 · Scanner safeguards](briefs/18-scan-safety.md) is implemented and tested locally. [Phase 1 · Email and scoring](briefs/19-email-scoring.md) is implemented locally for review. [Phase 1.1 · Email checks and layout](briefs/20-email-layout.md) passed local review. Phase 2 has not started.

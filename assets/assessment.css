@@ -64,7 +64,13 @@
  #results .cap{font-size:10px}
  #results .filters{display:flex}
 }
-@page{size:A4;margin:14mm;background:#0c1119}
+@page{
+ size:A4;
+ margin:14mm;
+ background:#0c1119;
+ @bottom-left{content:"SatyaDigi   /   Digital Health Assessment";font:8pt Georgia;color:#dfbf89}
+ @bottom-right{content:counter(page) "  /  " counter(pages);font:8pt Arial;color:#bcc1c9}
+}
 @media print{
  body:has(#results) main.wrap{padding:0}
  body:has(#results) main.wrap>:not(#results),#results .filters,#results .help-path,#share-ok,#results .report-actions,#results .health-next .btn,#results .unlock-box,#results .report-bar a{display:none!important}
@@ -89,11 +95,12 @@
  #results .cap{font-size:8pt}
  #results .health-next,#results .finding{background:#121b26;padding:14px 16px;margin:12px 0}
  #results .health-next h3{font-size:17pt}
- #results .health-hero p,#results .finding p,#results .health-copy,#results .health-meta{font:10pt/1.4 Arial}
- #results .finding h3{font-size:14pt}
+ #results .health-hero p,#results .health-copy,#results .health-meta{font:10pt/1.4 Arial}
+ #results .finding{padding:11px 15px;margin:10px 0}
+ #results .finding h3{font-size:14pt;margin:2px 0}
  #results .findings,#results .health-hide{display:block}
  #results .report-bar{break-before:page;display:block}
- #results .finding-head{margin-bottom:8px;padding-bottom:6px}
+ #results .finding-head{margin-bottom:6px;padding-bottom:5px}
  #results .disclaimer{color:#bcc1c9;break-inside:avoid}
 }
 

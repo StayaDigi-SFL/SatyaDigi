@@ -43,7 +43,7 @@ function inspectPublicText(tool,value){
   const verdict=policy.dmarc([text]);
   if(verdict.status==='fail')throw Error(verdict.evidence);
   return [describe(verdict),
-    'Aggregate reporting · '+(/;\s*rua\s*=/i.test(text)?'Destination declared, delivery unverified':'No rua tag supplied'),
+    'Aggregate reporting · '+(/;\s*rua\s*=/i.test(text)?(verdict.reviewDestination?'Review the destination':'Destination declared, delivery unverified'):'No rua tag supplied'),
     'Subdomain policy · '+(text.match(/;\s*sp\s*=\s*([^;]+)/i)?.[1]||'No separate sp tag supplied')];
 }
 
