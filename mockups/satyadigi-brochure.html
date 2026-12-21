@@ -357,8 +357,8 @@
 <div class="toolbar" aria-label="Brochure controls">
   <div class="toolbar-brand">SatyaDigi · Complete Client Guide &amp; Brochure (5 Pages)</div>
   <div class="toolbar-actions">
-    <button type="button" class="t-btn active" id="btn-usd" onclick="setCurrency('USD')">Global · USD ($)</button>
-    <button type="button" class="t-btn" id="btn-inr" onclick="setCurrency('INR')">India · INR (₹)</button>
+    <button type="button" class="t-btn active" id="btn-usd" onclick="setCurrency('USD')">Global (Int) · USD ($)</button>
+    <button type="button" class="t-btn" id="btn-inr" onclick="setCurrency('INR')">India (IND) · INR (₹)</button>
     <button type="button" class="t-btn primary" onclick="window.print()">Download / Print PDF ↗</button>
   </div>
 </div>
@@ -434,7 +434,7 @@
 <section class="sheet">
   <header class="sheet-head">
     <div class="wordmark">SatyaDigi</div>
-    <div class="kicker" id="cur-label-1">01 / Grow · Global (USD)</div>
+    <div class="kicker" id="cur-label-1">01 / Grow · Global (Int)</div>
   </header>
 
   <div>
@@ -508,15 +508,15 @@
 
     <div class="svc-card">
       <div>
-        <span class="svc-for">Quick Fixes, Maintenance &amp; India Starter</span>
-        <h3>Starter Landing Page (India) &amp; Support</h3>
-        <p>Need a simple start or quick fix? India-only 1-page mobile landing site + enquiry form + call/WhatsApp CTA at <strong style="color:var(--paper)">₹4,999</strong>, one-time fixes from <strong data-usd="$49" data-inr="₹3,999">$49</strong>/task, or monthly care from <strong data-usd="$79" data-inr="₹6,399">$79</strong>/mo.</p>
+        <span class="svc-for">Quick Fixes, Maintenance &amp; Landing Page</span>
+        <h3>Conversion Landing Page &amp; Technical Support</h3>
+        <p>Need a focused online presence or quick fix? Mobile-ready conversion landing page with enquiry form and call/WhatsApp CTA at <strong style="color:var(--paper)">₹4,999</strong>, one-time technical support from <strong style="color:var(--paper)">₹3,999</strong>/task, or monthly site care from <strong style="color:var(--paper)">₹6,399</strong>/mo.</p>
         <ul class="svc-bullets">
-          <li>India Starter 1-page site: <strong style="color:var(--paper)">₹4,999</strong> once</li>
-          <li>Fixes from <strong data-usd="$49" data-inr="₹3,999">$49</strong> · Care from <strong data-usd="$79" data-inr="₹6,399">$79</strong>/mo</li>
+          <li>Conversion landing page: <strong style="color:var(--paper)">₹4,999</strong> once</li>
+          <li>One-time fixes from <strong style="color:var(--paper)">₹3,999</strong> · Monthly care from <strong style="color:var(--paper)">₹6,399/mo</strong></li>
         </ul>
       </div>
-      <div class="price-col"><span data-usd="₹4,999" data-inr="₹4,999">₹4,999</span><small>India starter / support</small></div>
+      <div class="price-col"><span data-usd="₹4,999" data-inr="₹4,999">₹4,999</span><small>landing page / support</small></div>
     </div>
   </div>
 
@@ -530,7 +530,7 @@
 <section class="sheet">
   <header class="sheet-head">
     <div class="wordmark">SatyaDigi</div>
-    <div class="kicker" id="cur-label-2">02 / Secure · Global (USD)</div>
+    <div class="kicker" id="cur-label-2">02 / Secure · Global (Int)</div>
   </header>
 
   <div>
@@ -781,8 +781,8 @@ function setCurrency(cur) {
   const isInr = cur === 'INR';
   document.getElementById('btn-usd').classList.toggle('active', !isInr);
   document.getElementById('btn-inr').classList.toggle('active', isInr);
-  document.getElementById('cur-label-1').textContent = isInr ? '01 / Grow · India (INR)' : '01 / Grow · Global (USD)';
-  document.getElementById('cur-label-2').textContent = isInr ? '02 / Secure · India (INR)' : '02 / Secure · Global (USD)';
+  document.getElementById('cur-label-1').textContent = isInr ? '01 / Grow · India (IND)' : '01 / Grow · Global (Int)';
+  document.getElementById('cur-label-2').textContent = isInr ? '02 / Secure · India (IND)' : '02 / Secure · Global (Int)';
   document.querySelectorAll('[data-usd][data-inr]').forEach((el) => {
     el.textContent = isInr ? el.getAttribute('data-inr') : el.getAttribute('data-usd');
   });
