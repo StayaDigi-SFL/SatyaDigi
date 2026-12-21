@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SatyaDigi — Proposal &amp; Scope of Work Template (v1.0)</title>
+<style>
+  :root{--bg:#0c1119;--surface:#131c26;--brass:#dfbf89;--paper:#f6f2ea;--dim:#bcc1c9;--rule:rgba(223,191,137,.22);--rule-strong:rgba(223,191,137,.45)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#070a10;color:var(--paper);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font:13.5px/1.52 Arial,Helvetica,sans-serif;color:var(--paper);padding:80px 18px 40px}
+  .toolbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(12,17,25,.95);border-bottom:1px solid var(--rule);padding:10px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .t-brand{font:12px/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+  .t-btn{font:600 12.5px/1 Arial,Helvetica,sans-serif;padding:9px 15px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--brass);color:#10151c;cursor:pointer}
+  .sheet{width:100%;max-width:860px;min-height:1120px;margin:0 auto 28px;background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:42px 46px;display:flex;flex-direction:column}
+  .head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+  .wordmark{font:400 24px/1 Georgia,serif;letter-spacing:-.04em}
+  .kicker{font:10.5px/1.2 monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+  h1{font:400 32px/1.12 Georgia,serif;margin:8px 0 12px}
+  h2{font:400 20px/1.2 Georgia,serif;margin:16px 0 8px;color:var(--brass)}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+  .meta-grid div{font-size:12.8px;color:var(--dim)}
+  .meta-grid strong{display:block;font:10.5px/1.2 monospace;color:var(--brass);text-transform:uppercase;margin-bottom:3px}
+  .ph{color:var(--paper);background:rgba(223,191,137,.14);padding:1px 6px;border-radius:4px;font-family:monospace;font-size:12px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 14px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);font-size:12.8px;vertical-align:top}
+  th{font:11px/1.2 monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--brass);background:rgba(255,255,255,.02)}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  ul{list-style:none;margin:6px 0 12px}
+  li{padding:4px 0 4px 14px;position:relative;font-size:13px;color:var(--dim)}
+  li::before{content:"•";position:absolute;left:0;color:var(--brass)}
+  .sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .sign-box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:12.5px;color:var(--dim)}
+  .sign-line{border-bottom:1px solid var(--rule-strong);height:28px;margin:10px 0 6px}
+  .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font:11px/1.3 monospace;color:var(--dim)}
+  @page{size:A4;margin:0}
+  @media print{
+    html,body{background:var(--bg)!important;padding:0!important;margin:0!important}
+    .toolbar{display:none!important}
+    .sheet{max-width:none;width:210mm;height:297mm;min-height:297mm;margin:0;border:0;border-radius:0;padding:12mm 14mm;page-break-after:always;break-after:page}
+    .sheet:last-child{page-break-after:auto;break-after:auto}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="t-brand">SatyaDigi · 03 Proposal &amp; Scope of Work Template (v1.0)</div>
+  <button type="button" class="t-btn" onclick="window.print()">Download / Print PDF ↗</button>
+</div>
+
+<section class="sheet">
+  <header class="head"><div class="wordmark">SatyaDigi</div><div class="kicker">Proposal &amp; Scope of Work · v1.0</div></header>
+  <div>
+    <span class="kicker">Confidential Client Proposal</span>
+    <h1>Project Proposal: <span class="ph">[Client Company Name]</span></h1>
+  </div>
+
+  <div class="meta-grid">
+    <div><strong>Prepared For</strong><span class="ph">[Client Name]</span> · <span class="ph">[Client Email]</span></div>
+    <div><strong>Target Domain</strong><span class="ph">[example.com]</span></div>
+    <div><strong>Proposal Date &amp; Validity</strong><span class="ph">[DD MMM YYYY]</span> (Valid 14 days)</div>
+    <div><strong>Prepared By</strong>SatyaDigi · info@satyadigi.com</div>
+  </div>
+
+  <h2>1. Executive Summary &amp; Objective</h2>
+  <p style="color:var(--dim);font-size:13.2px;margin-bottom:10px">
+    Following our review of <span class="ph">[example.com]</span> (including the SatyaDigi 30-point diagnostic), this proposal outlines the exact deliverables, timeline, and fixed investment to improve <span class="ph">[search visibility / website conversion / email &amp; account security]</span>.
+  </p>
+
+  <h2>2. Agreed Scope of Work (Deliverables)</h2>
+  <table>
+    <thead><tr><th>Workstream</th><th>Included Deliverables</th><th>Timeline</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Website &amp; Technical SEO</strong></td><td><span class="ph">[e.g. Mobile-first site / metadata, JSON-LD schema, Search Console setup]</span></td><td><span class="ph">[Week 1–2]</span></td></tr>
+      <tr><td><strong>Email &amp; Domain Security</strong></td><td><span class="ph">[e.g. SPF, DKIM, DMARC alignment &amp; DNS lock verification]</span></td><td><span class="ph">[Week 1]</span></td></tr>
+      <tr><td><strong>Account &amp; Access Hygiene</strong></td><td><span class="ph">[e.g. 2FA enforcement &amp; admin session review for key accounts]</span></td><td><span class="ph">[Week 1]</span></td></tr>
+      <tr><td><strong>Verification &amp; Handover</strong></td><td>Post-implementation re-scan, documentation &amp; walkthrough call.</td><td><span class="ph">[Final Week]</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Investment &amp; Payment Schedule</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Billing Type</th><th>Fee (<span class="ph">[USD / INR]</span>)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ph">[Package Name — e.g. Website &amp; Business Launch]</span></td><td>One-time</td><td><span class="ph">[$599 / ₹49,999]</span></td></tr>
+      <tr><td><span class="ph">[Optional Monthly Retainer — e.g. Grow + Protect]</span></td><td>Monthly</td><td><span class="ph">[$199/mo / ₹15,999/mo]</span></td></tr>
+      <tr><td><strong>Total Initial Investment</strong> (Taxes &amp; direct ad spend extra)</td><td><strong>50% Start · 50% Handover</strong></td><td><strong><span class="ph">[Total]</span></strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><span>SatyaDigi · Worldwide</span><span>Page 01 / 02</span></div>
+</section>
+
+<section class="sheet">
+  <header class="head"><div class="wordmark">SatyaDigi</div><div class="kicker">Terms, Assumptions &amp; Sign-Off · v1.0</div></header>
+
+  <h2>4. Client Responsibilities &amp; Access</h2>
+  <ul>
+    <li>Provide delegated or role-based access (DNS registrar, Google Search Console, GA4, CMS/hosting) within 3 business days of kickoff. <strong>SatyaDigi never asks for personal passwords via email.</strong></li>
+    <li>Designate one primary point of contact for content approvals and DNS change sign-off.</li>
+    <li>Direct third-party costs (domain renewal, paid ad spend, hosting subscriptions) are paid directly by the client.</li>
+  </ul>
+
+  <h2>5. Exclusions &amp; Honest Reporting Standards</h2>
+  <ul>
+    <li>Out-of-scope custom software features or additional pages are quoted separately before any extra work starts.</li>
+    <li>SatyaDigi provides transparent Search Console and verified security reporting and <strong>never guarantees specific Google rankings or AI citation placements</strong>.</li>
+    <li>Client retains 100% ownership of all domains, analytics accounts, ad accounts, and deliverables upon final payment.</li>
+  </ul>
+
+  <h2>6. Acceptance &amp; Kickoff Approval</h2>
+  <p style="color:var(--dim);font-size:13px;margin-bottom:8px">Signing below (or confirming via email reply to <strong>info@satyadigi.com</strong>) authorises SatyaDigi to issue the kickoff invoice and begin work.</p>
+
+  <div class="sign-grid">
+    <div class="sign-box">
+      <span class="kicker">For Client</span>
+      <div class="sign-line"></div>
+      <div>Name &amp; Title: <span class="ph">[Client Name]</span></div>
+      <div>Date: <span class="ph">[DD MMM YYYY]</span></div>
+    </div>
+    <div class="sign-box">
+      <span class="kicker">For SatyaDigi</span>
+      <div class="sign-line"></div>
+      <div>Authorised Signatory · SatyaDigi</div>
+      <div>info@satyadigi.com · satyadigi.com</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Proposal &amp; SOW Template · Replace highlighted [placeholders] before sending</span><span>Page 02 / 02</span></div>
+</section>
+</body>
+</html>

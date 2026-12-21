@@ -107,3 +107,6 @@
   to = "/404.html"
   status = 404
   force = true
+
+[functions."monthly-monitor"]
+  schedule = "0 4 * * *"
