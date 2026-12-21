@@ -1,5 +1,5 @@
 const weights = { website_seo:30, ai_discoverability:15, web_security:25, email_security:30 };
-const VERSION='3.0';
+const VERSION='3.1';
 const core={
   website_seo:['https','indexing','x_robots_tag'],
   ai_discoverability:['content_depth'],

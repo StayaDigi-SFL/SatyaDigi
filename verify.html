@@ -28,7 +28,7 @@ document.querySelector('#lookup').onsubmit=async e=>{
   try{
     const res=await fetch('/.netlify/functions/report-unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({verify:document.querySelector('#lookup input').value})});
     const d=await res.json();
-    status.textContent=res.ok?[d.domain,new Date(d.date).toISOString().slice(0,10),d.version==='3.0'?'Method 3.0':'Earlier method '+(d.version||'legacy'),d.score==null?'Incomplete':d.score+'/100'].join(' · '):d.error;
+    status.textContent=res.ok?[d.domain,new Date(d.date).toISOString().slice(0,10),d.version==='3.1'?'Method 3.1':'Earlier method '+(d.version||'legacy'),d.score==null?'Incomplete':d.score+'/100'].join(' · '):d.error;
   }catch{status.textContent='Verification unavailable. Try again later.';}
 };
 </script><div class="sd-foot"><a href="/">SatyaDigi</a><a href="/grow/scan">Free scan</a><a href="/plans">Plans</a><a href="/insights">Insights</a><a href="/client.html">Client portal</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div><script defer src="/assets/consent.js"></script></body></html>

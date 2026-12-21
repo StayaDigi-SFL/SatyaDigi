@@ -83,90 +83,75 @@ function analyzeHtml(html, meta) {
     checks.push({ id, category: 'website_seo', label, status, points, maxPoints, evidence, why });
   };
 
+  const address=new URL(meta.finalUrl);
   const isHttps = meta.finalUrl.startsWith('https://') && meta.status >= 200 && meta.status < 400;
   add('https', 'HTTPS & Live Status', isHttps ? 'pass' : 'fail', isHttps ? 15 : 0, 15,
-    `HTTP ${meta.status} at ${meta.finalUrl} (${meta.redirects} redirect${meta.redirects === 1 ? '' : 's'})`,
+    `HTTP ${meta.status} at ${(address.origin+address.pathname).slice(0,220)} (${meta.redirects} redirect${meta.redirects === 1 ? '' : 's'})`,
     'Browsers warn visitors off non-HTTPS sites and search engines expect a clean 200 response.');
 
-  const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.replace(/\s+/g, ' ').trim() || '';
+  const page = require('./_scan-page').pageSignals(html,meta);
+  const {title,desc,h1Count,subHeadings,wordCount,ld,security}=page;
   const titleOk = title.length >= 15 && title.length <= 65;
   add('title', 'Page Title Tag', title ? (titleOk ? 'pass' : 'warn') : 'fail', title ? (titleOk ? 10 : 6) : 0, 10,
     title ? `${title.length} chars: "${title.slice(0, 70)}"` : 'Missing <title>',
     'The title tag is the primary headline shown in Google search results.');
 
-  const desc = (html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i)
-    || html.match(/<meta[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i) || [])[1]?.trim() || '';
+
   const descOk = desc.length >= 80 && desc.length <= 165;
   add('description', 'Meta Description', desc ? (descOk ? 'pass' : 'warn') : 'fail', desc ? (descOk ? 10 : 5) : 0, 10,
     desc ? `${desc.length} chars` : 'Missing meta description',
     'A clear summary helps people decide whether a page meets their needs.');
 
-  const hasCanon = /<link[^>]*rel=["']canonical["'][^>]*>/i.test(html);
-  add('canonical', 'Canonical URL', hasCanon ? 'pass' : 'warn', hasCanon ? 8 : 0, 8,
-    hasCanon ? 'rel="canonical" tag present' : 'No canonical link tag found',
-    'Canonical tags prevent duplicate URLs from splitting search authority.');
-
-  const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
+  const [canonStatus,canonPoints,destination]=page.canonical;
+  add('canonical','Canonical URL',canonStatus,canonPoints,8,destination,
+    'The preferred address helps search engines consolidate duplicate content.');
   add('h1', 'Single H1 Heading', h1Count === 1 ? 'pass' : (h1Count > 1 ? 'warn' : 'fail'), h1Count === 1 ? 8 : (h1Count > 1 ? 4 : 0), 8,
     `Found ${h1Count} <h1> element(s)`,
     'A single clear H1 tells search engines and visitors what the page is about.');
 
-  const hasViewport = /<meta[^>]*name=["']viewport["']/i.test(html);
+  const hasViewport=page.viewport;
   add('viewport', 'Mobile Viewport', hasViewport ? 'pass' : 'fail', hasViewport ? 8 : 0, 8,
     hasViewport ? 'Mobile viewport meta tag present' : 'Missing viewport meta tag',
-    'Mobile-first indexing requires responsive viewport configuration.');
+    'A viewport directive helps browsers size content on small screens.');
 
-  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  const imgsWithAlt = imgs.filter((tag) => /\balt\s*=\s*["'][^"']+["']/i.test(tag)).length;
-  const altRatio = imgs.length ? Math.round((imgsWithAlt / imgs.length) * 100) : 100;
-  add('img_alt', 'Image Alt Coverage', altRatio >= 85 ? 'pass' : (altRatio >= 50 ? 'warn' : 'fail'), altRatio >= 85 ? 6 : (altRatio >= 50 ? 3 : 0), 6,
-    imgs.length ? `${imgsWithAlt}/${imgs.length} images have alt text (${altRatio}%)` : 'No <img> tags on homepage',
-    'Alt attributes support accessibility and image search indexing.');
-
-  const hasOg = /<meta[^>]*property=["']og:title["']/i.test(html) && /<meta[^>]*property=["']og:description["']/i.test(html);
+  const {images,missing,empty}=page;
+  const allMissing=images>0 && missing===images;
+  add('img_alt','Image Alt Coverage',allMissing?'fail':missing?'warn':'pass',allMissing?0:missing?3:6,6,
+    images ? images+' images · '+missing+' missing alt · '+empty+' explicitly empty · '+(images-missing-empty)+' with text.' : 'No images found in the initial HTML.',
+    'An empty alt can be appropriate for decoration. Confirm that meaningful images have useful descriptions.');
+  const hasOg=page.og;
   add('opengraph', 'Open Graph Metadata', hasOg ? 'pass' : 'warn', hasOg ? 5 : 0, 5,
     hasOg ? 'og:title and og:description present' : 'Missing Open Graph tags',
     'Open Graph controls how your site previews on WhatsApp, LinkedIn, and X.');
 
-  const ldBlocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-  let validLd = 0;
-  let hasOrgSchema = false;
-  let hasSameAs = false;
-  let hasRichEntity = false;
-  for (const b of ldBlocks) {
-    try {
-      const parsed = JSON.parse(b[1]);
-      validLd++;
-      const str = JSON.stringify(parsed);
-      if (/"Organization"|"LocalBusiness"|"ProfessionalService"/i.test(str)) hasOrgSchema = true;
-      if (/"sameAs"\s*:/i.test(str)) hasSameAs = true;
-      if (/"FAQPage"|"Service"|"Product"|"Article"|"HowTo"/i.test(str)) hasRichEntity = true;
-    } catch {}
-  }
-  add('jsonld', 'Structured Data (JSON-LD)', validLd > 0 ? (hasOrgSchema ? 'pass' : 'warn') : 'fail', validLd > 0 ? (hasOrgSchema ? 12 : 7) : 0, 12,
-    validLd > 0 ? `${validLd} valid JSON-LD block(s), Org/Business=${hasOrgSchema}` : 'No JSON-LD structured data found',
-    'Structured data helps search engines and AI assistants verify your business identity and services.');
-
-  const noindex = /<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
-  add('indexing', 'Indexing Directives', noindex ? 'fail' : 'pass', noindex ? 0 : 6, 6,
-    noindex ? 'Found noindex directive on homepage' : 'No noindex directive blocking search',
-    'A stray noindex tag keeps your homepage out of Google completely.');
+  const business=ld.organisation && !ld.invalid;
+  add('jsonld','Structured Data (JSON-LD)',business?'pass':ld.typed?'warn':'fail',business?12:ld.typed?7:0,12,
+    ld.count+' readable blocks · '+ld.invalid+' malformed · '+(ld.organisation?'Business type detected':ld.typed?'No recognised business type':'No declared entity type'),
+    'Declared entity types help identify the business. Check properties against visible content.');
+  const hasSameAs=ld.sameAs, hasRichEntity=ld.rich;
+  const noindex=page.blocked.length>0;
+  add('indexing','Indexing Directives',noindex?'fail':'pass',noindex?0:6,6,
+    noindex?'Indexing restricted by meta directives for '+page.blocked.join(', '):'No blocking robots, Googlebot or Bingbot meta directive detected.',
+    'A restriction can keep this page out of the affected search results.');
 
   const xRobots = String(meta.headers?.['x-robots-tag'] || '').trim();
-  const xRobotsBlocked = /\b(noindex|none)\b/i.test(xRobots);
+  const xRobotsBlocked = xRobots.split(',').some(value=>{
+    const directive=value.trim().replace(/^(?:googlebot(?:-news)?|bingbot|[a-z0-9_-]*bot|\*)\s*:\s*/i,'');
+    return /^(?:noindex|none)(?:\s|$)/i.test(directive);
+  });
   add('x_robots_tag', 'X-Robots-Tag Header', xRobotsBlocked ? 'fail' : 'pass', xRobotsBlocked ? 0 : 4, 4,
     xRobots ? `X-Robots-Tag: ${xRobots.slice(0, 80)}` : 'No blocking X-Robots-Tag HTTP header',
-    'Server-level X-Robots-Tag headers override HTML meta tags and can silently deindex pages.');
+    'Check both the response headers and the page for restrictions on indexing.');
 
-  const hasLang = /<html[^>]*\blang\s*=\s*["'][a-z]{2,}(?:-[a-z0-9]+)?["']/i.test(html);
+  const hasLang=page.lang;
   add('html_lang', 'HTML Language Attribute', hasLang ? 'pass' : 'warn', hasLang ? 3 : 0, 3,
-    hasLang ? 'Valid <html lang="..."> attribute present' : 'Missing lang attribute on <html>',
+    hasLang ? 'Language attribute detected on the document' : 'Missing or unrecognised document language',
     'Search engines and screen readers use the lang attribute to identify page language and region.');
 
-  const hasFavicon = /<link[^>]*rel=["'][^"']*(?:icon|apple-touch-icon)[^"']*["']/i.test(html);
+  const hasFavicon=page.favicon;
   add('favicon', 'SERP Favicon', hasFavicon ? 'pass' : 'warn', hasFavicon ? 3 : 0, 3,
     hasFavicon ? 'Favicon / touch-icon link tag present' : 'No favicon <link rel="icon"> found in HTML',
-    'Google Search displays your favicon next to search results, improving brand recognition and CTR.');
+    'A declared icon can help people recognise a site in search results.');
 
   const fastTtfb = meta.elapsedMs <= 1500;
   add('speed', 'Initial Response Time', fastTtfb ? 'pass' : 'warn', fastTtfb ? 5 : 2, 5,
@@ -178,53 +163,42 @@ function analyzeHtml(html, meta) {
     id: 'entity_sameas', category: 'ai_discoverability', label: 'Entity & Rich Schema (sameAs / FAQ)',
     status: (hasSameAs && hasRichEntity) ? 'pass' : (hasSameAs || hasRichEntity) ? 'warn' : 'fail',
     points: (hasSameAs && hasRichEntity) ? 5 : (hasSameAs || hasRichEntity) ? 3 : 0, maxPoints: 5,
-    evidence: `sameAs=${hasSameAs}, FAQ/Service/Product schema=${hasRichEntity}`,
-    why: 'AI answer engines rely on sameAs links and FAQ/Service schema to disambiguate your brand and cite services accurately.',
+    evidence: 'Linked profile · '+(hasSameAs?'detected':'not detected')+'. Content or service type · '+(hasRichEntity?'detected':'not detected')+'.',
+    why: 'Linked profiles and typed descriptions give readers and crawlers context. Actual AI citations are not measured.',
   });
 
-  const visibleText = html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const wordCount = visibleText ? visibleText.split(' ').filter((w) => w.length > 1).length : 0;
-  const subHeadings = (html.match(/<h[23][\s>]/gi) || []).length;
+
   const depthStatus = wordCount >= 180 && subHeadings >= 2 ? 'pass' : wordCount >= 60 ? 'warn' : 'fail';
   checks.push({
     id: 'content_depth', category: 'ai_discoverability', label: 'Server-Rendered Content Depth',
     status: depthStatus,
     points: depthStatus === 'pass' ? 5 : depthStatus === 'warn' ? 3 : 0, maxPoints: 5,
-    evidence: `${wordCount} visible words, ${subHeadings} H2/H3 heading(s) in initial HTML`,
-    why: 'Many AI crawlers do not execute heavy client-side JavaScript; thin HTML shells leave assistants with nothing to cite.',
+    evidence: `${wordCount} sampled words, ${subHeadings} H2/H3 heading(s) in initial HTML`,
+    why: 'Pages that need JavaScript to display their main content can be harder for text-only crawlers to read.',
   });
 
   // Web Security Header checks derived from HTTP response headers
-  const h = meta.headers || {};
-  const hasHsts = Boolean(h['strict-transport-security']);
+  const hasHsts=security.hsts;
   checks.push({
     id: 'hsts', category: 'web_security', label: 'HSTS (Strict-Transport-Security)',
     status: hasHsts ? 'pass' : 'warn', points: hasHsts ? 5 : 0, maxPoints: 5,
-    evidence: hasHsts ? h['strict-transport-security'].slice(0, 80) : 'Missing Strict-Transport-Security header',
+    evidence:security.transportText,
     why: 'HSTS instructs browsers to always connect over HTTPS, preventing protocol downgrade attacks.',
   });
 
-  const hasXfo = Boolean(h['x-frame-options']) || /frame-ancestors\b/i.test(h['content-security-policy'] || '');
-  const hasNosniff = /nosniff/i.test(h['x-content-type-options'] || '');
+  const {framing:hasXfo,nosniff:hasNosniff}=security;
   const secHdrStatus = (hasXfo && hasNosniff) ? 'pass' : (hasXfo || hasNosniff) ? 'warn' : 'fail';
   checks.push({
     id: 'sec_headers', category: 'web_security', label: 'Clickjacking & MIME Headers',
     status: secHdrStatus, points: secHdrStatus === 'pass' ? 5 : secHdrStatus === 'warn' ? 3 : 0, maxPoints: 5,
-    evidence: `X-Frame-Options/frame-ancestors=${hasXfo}, nosniff=${hasNosniff}`,
+    evidence: 'Framing restriction · '+(hasXfo?'detected':'unconfirmed')+'. MIME protection · '+(hasNosniff?'detected':'unconfirmed')+'.',
     why: 'X-Frame-Options and X-Content-Type-Options: nosniff prevent clickjacking overlays and MIME-sniffing exploits.',
   });
 
-  const hasCsp = Boolean(h['content-security-policy']);
   checks.push({
     id: 'csp', category: 'web_security', label: 'Content Security Policy (CSP)',
-    status: hasCsp ? 'pass' : 'warn', points: hasCsp ? 4 : 0, maxPoints: 4,
-    evidence: hasCsp ? 'Content-Security-Policy header present' : 'No Content-Security-Policy header detected',
+    status: security.constrained?'pass':'warn', points:security.constrained?4:0, maxPoints:4,
+    evidence:security.cspText,
     why: 'CSP restricts where scripts and frames can load from, reducing cross-site scripting (XSS) impact.',
   });
 
@@ -392,63 +366,25 @@ async function scan(event, ip) {
       } else throw err;
     }
 
-    const [robotsRes, sitemapRes, llmsRes, emailChecks] = await Promise.all([
-      safeFetchText(`https://${domain}/robots.txt`, 512 * 1024).catch(() => null),
-      safeFetchText(`https://${domain}/sitemap.xml`, 64 * 1024, {truncate:true}).catch(() => null),
-      safeFetchText(`https://${domain}/llms.txt`, 32 * 1024, {truncate:true}).catch(() => null),
-      analyzeEmailDns(domain),
-    ]);
+    const origin=new URL(siteRes.finalUrl).origin;
+    const fileChecks=Promise.all([
+      safeFetchText(origin+'/robots.txt',512*1024).catch(()=>null),
+      safeFetchText(origin+'/sitemap.xml',65536,{truncate:true}).catch(()=>null),
+      safeFetchText(origin+'/llms.txt',32768,{truncate:true}).catch(()=>null)
+    ]).then(files=>require('./_scan-files').inspectFiles(origin,...files));
+    const [files,emailChecks]=await Promise.all([fileChecks,analyzeEmailDns(domain)]);
 
-    const webChecks = analyzeHtml(siteRes.text, siteRes);
-
-    const hasRobots = Boolean(robotsRes && robotsRes.status === 200);
-    webChecks.push({
-      id: 'robots', category: 'website_seo', label: 'robots.txt',
-      status: hasRobots ? 'pass' : 'warn', points: hasRobots ? 5 : 0, maxPoints: 5,
-      evidence: hasRobots ? `HTTP 200 at /robots.txt` : 'No accessible /robots.txt (200)',
-      why: 'robots.txt guides search crawlers and points to your sitemap.',
-    });
-
-    const hasSitemap = Boolean(sitemapRes && sitemapRes.status === 200 && /<urlset|<sitemapindex/i.test(sitemapRes.text));
-    webChecks.push({
-      id: 'sitemap', category: 'website_seo', label: 'XML Sitemap',
-      status: hasSitemap ? 'pass' : 'warn', points: hasSitemap ? 5 : 0, maxPoints: 5,
-      evidence: hasSitemap ? 'Valid XML sitemap at /sitemap.xml' : 'No valid /sitemap.xml detected',
-      why: 'An XML sitemap helps Google discover new and updated pages quickly.',
-    });
-
-    const hasLlms = Boolean(llmsRes && llmsRes.status === 200);
-    webChecks.push({
-      id: 'llms', category: 'ai_discoverability', label: 'llms.txt (Optional)',
-      status: hasLlms ? 'pass' : 'warn', points: hasLlms ? 2 : 0, maxPoints: 2,
-      evidence: hasLlms ? 'Present at /llms.txt' : 'Not present (optional)',
-      why: 'Low-weight optional index for external AI agents; Google Search ignores llms.txt.',
-    });
-
-    const robotsText = hasRobots ? robotsRes.text : '';
-    const aiBotMatches = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'OAI-SearchBot']
-      .filter((bot) => new RegExp(`User-agent:\\s*${bot}[\\s\\S]{0,160}?Disallow:\\s*\\/\\s*$`, 'im').test(robotsText));
-    const hasContentSignal = /Content-Signal\s*:/i.test(robotsText);
-    webChecks.push({
-      id: 'ai_crawlers', category: 'ai_discoverability', label: 'AI Crawler Access (robots.txt)',
-      status: aiBotMatches.length ? 'warn' : 'pass',
-      points: aiBotMatches.length ? 1 : 4, maxPoints: 4,
-      evidence: aiBotMatches.length
-        ? `Blocked in robots.txt: ${aiBotMatches.join(', ')}`
-        : (hasRobots ? `No blanket AI crawler blocks${hasContentSignal ? ' · Content-Signal present' : ''}` : 'No robots.txt blocking AI crawlers'),
-      why: 'Blanket Disallow rules for GPTBot, ClaudeBot, or PerplexityBot prevent AI search assistants from indexing your pages.',
-    });
-
-    const files={robots:robotsRes,ai_crawlers:robotsRes,sitemap:sitemapRes,llms:llmsRes};
+    const contentType=siteRes.headers?.['content-type']?.split(';')[0].trim().toLowerCase();
+    const readable=siteRes.status===200 && siteRes.text.trim() &&
+      (!contentType || ['text/html','application/xhtml+xml'].includes(contentType));
+    const webChecks=analyzeHtml(readable?siteRes.text:'',siteRes);
     for(const c of webChecks) {
-      if(Object.hasOwn(files,c.id)) {
-        if(![200,404,410].includes(files[c.id]?.status)) c.status='unknown';
-      } else if(certificateError && c.id==='https') {
+      if(certificateError && c.id==='https') {
         c.evidence=`The security certificate could not be verified (${certificateError}).`;
         c.why='Browsers warn or block visitors when a site or its redirect presents a certificate that cannot be verified.';
-      } else if(siteRes.status!==200 || !siteRes.text.trim()) c.status='unknown';
+      } else if(!readable) c.status='unknown';
     }
-    let {checks:allChecks,summary,seoScore,emailScore,readinessLabel,topFindings}=assess([...webChecks,...emailChecks]);
+    let {checks:allChecks,summary,seoScore,emailScore,readinessLabel,topFindings}=assess([...webChecks,...files,...emailChecks]);
     if(certificateError) {
       // The page was never read, so one failed check must not become a website score.
       for(const name of ['website_seo','ai_discoverability','web_security']) summary.categories[name].score=null;

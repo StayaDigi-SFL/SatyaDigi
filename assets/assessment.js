@@ -40,7 +40,7 @@ function showScoreHeader(d){
     <div class="health-hero"><div><div class="cap">${esc(d.readinessLabel)} · ${reportDate(d.scannedAt)}</div>
     <h2>${d.sample?'Sample <em>report</em>':esc(d.domain)}</h2>
     <p>${d.sample?'Illustrative results for a fictional website. No live domain was scanned.':message}</p>
-    ${!d.sample&&s.version!=='3.0'?'<p class="health-meta">Earlier assessment method. Run a new scan to establish a current baseline.</p>':''}
+    ${!d.sample&&s.version!=='3.1'?'<p class="health-meta">Earlier assessment method. Run a new scan to establish a current baseline.</p>':''}
     ${d.newBaseline?'<p class="health-meta">New baseline. Earlier methods used different scoring rules, so changes are not shown.</p>':''}
     <div class="health-meta report-id"><span>${esc(s.reference||d.scanId)}</span>Method ${esc(s.version||'legacy')} · ${s.checksCount??d.checks?.length} checks</div></div>
     ${legacy?'':dial(s.overall)}</div>
@@ -48,7 +48,7 @@ function showScoreHeader(d){
     ${g.score==null?'<strong>Incomplete</strong>':'<b>'+Number(g.score)+' <small>/ 100</small></b>'}<i><span style="width:${g.score||0}%"></span></i>
     ${legacy?'':`<small class="score-detail"><span>${g.passed} of ${g.counted} passed</span><span>${g.weight}% weight</span></small>`}</div>`).join('')}</div>
     <div class="health-counts">${Object.entries(statuses).map(([k,v])=>`<span><b>${s[k+'Count']??d.checks?.filter(c=>c.status===k).length??0}</b>${v}</span>`).join('')}</div>
-    <div class="health-meta">This snapshot covers public website and DNS records. It does not certify security, email delivery or rankings. ${legacy?'':s.version==='3.0'?'Unavailable essential checks withhold the category and overall scores. Informational and unverified supporting checks are excluded.':'Optional and unverified checks are excluded from scoring.'}</div>`;
+    <div class="health-meta">This snapshot covers public website and DNS records. It does not certify security, email delivery or rankings. ${legacy?'':['3.0','3.1'].includes(s.version)?'Unavailable essential checks withhold the category and overall scores. Informational and unverified supporting checks are excluded.':'Optional and unverified checks are excluded from scoring.'}</div>`;
   byId('r-meta').innerHTML=s.reference&&!d.sample&&d.checks&&/^SD-[0-9a-f]{20}$/i.test(s.reference)?`Verify the report reference at <a href="/verify">satyadigi.com/verify</a> using ${esc(s.reference)}.`:'';
   byId('results').style.display='block';
 }

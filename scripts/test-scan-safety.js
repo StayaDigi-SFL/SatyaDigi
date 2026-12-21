@@ -169,7 +169,7 @@ test('all four domain tools display contact, release inputs and accept retry',as
     const status={replaceChildren(){output.length=0;},append(e){output.push(e);}};
     const form={dataset:{tool},elements:{domain},querySelector:q=>q==='.example'?null:q==='[role=status]'?status:button};
     let response={status:503};
-    vm.runInNewContext(fs.readFileSync('assets/email-policy.js','utf8')+'\n'+fs.readFileSync('assets/discovery.js','utf8'),{
+    vm.runInNewContext(fs.readFileSync('assets/web-policy.js','utf8')+'\n'+fs.readFileSync('assets/email-policy.js','utf8')+'\n'+fs.readFileSync('assets/discovery.js','utf8'),{
       document:{querySelector:()=>form,createElement:()=>({})},AbortSignal,fetch:async()=>response
     });
     const submit=()=>form.onsubmit({preventDefault(){}});
@@ -188,7 +188,7 @@ test('offline tools continue with network disabled',async()=>{
     const output=[],example={},textarea={focus(){}},button={};
     const status={replaceChildren(){output.length=0;},append(e){output.push(e);}};
     const form={dataset:{tool},elements:{},querySelector:q=>q==='.example'?example:q==='textarea'?textarea:q==='[role=status]'?status:button};
-    vm.runInNewContext(fs.readFileSync('assets/email-policy.js','utf8')+'\n'+fs.readFileSync('assets/discovery.js','utf8'),{
+    vm.runInNewContext(fs.readFileSync('assets/web-policy.js','utf8')+'\n'+fs.readFileSync('assets/email-policy.js','utf8')+'\n'+fs.readFileSync('assets/discovery.js','utf8'),{
       document:{querySelector:()=>form,createElement:()=>({})}
     });
     example.onclick();await form.onsubmit({preventDefault(){}});
@@ -285,7 +285,7 @@ test('phase 1: PostgreSQL saves, unlocks and verifies incomplete reports across 
       assert.equal(result.statusCode,200,result.body);
       return JSON.parse(result.body);
     };
-    const old={version:'2.0',overall:100,reference:'SD-00000000000000000000'};
+    const old={version:'3.0',overall:100,reference:'SD-00000000000000000000'};
     await sql`INSERT INTO grow_scans(id,domain,unlocked_by,readiness_label,summary_json,email_score,created_at)
       VALUES ('old','example.org',${email},'Historical',${sql.json(old)},100,NOW()-INTERVAL '1 day')`;
     dns.resolveTxt=async host=>{
@@ -297,9 +297,9 @@ test('phase 1: PostgreSQL saves, unlocks and verifies incomplete reports across 
     const report=await post({scanId:data.scanId});
     assert.equal(report.newBaseline,true);assert.equal(report.comparison,null);
     assert.equal(report.emailScore,null);assert.equal(report.checks.length,31);
-    assert.equal(report.summary.version,'3.0');
+    assert.equal(report.summary.version,'3.1');
     const ref=await post({verify:report.summary.reference},{});
-    assert.equal(ref.score,null);assert.equal(ref.version,'3.0');
+    assert.equal(ref.score,null);assert.equal(ref.version,'3.1');
     const portal=JSON.parse((await require('../netlify/functions/portal-scans').handler({httpMethod:'GET',headers})).body);
     assert.equal(portal.domains[0].resolvedCount,null);
     assert.equal(portal.domains[0].emailDelta,null);
@@ -319,4 +319,10 @@ test('phase 1: PostgreSQL saves, unlocks and verifies incomplete reports across 
     else process.env.CLIENT_PORTAL_JWT_SECRET=oldSecret;
     await client.end();
   }
+});
+
+test('phase 2: declared sitemap redirects cannot leave their approved origin',async()=>{
+  reply=()=>redirect('https://elsewhere.example.org/index.xml');
+  await assert.rejects(safeFetchText('https://example.org/map.xml',65536,{requiredOrigin:'https://example.org'}),/origin/);
+  assert.equal(requests.length,1);assert.equal(lookups.length,1);
 });

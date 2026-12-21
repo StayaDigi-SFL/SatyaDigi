@@ -7,7 +7,9 @@ function inspectPublicText(tool,value){
     try{doc=JSON.parse(text);}catch{throw Error('Invalid JSON. Paste the contents without the script tags and check commas and quotation marks.');}
     const nodes=Array.isArray(doc)?doc:doc?.['@graph']??[doc];
     if(!Array.isArray(nodes)||!nodes.length||nodes.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Expected one or more JSON-LD objects.');
-    const out=[nodes.length+' top-level entities. JSON syntax is valid.'];
+    const out=[nodes.length+(nodes.length===1?' top-level entity.':' top-level entities.')+' JSON syntax is valid.'];
+    const signals=(typeof module==='undefined'?webPolicy:require('./web-policy')).schema([doc]);
+    out.push(signals.organisation?'Business type detected.':'No recognised business type detected.');
     if(!doc?.['@context']&&!nodes.every(x=>x['@context']))out.push('Review the missing @context.');
     nodes.slice(0,25).forEach((x,i)=>{
       const missing=['name','@id'].filter(field=>!x[field]);
@@ -20,16 +22,17 @@ function inspectPublicText(tool,value){
     const fields=new Map();
     for(const line of text.split(/\r?\n/)){
       const pair=line.match(/^([a-z-]+):\s*(.+)$/i);
-      if(pair)fields.set(pair[1].toLowerCase(),pair[2].trim());
+      if(pair){
+        const key=pair[1].toLowerCase();
+        fields.set(key,(fields.has(key)?fields.get(key)+', ':'')+pair[2].trim());
+      }
     }
     if(!fields.size)throw Error('Use one header per line with a colon between name and value.');
-    const h=fields.get('strict-transport-security')||'';
-    const age=h.match(/(?:^|;)\s*max-age\s*=\s*(\d+)\s*(?:;|$)/i);
-    const csp=fields.get('content-security-policy')||'';
-    return ['HSTS · '+(age&&Number(age[1])>0?'Positive max-age declared':'No positive max-age found'),
-      'Content Security Policy · '+(csp?'Present, policy strength requires a separate review':'No enforcing header supplied'),
-      'Framing · '+(/(?:^|;)\s*frame-ancestors\s+\S/i.test(csp)||/^(deny|sameorigin)$/i.test(fields.get('x-frame-options'))?'Restriction directive present, review permitted origins':'No recognised control supplied'),
-      'MIME type handling · '+(/^nosniff$/i.test(fields.get('x-content-type-options'))?'nosniff present':'Review nosniff setting')];
+    const policy=(typeof module==='undefined'?webPolicy:require('./web-policy')).headers(Object.fromEntries(fields));
+    return [policy.transportText.startsWith('HSTS')?policy.transportText:'HSTS · '+policy.transportText,
+      'Content Security Policy · '+policy.cspText,
+      'Framing · '+(policy.framing?'Restriction detected. Review permitted origins.':'No recognised restriction supplied.'),
+      'MIME type handling · '+(policy.nosniff?'nosniff present':'Review nosniff setting')];
   }
   if(/[\r\n]/.test(text))throw Error('Paste one TXT record on one line.');
   const policy=typeof module==='undefined'?emailPolicy:require('./email-policy');

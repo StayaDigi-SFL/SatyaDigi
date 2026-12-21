@@ -1,6 +1,5 @@
 // Known wrong results from the two independent reviews. Run: node --test scripts/test-scan-accuracy.js
-// Phase 1 is enforced. Phase 2 fixtures remain diagnostic until their phase starts.
-// When fixing one, set fixed:true. All DNS and web transports are fixtures.
+// All cases are enforced. DNS and web transports are simulated.
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {EventEmitter}=require('node:events');
@@ -71,13 +70,13 @@ const cases=[
   [2,'llms.txt is an HTML page',{files:{'/llms.txt':{body:'<html>Not found</html>'}}},r=>assert.doesNotMatch(r.check('llms').evidence,/^Present/),'None (optional)','No usable guide file was found.'],
   [2,'sitemap declared in robots.txt',{files:{'/robots.txt':{body:'Sitemap: https://example.org/map.xml\n'},'/map.xml':{body:'<urlset></urlset>'}}},status('sitemap','pass'),'Sitemap points awarded','The declared sitemap was found.'],
 ];
-for(const [phase,name,input,expect,scoring,explanation,fixed] of cases){
-  test(`phase ${phase}: ${name} | ${scoring} | ${explanation} | method 3.0`,{todo:phase===2&&!fixed},async()=>expect(await scan(input)));
+for(const [phase,name,input,expect,scoring,explanation] of cases){
+  test(`phase ${phase}: ${name} | ${scoring} | ${explanation} | method 3.1`,async()=>expect(await scan(input)));
 }
 
-test('phase 1: findings are not compared across methodology versions | no resolved or regressed items | A new baseline starts with this method | method 3.0',()=>{
+test('phase 1: findings are not compared across methodology versions | no resolved or regressed items | A new baseline starts with this method | method 3.1',()=>{
   const row=(version,status)=>({created_at:'2026-01-01',summary_json:{version,overall:50},checks_json:[{id:'spf',label:'SPF',status,category:'email_security'}]});
-  const diff=assessment.comparison(row('2.0','pass'),row('3.0','fail'));
+  const diff=assessment.comparison(row('2.0','pass'),row('3.1','fail'));
   assert.deepEqual([diff?.regressed??[],diff?.resolved??[]],[[],[]]);
 });
 
@@ -86,9 +85,9 @@ const good={
   'example.org':[['v=spf1 ','-all']],
   '_dmarc.example.org':txt('v=DMARC1; p=reject')
 };
-test('phase 1: method 3.0 distinguishes missing records from unavailable lookups',async()=>{
+test('phase 1: method 3.1 distinguishes missing records from unavailable lookups',async()=>{
   const complete=await scan({records:good});
-  assert.equal(complete.summary.version,'3.0');
+  assert.equal(complete.summary.version,'3.1');
   assert.equal(complete.emailScore,100);
   assert.equal(complete.check('dkim').status,'unknown');
   assert.equal(complete.summary.categories.email_security.counted,3);
@@ -150,7 +149,7 @@ test('phase 1: same-method findings compare, different or missing versions reset
   const row=r=>({summary_json:r.summary,checks_json:r.checks});
   assert.deepEqual(assessment.comparison(row(a),row(b)).regressed,['SPF Record']);
   assert.deepEqual(assessment.comparison(row(b),row(a)).resolved,['SPF Record']);
-  for(const version of ['2.0',undefined]){
+  for(const version of ['2.0','3.0',undefined]){
     const old={...row(a),summary_json:{...a.summary,version}};
     assert.equal(assessment.comparison(old,row(b)),null);
   }
@@ -182,7 +181,7 @@ test('phase 1: the monthly notice after a method change reports a new baseline',
   const tx=async(s,...values)=>{
     const text=s.join('');
     if(text.includes('FOR UPDATE'))return [{}];
-    if(text.includes('UPDATE grow_scans'))return [{summary_json:{version:'3.0'},checks_json:[]}];
+    if(text.includes('UPDATE grow_scans'))return [{summary_json:{version:'3.1'},checks_json:[]}];
     if(text.includes('SET last_run'))notice=values[0];
     return [];
   };
@@ -236,4 +235,101 @@ test('phase 1.1: standalone reports separate empty reporting addresses from unre
   assert.match(inspectPublicText('dmarc-checker','v=DMARC1; p=reject; rua=')[1],/Review the destination/);
   assert.match(inspectPublicText('dmarc-checker','v=DMARC1; p=reject; np=none; rua=mailto:reports@example.org')[1],/delivery unverified/);
   assert.match(inspectPublicText('spf-checker','v=spf1 ip4:192.0.2.01 -all')[0],/Failed/);
+});
+
+test('phase 2: DOM attributes, entities, hidden nodes and decorative images',async()=>{
+  const r=await scan(page(`<html lang="zh-Hant-TW"><head><title>A &amp; B Business Studio</title>
+    <meta content="width=device-width" name=viewport><link href="/" rel=canonical>
+    <meta content="index, follow" name=robots></head><body><h1>Business</h1>
+    <!-- <h1>comment</h1> --><script>"<h1>script</h1>"</script><template><h1>inactive</h1></template>
+    <aside hidden><h1>hidden</h1><img src="x"></aside><img alt="" src="deco"></body></html>`));
+  for(const id of ['h1','title','html_lang','canonical','viewport','indexing','img_alt'])assert.equal(r.check(id).status,'pass',id);
+  assert.match(r.check('title').evidence,/A & B/);
+  assert.match(r.check('img_alt').evidence,/1 explicitly empty/);
+  assert.equal((await scan(page('<img alt=""><img>'))).check('img_alt').status,'warn');
+});
+test('phase 2: conflicting, invalid and external canonicals do not receive full credit',async()=>{
+  for(const link of ['<link rel=canonical href="">','<link rel=canonical href="#fragment">','<link rel=canonical href="mailto:hello@example.org">','<link rel=canonical href="/a"><link rel=canonical href="/b">']){
+    assert.equal((await scan(page(link))).check('canonical').points,0);
+  }
+  const cross=(await scan(page('<base href="https://other.example.org/"><link rel=canonical href="offer?ref=private">'))).check('canonical');
+  assert.equal(cross.points,4);assert.match(cross.evidence,/other.example.org\/offer/);assert.doesNotMatch(cross.evidence,/private/);
+});
+test('phase 2: noindex is distinct from image-preview restrictions and includes targeted directives',async()=>{
+  for(const [value,expected] of [['max-image-preview:none','pass'],['googlebot: noindex, follow','fail'],['none','fail']]){
+    assert.equal((await scan(head({'x-robots-tag':value}))).check('x_robots_tag').status,expected);
+  }
+  const r=await scan(page('<meta content="all" name=robots><meta content="NONE" name=GoogleBot>'));
+  assert.match(r.check('indexing').evidence,/googlebot/);
+});
+test('phase 2: typed JSON-LD graphs and sameAs URLs are evaluated independently',async()=>{
+  const ld=data=>scan(page('<script type="application/ld+json">'+JSON.stringify(data)+'</script>'));
+  const typed=await ld({'@context':'https://schema.org','@graph':[{'@type':['Organization','Service'],sameAs:['https://example.org/profile']}]});
+  assert.equal(typed.check('jsonld').status,'pass');assert.equal(typed.check('entity_sameas').status,'pass');
+  const fake=await ld({'@context':{'@type':'Organization'},name:'Product',sameAs:[]});
+  assert.equal(fake.check('jsonld').points,0);assert.equal(fake.check('entity_sameas').points,0);
+});
+test('phase 2: positive HSTS needs HTTPS and one valid age, report-only CSP is not enforcement',async()=>{
+  const {headers}=require('../assets/web-policy');
+  const valid={'strict-transport-security':'max-age=15552000; includeSubDomains','content-security-policy':"default-src 'self'; frame-ancestors 'none'",'x-content-type-options':'Nosniff'};
+  const r=await scan(head(valid));
+  for(const id of ['hsts','csp','sec_headers'])assert.equal(r.check(id).status,'pass');
+  assert.equal(headers(valid,false).hsts,false);
+  assert.equal(headers({'strict-transport-security':'max-age=0; max-age=100'}).hsts,false);
+  const weak=await scan(head({'x-frame-options':'ALLOWALL','content-security-policy-report-only':"default-src 'none'",'x-content-type-options':'not-nosniff'}));
+  assert.equal(weak.check('csp').points,0);assert.equal(weak.check('sec_headers').points,0);
+  assert.equal(headers({'content-security-policy':"default-src 'self'; script-src *; frame-ancestors *",'x-frame-options':'DENY'}).framing,false);
+});
+test('phase 2: browser text tools reuse server policy and schema rules',()=>{
+  const {inspectPublicText}=require('../assets/discovery');
+  const lines=inspectPublicText('security-headers',"Strict-Transport-Security: max-age=0\nContent-Security-Policy: default-src *\nX-Frame-Options: invalid");
+  assert.match(lines[0],/disabled/);assert.match(lines[1],/Review script/);assert.match(lines[2],/No recognised/);
+  assert.match(inspectPublicText('schema-checker','{"name":"Organization"}').join(),/No recognised business/);
+});
+test('phase 2: specific crawler groups override wildcard and merge duplicate groups',()=>{
+  const {robots}=require('../netlify/functions/_scan-files');
+  const group=robots('User-agent: *\nDisallow: / # general\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: gptbot\nDisallow: /private');
+  assert.deepEqual(group.blocked,['PerplexityBot','Google-Extended','OAI-SearchBot']);
+  assert.deepEqual(robots('User-agent: GPTBot\nDisallow: /\nUser-agent: GPTBot\nAllow: /').blocked,[]);
+});
+test('phase 2: HTML fallback files are not robots directives, sitemaps or text guides',async()=>{
+  const fake={body:'<!doctype html><title>Missing</title><!-- <urlset> -->'};
+  const r=await scan({files:{'/robots.txt':fake,'/sitemap.xml':fake,'/llms.txt':fake}});
+  assert.equal(r.check('robots').status,'warn');assert.equal(r.check('sitemap').status,'warn');
+  assert.equal(r.check('llms').points,0);assert.equal(r.check('ai_crawlers').status,'unknown');
+});
+test('phase 2: external sitemap declarations remain unverified and alternate local index is recognised',async()=>{
+  const external='Sitemap: https://other.example.org/external.xml';
+  let r=await scan({files:{'/robots.txt':{body:external},'/external.xml':{body:'<urlset/>'}}});
+  assert.equal(r.check('sitemap').status,'unknown');
+  r=await scan({files:{'/robots.txt':{body:external+'\nSitemap: /index.xml'},'/index.xml':{body:'<?xml version="1.0"?><!-- test --><sitemapindex/>'}}});
+  assert.equal(r.check('sitemap').status,'pass');assert.match(r.check('sitemap').evidence,/index.xml/);
+});
+test('phase 2: a non-HTML response cannot generate website or AI scores',async()=>{
+  const r=await scan({files:{'/':{body:'{"domain":"example.org"}',headers:{'content-type':'application/json'}}}});
+  assert.equal(r.seoScore,null);assert.equal(r.summary.categories.ai_discoverability.score,null);
+  assert.equal(r.summary.overall,null);
+});
+test('phase 2: a sitemap with a stylesheet instruction is found',async()=>{
+  const body='\uFEFF<?xml version="1.0"?><?xml-stylesheet type="text/xsl" href="s.xsl"?>\n<!-- note --><urlset></urlset>';
+  assert.equal((await scan({files:{'/sitemap.xml':{body}}})).check('sitemap').status,'pass');
+});
+test('phase 2: a homepage canonical naming another page is reviewed',async()=>{
+  for(const [href,status] of [['/old-page','warn'],['https://example.org/','pass'],['/index.html','pass']]){
+    const c=(await scan(page('<head><link rel="canonical" href="'+href+'"></head>'))).check('canonical');
+    assert.equal(c.status,status,href);
+  }
+});
+test('phase 2: common local business types are recognised',async()=>{
+  for(const type of ['Dentist','Restaurant','LegalService','https://schema.org/BeautySalon'])
+    assert.equal((await scan(page('<script type="application/ld+json">{"@type":"'+type+'"}</script>'))).check('jsonld').status,'pass',type);
+});
+test('phase 2: a nonce with strict-dynamic is accepted, inline script alone is not',async()=>{
+  for(const [policy,status] of [["script-src 'nonce-abc123' 'strict-dynamic' 'unsafe-inline' https:",'pass'],
+    ["script-src 'strict-dynamic' 'unsafe-inline'",'warn'],["script-src 'unsafe-inline' https:",'warn']])
+    assert.equal((await scan(head({'content-security-policy':policy}))).check('csp').status,status,policy);
+});
+test('phase 2: a text guide may mention HTML tags',async()=>{
+  const c=(await scan({files:{'/llms.txt':{body:'# Guide\n\nAdd the <script> tag to each page.'}}})).check('llms');
+  assert.match(c.evidence,/Non-empty text/);
 });

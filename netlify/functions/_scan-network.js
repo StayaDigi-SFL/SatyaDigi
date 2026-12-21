@@ -100,7 +100,7 @@ function requestPage(url, address, signal, maxBytes, truncate = false) {
 }
 
 async function safeFetchText(input, maxBytes = MAX_PAGE_BYTES, {
-  lookup = dns.lookup, request = requestPage, timeout = 6000, truncate = false
+  lookup = dns.lookup, request = requestPage, timeout = 6000, truncate = false, requiredOrigin
 } = {}) {
   const start = Date.now();
   const ctrl = new AbortController();
@@ -108,6 +108,7 @@ async function safeFetchText(input, maxBytes = MAX_PAGE_BYTES, {
   try {
     let url = new URL(input);
     for (let redirects = 0; redirects <= 4; redirects++) {
+      if (requiredOrigin && url.origin!==requiredOrigin) throw Error('Unexpected sitemap origin');
       if (!['http:', 'https:'].includes(url.protocol) || url.port || url.username || url.password ||
           !url.hostname.includes('.') || net.isIP(url.hostname) || !/^[a-z0-9.-]+$/i.test(url.hostname) ||
           /(^|\.)(localhost|local|internal|arpa)\.?$/i.test(url.hostname) || url.href.length > 4096)
