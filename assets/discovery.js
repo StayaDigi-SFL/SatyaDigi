@@ -32,29 +32,19 @@ function inspectPublicText(tool,value){
       'MIME type handling · '+(/^nosniff$/i.test(fields.get('x-content-type-options'))?'nosniff present':'Review nosniff setting')];
   }
   if(/[\r\n]/.test(text))throw Error('Paste one TXT record on one line.');
+  const policy=typeof module==='undefined'?emailPolicy:require('./email-policy');
+  const describe=r=>({pass:'Detected',warn:'Review',fail:'Failed'}[r.status]+' · '+r.evidence);
   if(tool==='spf-checker'){
-    const [version,...terms]=text.split(/\s+/);
-    if(!/^v=spf1$/i.test(version))throw Error('Expected a single SPF record beginning with v=spf1.');
-    const index=terms.findIndex(x=>/^[+?~-]?all$/i.test(x));
-    const labels={'-':'Fail','~':'Softfail','?':'Neutral','+':'Pass for all senders. Review this policy.'};
-    return ['SPF version recognised. This is a summary, not full validation.',
-      'Includes · '+terms.filter(x=>/^[+?~-]?include:.+/i.test(x)).length,
-      'Unmatched senders · '+(index<0?terms.some(x=>/^redirect=./i.test(x))?'Redirect declared, destination not evaluated':'No explicit all or redirect':labels[terms[index][0]]||labels['+']),
-      ...(index>=0&&index<terms.length-1?['Check terms after all. Later mechanisms cannot match.']:[])];
+    if(!/^v=spf1(?:\s|$)/i.test(text))throw Error('Expected one SPF record starting with v=spf1.');
+    return [describe(policy.spf([text])),
+      'Includes · '+text.split(/\s+/).filter(x=>/^[+?~-]?include:.+/i.test(x)).length];
   }
   if(tool!=='dmarc-checker')throw Error('Unknown tool.');
-  const tags=text.split(';').map(x=>x.trim()).filter(Boolean);
-  if(!/^v\s*=\s*DMARC1$/i.test(tags.shift()))throw Error('Expected a DMARC record beginning with v=DMARC1.');
-  const map=new Map();
-  for(const tag of tags){
-    const pair=tag.match(/^([a-z]+)\s*=\s*(.+)$/i);
-    if(!pair||map.has(pair[1].toLowerCase()))throw Error('Check for repeated, empty or malformed tags.');
-    map.set(pair[1].toLowerCase(),pair[2]);
-  }
-  const policy=map.get('p')?.toLowerCase();
-  return ['Policy · '+(['none','quarantine','reject'].includes(policy)?policy:'Missing or unrecognised p tag'),
-    'Aggregate reporting · '+(map.has('rua')?'Destination declared, delivery unverified':'No rua tag supplied'),
-    'Subdomain policy · '+(map.get('sp')||'No separate sp tag supplied')];
+  const verdict=policy.dmarc([text]);
+  if(verdict.status==='fail')throw Error(verdict.evidence);
+  return [describe(verdict),
+    'Aggregate reporting · '+(/;\s*rua\s*=/i.test(text)?'Destination declared, delivery unverified':'No rua tag supplied'),
+    'Subdomain policy · '+(text.match(/;\s*sp\s*=\s*([^;]+)/i)?.[1]||'No separate sp tag supplied')];
 }
 
 if(typeof module!=='undefined')module.exports={inspectPublicText};

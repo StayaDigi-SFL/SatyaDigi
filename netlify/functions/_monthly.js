@@ -22,7 +22,7 @@ async function run(sql=getDb(), owns=verified, scan=scanner.monitorScan) {
         const [current]=await tx`UPDATE grow_scans SET unlocked_by=${owner},business_email=${owner} WHERE id=${data.scanId} AND domain=${domain} AND unlocked_by IS NULL RETURNING *`;
         const diff=comparison(prior,current);
         const changes=[...(diff?.regressed||[]),...(diff?.changed||[]),...(diff?.configuration||[])];
-        const notice=changes.length?'Review changes: '+changes.join(', '):'Monthly assessment ready. '+(diff?.resolved.length||0)+' findings now pass.';
+        const notice=!diff?'Monthly assessment ready. A new baseline was recorded, so no changes are compared.':changes.length?'Review changes: '+changes.join(', '):'Monthly assessment ready. '+diff.resolved.length+' findings now pass.';
         await tx`UPDATE grow_monitor SET last_run=NOW(),next_run=NOW()+interval '1 month',notice=${notice} WHERE owner_email=${owner} AND domain=${domain}`;
       });
     }catch(err){

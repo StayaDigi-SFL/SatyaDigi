@@ -1,5 +1,5 @@
 const sessionToken=()=>sessionStorage.getItem('sd_client_token')||localStorage.getItem('sd_grow_token');
-const statuses={fail:'High priority',warn:'Review',pass:'Passed',unknown:'Unable to verify',info:'Optional'};
+const statuses={fail:'High priority',warn:'Review',pass:'Passed',unknown:'Unable to verify',info:'Informational'};
 const reportDate=value=>new Date(value).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const byId=id=>document.getElementById(id);
 function renderCheckCard(f){
@@ -30,7 +30,7 @@ function showScoreHeader(d){
   const s=d.summary||d;
   const legacy=!s.categories;
   const groups=s.categories||{website_seo:{score:d.seoScore},email_security:{score:d.emailScore}};
-  const message=legacy?'Historical report. Scores and findings use the original methodology.':
+  const message=legacy?'This report retains the recorded scores and findings.':
     s.overall==null?'Not enough evidence to calculate an overall score. Review the unverified checks.':
     s.failCount?'Review the highest-priority findings first. Confirm the business impact before making changes.':
     s.warnCount?'Review the flagged settings against your requirements.':'No high-priority findings in the checks completed.';
@@ -40,14 +40,16 @@ function showScoreHeader(d){
     <div class="health-hero"><div><div class="cap">${esc(d.readinessLabel)} · ${reportDate(d.scannedAt)}</div>
     <h2>${d.sample?'Sample <em>report</em>':esc(d.domain)}</h2>
     <p>${d.sample?'Illustrative results for a fictional website. No live domain was scanned.':message}</p>
+    ${!d.sample&&s.version!=='3.0'?'<p class="health-meta">Earlier assessment method. Run a new scan to establish a current baseline.</p>':''}
+    ${d.newBaseline?'<p class="health-meta">New baseline. Earlier methods used different scoring rules, so changes are not shown.</p>':''}
     <div class="health-meta report-id"><span>${esc(s.reference||d.scanId)}</span>Method ${esc(s.version||'legacy')} · ${s.checksCount??d.checks?.length} checks</div></div>
     ${legacy?'':dial(s.overall)}</div>
     <div class="health-scores">${Object.keys(CAT_LABELS).filter(key=>groups[key]).map(key=>[key,groups[key]]).map(([key,g])=>`<div><div class="cap">${esc(CAT_LABELS[key])}</div>
-    <b>${g.score??'—'} <small>/ 100</small></b><i><span style="width:${g.score||0}%"></span></i>
+    ${g.score==null?'<strong>Incomplete</strong>':'<b>'+Number(g.score)+' <small>/ 100</small></b>'}<i><span style="width:${g.score||0}%"></span></i>
     ${legacy?'':`<small class="score-detail"><span>${g.passed} of ${g.counted} passed</span><span>${g.weight}% weight</span></small>`}</div>`).join('')}</div>
     <div class="health-counts">${Object.entries(statuses).map(([k,v])=>`<span><b>${s[k+'Count']??d.checks?.filter(c=>c.status===k).length??0}</b>${v}</span>`).join('')}</div>
-    <div class="health-meta">This snapshot covers public website and DNS records. It does not certify security, email delivery or rankings. ${legacy?'':'Optional and unverified checks are excluded from scoring.'}</div>`;
-  byId('r-meta').innerHTML=s.reference&&!d.sample&&d.checks?`Verify this issued assessment at <a href="/verify">satyadigi.com/verify</a> using ${esc(s.reference)}.`:'';
+    <div class="health-meta">This snapshot covers public website and DNS records. It does not certify security, email delivery or rankings. ${legacy?'':s.version==='3.0'?'Unavailable essential checks withhold the category and overall scores. Informational and unverified supporting checks are excluded.':'Optional and unverified checks are excluded from scoring.'}</div>`;
+  byId('r-meta').innerHTML=s.reference&&!d.sample&&d.checks?`Verify the report reference at <a href="/verify">satyadigi.com/verify</a> using ${esc(s.reference)}.`:'';
   byId('results').style.display='block';
 }
 function renderProposal(d) {
@@ -91,7 +93,7 @@ function filterChecks(status,btn){
 function fullReport(d) {
   showScoreHeader(d);
   const order=['fail','warn','unknown','info','pass'];
-  allUnlockedChecks=[...d.checks].sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||b.maxPoints-a.maxPoints);
+  allUnlockedChecks=[...d.checks].sort((a,b)=>Number(b.id==='https'&&b.status==='fail')-Number(a.id==='https'&&a.status==='fail')||order.indexOf(a.status)-order.indexOf(b.status)||b.maxPoints-a.maxPoints);
   byId('teaser-wrap').style.display='none';
   byId('unlock-box').style.display='none';
   byId('full-report').style.display='block';

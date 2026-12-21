@@ -88,7 +88,7 @@ function createEngagements(root,admin,headers){
         }
       }
     }
-    const reportsHtml=reportScans.length?reportScans.map(s=>`<div class="wf-report-row"><div><b>${e(s.ref||s.id)}</b>${s.domain?' · '+e(s.domain):''}<small>SD-${s.engagementId}${s.date?' · '+day(s.date):''} · ${s.score==null?'Incomplete':e(s.score)+'/100'}</small></div>${admin?`<button type="button" data-report="${e(s.id)}">Preview &amp; print</button>`:`<a href="/grow/scan?scanId=${encodeURIComponent(s.id)}">Open assessment ↗</a>`}</div>`).join(''):'';
+    const reportsHtml=reportScans.length?reportScans.map(s=>`<div class="wf-report-row"><div><b>${e(s.ref||s.id)}</b>${s.domain?' · '+e(s.domain):''}<small>SD-${s.engagementId}${s.date?' · '+day(s.date):''} · ${s.score==null?'Incomplete':e(s.score)+'/100'}${s.version==='3.0'?'':' · Earlier method'}</small></div>${admin?`<button type="button" data-report="${e(s.id)}">Preview &amp; print</button>`:`<a href="/grow/scan?scanId=${encodeURIComponent(s.id)}">Open assessment ↗</a>`}</div>`).join(''):'';
     const events=historyRows.filter(x=>section==='Internal notes'?x.internal:section==='Reports'?x.stage==='Scanner':section==='Quotations'?x.stage==='Quotation'&&!x.internal:true);
     const history=events.map(x=>`<div class="wf-event"><time>${day(x.date)}<br>SD-${x.id}</time><div><b>${e(x.stage)} · ${e(x.actor)}${x.internal?' · Internal':''}</b><p>${e(x.detail)}</p></div></div>`).join('');
     $('.wf-profile').innerHTML=group?`<section class="wf-profile-card"><button data-clear>All engagements</button>
@@ -154,7 +154,7 @@ function createEngagements(root,admin,headers){
       ${admin&&!account?`<button data-account="${e(r.email)}">Client 360° →</button>`:''}
       <ol>${steps.map((s,i)=>`<li class="${phase===s?'now':steps.indexOf(s)<steps.indexOf(phase)?'done':''}">${s==='Monitoring'?'Aftercare':s==='Client'?'Approved':s}</li>`).join('')}</ol>
       ${admin?`<p>${e(r.assigned_to||'Unassigned')}</p>${r.brief?`<p class="wf-copy">${e(r.brief)}</p>`:''}`:''}
-      ${r.scans?.length?`<div class="wf-chip">${admin?'Assessment':'<a href="/grow/scan?scanId='+encodeURIComponent(r.scans[0].id)+'">Open assessment ↗</a>'} · ${e(r.scans[0].ref||r.scans[0].id)} · ${r.scans[0].score==null?'Incomplete':e(r.scans[0].score)+'/100'}${admin?` <button type="button" class="wf-inline-btn" data-report="${e(r.scans[0].id)}">Preview &amp; print</button>`:''}</div>`:''}
+      ${r.scans?.length?`<div class="wf-chip">${admin?'Assessment':'<a href="/grow/scan?scanId='+encodeURIComponent(r.scans[0].id)+'">Open assessment ↗</a>'} · ${e(r.scans[0].ref||r.scans[0].id)} · ${r.scans[0].score==null?'Incomplete':e(r.scans[0].score)+'/100'}${r.scans[0].version==='3.0'?'':' · Earlier method'}${admin?` <button type="button" class="wf-inline-btn" data-report="${e(r.scans[0].id)}">Preview &amp; print</button>`:''}</div>`:''}
       ${q?`<div class="wf-quote"><div class="wf-meta">${q.renewal?'Renewal quotation':'Quotation'} v${q.version||1} · ${r.stage==='Quotation'?(expired?'Expired':'Valid through '+day(q.validUntil)):r.stage==='Revision'?'Revision requested':'Recorded terms'}</div>
         <strong>${money(q)} <small>${e(q.term)}</small></strong><p class="wf-copy">${e(q.scope)}</p></div>`:''}
       ${r.project?`<p><b>Project</b> · ${e(r.project)}</p>`:''}

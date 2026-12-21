@@ -102,7 +102,7 @@ async function workspace(sql,admin,user,q){
   const hub={counts,directory,directoryMore,pageSize};
   if(q.summary==='1')return reply(200,hub);
   const profile=admin&&account?await sql`SELECT ${fields},
-    (SELECT json_agg(json_build_object('id',s.id,'score',s.summary_json->>'overall','ref',s.summary_json->>'reference','date',s.created_at) ORDER BY s.created_at DESC)
+    (SELECT json_agg(json_build_object('id',s.id,'version',s.summary_json->>'version','score',s.summary_json->>'overall','ref',s.summary_json->>'reference','date',s.created_at) ORDER BY s.created_at DESC)
       FROM engagement_scans l JOIN grow_scans s ON s.id=l.scan_id WHERE l.engagement_id=e.id) AS scans
     FROM ${source} WHERE e.email=${account} ORDER BY e.updated_at DESC,e.id DESC`:[];
 
@@ -111,7 +111,7 @@ async function workspace(sql,admin,user,q){
     FROM engagement_events h JOIN engagements e ON e.id=h.engagement_id
     WHERE e.email=${account} ORDER BY h.created_at DESC,h.id DESC LIMIT 100`:[];
   const rows=await sql`SELECT e.*,coalesce(${pending},false) AS pending,u.full_name,u.org_name,m.approved_at,m.verified_at,m.next_run,m.notice,
-    (SELECT json_agg(json_build_object('id',s.id,'score',s.summary_json->>'overall','ref',s.summary_json->>'reference','date',s.created_at) ORDER BY s.created_at DESC)
+    (SELECT json_agg(json_build_object('id',s.id,'version',s.summary_json->>'version','score',s.summary_json->>'overall','ref',s.summary_json->>'reference','date',s.created_at) ORDER BY s.created_at DESC)
       FROM engagement_scans l JOIN grow_scans s ON s.id=l.scan_id WHERE l.engagement_id=e.id) AS scans,
     (SELECT json_agg(json_build_object('stage',h.stage,'actor',h.actor,'detail',h.detail,'date',h.created_at,'internal',h.internal) ORDER BY h.id DESC)
       FROM engagement_events h WHERE h.engagement_id=e.id AND (${admin} OR NOT h.internal)) AS events

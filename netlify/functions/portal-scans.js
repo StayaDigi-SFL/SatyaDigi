@@ -116,7 +116,7 @@ exports.handler = async (event) => {
         lastScannedAt: latest.created_at,
         historyCount: list.length,
         openCount: openFindings.length,
-        resolvedCount: resolvedFindings.length,
+        resolvedCount: diff ? resolvedFindings.length : null,
         openFindings: openFindings.slice(0, 6),
         resolvedFindings,
         monitor:monitors.find(m=>m.domain===domain),

@@ -231,6 +231,35 @@ function analyzeHtml(html, meta) {
   return checks;
 }
 
+const emailPolicy = require('../../assets/email-policy');
+
+// Check published public key structure only. No claim that a live message was signed.
+function selectorState(records) {
+  if (!records) return 'unavailable';
+  const candidates=records.map(parts=>parts.join('')).filter(t=>/(?:^|;)\s*p\s*=/i.test(t));
+  if (!candidates.length) return 'absent';
+  if (candidates.length!==1) return 'invalid';
+  const tags=new Map();
+  for (const tag of candidates[0].split(';').filter(s=>s.trim())) {
+    const field=tag.trim().match(/^([a-z]+)\s*=\s*(.*)$/i);
+    if (!field || tags.has(field[1])) return 'invalid';
+    tags.set(field[1],field[2]);
+  }
+  if (tags.has('v') && tags.get('v')!=='DKIM1') return 'invalid';
+  const value=tags.get('p')?.replace(/\s/g,'');
+  if (value==='') return 'revoked';
+  if (!value || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return 'invalid';
+  const der=Buffer.from(value,'base64');
+  if (der.toString('base64').replace(/=+$/,'')!==value.replace(/=+$/,'')) return 'invalid';
+  if (tags.get('k')==='ed25519') return der.length===32 ? 'published' : 'invalid';
+  if ((tags.get('k')||'rsa')!=='rsa') return 'invalid';
+  try {
+    const key=crypto.createPublicKey({key:der,format:'der',type:'spki'});
+    // Keys under 1024 bits must not be treated as valid (RFC 8301).
+    return key.asymmetricKeyType==='rsa' && key.asymmetricKeyDetails.modulusLength>=1024 ? 'published' : 'invalid';
+  } catch { return 'invalid'; }
+}
+
 async function analyzeEmailDns(domain) {
   const checks = [];
   const add = (id, label, status, points, maxPoints, evidence, why) => {
@@ -247,36 +276,40 @@ async function analyzeEmailDns(domain) {
     dnsWithTimeout(() => dns.resolveTxt(`default._bimi.${domain}`)),
   ]);
 
-  const mxList = (mx || []).map((r) => `${r.exchange} (prio ${r.priority})`);
-  add('mx', 'MX Mail Routing', mxList.length ? 'pass' : 'warn', mxList.length ? 15 : 5, 15,
-    mxList.length ? mxList.slice(0, 3).join(', ') : 'No MX records found',
-    'MX records identify where incoming mail should be delivered.');
+  const routes=mx||[];
+  const empty=routes.filter(r=>r.exchange==='' || r.exchange==='.');
+  const nullMx=routes.length===1 && empty.length===1 && empty[0].priority===0;
+  if (nullMx) add('mx','MX Mail Routing','info',0,15,
+    'Incoming email is intentionally disabled (Null MX). Confirm this is intended.',
+    'This declaration concerns incoming mail. Outgoing mail needs separate assessment.');
+  else if (empty.length) add('mx','MX Mail Routing','fail',0,15,
+    'An empty destination conflicts with the published mail routing configuration.',
+    'Null MX must stand alone with priority zero.');
+  else add('mx','MX Mail Routing',routes.length?'pass':'warn',routes.length?15:5,15,
+    routes.length?routes.slice(0,3).map(r=>r.exchange+' (prio '+r.priority+')').join(', '):'No explicit MX route found.',
+    'MX records identify incoming mail destinations. Delivery was not tested.');
 
-  const flatTxt = (txt || []).map((chunks) => chunks.join(''));
-  const spf = flatTxt.find((t) => /^v=spf1\b/i.test(t) || /\bv=spf1\b/i.test(t)) || null;
-  const spfStrict = spf && /(-all|~all)\b/i.test(spf);
-  add('spf', 'SPF Record', spf ? (spfStrict ? 'pass' : 'warn') : 'fail', spf ? (spfStrict ? 25 : 15) : 0, 25,
-    spf ? spf : 'No SPF (v=spf1) TXT record found',
-    'Without SPF, receiving servers cannot verify which mail servers are authorized to send for your domain.');
+  const policies=[
+    ['spf','SPF Record',txt,25,15,'SPF describes which systems can send on behalf of the domain.'],
+    ['dmarc','DMARC Policy',dmarcTxt,30,16,'DMARC informs receivers how to handle messages that fail alignment.']
+  ];
+  for (const [id,label,records,max,partial,why] of policies) {
+    const verdict=emailPolicy[id]((records||[]).map(parts=>parts.join('')));
+    add(id,label,verdict.status,verdict.status==='pass'?max:verdict.status==='warn'?partial:0,max,verdict.evidence,why);
+  }
 
-  const flatDmarc = (dmarcTxt || []).map((chunks) => chunks.join(''));
-  const dmarc = flatDmarc.find((t) => /^v=DMARC1\b/i.test(t)) || null;
-  const dmarcPolicy = dmarc ? (dmarc.match(/\bp=([a-z]+)/i)?.[1]?.toLowerCase() || 'none') : null;
-  const dmarcStrong = dmarcPolicy === 'reject' || dmarcPolicy === 'quarantine';
-  add('dmarc', 'DMARC Policy', dmarc ? (dmarcStrong ? 'pass' : 'warn') : 'fail', dmarc ? (dmarcStrong ? 30 : 16) : 0, 30,
-    dmarc ? `${dmarc} (p=${dmarcPolicy})` : `Checked _dmarc.${domain} — no DMARC record found`,
-    'A published DMARC policy helps receiving systems handle messages that impersonate your domain.');
-
-  const selectors = ['google', 'selector1', 'selector2', 'default', 'k1', 's1'];
-  const dkimHits = await Promise.all(selectors.map(async (sel) => {
-    const rec = await dnsWithTimeout(() => dns.resolveTxt(`${sel}._domainkey.${domain}`));
-    const joined = (rec || []).map((c) => c.join('')).find((t) => /v=DKIM1|k=rsa|p=/i.test(t));
-    return joined ? sel : null;
-  }));
-  const foundDkim = dkimHits.filter(Boolean);
-  add('dkim', 'DKIM Selector Check', foundDkim.length ? 'pass' : 'warn', foundDkim.length ? 15 : 5, 15,
-    foundDkim.length ? `Found DKIM selector(s): ${foundDkim.join(', ')}` : `No common DKIM selectors (${selectors.join(', ')}) detected`,
-    'DKIM cryptographically signs outgoing email so recipients know messages were not altered.');
+  const selectors=['google','selector1','selector2','default','k1','s1'];
+  const states=await Promise.all(selectors.map(async sel=>
+    selectorState(await dnsWithTimeout(()=>dns.resolveTxt(sel+'._domainkey.'+domain)))));
+  const evidence=[];
+  for (const [state,label] of [['published','Published key'],['revoked','Revoked key (empty p)'],['invalid','Unusable or ambiguous record']]) {
+    const names=selectors.filter((_,i)=>states[i]===state);
+    if (names.length) evidence.push(label+' · '+names.join(', '));
+  }
+  const published=states.includes('published');
+  add('dkim','DKIM Selector Check',published?'pass':evidence.length?'info':'unknown',published?15:0,15,
+    evidence.join('. ')||'Signing could not be confirmed from the sampled selectors.',
+    'Other selectors may be active. Only a signed message can confirm signing for a particular sender.');
 
   const mtaSts = (mtaStsTxt || []).map((c) => c.join('')).find((t) => /v=STSv1/i.test(t));
   add('mta_sts', 'MTA-STS Transport Policy', mtaSts ? 'pass' : 'warn', mtaSts ? 8 : 0, 8,

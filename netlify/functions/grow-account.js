@@ -2,7 +2,7 @@ const { getDb } = require('./_db');
 const { createLogger } = require('./_logger');
 const { identity } = require('./_report-owner');
 const { upsertGrowUser } = require('./_grow-users');
-const { actionable, asArray, asObject } = require('./_assessment');
+const { VERSION, actionable, asArray, asObject } = require('./_assessment');
 
 const HEADERS = {
   'Cache-Control': 'private, no-store',
@@ -41,7 +41,7 @@ exports.handler = async (event) => {
 
       account.setup_completed=Boolean(account.full_name && account.org_name && account.primary_domain && account.business_type);
       const scans = await sql`
-        SELECT DISTINCT ON (domain) domain, seo_score, email_score, checks_json,
+        SELECT DISTINCT ON (domain) domain, seo_score, email_score, summary_json, checks_json,
                count(*) OVER (PARTITION BY domain)::int AS scan_count, created_at
         FROM grow_scans
         WHERE LOWER(unlocked_by) = ${userEmail}
@@ -56,7 +56,7 @@ exports.handler = async (event) => {
         (lower(unlocked_by)=${userEmail} OR (unlocked_by IS NULL AND lower(business_email)=${userEmail}))
         ORDER BY created_at DESC LIMIT 14`:[];
       function average(key){
-        const scores=latestList.map(row=>row[key]).filter(Number.isFinite);
+        const scores=latestList.filter(row=>asObject(row.summary_json).version===VERSION).map(row=>row[key]).filter(Number.isFinite);
         return scores.length?Math.round(scores.reduce((total,n)=>total+n,0)/scores.length):null;
       }
       const avgSeo=average('seo_score');
@@ -74,7 +74,7 @@ exports.handler = async (event) => {
         monitoredCount = 0;
       }
 
-      const version=asObject(history[0]?.summary_json).version;
+      const version=VERSION;
       const trend=history.filter(s=>{
         const meta=asObject(s.summary_json);
         return version && meta.version===version && Number.isFinite(meta.overall);

@@ -169,7 +169,7 @@ test('all four domain tools display contact, release inputs and accept retry',as
     const status={replaceChildren(){output.length=0;},append(e){output.push(e);}};
     const form={dataset:{tool},elements:{domain},querySelector:q=>q==='.example'?null:q==='[role=status]'?status:button};
     let response={status:503};
-    vm.runInNewContext(fs.readFileSync('assets/discovery.js','utf8'),{
+    vm.runInNewContext(fs.readFileSync('assets/email-policy.js','utf8')+'\n'+fs.readFileSync('assets/discovery.js','utf8'),{
       document:{querySelector:()=>form,createElement:()=>({})},AbortSignal,fetch:async()=>response
     });
     const submit=()=>form.onsubmit({preventDefault(){}});
@@ -188,7 +188,7 @@ test('offline tools continue with network disabled',async()=>{
     const output=[],example={},textarea={focus(){}},button={};
     const status={replaceChildren(){output.length=0;},append(e){output.push(e);}};
     const form={dataset:{tool},elements:{},querySelector:q=>q==='.example'?example:q==='textarea'?textarea:q==='[role=status]'?status:button};
-    vm.runInNewContext(fs.readFileSync('assets/discovery.js','utf8'),{
+    vm.runInNewContext(fs.readFileSync('assets/email-policy.js','utf8')+'\n'+fs.readFileSync('assets/discovery.js','utf8'),{
       document:{querySelector:()=>form,createElement:()=>({})}
     });
     example.onclick();await form.onsubmit({preventDefault(){}});
@@ -261,4 +261,62 @@ test('IPv6 callers share one allowance per /64',async()=>{
   const first=await from('2606:4700:1:2::1');
   assert.equal(await from('2606:4700:0001:0002:ffff:ffff:ffff:ffff'),first);
   assert.notEqual(await from('2606:4700:1:3::1'),first);
+});
+
+test('phase 1: PostgreSQL saves, unlocks and verifies incomplete reports across a baseline reset',{skip:!port},async()=>{
+  const pg=require('postgres');
+  sql=(pg.default||pg)({host:'127.0.0.1',port,database:process.env.PGDATABASE||'postgres',
+    username:process.env.PGUSER||process.env.USER,max:1,prepare:false});
+  const client=sql;
+  const original=dns.resolveTxt;
+  const oldSecret=process.env.CLIENT_PORTAL_JWT_SECRET;
+  try {
+    await sql.unsafe('SET search_path TO pg_temp');
+    for(const file of ['grow-scanner-schema','grow-phase3-schema','grow-health']){
+      await sql.unsafe(fs.readFileSync('database/'+file+'.sql','utf8'));
+    }
+    const secret=process.env.CLIENT_PORTAL_JWT_SECRET=require('crypto').randomUUID();
+    const email='owner@example.org';
+    const token=require('../netlify/functions/_portal-auth').signPortalToken({type:'grow_user',email},secret,300);
+    const headers={authorization:'Bearer '+token};
+    const unlock=require('../netlify/functions/report-unlock').handler;
+    const post=async(body,auth=headers)=>{
+      const result=await unlock({httpMethod:'POST',headers:auth,body:JSON.stringify(body)});
+      assert.equal(result.statusCode,200,result.body);
+      return JSON.parse(result.body);
+    };
+    const old={version:'2.0',overall:100,reference:'SD-00000000000000000000'};
+    await sql`INSERT INTO grow_scans(id,domain,unlocked_by,readiness_label,summary_json,email_score,created_at)
+      VALUES ('old','example.org',${email},'Historical',${sql.json(old)},100,NOW()-INTERVAL '1 day')`;
+    dns.resolveTxt=async host=>{
+      if(host==='_dmarc.example.org')throw Object.assign(Error(),{code:'ESERVFAIL'});
+      return [];
+    };
+    const data=JSON.parse((await scanner.handler(event)).body);
+    assert.equal(data.saved,true);assert.equal(data.emailScore,null);
+    const report=await post({scanId:data.scanId});
+    assert.equal(report.newBaseline,true);assert.equal(report.comparison,null);
+    assert.equal(report.emailScore,null);assert.equal(report.checks.length,31);
+    assert.equal(report.summary.version,'3.0');
+    const ref=await post({verify:report.summary.reference},{});
+    assert.equal(ref.score,null);assert.equal(ref.version,'3.0');
+    const portal=JSON.parse((await require('../netlify/functions/portal-scans').handler({httpMethod:'GET',headers})).body);
+    assert.equal(portal.domains[0].resolvedCount,null);
+    assert.equal(portal.domains[0].emailDelta,null);
+    const account=JSON.parse((await require('../netlify/functions/grow-account').handler({httpMethod:'GET',headers})).body);
+    assert.deepEqual(account.trend,[]);assert.equal(account.metrics.avgEmail,null);
+    assert.equal((await post({scanId:'old'})).emailScore,100);
+    assert.equal((await post({verify:old.reference},{})).score,100);
+    dns.resolveTxt=original;
+    reply=()=>fail('CERT_HAS_EXPIRED');
+    const cert=JSON.parse((await scanner.handler(event)).body);
+    assert.equal(cert.saved,true);
+    const unlocked=await post({scanId:cert.scanId});
+    assert.equal(unlocked.seoScore,null);assert.equal(unlocked.readinessLabel,'Incomplete');
+  }finally{
+    dns.resolveTxt=original;
+    if(oldSecret===undefined)delete process.env.CLIENT_PORTAL_JWT_SECRET;
+    else process.env.CLIENT_PORTAL_JWT_SECRET=oldSecret;
+    await client.end();
+  }
 });

@@ -1189,19 +1189,19 @@ async function loadGrowScans() {
         <div class="scan-top">
           <div>
             <div style="font-family:var(--serif);font-size:24px;color:var(--text)">${escHtml(dom.domain)}</div>
-            <div style="font-size:11px;color:var(--text3)">Last scanned: ${formatDateTime(dom.lastScannedAt)} · ${dom.historyCount} scan(s) · ${escHtml(dom.readinessLabel)}</div>
+            <div style="font-size:11px;color:var(--text3)">Last scanned: ${formatDateTime(dom.lastScannedAt)} · ${dom.historyCount} scan(s) · ${escHtml(dom.readinessLabel)}${dom.summary?.version==='3.0'?'':' · Earlier method'}</div>
           </div>
           <div class="scan-rings" style="flex-wrap:wrap">
-            ${Object.entries(dom.summary?.categories||{website_seo:{score:dom.seoScore},email_security:{score:dom.emailScore}}).map(([key,item])=>`<div style="text-align:center">${item.score==null?'—':ringSvg(item.score,'#966e29')}<div>${({website_seo:'SEO',ai_discoverability:'AI',web_security:'Web',email_security:'Email'})[key]||''}</div></div>`).join('')}
+            ${Object.entries(dom.summary?.categories||{website_seo:{score:dom.seoScore},email_security:{score:dom.emailScore}}).map(([key,item])=>`<div style="text-align:center">${item.score==null?'Incomplete':ringSvg(item.score,'#966e29')}<div>${({website_seo:'SEO',ai_discoverability:'AI',web_security:'Web',email_security:'Email'})[key]||''}</div></div>`).join('')}
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
           <a class="mini-btn" href="/grow/scan?domain=${encodeURIComponent(dom.domain)}">↻ Rescan</a>
           <a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(dom.latestScanId)}">Open Full Report / PDF</a>
-          <span style="font-size:11px;color:var(--text3);align-self:center">Open: ${dom.openCount} · Resolved since last scan: ${dom.resolvedCount}</span>
+          <span style="font-size:11px;color:var(--text3);align-self:center">Open: ${dom.openCount} · ${dom.resolvedCount==null?'Baseline assessment':'Resolved since last scan: '+dom.resolvedCount}</span>
         </div>
         <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--aurora-teal)">Assessment history · ${dom.history.length}</summary>
-         ${dom.history.map(h=>`<p><a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(h.id)}">${formatDateTime(h.createdAt)} · ${h.overall??'—'} · ${escHtml(h.version||'Legacy')} →</a></p>`).join('')}
+         ${dom.history.map(h=>`<p><a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(h.id)}">${formatDateTime(h.createdAt)} · ${h.overall??'—'} · ${h.version==='3.0'?'Method 3.0':'Earlier method · '+escHtml(h.version||'Legacy')} →</a></p>`).join('')}
         </details>
         <div style="margin-top:12px;color:var(--text2);font-size:14px">
           <strong>Monthly monitoring</strong> · Managed plans only
@@ -1343,8 +1343,8 @@ function renderGrowDashboard(data) {
       </div>
     </div>` : ''}
     <div class="fg-rings">
-      ${fgProgressRing(m.avgSeo, '#2A6B4A', 'Avg SEO Score', m.domainsTracked ? `${m.domainsTracked} domain(s) tracked` : 'No scans yet', `Average SEO score: ${m.avgSeo ?? 0}%`)}
-      ${fgProgressRing(m.avgEmail, '#C5A059', 'Avg Email Security', `${m.openFindings || 0} open finding(s)`, `Average email security: ${m.avgEmail ?? 0}%`)}
+      ${fgProgressRing(m.avgSeo, '#2A6B4A', 'Avg SEO · v3', m.domainsTracked ? `${m.domainsTracked} domain(s) tracked` : 'No scans yet', `Average SEO score: ${m.avgSeo==null?'Unavailable':m.avgSeo+'%'}`)}
+      ${fgProgressRing(m.avgEmail, '#C5A059', 'Avg Email · v3', `${m.openFindings || 0} open finding(s)`, `Average email security: ${m.avgEmail==null?'Unavailable':m.avgEmail+'%'}`)}
       ${fgProgressRing(m.domainsTracked ? monitorPct : 0, '#D9822B', 'Monitoring Coverage', `${m.monitoredCount || 0} of ${m.domainsTracked || 0} active`, `Monitoring coverage: ${monitorPct}%`)}
       ${fgProgressRing(setupPct, setupPct === 100 ? '#2A6B4A' : '#B84A39', 'Account Setup', acc.setup_completed ? 'Preferences saved' : 'Finish profile details', `Account setup: ${setupPct}%`)}
     </div>
@@ -1352,7 +1352,7 @@ function renderGrowDashboard(data) {
     <div class="glass fg-panel">
       <div class="fg-panel-hdr">
         <div class="fg-panel-title">Readiness Trend</div>
-        <div class="fg-panel-meta">${escHtml(data.trend?.[0]?.domain||"")} · ${data.trend?.length || 0} scored scans</div>
+        <div class="fg-panel-meta">${escHtml(data.trend?.[0]?.domain||"")} · ${data.trend?.length || 0} scored scans · Method 3.0</div>
       </div>
       ${fgTrendSvg(data.trend)}
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">

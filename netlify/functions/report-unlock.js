@@ -103,7 +103,7 @@ exports.handler = async (event) => {
     const account=await upsertGrowUser(sql,{email:userEmail});
     const preparedFor=account.full_name?.trim() || account.org_name?.trim() || userEmail;
     log.info('Full report unlocked', { scanId });
-    return json(200,{...report(scan),preparedFor,clientPlan:scan.lead_status==='Converted'?scan.client_plan:null,email:userEmail,portalToken,shareUrl,comparison:comparison(prior,scan)});
+    return json(200,{...report(scan),preparedFor,clientPlan:scan.lead_status==='Converted'?scan.client_plan:null,email:userEmail,portalToken,shareUrl,newBaseline:Boolean(prior && asObject(prior.summary_json).version!==asObject(scan.summary_json).version),comparison:comparison(prior,scan)});
   } catch (err) {
     log.error('report-unlock error', err);
     return json(500, { error: 'Unable to unlock report.', requestId: log.requestId });

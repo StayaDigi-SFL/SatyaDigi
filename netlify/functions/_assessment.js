@@ -1,4 +1,11 @@
 const weights = { website_seo:30, ai_discoverability:15, web_security:25, email_security:30 };
+const VERSION='3.0';
+const core={
+  website_seo:['https','indexing','x_robots_tag'],
+  ai_discoverability:['content_depth'],
+  web_security:['hsts','sec_headers','csp'],
+  email_security:['mx','spf','dmarc']
+};
 const optional = new Set(['bimi','llms','caa','tls_rpt','mta_sts','ai_crawlers']);
 const outcomes = {
   https:['Restore reliable encrypted access to the site.','Check the final address and response on both desktop and mobile.'],
@@ -54,12 +61,9 @@ function present(c, legacy=false) {
   if(!legacy){
     out.optional=optional.has(c.id);
     if(out.optional && out.status!=='unknown') out.status='info';
-    if(c.id==='dkim' && c.status!=='pass') {
-      out.status='unknown';
-      out.evidence='Signing could not be confirmed from the sampled selectors.';
-    }
   }
   if(out.status==='unknown') {
+    out.points=0;
     out.evidence=c.id==='dkim'?out.evidence:'A reliable result was unavailable during this assessment.';
     out.why='No conclusion can be drawn from this attempt.';
   }
@@ -74,13 +78,15 @@ function assess(rows) {
     const eligible=all.filter(c=>!c.optional && ['pass','warn','fail'].includes(c.status));
     const max=eligible.reduce((sum,c)=>sum+c.maxPoints,0);
     const earned=eligible.reduce((sum,c)=>sum+c.points,0);
-    categories[name]={weight,score:max?Math.round(100*earned/max):null, counted:eligible.length,
+    const missing=core[name].filter(id=>!all.some(c=>c.id===id &&
+      (['pass','warn','fail'].includes(c.status) || (id==='mx' && c.status==='info'))));
+    categories[name]={weight,missing,score:!missing.length && max?Math.round(100*earned/max):null, counted:eligible.length,
       total:all.length,passed:eligible.filter(c=>c.status==='pass').length};
   }
   const groups=Object.values(categories);
   const overall=groups.some(g=>g.score===null)?null:Math.round(groups.reduce((n,g)=>n+g.weight*g.score,0)/100);
   const count=status=>checks.filter(c=>c.status===status).length;
-  const summary={version:'2.0',overall,categories,checksCount:checks.length,passCount:count('pass'),
+  const summary={version:VERSION,overall,categories,checksCount:checks.length,passCount:count('pass'),
     failCount:count('fail'),warnCount:count('warn'),unknownCount:count('unknown'),infoCount:count('info')};
   const readinessLabel=overall===null?'Incomplete':summary.failCount?'Priority review':overall>=80?'Strong foundation':'Needs attention';
   const topFindings=checks.filter(actionable).sort((a,b)=>Number(b.status==='fail')-Number(a.status==='fail')||b.maxPoints-a.maxPoints).slice(0,3);
@@ -88,6 +94,8 @@ function assess(rows) {
 }
 function comparison(before,after) {
   if(!before) return null;
+  const a=asObject(before.summary_json),b=asObject(after.summary_json);
+  if(!a.version || a.version!==b.version) return null;
   const beforeChecks=asArray(before.checks_json);
   const afterChecks=asArray(after.checks_json);
   const prior=new Map(beforeChecks.map(c=>[c.id,c]));
@@ -101,9 +109,8 @@ function comparison(before,after) {
     else if(old.status!==c.status)changed.push(c.label);
     else if(stable.has(c.id) && old.evidence && c.evidence && old.evidence!==c.evidence)configuration.push(c.label);
   }
-  const a=asObject(before.summary_json),b=asObject(after.summary_json);
-  const comparable=a.version && a.version===b.version && [a.overall,b.overall].every(Number.isFinite)
-    && [beforeChecks,afterChecks].map(list=>list.filter(c=>!c.optional&&c.status!=='unknown').map(c=>c.id).sort().join(',')).every((v,i,arr)=>v===arr[0]);
+  const comparable=[a.overall,b.overall].every(Number.isFinite)
+    && [beforeChecks,afterChecks].map(list=>list.filter(c=>!c.optional&&['pass','warn','fail'].includes(c.status)).map(c=>c.id).sort().join(',')).every((v,i,arr)=>v===arr[0]);
   return {date:before.created_at,resolved,regressed,changed,configuration,previous:comparable?a.overall:null};
 }
-module.exports={assess,present,actionable,comparison,outcomes,asArray,asObject};
+module.exports={VERSION,assess,present,actionable,comparison,outcomes,asArray,asObject};

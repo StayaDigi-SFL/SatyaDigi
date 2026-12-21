@@ -25,7 +25,7 @@ Status — Implemented here after independent review. Retested locally including
 - HTTP fallback applies to connection failures and timeouts, not certificate, size or blocked-destination errors.
 - Failure reasons go to the server log only.
 - IPv6 callers share one allowance per /64.
-- `scripts/test-scan-accuracy.js` records 22 known wrong results as `todo` tests. All currently fail as expected.
+- `scripts/test-scan-accuracy.js` records 22 known wrong results as `todo` tests. At the Phase 0 checkpoint all 22 failed as expected. See the Phase 1 brief for subsequent results.
 
 ## Score storage
 

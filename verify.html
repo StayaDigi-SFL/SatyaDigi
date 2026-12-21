@@ -15,7 +15,7 @@
   <a href="/plans">Plans</a><a href="/about">About</a><a href="/client.html">Login</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav>
 <main class="sd-page"><section class="sd-block">
 <span class="sd-kicker">Digital health assessment</span>
-<h1>Verify a <em>report.</em></h1>
+<h1>Verify a <em>reference.</em></h1>
 <p>Enter the reference printed on the report. Compare the returned domain, issue date and score with your copy. This confirms a record exists and does not authenticate an edited document.</p>
 <form id="lookup" class="sd-actions"><label>Report reference <input required maxlength="24" placeholder="SD-…" style="font:16px monospace;padding:12px;border:1px solid #dfbf89;border-radius:12px;max-width:100%;width:26ch"></label>
 <button class="sd-primary">Verify reference →</button></form>
@@ -28,7 +28,7 @@ document.querySelector('#lookup').onsubmit=async e=>{
   try{
     const res=await fetch('/.netlify/functions/report-unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({verify:document.querySelector('#lookup input').value})});
     const d=await res.json();
-    status.textContent=res.ok?[d.domain,new Date(d.date).toISOString().slice(0,10),'Method '+d.version,d.score==null?'Incomplete':d.score+'/100'].join(' · '):d.error;
+    status.textContent=res.ok?[d.domain,new Date(d.date).toISOString().slice(0,10),d.version==='3.0'?'Method 3.0':'Earlier method '+(d.version||'legacy'),d.score==null?'Incomplete':d.score+'/100'].join(' · '):d.error;
   }catch{status.textContent='Verification unavailable. Try again later.';}
 };
 </script><div class="sd-foot"><a href="/">SatyaDigi</a><a href="/grow/scan">Free scan</a><a href="/plans">Plans</a><a href="/insights">Insights</a><a href="/client.html">Client portal</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div><script defer src="/assets/consent.js"></script></body></html>
