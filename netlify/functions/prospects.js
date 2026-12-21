@@ -137,44 +137,70 @@ exports.handler = async (event) => {
 
     if (event.httpMethod === 'GET') {
       const q = event.queryStringParameters || {};
+      const collection = q.collection === 'places' ? 'places' : 'direct';
       const country = String(q.country || '').trim();
       const city = String(q.city || '').trim();
       const category = String(q.category || '').trim();
       const bucket = String(q.bucket || '').trim();
       const status = String(q.status || '').trim();
       const search = '%' + String(q.search || '').trim().slice(0, 80) + '%';
-      const offset = Math.min(100000, Math.max(0, parseInt(q.offset, 10) || 0));
+      const isExport = q.export === '1';
+      const offset = isExport ? 0 : Math.min(100000, Math.max(0, parseInt(q.offset, 10) || 0));
+      const limit = isExport ? 2000 : 51;
 
-      const rows = await sql`
-        SELECT *
-        FROM direct_prospects
-        WHERE (${country} = '' OR LOWER(country) = LOWER(${country}))
-          AND (${city} = '' OR LOWER(city) = LOWER(${city}))
-          AND (${category} = '' OR LOWER(category) = LOWER(${category}))
-          AND (${bucket} = '' OR bucket = ${bucket})
-          AND (${status} = '' OR status = ${status})
-          AND (${search} = '%%' OR concat_ws(' ', business_name, domain, phone, city, country, category) ILIKE ${search})
-        ORDER BY created_at DESC, id DESC
-        LIMIT 51 OFFSET ${offset}
-      `;
+      const rows = collection === 'places'
+        ? await sql`
+          SELECT *
+          FROM lead_prospects
+          WHERE (${country} = '' OR LOWER(country) = LOWER(${country}))
+            AND (${city} = '' OR LOWER(city) = LOWER(${city}))
+            AND (${category} = '' OR LOWER(category) = LOWER(${category}))
+            AND (${bucket} = '' OR bucket = ${bucket})
+            AND (${status} = '' OR status = ${status})
+            AND (${search} = '%%' OR concat_ws(' ', business_name, domain, phone, city, country, category, address) ILIKE ${search})
+          ORDER BY opportunity_score DESC, gbp_reviews DESC, created_at DESC
+          LIMIT ${limit} OFFSET ${offset}
+        `
+        : await sql`
+          SELECT *
+          FROM direct_prospects
+          WHERE (${country} = '' OR LOWER(country) = LOWER(${country}))
+            AND (${city} = '' OR LOWER(city) = LOWER(${city}))
+            AND (${category} = '' OR LOWER(category) = LOWER(${category}))
+            AND (${bucket} = '' OR bucket = ${bucket})
+            AND (${status} = '' OR status = ${status})
+            AND (${search} = '%%' OR concat_ws(' ', business_name, domain, phone, city, country, category) ILIKE ${search})
+          ORDER BY created_at DESC, id DESC
+          LIMIT ${limit} OFFSET ${offset}
+        `;
 
-      const [facetsRow] = await sql`
-        SELECT
-          ARRAY(SELECT DISTINCT country FROM direct_prospects WHERE country <> '' ORDER BY country) AS countries,
-          ARRAY(SELECT DISTINCT city FROM direct_prospects WHERE city <> '' ORDER BY city) AS cities,
-          ARRAY(SELECT DISTINCT category FROM direct_prospects WHERE category <> '' ORDER BY category) AS categories
-      `;
+      if (isExport) {
+        return json(200, { success: true, collection, items: rows });
+      }
 
-      const countRows = await sql`
-        SELECT bucket, COUNT(*)::int AS cnt
-        FROM direct_prospects
-        GROUP BY bucket
-      `;
+      const [facetsRow] = collection === 'places'
+        ? await sql`
+          SELECT
+            ARRAY(SELECT DISTINCT country FROM lead_prospects WHERE country <> '' ORDER BY country) AS countries,
+            ARRAY(SELECT DISTINCT city FROM lead_prospects WHERE city <> '' ORDER BY city) AS cities,
+            ARRAY(SELECT DISTINCT category FROM lead_prospects WHERE category <> '' ORDER BY category) AS categories
+        `
+        : await sql`
+          SELECT
+            ARRAY(SELECT DISTINCT country FROM direct_prospects WHERE country <> '' ORDER BY country) AS countries,
+            ARRAY(SELECT DISTINCT city FROM direct_prospects WHERE city <> '' ORDER BY city) AS cities,
+            ARRAY(SELECT DISTINCT category FROM direct_prospects WHERE category <> '' ORDER BY category) AS categories
+        `;
+
+      const countRows = collection === 'places'
+        ? await sql`SELECT bucket, COUNT(*)::int AS cnt FROM lead_prospects GROUP BY bucket`
+        : await sql`SELECT bucket, COUNT(*)::int AS cnt FROM direct_prospects GROUP BY bucket`;
       const counts = {};
       for (const c of countRows) counts[c.bucket] = c.cnt;
 
       return json(200, {
         success: true,
+        collection,
         items: rows.slice(0, 50),
         more: rows.length > 50,
         facets: facetsRow || { countries: [], cities: [], categories: [] },
@@ -211,9 +237,10 @@ exports.handler = async (event) => {
       }
 
       // Old open tabs can carry numeric IDs from the retired table.
-      if (['status','promote'].includes(action) && body.collection !== 'direct') {
+      if (['status','promote'].includes(action) && !['direct','places'].includes(body.collection)) {
         return json(409,{error:'Refresh Prospects before making changes.'});
       }
+      const isPlaces = body.collection === 'places';
       if (action === 'status') {
         const id = Number(body.id);
         const status = String(body.status || '').trim();
@@ -221,11 +248,9 @@ exports.handler = async (event) => {
         if (!Number.isSafeInteger(id) || id < 1 || !['new', 'reviewed', 'contacted', 'ignored'].includes(status)) {
           return json(400, { error: 'Valid prospect ID and status are required.' });
         }
-        const [updated] = await sql`
-          UPDATE direct_prospects
-          SET status = ${status}, notes = COALESCE(${body.notes === undefined ? null : notes}, notes), updated_at = NOW()
-          WHERE id = ${id} AND engagement_id IS NULL RETURNING id
-        `;
+        const [updated] = isPlaces
+          ? await sql`UPDATE lead_prospects SET status = ${status}, notes = COALESCE(${body.notes === undefined ? null : notes}, notes), updated_at = NOW() WHERE id = ${id} AND engagement_id IS NULL RETURNING id`
+          : await sql`UPDATE direct_prospects SET status = ${status}, notes = COALESCE(${body.notes === undefined ? null : notes}, notes), updated_at = NOW() WHERE id = ${id} AND engagement_id IS NULL RETURNING id`;
         if (!updated) return json(409,{error:"Prospect unavailable or already promoted."});
         return json(200, { success: true });
       }
@@ -234,7 +259,9 @@ exports.handler = async (event) => {
         const id = Number(body.id);
         if (!Number.isSafeInteger(id) || id < 1) return json(400, { error: 'Prospect ID is required.' });
         return await sql.begin(async tx => {
-          const [p] = await tx`SELECT * FROM direct_prospects WHERE id = ${id} LIMIT 1 FOR UPDATE`;
+          const [p] = isPlaces
+            ? await tx`SELECT * FROM lead_prospects WHERE id = ${id} LIMIT 1 FOR UPDATE`
+            : await tx`SELECT * FROM direct_prospects WHERE id = ${id} LIMIT 1 FOR UPDATE`;
           if (!p) return json(404, { error: 'Prospect not found.' });
           if (p.engagement_id) return json(200, { success: true, engagementId: p.engagement_id });
 
@@ -243,9 +270,9 @@ exports.handler = async (event) => {
             return json(400, { error: 'Enter a valid email address or leave it blank.' });
           }
           // Never guess an address: whoever signs in with it would own this engagement. .invalid cannot receive mail.
-          const email = rawEmail || `direct-${p.id}@pending.satyadigi.invalid`;
+          const email = rawEmail || `${isPlaces ? 'places' : 'direct'}-${p.id}@pending.satyadigi.invalid`;
           const evidenceList = Array.isArray(p.evidence_json) ? p.evidence_json : [];
-          const brief = [p.origin,p.category,p.city,p.country,...evidenceList].filter(Boolean).join(' · ');
+          const brief = [p.origin || 'Saved batch',p.category,p.city,p.country,...evidenceList].filter(Boolean).join(' · ');
 
           const [eng] = await tx`
             INSERT INTO engagements (source, email, name, organisation, phone, domain, service, brief)
@@ -254,13 +281,13 @@ exports.handler = async (event) => {
           `;
           await tx`
             INSERT INTO engagement_events (engagement_id, stage, actor, detail, internal)
-            VALUES (${eng.id}, 'Lead', 'Direct enquiry pipeline', ${brief}, true)
+            VALUES (${eng.id}, 'Lead', ${isPlaces ? 'Saved batch pipeline' : 'Direct enquiry pipeline'}, ${brief}, true)
           `;
-          await tx`
-            UPDATE direct_prospects
-            SET status = 'promoted', engagement_id = ${eng.id}, updated_at = NOW()
-            WHERE id = ${id}
-          `;
+          if (isPlaces) {
+            await tx`UPDATE lead_prospects SET status = 'promoted', engagement_id = ${eng.id}, updated_at = NOW() WHERE id = ${id}`;
+          } else {
+            await tx`UPDATE direct_prospects SET status = 'promoted', engagement_id = ${eng.id}, updated_at = NOW() WHERE id = ${id}`;
+          }
           return json(200, { success: true, engagementId: eng.id });
         });
       }
