@@ -176,7 +176,7 @@ function createEngagements(root,admin,headers){
       <label>Scope and terms<textarea name="scope" required maxlength="2400">${e(q?.scope||'')}</textarea></label>
       <label>Price<input name="amount" type="number" required min="1" step=".01" value="${e(q?.amount)}"></label>
       <label>Currency<select name="currency"><option>USD</option><option>INR</option></select></label>
-      <label>Billing<select name="term"><option>One time</option><option>Monthly</option><option>Annual</option></select></label>${due}<p>Publishing makes the terms available in the customer’s portal. No email is sent.</p>`;
+      <label>Billing<select name="term"><option>One time</option><option>Monthly</option><option>Annual</option></select></label>${due}<p>Publishing makes the terms available in the customer’s portal. You’ll see whether the email was submitted. Acceptance does not collect payment.</p>`;
     const content={completeFollowup:'Mark this follow-up as done? Other deadlines will stay unchanged.',assign:`<label>Consultant<input name="assignee" maxlength="90" value="${e(r.assigned_to)}" required></label>${due}${note}`,quote,start:note+due,progress:note,deliver:note,decline:note,reject:note,schedule:due,close:note,
       correct:note,confirm:'Accept this handover and move to aftercare? Monitoring requires separate approval.',
       renew:'Ask for new terms? This does not commit you to a payment.',
@@ -288,6 +288,11 @@ function createEngagements(root,admin,headers){
       if(!result.ok)throw Error(data.error);
       $('.wf-tools select').value='';offset=0;
       await load(id);
+      if (admin && typeof data.emailSent==='boolean' && !disposed) {
+        message.textContent=data.emailSent ? 'Saved. Client notification submitted for email delivery.'
+          : 'Saved in the portal. Email was not sent. Please contact the client directly.';
+        message.scrollIntoView({block:'nearest'});
+      }
     }catch(error){form.querySelector('[role=alert]').textContent=error.message;submit.disabled=false;}
   };
   root.onclick=event=>{

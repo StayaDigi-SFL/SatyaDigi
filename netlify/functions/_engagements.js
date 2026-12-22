@@ -155,5 +155,7 @@ async function advance(tx,input,user){
   patch.stage=stage;
   await tx`UPDATE engagements SET ${tx(patch)},revision=revision+1,updated_at=now() WHERE id=${row.id}`;
   await record(tx,row.id,stage,actor,detail,internal);
+  return {id:row.id,email:row.email,action,renewal:action==='quote' &&
+    (row.stage==='Renewal'||(['Quotation','Revision'].includes(row.stage)&&!!row.quote?.renewal))};
 }
 module.exports={advance,enquiry,Problem};

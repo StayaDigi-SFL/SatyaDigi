@@ -1113,9 +1113,15 @@ document.querySelectorAll('.sidebar-item').forEach(item=>{
   item.setAttribute('role','button');
   item.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();item.click();}};
 });
+window.addEventListener('hashchange',()=>{
+  if(new URLSearchParams(location.hash.slice(1)).has('access'))return location.reload();
+  const view=location.hash.slice(1)||'dashboard';
+  if (!AUTH_TOKEN || document.getElementById('app').style.display==='none') return;
+  if (['work','scans','profile','dashboard'].includes(view)) showView(view);
+});
 function showView(id, el) {
   if(!CLIENT_DATA && !['dashboard','profile','scans','work'].includes(id))return;
-  if(!CLIENT_DATA && AUTH_TOKEN)history.replaceState(null,'','#'+id);
+  if(!CLIENT_DATA && AUTH_TOKEN && location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
   document.querySelectorAll('.sidebar-item').forEach((item) => item.classList.remove('active'));

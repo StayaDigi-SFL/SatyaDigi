@@ -198,13 +198,13 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
         <label for="f-website">Website</label>
         <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
       </div>
-      <p class="form-note">🔒 Protected by strict confidentiality and NDA-first intake. <strong>Lawful Mandate Only:</strong> SatyaDigi strictly declines requests for unauthorised device access, covert phone monitoring, or hacking under the IT Act 2000 &amp; BNS 2023.</p>
+      <p class="form-note" id="contact-guidance"></p>
       <button type="button" class="btn form-submit" onclick="submitQuery()">Submit Enquiry →</button>
     </div>
     <div class="form-success" id="form-success">
       <a href="/client.html#work" id="enquiry-reference" hidden></a>
       <h3>Enquiry received.</h3>
-      <p style="margin-top:8px;color:var(--muted)">Thank you. We will respond to <strong id="success-email" style="color:#fff"></strong> within 24 hours, or email <a href="mailto:info@satyadigi.com" style="color:var(--secure)">info@satyadigi.com</a> directly.</p>
+      <p style="margin-top:8px;color:var(--muted)">Thank you. We’ll follow up at <strong id="success-email" style="color:#fff"></strong>. For questions, email <a href="mailto:info@satyadigi.com" style="color:var(--secure)">info@satyadigi.com</a> directly.</p>
     </div>
   </div>
 </main>
@@ -222,6 +222,15 @@ const reportToken=sessionStorage.getItem('sd_client_token')||localStorage.getIte
 const attachReport=reportToken && /^scan_[a-f0-9]{16,32}$/.test(reportId||'');
 const requestedService = new URLSearchParams(location.search).get('service');
 const serviceSelect = document.getElementById('f-service');
+function updateGuidance(){
+  const selected=serviceSelect.value;
+  const forensic=selected.startsWith('Investigate');
+  document.getElementById('contact-guidance').textContent=forensic
+    ? 'Lawful enquiries only. Describe the matter briefly. Wait for confidential intake instructions before sharing evidence or private files.'
+    : selected ? 'Tell us the outcome you need. Leave out passwords, access codes and private files. Quotes appear under Projects in your workspace.'
+    : 'Choose a service and describe your goal. Please keep credentials and private files out of this form.';
+}
+serviceSelect.addEventListener('change',updateGuidance);
 const choice = [...serviceSelect.options].find(o => o.dataset.key === requestedService);
 if(choice) {
   choice.selected = true;
@@ -232,6 +241,7 @@ if(choice) {
   document.querySelector('h1').after(note);
   serviceSelect.addEventListener('change', () => note.remove(), {once:true});
 }
+updateGuidance();
 document.querySelectorAll('#query-form-fields .field').forEach(field => {
   const input = field.querySelector('input,select,textarea');
   const lbl = field.querySelector('label');

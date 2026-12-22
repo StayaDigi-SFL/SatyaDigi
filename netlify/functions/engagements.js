@@ -13,8 +13,10 @@ exports.handler=async event=>{
     if(!admin&&!user)return reply(401,{error:'Please sign in.'});
     if(event.httpMethod==='POST'){
       const input=JSON.parse(event.body||'{}');
-      await sql.begin(tx=>advance(tx,input,user));
-      return reply(200,{success:true});
+      const change=await sql.begin(tx=>advance(tx,input,user));
+      // Delivery failure must never undo or duplicate a committed transition.
+      const emailSent=await require('./_mail').notify(change);
+      return reply(200,{success:true,emailSent});
     }
     return await workspace(sql,admin,user,event.queryStringParameters||{});
   }catch(error){
