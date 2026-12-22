@@ -38,3 +38,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 ## Prospects
 
 [Direct enquiries and referrals](briefs/22-direct-prospects.md) are implemented locally. Deployment and the database change are on hold.
+
+## Launch readiness
+
+[Phases 1–4](briefs/23-launch-readiness.md) cover client access, notifications, contact routing, regional sales materials and release verification. Local rehearsal passed. Staging, real delivery checks and deployment remain on hold.

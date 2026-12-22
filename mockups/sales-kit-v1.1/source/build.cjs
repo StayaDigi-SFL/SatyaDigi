@@ -4,7 +4,7 @@ process.chdir(dir)
 const read=f=>fs.readFileSync(path.join(root,f),'utf8')
 const offers=JSON.parse(read('assets/report-prices.js').split('=')[1].trim().slice(0,-1))
 const base='https://satyadigi.com',scan='/grow/scan',contact='/contact',caseURL=contact+'?service=forensics'
-const images={},qr={},catalog=[]
+const qr={},catalog=[]
 const paths=['M3 20V4M3 20H22M6 15L12 9L16 12L22 5M17 5H22V10','M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9','M17 17L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10','M4 4H20V20H4ZM4 9H20M8 14L11 17L16 12']
 const icon=n=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="${paths[n%4]}"/></svg>`
 const item=(title,copy,n=3)=>`<div class="item">${icon(n)}<div><h3>${title}</h3><p>${copy}</p></div></div>`
@@ -31,8 +31,8 @@ async function make(id,title,pages,style='',print=false){
  await page.goto(require('url').pathToFileURL(path.resolve(file+'.html')).href)
  await page.emulateMedia({media:'print'})
  const overflow=await page.evaluate(()=>Array.from(document.querySelectorAll('article')).map(a=>Math.max(a.scrollHeight-a.clientHeight,a.scrollWidth-a.clientWidth)))
- if(overflow.some(Boolean)) console.log('overflow',file,overflow)
- await page.setViewportSize({width:375,height:812});await page.emulateMedia({media:'screen'});if(await page.evaluate(()=>document.documentElement.scrollWidth>375))console.log('mobile',file);await page.emulateMedia({media:'print'});await page.setViewportSize({width:1360,height:800})
+ if(overflow.some(Boolean)) throw Error('Page overflow '+file+' '+overflow)
+ await page.setViewportSize({width:375,height:812});await page.emulateMedia({media:'screen'});if(await page.evaluate(()=>document.documentElement.scrollWidth>375))throw Error('Mobile overflow '+file);await page.emulateMedia({media:'print'});await page.setViewportSize({width:1360,height:800})
  for(const light of print?[false,true]:[false]){
   if(light)await page.locator('body').evaluate(b=>b.classList.add('light'))
   await page.pdf({path:file+(light?'-Print':'')+'.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
@@ -76,12 +76,12 @@ build().catch(e=>{console.error(e);process.exitCode=1})
 async function documents(){
 for(currency of ['USD','INR']){
  region=currency==='USD'?'Global · USD':'India · INR'
- const name=t=>t+' '+currency
+ const name=t=>t+(currency==='USD'?' Int':' IND')
  await make('00',name('Brochure'),[
  hero('globe','Worldwide consultancy','Grow online.<br><em>Stay secure.</em>','One team for your website, search visibility and account protection.')+
  rows(['Grow','Launch a website, improve how customers find it or get help with a technical problem.'],['Secure','Review who can access your accounts and how your email domain is protected.'],['Investigate · separate practice','For Indian forensic matters, request a confidential quote. Case intake and evidence stay separate from commercial work.'])+start(),
  grow(),secure(),
- intro('03   /   Domain assessment','A <em>public scan</em> explained','We sample the homepage, public files and email records. We cannot see private accounts or measure rankings.')+
+ intro('03   /   Domain assessment','A <em>public scan</em> explained','Method 3.1 covers 31 checks across four categories. Public checks cannot see private accounts or measure rankings.')+
  shot('scanner',scan)+rows(['Read the findings','See which checks passed, what needs review and which results could not be verified.'],['Choose your next step','Ask us to confirm the issue, agree a scope and repeat the relevant checks after the change.'])+start(),
  hero('shield','Meet the founder','Prince Sharma','Founder and lead digital forensics examiner at SatyaDigi Forensics Limited.')+
  rows(['Your first conversation','Tell us what is getting in the way, who owns the accounts and what success would look like.'],['Your written scope','Agree on deliverables, fees, access, responsibilities and how we will check the work.'],['Your handover','Review the results, outstanding risks and access list. Choose ongoing support only if you need it.'])+ask()

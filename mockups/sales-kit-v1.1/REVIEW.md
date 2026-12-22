@@ -4,7 +4,7 @@ Open index.html. This is an internal library. Send only the relevant completed d
 
 ## Nine review decisions
 
-1. One brochure source produces regional and print editions. The earlier standalone and dossier copies are untouched historical drafts outside this kit. Exclude them from a future commit.
+1. One brochure source produces regional and print editions. Use 00-Brochure-Int for USD or 00-Brochure-IND for INR. Superseded files are archived outside the working tree.
 2. Removed the ten-second scan promise. Essential checks can be incomplete.
 3. Replaced absolute security, delivery and AI claims with specific observations and limits.
 4. Removed the unlisted India starter. Rates use assets/report-prices.js. Recheck against plans.html before release.

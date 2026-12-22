@@ -1045,7 +1045,7 @@ function controlStatus(findings, pattern, auditDone) {
   const openHit = hits.find((f) => f.status !== 'resolved');
   if (openHit) return '<span class="dpdpa-val-fail">&#10007; Open finding</span>';
   if (hits.length) return '<span class="dpdpa-val-pass">&#10003; Remediated</span>';
-  if (auditDone) return '<span class="dpdpa-val-pass">&#10003; Verified</span>';
+  if (auditDone) return '<span class="dpdpa-val-warn">No matching finding</span>';
   return '<span class="dpdpa-val-warn">&#9888; Audit in progress</span>';
 }
 
@@ -1054,8 +1054,10 @@ function reportCardHTML(a) {
   const critical = findings.filter((f) => f.severity === 'critical').length;
   const high = findings.filter((f) => f.severity === 'high').length;
   const resolved = findings.filter((f) => f.status === 'resolved').length;
-  const riskColor = critical ? 'ring-critical' : high ? 'ring-high' : findings.some((f) => f.severity === 'medium') ? 'ring-medium' : 'ring-low';
-  const riskLabel = a.risk ? String(a.risk).toUpperCase().slice(0, 4) : (critical ? 'HIGH' : high ? 'HIGH' : findings.some((f) => f.severity === 'medium') ? 'MED' : 'LOW');
+  const risk = String(a.risk || '').toLowerCase();
+  const ratings = {critical:'CRIT',high:'HIGH',medium:'MED',low:'LOW'};
+  const riskColor = Object.hasOwn(ratings,risk) ? 'ring-'+risk : '';
+  const riskLabel = riskColor ? ratings[risk] : '—';
   const auditDone = a.status === 'delivered' || a.status === 'completed';
   return `<div class="report-card glass" style="margin-bottom:24px">
     <div class="report-header">
