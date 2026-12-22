@@ -1,10 +1,13 @@
 const crypto = require('crypto');
 const { getDb } = require('./_db');
 const { createLogger } = require('./_logger');
-const { escapeHtml, signPortalToken } = require('./_portal-auth');
+const mail = require('./_mail');
+const { rateIdentity,checkRateLimit } = require('./_rate');
+const { signPortalToken } = require('./_portal-auth');
 const { upsertGrowUser } = require('./_grow-users');
 
 const HEADERS = {
+  'Cache-Control': 'no-store',
   'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -64,6 +67,18 @@ exports.handler = async (event) => {
       return json(400, { error: 'Please enter a valid business email address.' });
     }
 
+    if (!mail.mailbox(email)) return json(400,{error:'Enter a valid email address.'});
+    if (!mail.configured() || !process.env.CLIENT_PORTAL_JWT_SECRET)
+      return json(503,{error:'Email access is unavailable. Contact info@satyadigi.com for help.'});
+    const ip=rateIdentity(event.headers);
+    if (!ip) return json(503,{error:'Unable to confirm your connection. Please retry later.'});
+    if (!await checkRateLimit(sql,'access-ip:'+ip,15,15) ||
+        !await checkRateLimit(sql,'access-address:'+email,3,15))
+      return json(429,{error:'Too many link requests. Please wait 15 minutes and try again.'});
+    if(scanId){
+      const [scan]=await sql`SELECT id FROM grow_scans WHERE id=${scanId}`;
+      if(!scan)return json(400,{error:'Run a new scan before requesting access.'});
+    }
     const rawToken = crypto.randomBytes(24).toString('hex');
     const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
     const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
@@ -74,18 +89,17 @@ exports.handler = async (event) => {
     `;
 
     const baseUrl = (process.env.URL || 'https://satyadigi.com').replace(/\/$/, '');
-    const magicUrl = !scanId ? `${baseUrl}/client.html#access=${rawToken}` : `${baseUrl}/grow/scan?scanId=${encodeURIComponent(scanId || '')}&token=${encodeURIComponent(rawToken)}`;
+    const magicUrl = !scanId ? `${baseUrl}/client.html#access=${rawToken}` : `${baseUrl}/grow/scan?scanId=${encodeURIComponent(scanId || '')}#token=${encodeURIComponent(rawToken)}`;
 
-    const emailSent = false;
-
-    log.info('Magic link generated', { email, scanId, emailSent });
-    return json(200, {
-      success: true,
-      emailSent,
-      message: 'Verification email is not configured. Use Google Sign-In or contact info@satyadigi.com.',
-    });
+    const emailSent = await mail.send(email,'Your SatyaDigi sign-in link',
+      'Open this single-use link within 30 minutes. If you did not request access, ignore this email.',magicUrl);
+    if(!emailSent){
+      await sql`DELETE FROM grow_auth_tokens WHERE token_hash=${tokenHash}`;
+      return json(503,{error:'The link could not be sent. Please try again later or contact info@satyadigi.com.'});
+    }
+    return json(200,{success:true,emailSent,message:'Check your inbox for a single-use link. It expires in 30 minutes.'});
   } catch (err) {
-    log.error('auth-request-link error', err);
-    return json(500, { error: err.message || 'Unable to process sign-in request.', requestId: log.requestId });
+    log.error('Sign-in request failed',{code:err.code});
+    return json(500,{error:'Unable to process sign-in request.',requestId:log.requestId});
   }
 };

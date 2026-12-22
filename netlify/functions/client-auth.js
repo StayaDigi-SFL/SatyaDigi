@@ -188,6 +188,7 @@ exports.handler = async (event) => {
         success: true,
         user: formatUser(created[0]),
         invite_url: inviteUrl,
+        email_sent: await require('./_portal-auth').sendInviteEmail({to:email,inviteUrl}),
       });
     }
 

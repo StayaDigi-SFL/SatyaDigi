@@ -1350,7 +1350,9 @@ function portalStatusBadge(status){
   return `<span class="badge ${cls}">${status}</span>`;
 }
 
-function showPortalInvite(link){
+function showPortalInvite(link,sent){
+  document.querySelector('.portal-output-title').textContent=sent
+    ? 'Invitation submitted for email delivery' : 'Email unavailable · share this invitation privately';
   currentPortalInvite = link;
   document.getElementById('portal-output-link').textContent = link;
   document.getElementById('portal-output').classList.add('active');
@@ -1380,7 +1382,7 @@ async function createPortalUser(){
   if(!clientId || !full_name || !email){ alert('Client, full name, and email are required.'); return; }
   const res = await post('create_portal_user', {client_id: clientId, full_name, email, role});
   if(res?.success){
-    showPortalInvite(res.invite_url);
+    showPortalInvite(res.invite_url,res.email_sent);
     document.getElementById('pu-name').value = '';
     document.getElementById('pu-email').value = '';
     await loadPortalUsers();
@@ -1392,7 +1394,7 @@ async function createPortalUser(){
 async function adminResetPortalUser(userId){
   const res = await post('admin_reset_portal_user', {user_id: userId});
   if(res?.success){
-    showPortalInvite(res.invite_url);
+    showPortalInvite(res.invite_url,res.email_sent);
     await loadPortalUsers();
   } else if(res?.error){
     alert(res.error);

@@ -241,8 +241,8 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
         <div>
           <span class="tag" style="color:var(--grow)">Complete Technical Report</span>
           <h3 style="font:600 26px var(--display);margin-bottom:6px"><span id="unlock-count">View the complete assessment</span></h3>
-          <p style="color:var(--muted);font-size:16px">Sign in with Google or request a passwordless magic link to view the evidence and recommended outcomes, export PDF, or share a 7-day report link.</p>
-          <div class="magic-form">
+          <p id="access-note" style="color:var(--muted);font-size:16px">For help accessing your report, contact info@satyadigi.com.</p>
+          <div class="magic-form" style="display:none">
             <input type="email" id="u-email" placeholder="you@company.com">
             <button type="button" class="btn" id="magic-btn" onclick="requestMagicLink()">Send Magic Link →</button>
           </div>
@@ -451,10 +451,14 @@ async function initGoogleSignIn(){
   try {
     const r = await fetch('/.netlify/functions/public-config');
     const cfg = await r.json();
+    const note=document.getElementById('access-note');
+    if(cfg.emailAccess)document.querySelector('.magic-form').style.display='flex';
+    if(cfg.emailAccess||cfg.googleClientId)note.textContent='Sign in to review the evidence, print your report or share it for seven days.';
     if(!cfg.googleClientId) return;
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client';
     s.async = true;
+    s.onerror=()=>{if(!cfg.emailAccess)note.textContent='Google sign-in is unavailable. Contact info@satyadigi.com for help.';};
     s.onload = () => {
       if(!window.google?.accounts?.id) return;
       window.google.accounts.id.initialize({
@@ -507,6 +511,9 @@ function renderAccountPill() {
   } catch {}
 }
 
+window.addEventListener('hashchange',()=>{
+  if(new URLSearchParams(location.hash.slice(1)).has('token'))location.reload();
+});
 window.addEventListener('DOMContentLoaded', async () => {
   if(location.hash==='#staff-preview'&&window.parent!==window){
     document.body.classList.add('staff-preview');
@@ -515,7 +522,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   renderAccountPill();
   initGoogleSignIn();
   const qs = new URLSearchParams(location.search);
-  const token = qs.get('token');
+  const token = new URLSearchParams(location.hash.slice(1)).get('token') || qs.get('token');
   const scanId = qs.get('scanId');
   const share = qs.get('share');
   const domainParam = qs.get('domain');
@@ -523,8 +530,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     if(share){
       await unlockWithParams({ share });
     } else if(token){
-      await unlockWithParams({ token, scanId });
       history.replaceState(null,'','/grow/scan?scanId='+encodeURIComponent(scanId));
+      await unlockWithParams({ token, scanId });
+      renderAccountPill();
     } else if(scanId && sessionToken()){
       await unlockWithParams({scanId},sessionToken());
     } else if(scanId){

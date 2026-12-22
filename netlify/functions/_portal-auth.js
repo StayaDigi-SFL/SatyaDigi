@@ -107,8 +107,9 @@ function buildInviteUrl(baseUrl, token) {
   return `${cleanBase}?invite=${encodeURIComponent(token)}`;
 }
 
-async function sendInviteEmail() {
-  return false;
+async function sendInviteEmail({to,inviteUrl}) {
+  return require('./_mail').send(to,'Your SatyaDigi portal invitation',
+    'Activate your account using this private link within 72 hours. If you were not expecting an invitation, ignore this message.',inviteUrl);
 }
 
 module.exports = {
