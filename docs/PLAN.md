@@ -42,3 +42,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 ## Launch readiness
 
 [Phases 1–4](briefs/23-launch-readiness.md) cover client access, notifications, contact routing, regional sales materials and release verification. Local rehearsal passed. Staging, real delivery checks and deployment remain on hold.
+
+### Phase 4.1 — local verification complete
+
+Shared static allowlist, hosting-aware rate identity and HTTPS origins, and protected Vercel monitoring are implemented locally. Both Saprie rehearsals passed. See [launch readiness](briefs/23-launch-readiness.md) for configuration and outstanding hosted checks. No deployment.

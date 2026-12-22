@@ -8,7 +8,7 @@ const { upsertGrowUser } = require('./_grow-users');
 
 const HEADERS = {
   'Cache-Control': 'no-store',
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Content-Type': 'application/json',
@@ -88,7 +88,7 @@ exports.handler = async (event) => {
       VALUES (${tokenHash}, ${email}, ${scanId}, ${expiresAt})
     `;
 
-    const baseUrl = (process.env.URL || 'https://satyadigi.com').replace(/\/$/, '');
+    const baseUrl = (require("./_origin").origin() || 'https://satyadigi.com').replace(/\/$/, '');
     const magicUrl = !scanId ? `${baseUrl}/client.html#access=${rawToken}` : `${baseUrl}/grow/scan?scanId=${encodeURIComponent(scanId || '')}#token=${encodeURIComponent(rawToken)}`;
 
     const emailSent = await mail.send(email,'Your SatyaDigi sign-in link',

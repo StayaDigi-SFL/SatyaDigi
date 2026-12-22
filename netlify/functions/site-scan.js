@@ -7,7 +7,7 @@ const { getDb } = require('./_db');
 const { createLogger } = require('./_logger');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Content-Type': 'application/json',

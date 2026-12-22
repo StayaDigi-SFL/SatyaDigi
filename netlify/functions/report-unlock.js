@@ -7,7 +7,7 @@ const { present, comparison, asArray, asObject } = require('./_assessment');
 const { upsertGrowUser } = require('./_grow-users');
 const HEADERS = {
   'Cache-Control':'private, no-store',
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Content-Type': 'application/json',
@@ -95,7 +95,7 @@ exports.handler = async (event) => {
         INSERT INTO grow_reports (share_id, scan_id, owner_email, expires_at)
         VALUES (${newShareId}, ${scan.id}, ${userEmail}, ${exp})
       `;
-      const base = (process.env.URL || 'https://satyadigi.com').replace(/\/$/, '');
+      const base = (require("./_origin").origin() || 'https://satyadigi.com').replace(/\/$/, '');
       shareUrl = `${base}/grow/scan?share=${newShareId}`;
     }
 

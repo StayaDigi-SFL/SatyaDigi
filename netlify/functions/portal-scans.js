@@ -4,7 +4,7 @@ const { createLogger } = require('./_logger');
 const { verifyAdminKey } = require('./_portal-auth');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-admin-key',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Content-Type': 'application/json', 'Cache-Control':'no-store',

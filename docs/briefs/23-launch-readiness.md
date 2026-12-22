@@ -25,3 +25,11 @@ The rehearsal applied the forensics, DSA, DSA portal, scanner, phase 2, phase 3,
 4. Verify the daily 04:00 UTC function and SD_MONTHLY_ENABLED=yes only for authorised monitoring. Confirm DNS ownership, review approval, successful run, retry after failure and cancellation. The job handles at most ten due rows per run. Check real execution duration and available capacity before increasing volume.
 5. Check hosted asset paths, protected paths, response headers, real redirect rules, PDF rendering, mobile devices, domain scan timeouts, real identity callbacks, regional pricing and the full client journey in a separate authorised staging environment.
 6. Confirm commercial ownership, invoice handling and client publication permissions. No payment processing or external sending was performed in this rehearsal. Keep production deployment separate from local approval.
+
+## Phase 4.1 — local dual-host rehearsal
+
+Both providers run node build-public.cjs. Add new public pages and assets to public-files.json. The generated public-build directory is disposable. Neither the project root nor a directory containing server sources should be published. Vercel keeps the legacy function URLs through a rewrite. Its adapter discards caller Netlify IP headers and accepts only a single valid x-vercel-forwarded-for address. Netlify retains native rate identity.
+
+Use SD_PUBLIC_URL for an explicit HTTPS origin, otherwise URL or the Vercel production/deployment host. Keep preview and production settings separate. Set a strong CRON_SECRET for Vercel and enable SD_MONTHLY_ENABLED=yes on just one scheduler per database. Netlify uses its internal schedule. Check the host's runtime and function quotas before launch.
+
+Local evidence includes 110 automated tests, 56 pages, two isolated Saprie browser rehearsals, 15 GET comparisons, and a separate compiled cron rehearsal with simulated DNS and mail. The offline Vercel build and Netlify publish directory matched across 91 files. Recheck real headers, cold starts, scheduling, identity, DNS and transactional delivery on authorised staging. No hosted checks or production changes were made.

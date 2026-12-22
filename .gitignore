@@ -11,3 +11,6 @@ node_modules/
 # Local prospect data and office application locks
 **/*prospect*.csv
 **/.~lock.*#
+
+/public-build/
+/.public-build-owned

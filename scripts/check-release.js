@@ -37,6 +37,7 @@ if(config){
   check(env.ADMIN_PASSWORD!==env.COMMERCIAL_ADMIN_PASSWORD,'Separate administration keys');
   check(require('../netlify/functions/_mail').configured(),'Transactional mail configuration');
   check(!!env.GOOGLE_CLIENT_ID,'Google sign-in configuration');
+  if(env.VERCEL || env.VERCEL_URL)check(Boolean(env.CRON_SECRET?.trim()),'Vercel cron authentication');
   check(env.SD_MONTHLY_ENABLED==='yes','Monthly monitoring enabled');
   console.log('Presence checks only. Validate actual services separately.');
 }else console.log('Local files only. --config also checks environment settings.');

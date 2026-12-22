@@ -6,7 +6,7 @@ const { VERSION, actionable, asArray, asObject } = require('./_assessment');
 
 const HEADERS = {
   'Cache-Control': 'private, no-store',
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Content-Type': 'application/json',

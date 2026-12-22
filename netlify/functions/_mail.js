@@ -7,13 +7,13 @@ function mailbox(value) {
 function configured() {
   const env=process.env;
   if (env.SD_MAIL_ENABLED!=='yes' || !env.POSTMARK_SERVER_TOKEN || !mailbox(env.SD_MAIL_FROM)) return false;
-  try { return new URL(env.URL).protocol==='https:'; } catch { return false; }
+  return Boolean(require("./_origin").origin(env));
 }
 async function send(to,subject,text,href) {
   if(!configured() || !mailbox(to))return false;
   try {
-    const url=new URL(href,process.env.URL);
-    if(url.origin!==new URL(process.env.URL).origin || url.username || url.password)return false;
+    const url=new URL(href,require("./_origin").origin());
+    if(url.origin!==new URL(require("./_origin").origin()).origin || url.username || url.password)return false;
     const response=await fetch('https://api.postmarkapp.com/email',{
       method:'POST',redirect:'error',signal:AbortSignal.timeout(4500),
       headers:{'Content-Type':'application/json','Accept':'application/json',

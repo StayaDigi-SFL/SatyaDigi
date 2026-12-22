@@ -1,7 +1,7 @@
 exports.handler = async () => ({
   statusCode: 200,
   headers: {
-    'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+    'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
     'Content-Type': 'application/json',
     'Cache-Control': 'public, max-age=300',
   },

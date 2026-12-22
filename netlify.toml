@@ -1,6 +1,7 @@
 [build]
   functions = "netlify/functions"
-  publish = "."
+  command = "node build-public.cjs"
+  publish = "public-build"
 
 [functions]
   node_bundler = "esbuild"
