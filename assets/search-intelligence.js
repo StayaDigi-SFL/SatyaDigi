@@ -40,58 +40,112 @@ if(typeof document!=='undefined'){
     }
     target.append(t);
   }
-  let rows=[];
-  function draw(){
-    const s=el('si-search').value.trim().toLowerCase();
-    const list=rows.filter(r=>r[0].toLowerCase().includes(s));
-    const clicks=list.reduce((n,r)=>n+r[1],0),views=list.reduce((n,r)=>n+r[2],0);
-    const sort=Number(el('si-sort').value);
-    list.sort((a,b)=>sort===4?a[4]-b[4]:b[sort]-a[sort]);
-    el('si-totals').textContent=list.length+' rows · '+clicks+' clicks · '+views+' impressions · '+(views?(100*clicks/views).toFixed(2)+'% CTR':'CTR unavailable')+' · Showing up to 100 rows';
-    table(el('si-table'),['Query, page or date','Clicks','Impressions','CTR','Avg position'],list.slice(0,100));
-  }
-  el('si-file').onchange=async e=>{
-    const file=e.target.files[0];
-    if(!file)return;
-    try{
-      if(file.size>5000000)throw Error('Choose a CSV under 5 MB.');
-      rows=searchRows(await file.text());draw();
-    }catch(error){rows=[];el('si-table').replaceChildren();el('si-totals').textContent=error.message;}
-  };
-  el('si-sort').onchange=draw;el('si-search').oninput=draw;
   const notes=el('si-observations');
-  let log=[];
-  function renderLog(){
-    table(el('si-log'),['Date','Measure','Page or prompt','Value','Source'],log);
-    const citations=log.filter(r=>r[1]==='AI answer');
-    el('si-summary').textContent=citations.length?citations.filter(r=>r[3]==='Citation').length+' citations across '+citations.length+' recorded answers.':'No AI observations recorded.';
+  let activeKey='';
+  let latestData=null;
+  let selectedSource='';
+
+  const pct=(part,total)=>total?Math.round((part/total)*100)+'%':'0%';
+  const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+  function renderAll(){
+    if(!latestData)return;
+    const {totals={},sources=[],readiness=[],recent=[],days,generatedAt}=latestData;
+    const q=(el('si-filter')?.value||'').trim().toLowerCase();
+
+    if(el('si-kpis')){
+      const cards=[
+        ['Total Scans',totals.scans??0,`${totals.unique_domains??0} unique domains`],
+        ['Unlocked',totals.unlocks??0,`${pct(totals.unlocks,totals.scans)} unlock rate`],
+        ['Quoted',totals.quoted??0,`${pct(totals.quoted,totals.unlocks)} of unlocked`],
+        ['Converted',totals.converted??0,`${pct(totals.converted,totals.scans)} overall`],
+        ['Avg SEO Score',totals.avg_seo??0,`Avg Email ${totals.avg_email??0}/100`]
+      ];
+      el('si-kpis').innerHTML=cards.map(([label,val,sub])=>`<div class="stat-card"><div class="stat-num">${esc(val)}</div><div class="stat-label">${esc(label)}</div><div style="font-size:11px;opacity:.72;margin-top:4px">${esc(sub)}</div></div>`).join('');
+    }
+
+    if(el('si-readiness')){
+      el('si-readiness').innerHTML=readiness.map(r=>`<span class="badge" style="padding:5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:11.5px">${esc(r.label)}: <b>${esc(r.scans)}</b> (${esc(r.unlocks)} unlocked · ${esc(r.converted)} converted)</span>`).join('');
+    }
+
+    if(el('si-updated')){
+      const label=days==='all'?'All time':`Last ${days} days`;
+      const time=generatedAt?new Date(generatedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+      el('si-updated').textContent=`${label} · Updated ${time}${selectedSource?' · Filtering source: '+selectedSource+' (click again to clear)':''}`;
+    }
+
+    const filteredSources=sources.filter(r=>!q||String(r.source).toLowerCase().includes(q));
+    table(el('si-scans'),['Entry point','Scans','Unlocks','Unlock %','Quoted','Converted','Conv %','Avg SEO','Avg Email'],
+      filteredSources.map(r=>[
+        r.source,
+        r.scans,
+        r.unlocks,
+        pct(r.unlocks,r.scans),
+        r.quoted,
+        r.converted,
+        pct(r.converted,r.scans),
+        r.avg_seo??0,
+        r.avg_email??0
+      ])
+    );
+
+    const rows=el('si-scans')?.querySelectorAll('tr');
+    if(rows){
+      rows.forEach((tr,idx)=>{
+        if(idx===0)return;
+        const src=filteredSources[idx-1]?.source;
+        tr.style.cursor='pointer';
+        if(src&&src===selectedSource)tr.style.background='rgba(223,191,137,.14)';
+        tr.onclick=()=>{selectedSource=selectedSource===src?'':src;renderAll();};
+      });
+    }
+
+    const filteredRecent=recent.filter(r=>{
+      if(selectedSource&&r.source!==selectedSource)return false;
+      if(!q)return true;
+      return String(r.domain).toLowerCase().includes(q)||String(r.source).toLowerCase().includes(q)||String(r.stage).toLowerCase().includes(q);
+    });
+    if(el('si-recent-note')){
+      el('si-recent-note').textContent=`(${filteredRecent.length}${selectedSource?' · '+selectedSource:''})`;
+    }
+    if(el('si-recent')){
+      table(el('si-recent'),['Domain','Entry point','SEO','Email','Readiness','Unlocked','Stage','Scanned'],
+        filteredRecent.map(r=>[
+          r.domain,
+          r.source,
+          r.seo_score,
+          r.email_score,
+          r.readiness_label,
+          r.unlocked?'Yes':'No',
+          r.stage,
+          new Date(r.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})
+        ])
+      );
+    }
   }
-  notes.onsubmit=e=>{
-    e.preventDefault();
-    const data=new FormData(notes);
-    const item=['date','metric','subject','value','source'].map(k=>data.get(k).trim());
-    if(item[1]==='AI answer'&&!['Citation','Mention','Absent'].includes(item[3])){el('si-summary').textContent='Enter Citation, Mention or Absent.';return;}
-    log.unshift(item);renderLog();notes.reset();
-  };
-  el('si-export').onclick=()=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));
-    a.download='search-observations.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  };
-  el('si-restore').onchange=async ev=>{
+
+  async function fetchIntelligence(){
+    if(!activeKey)return;
+    const days=el('si-days')?.value||'30';
+    if(el('si-updated'))el('si-updated').textContent='Refreshing…';
     try{
-      const f=ev.target.files[0];if(!f||f.size>1000000)throw Error();
-      const saved=JSON.parse(await f.text());
-      if(!Array.isArray(saved)||!saved.every(r=>Array.isArray(r)&&r.length===5&&r.every(x=>typeof x==='string')))throw Error();
-      log=saved;renderLog();
-    }catch{el('si-summary').textContent='Select a valid saved observations file.';}
-  };
-  window.loadIntelligence=async key=>{
-    const target=el('si-scans');
-    try{
-      const res=await fetch('/.netlify/functions/search-intelligence',{headers:{'x-admin-key':key},cache:'no-store'});
+      const res=await fetch('/.netlify/functions/search-intelligence?days='+encodeURIComponent(days),{headers:{'x-admin-key':activeKey},cache:'no-store'});
       const d=await res.json();if(!res.ok)throw Error(d.error);
-      table(target,['Entry point','Scans','Unlocks','Quoted','Converted'],d.sources.map(r=>[r.source,r.scans,r.unlocks,r.quoted,r.converted]));
-    }catch{target.textContent='Scan reporting unavailable. Check sign-in and database configuration.';}
+      latestData=d;
+      renderAll();
+    }catch{
+      if(el('si-updated'))el('si-updated').textContent='Scan reporting unavailable. Check sign-in and database configuration.';
+      el('si-scans')?.replaceChildren();
+    }
+  }
+
+  if(el('si-days'))el('si-days').onchange=()=>{selectedSource='';fetchIntelligence();};
+  if(el('si-filter'))el('si-filter').oninput=renderAll;
+  if(el('si-refresh'))el('si-refresh').onclick=fetchIntelligence;
+
+  window.loadIntelligence=async key=>{
+    activeKey=key;
+    await fetchIntelligence();
   };
+  if(!notes)return;
 }

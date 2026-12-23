@@ -401,37 +401,29 @@ tr.clickable{cursor:pointer;}
   <div class="section-title">Search intelligence</div>
   <div class="wf" id="search-reports">
     <section class="wf-detail">
-      <div class="wf-meta">Google Search Console · CSV import</div>
-      <h2>Organic search</h2>
-      <p>Export Queries, Pages or Dates from <a href="https://search.google.com/search-console/performance/search-analytics" target="_blank" rel="noopener">Search Console ↗</a>. Select an English CSV to inspect average positions. Totals cover the filtered export only.</p>
-      <div class="wf-tools">
-        <input type="file" id="si-file" accept=".csv" aria-label="Search Console CSV">
-        <input id="si-search" type="search" placeholder="Filter by query or URL" aria-label="Filter search data">
-        <select id="si-sort" aria-label="Sort search data"><option value="1">Most clicks</option><option value="2">Most impressions</option><option value="4">Best average position</option></select>
+      <div class="wf-tools" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <div class="wf-meta">Live scanner &amp; funnel analytics</div>
+          <h2>Scanner conversions</h2>
+        </div>
+        <div class="wf-tools" style="margin:0">
+          <select id="si-days" aria-label="Time window">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="all">All time</option>
+          </select>
+          <input id="si-filter" type="search" placeholder="Filter entry point or domain…" aria-label="Filter scanner analytics">
+          <button type="button" id="si-refresh">↻ Refresh</button>
+        </div>
       </div>
-      <p id="si-totals" role="status">No search export loaded.</p><div class="table-wrap" id="si-table"></div>
-    </section>
-    <section class="wf-detail">
-      <div class="wf-meta">Saved assessments · Last 30 days</div>
-      <h2>Scanner conversions</h2>
-      <p>Quoted and converted count distinct linked engagements per entry point. One engagement can appear under several sources. An accepted quote does not confirm payment.</p>
-      <div class="table-wrap" id="si-scans" role="status"></div>
-    </section>
-    <section class="wf-detail">
-      <div class="wf-meta">Manual observations</div><h2>Visibility and outcomes</h2>
-      <p>Use a dated source for each observation. For AI answers enter Citation, Mention or Absent and include the platform and market. For revenue record a currency and verified source, without customer information.</p>
-      <form id="si-observations" class="wf-tools">
-        <input type="date" name="date" required aria-label="Observation date">
-        <select name="metric" aria-label="Measure"><option>AI answer</option><option>Indexed pages</option><option>Organic sessions</option><option>LCP (s)</option><option>INP (ms)</option><option>CLS</option><option>Organic revenue</option></select>
-        <input name="subject" required aria-label="Page or prompt" placeholder="Page or prompt">
-        <input name="value" required aria-label="Value" placeholder="Value">
-        <input name="source" required aria-label="Source" placeholder="Source or evidence URL">
-        <button type="submit">Record</button>
-      </form>
-      <p id="si-summary" role="status">No observations recorded.</p>
-      <div class="table-wrap" id="si-log"></div>
-      <div class="wf-tools"><button id="si-export">Save observations</button><label>Restore <input type="file" accept=".json" id="si-restore"></label></div>
-      <p>Files and manual entries stay in this tab. Save your observations before reloading or signing out.</p>
+      <div id="si-kpis" class="stats-grid" style="margin:12px 0 18px"></div>
+      <div id="si-readiness" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+      <p id="si-updated" class="wf-meta" role="status" style="margin-bottom:10px">Loading live analytics…</p>
+      <div class="table-wrap" id="si-scans"></div>
+      <h3 style="margin:22px 0 8px">Recent scans <span id="si-recent-note" style="font-weight:400;font-size:12px;opacity:.75"></span></h3>
+      <div class="table-wrap" id="si-recent"></div>
+      <p style="margin-top:12px">Quoted and converted count distinct linked engagements per entry point. Click any entry-point row to filter recent scans.</p>
     </section>
   </div>
 </div>
