@@ -40,7 +40,6 @@ if(typeof document!=='undefined'){
     }
     target.append(t);
   }
-  const notes=el('si-observations');
   let activeKey='';
   let latestData=null;
   let selectedSource='';
@@ -65,7 +64,7 @@ if(typeof document!=='undefined'){
     }
 
     if(el('si-readiness')){
-      el('si-readiness').innerHTML=readiness.map(r=>`<span class="badge" style="padding:5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:11.5px">${esc(r.label)}: <b>${esc(r.scans)}</b> (${esc(r.unlocks)} unlocked · ${esc(r.converted)} converted)</span>`).join('');
+      el('si-readiness').innerHTML=readiness.map(r=>`<span class="badge" style="padding:5px 11px;border:1px solid var(--border,rgba(30,58,47,.18));background:rgba(255,253,249,.78);color:var(--text,#18241e);border-radius:999px;font-size:11.5px">${esc(r.label)}: <b>${esc(r.scans)}</b> (${esc(r.unlocks)} unlocked · ${esc(r.converted)} converted)</span>`).join('');
     }
 
     if(el('si-updated')){
@@ -147,5 +146,4 @@ if(typeof document!=='undefined'){
     activeKey=key;
     await fetchIntelligence();
   };
-  if(!notes)return;
 }
