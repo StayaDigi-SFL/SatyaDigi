@@ -157,6 +157,11 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
   #support summary:hover,#support [open] strong,.help-path a,#support a,.trust-line a{color:var(--accent)}
   .help-path{margin-block:20px;display:flex;gap:12px;flex-wrap:wrap}
   #support .terms{border-top:1px solid var(--border2);padding-top:18px;font-size:14px}
+  #support .faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:16px;font:normal clamp(18px,2vw,24px)/1.35 Georgia}
+  #support .faq-list summary span{font:inherit;letter-spacing:normal;color:inherit}
+  #support .faq-list summary code{font:13px var(--mono);color:var(--accent);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px}
+  #support .faq-list summary:after{flex-shrink:0}
+  #support .faq-list details p{margin:0 0 22px;max-width:72ch}
   @media(max-width:640px){
     #support summary{grid-template-columns:24px 1fr 18px;gap:8px}
     #support b{grid-column:2}
@@ -289,10 +294,12 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
   <section id="support"><h2>Need help with a fix?</h2>
     <div class="sd-actions"><a href="/grow#fix">One-time repair →</a><a href="/grow#maintenance">Monthly support →</a><a href="/secure#email">Email security →</a><a href="/plans">Compare all plans →</a></div>
     <h2 style="margin-top:34px">Scanner FAQs &amp; Guides</h2>
-    <details><summary>What does a DMARC <code>p=reject</code> policy do?</summary><p>It tells receiving mail servers to reject unauthenticated emails pretending to come from your domain, blocking spoofing and phishing while protecting inbox deliverability.</p></details>
-    <details><summary>What is BIMI and why is it optional?</summary><p>Brand Indicators for Message Identification (BIMI) lets supported inboxes display your verified SVG brand logo next to authenticated emails once DMARC enforcement is active.</p></details>
-    <details><summary>What does AI discoverability check?</summary><p>It checks crawlability, structured JSON-LD identity, clear headings, and machine-readable metadata so search engines and AI assistants can accurately interpret your business.</p></details>
-    <details><summary>Does this scanner access private accounts or servers?</summary><p>No. It inspects only public HTTP HTML responses and public DNS records (MX, SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI, CAA). No login credentials are requested.</p></details>
+    <div class="faq-list">
+      <details><summary><span>What does a DMARC <code>p=reject</code> policy do?</span></summary><p>It tells receiving mail servers to reject unauthenticated emails pretending to come from your domain, blocking spoofing and phishing while protecting inbox deliverability.</p></details>
+      <details><summary><span>What is BIMI and why is it optional?</span></summary><p>Brand Indicators for Message Identification (BIMI) lets supported inboxes display your verified SVG brand logo next to authenticated emails once DMARC enforcement is active.</p></details>
+      <details><summary><span>What does AI discoverability check?</span></summary><p>It checks crawlability, structured JSON-LD identity, clear headings, and machine-readable metadata so search engines and AI assistants can accurately interpret your business.</p></details>
+      <details><summary><span>Does this scanner access private accounts or servers?</span></summary><p>No. It inspects only public HTTP HTML responses and public DNS records (MX, SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI, CAA). No login credentials are requested.</p></details>
+    </div>
     <div class="sd-actions" style="margin-top:18px"><a href="/grow/dmarc-spf-dkim-checker">DMARC &amp; SPF guide →</a><a href="/grow/seo-ai-visibility-checker">SEO &amp; AI visibility guide →</a><a href="/grow/business-launch-checklist">Business launch checklist →</a></div>
   </section>
 </main>
@@ -342,7 +349,9 @@ async function runScan(){
       body: JSON.stringify({ domain, entry:new URLSearchParams(location.search).get("entry"), email: email || undefined, businessType: businessType || undefined })
     });
     if(r.status===503){outage.hidden=false;return;}
-    const d = await r.json();
+    const raw = await r.text();
+    let d = {};
+    try { d = raw ? JSON.parse(raw) : {}; } catch {}
     if(!r.ok || !d.success) throw new Error(d.error || 'Unable to scan this domain right now.');
 
     if(email) document.getElementById('u-email').value = email;
