@@ -2,9 +2,9 @@
 function createEngagements(root,admin,headers){
   const endpoint='/.netlify/functions/engagements';
   const steps=['Lead','Quotation','Client','Project','Delivery','Monitoring','Renewal'];
-  const labels={completeFollowup:'Complete follow-up',correct:'Request corrections',assign:'Assign follow-up',quote:'Publish quotation',accept:'Accept quotation',decline:'Request changes',reject:'Decline quotation',start:'Start project',progress:'Post update',deliver:'Send delivery',confirm:'Accept delivery',schedule:'Set renewal date',review:'Open renewal',renew:'Request renewal',finish:'Finish without renewal',close:'Close engagement'};
+  const labels={completeFollowup:'Complete follow-up',correct:'Request corrections',assign:'Assign follow-up',quote:'Publish quotation',accept:admin?'Approve on client behalf':'Accept quotation',decline:'Request changes',reject:'Decline quotation',start:'Start project',progress:'Post update',deliver:'Send delivery',confirm:'Accept delivery',schedule:'Set renewal date',review:'Open renewal',renew:'Request renewal',finish:'Finish without renewal',close:'Close engagement'};
   const operations=admin?{
-    Revision:['quote','assign','close'],Renewed:['start','assign'],Corrections:['deliver','progress','assign'],Lead:['quote','assign','close'],Quotation:['quote','assign','close'],Client:['start','assign'],
+    Revision:['quote','assign','close'],Renewed:['start','assign'],Corrections:['deliver','progress','assign'],Lead:['quote','assign','close'],Quotation:['quote','accept','assign','close'],Client:['start','assign'],
     Project:['progress','deliver','assign'],Delivery:['assign'],Monitoring:['schedule','review','close'],Renewal:['quote','assign','close']
   }:{Quotation:['accept','decline','reject'],Delivery:['confirm','correct'],Monitoring:['renew','finish'],Renewal:['finish']};
   const e=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -180,7 +180,7 @@ function createEngagements(root,admin,headers){
     const content={completeFollowup:'Mark this follow-up as done? Other deadlines will stay unchanged.',assign:`<label>Consultant<input name="assignee" maxlength="90" value="${e(r.assigned_to)}" required></label>${due}${note}`,quote,start:note+due,progress:note,deliver:note,decline:note,reject:note,schedule:due,close:note,
       correct:note,confirm:'Accept this handover and move to aftercare? Monitoring requires separate approval.',
       renew:'Ask for new terms? This does not commit you to a payment.',
-      accept:`Confirm the displayed scope and price of ${money(q||{currency:'USD',amount:0})} (${e(q?.term)}). No payment is taken here.`,
+      accept:admin?`Approve the displayed scope and price of ${money(q||{currency:'USD',amount:0})} (${e(q?.term)}) on the client’s behalf.<label>Approval note (optional, visible in timeline)<textarea name="note" maxlength="400" placeholder="e.g. Confirmed via WhatsApp / email"></textarea></label>`:`Confirm the displayed scope and price of ${money(q||{currency:'USD',amount:0})} (${e(q?.term)}). No payment is taken here.`,
       finish:'Close this project without renewal. Stop any separate monitoring plan in Grow Scans.'};
     $('.wf-editor').innerHTML=`<form data-op="${action}"><h3>${labels[action]}</h3>${content[action]||'Confirm this change to the project timeline.'}
       <div class="wf-actions"><button type="submit">Confirm</button><button type="button" data-cancel>Cancel</button></div><p role="alert"></p></form>`;

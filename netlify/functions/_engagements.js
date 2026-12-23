@@ -73,7 +73,7 @@ async function advance(tx,input,user){
     if(!states.includes(row.stage))throw new Problem('Action unavailable at this stage.',409);
   };
   const action=input.action;
-  if(admin===['accept','decline','reject','correct','confirm','renew','finish'].includes(action))
+  if(action!=='accept'&&admin===['decline','reject','correct','confirm','renew','finish'].includes(action))
     throw new Problem('This action belongs to the other workspace.',403);
   let stage=row.stage, detail, internal=false;
   const patch={};
@@ -115,7 +115,8 @@ async function advance(tx,input,user){
       patch.accepted_terms=tx.json(row.quote);
       patch.started_at=new Date();
       patch.project=patch.delivery=patch.renewal_on=patch.target_date=null;
-      stage=row.quote.renewal?'Renewed':'Client';detail=(row.quote.renewal?'Renewal':'Quotation')+' accepted in the client portal';
+      const note=admin&&input.note?String(input.note).trim().slice(0,400):'';
+      stage=row.quote.renewal?'Renewed':'Client';detail=(row.quote.renewal?'Renewal':'Quotation')+(admin?' approved by Consultant on client behalf'+(note?' · '+note:''):' accepted in the client portal');
       patch.next_on=null;
       await tx`UPDATE grow_scans SET lead_status='Converted',last_activity_at=now() WHERE id IN
         (SELECT scan_id FROM engagement_scans WHERE engagement_id=${row.id})`;
