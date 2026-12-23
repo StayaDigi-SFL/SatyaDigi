@@ -46,3 +46,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 ### Phase 4.1 — local verification complete
 
 Shared static allowlist, hosting-aware rate identity and HTTPS origins, and protected Vercel monitoring are implemented locally. Both Saprie rehearsals passed. See [launch readiness](briefs/23-launch-readiness.md) for configuration and outstanding hosted checks. No deployment.
+
+### Phase 4.2 — proposed
+
+[Hosted staging verification](briefs/24-hosted-staging.md) awaits separate authorisation. No hosting changes have been made.
