@@ -1,0 +1,119 @@
+#results{--gold:var(--accent,#dfbf89);--hair:#dfbf8938;--faint:#afb7c2;margin:0 auto 40px;max-width:1130px;overflow-wrap:anywhere;scroll-margin-top:24px}
+#results [hidden]{display:none!important}
+#results .cap{font:11px/1.6 monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+#results .mast,#results .health-counts,#results .health-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#results .mast{padding-bottom:17px;border-bottom:1px solid var(--hair)}
+#results .mast strong{font:28px Georgia;letter-spacing:-.05em}
+#results .health-hero{display:grid;grid-template-columns:1fr 285px;align-items:center;gap:20px;padding:26px 0}
+#results .health-hero h2{font:clamp(36px,5vw,70px)/1.08 Georgia;letter-spacing:-.05em;margin:10px 0 16px}
+#results .health-hero p,#results .health-copy{font:16px/1.55 Arial;color:#c4cbd4;max-width:64ch;margin:8px 0}
+#results .health-ring{width:250px;max-width:100%;justify-self:center;color:var(--gold)}
+#results .health-scores{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--hair);padding:23px 0;gap:20px}
+.health-scores>div{padding-right:22px;border-right:1px solid var(--hair)}
+.health-scores>div:last-child{border:none}
+.health-scores b{font:36px Georgia;display:block;margin:9px 0}
+.health-scores small,.health-counts,.health-meta{font:13px/1.6 Arial;color:var(--faint)}
+.health-scores i{display:block;background:#ffffff18;height:3px;margin:7px 0}
+.health-scores i span{display:block;height:100%;background:var(--gold)}
+#results .health-counts{justify-content:start;gap:12px 26px;padding:17px 0}
+.health-counts b{color:var(--gold);font-size:16px;margin-right:5px}
+#results .health-next{padding:26px 30px;background:linear-gradient(110deg,#191e27,#121923);border:1px solid var(--hair);border-radius:15px;margin:22px 0;break-inside:avoid}
+#results .health-next h3,#results .report-bar h2{font:normal clamp(26px,3vw,38px)/1.2 Georgia;letter-spacing:-.03em;margin:9px 0}
+#results .health-meta a,#results .disclaimer a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.health-links{display:flex;gap:12px 24px;flex-wrap:wrap;margin:16px 0;font:14px/1.55 Arial}
+#results .health-diff{border-left:2px solid var(--gold);padding:3px 18px;margin:24px 0}
+#results .finding{border:1px solid var(--hair);background:var(--bg2,#121b26);border-radius:10px;break-inside:avoid}
+#results .finding h3{font:normal 24px Georgia;margin:4px 0}
+#results .finding strong{color:#f7f1e5}
+#results .finding p{font:15px/1.55 Arial}
+#results .badge{letter-spacing:.06em}
+#results .filters{border-radius:16px}
+#results .f-btn.active{background:var(--gold);color:#10151b}
+#results .health-hide{display:none}
+#results .report-actions{margin:10px 0}
+#results .unlock-box{background:#151d28;border-color:var(--hair)}
+#results .health-hero em{color:var(--gold);font-weight:400}
+#results .report-id{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:18px}
+#results .report-id span,#results .badge,#results .tag{border:1px solid #dfbf8960;border-radius:999px;background:#dfbf8910;color:var(--gold);padding:6px 12px;font:12px/1.3 monospace;letter-spacing:.04em}
+#results .badge.fail{background:var(--gold);color:#0c1119}
+#results .badge.pass,#results .badge.info{background:transparent;border-color:var(--hair);color:var(--faint)}
+#results .health-scores>div{display:flex;flex-direction:column}
+#results .health-scores b{margin-top:auto;padding-top:9px}
+#results .score-detail{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px}
+#results .health-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));margin:20px 0;border-block:1px solid var(--hair);padding:15px 0}
+#results .health-links a{color:var(--gold);text-decoration:none;display:grid;grid-template-rows:1fr auto;gap:3px}
+#results .health-links a:hover span{text-decoration:underline}
+#results .health-links small{color:var(--faint);font:13px/1.45 Arial}
+#results .finding p{display:grid;grid-template-columns:155px 1fr;gap:14px;margin:6px 0 0}
+#results .finding strong{color:var(--gold);font-weight:400}
+#results .finding-head{border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:12px}
+#results .health-counts span{display:inline-flex;align-items:center;gap:4px}
+#results .health-counts b{display:inline-grid;place-items:center;border:1px solid var(--hair);border-radius:22px;min-width:29px;height:29px;font-size:14px}
+@media screen and (max-width:760px){
+ #results .finding p{grid-template-columns:1fr;gap:2px;margin-top:12px}
+ #results .score-detail{flex-direction:column}
+ #results .health-links{grid-template-columns:1fr}
+ #results .health-scores>div{padding-right:8px}
+ #results .report-id{align-items:flex-start}
+
+ #results .health-hero{grid-template-columns:1fr}
+ #results .health-ring{width:180px}
+ #results .health-scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #results .health-scores>div:nth-child(even){border:none}
+ #results .health-next{padding:20px}
+ #results .cap{font-size:10px}
+ #results .filters{display:flex}
+}
+@page{
+ size:A4;
+ margin:14mm;
+ background:#0c1119;
+ @bottom-left{content:"SatyaDigi   /   Digital Health Assessment";font:8pt Georgia;color:#dfbf89}
+ @bottom-right{content:counter(page) "  /  " counter(pages);font:8pt Arial;color:#bcc1c9}
+}
+@media print{
+ body:has(#results) main.wrap{padding:0}
+ body:has(#results) main.wrap>:not(#results),#results .filters,#results .help-path,#share-ok,#results .report-actions,#results .health-next .btn,#results .unlock-box,#results .report-bar a{display:none!important}
+ html,body{background:#0c1119!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #results{--gold:#dfbf89;--bg2:#121b26;--faint:#bcc1c9;color:#f6f2ea;margin:0;font:10pt Arial}
+ #results h2,#results h3,#results .mast strong{color:#f6f2ea}
+ #results .health-scores small{font-size:8pt}
+ #results .score-detail{flex-direction:column}
+ #results .finding p{grid-template-columns:104pt 1fr;gap:9pt;font:9.4pt/1.35 Arial;color:#d6d4ce;margin-top:4pt}
+ #results .report-id span,#results .badge{font-size:8pt;padding:4px 9px}
+ #results .health-links{grid-template-columns:repeat(3,1fr);font-size:9pt}
+ #results .health-links small{font-size:8pt}
+ #results .health-counts{gap:7pt;font-size:8pt}
+ #results .health-counts b{font-size:9pt;min-width:20px;height:20px}
+ #results .health-meta,#results .disclaimer{color:#bcc1c9}
+ #results .health-ring{width:165px}
+ #results .health-hero{grid-template-columns:1fr 165px;padding:12px 0}
+ #results .health-hero h2{font-size:32pt}
+ #results .health-scores{grid-template-columns:repeat(4,1fr);padding:12px 0;gap:10px}
+ #results .health-scores b{font-size:20pt}
+ #results .health-scores>div{padding-right:8px}
+ #results .cap{font-size:8pt}
+ #results .health-next,#results .finding{background:#121b26;padding:14px 16px;margin:12px 0}
+ #results .health-next h3{font-size:17pt}
+ #results .health-hero p,#results .health-copy,#results .health-meta{font:10pt/1.4 Arial}
+ #results .finding{padding:11px 15px;margin:10px 0}
+ #results .finding h3{font-size:14pt;margin:2px 0}
+ #results .findings,#results .health-hide{display:block}
+ #results .report-bar{break-before:page;display:block}
+ #results .finding-head{margin-bottom:6px;padding-bottom:5px}
+ #results .disclaimer{color:#bcc1c9;break-inside:avoid}
+}
+
+@media print{#results .private-plan{display:none!important}}
+
+#results .report-heading{text-align:right;max-width:68%}
+#results .report-recipient{font:14px/1.5 Arial;color:var(--faint);margin-top:4px}
+#results .report-recipient strong{font:20px/1.25 Georgia;letter-spacing:-.02em;color:var(--gold);margin-left:4px}
+@media screen and (max-width:640px){
+  #results .report-heading{max-width:100%;width:100%;text-align:left}
+  #results .report-recipient strong{font-size:18px}
+}
+@media print{
+  #results .report-recipient{font-size:9pt}
+  #results .report-recipient strong{font-size:13pt;color:var(--gold)}
+}

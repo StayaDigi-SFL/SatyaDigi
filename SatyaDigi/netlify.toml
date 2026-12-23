@@ -1,6 +1,7 @@
 [build]
   functions = "netlify/functions"
-  publish = "."
+  command = "node build-public.cjs"
+  publish = "public-build"
 
 [functions]
   node_bundler = "esbuild"
@@ -36,6 +37,30 @@
     X-Robots-Tag = "noindex, nofollow"
 
 # Block internal docs, plans, mockups, database, and business files from public access
+[[redirects]]
+  from = "/delhi"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/delhi.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/chandigarh"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/chandigarh.html"
+  to = "/about"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/AGENTS.md"
   to = "/404.html"
@@ -83,3 +108,12 @@
   to = "/404.html"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[functions."monthly-monitor"]
+  schedule = "0 4 * * *"

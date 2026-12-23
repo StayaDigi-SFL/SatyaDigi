@@ -1,2 +1,18 @@
 # Local Netlify folder
 .netlify
+.env
+.env.*
+node_modules/
+.DS_Store
+
+.neon
+.env.local
+
+# Local prospect data and office application locks
+**/*prospect*.csv
+**/.~lock.*#
+
+/public-build/
+/.public-build-owned
+.vercel
+.env*.local

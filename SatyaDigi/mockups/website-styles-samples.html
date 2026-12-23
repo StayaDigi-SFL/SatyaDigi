@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SatyaDigi | Website Style Samples (6 Concepts)</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500&family=Montserrat:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121316;--surface:#1a1b20;--border:rgba(255,255,255,.1);
+  --grow:#9BE3B0;--secure:#8FC7FF;--inv:#B7ABFF;--ivory:#f7f5f0;
+  --sans:'Montserrat',system-ui,sans-serif;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --serif:'EB Garamond',Georgia,serif;
+  --mono:'DM Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:#fff;font:17px/1.5 var(--serif);padding:0 0 80px}
+.banner{background:#231f12;color:#f3dd93;text-align:center;font:12px var(--mono);padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.top-head{padding:44px 0 28px;border-bottom:1px solid var(--border);margin-bottom:44px}
+.top-head p{font:12px var(--mono);color:var(--secure);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.top-head h1{font:700 clamp(28px,4vw,44px)/1.1 var(--sans)}
+.top-head .sub{color:rgba(255,255,255,.68);margin-top:8px;max-width:62ch;font:18px var(--serif)}
+
+.sample-block{margin-bottom:64px}
+.sample-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.sample-meta h2{font:700 22px var(--sans)}
+.sample-meta span{font:12px var(--mono);color:var(--grow)}
+
+.browser{
+  border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);background:#16171a;color:#fff;
+}
+.chrome{
+  background:#1f2128;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}
+.url{margin-left:10px;font:11px var(--mono);color:rgba(255,255,255,.55);background:rgba(0,0,0,.28);padding:4px 14px;border-radius:999px}
+
+/* ==========================================
+   SAMPLE A: ARCHITECTURAL HERO (Kept)
+   ========================================== */
+.sa-nav{
+  background:#f7f5f0;color:#18181b;padding:16px 32px;
+  display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,.06);
+}
+.sa-logo{font:700 15px var(--sans);letter-spacing:.18em}
+.sa-links{display:flex;gap:22px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#444}
+.sa-hero{
+  background:linear-gradient(95deg, rgba(16,18,22,.94) 0%, rgba(16,18,22,.82) 55%, rgba(22,38,34,.88) 100%);
+  color:#fff;padding:64px 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;
+}
+.sa-hero h3{font:700 clamp(26px,3.4vw,42px)/1.12 var(--sans);margin-bottom:14px}
+.sa-hero h3 em{font:italic 600 1.08em var(--display);color:var(--grow)}
+.sa-hero p{font:18px/1.55 var(--serif);color:rgba(255,255,255,.78);max-width:44ch;margin-bottom:24px}
+.sa-cta{
+  display:inline-block;background:var(--grow);color:#111;
+  font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  padding:14px 26px;border-radius:999px;
+}
+.sa-preview-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px;
+}
+.sa-preview-card .tag{font:11px var(--mono);color:var(--secure);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.sa-preview-card ul{list-style:none;font:15px/1.8 var(--serif);color:rgba(255,255,255,.85)}
+
+/* ==========================================
+   SAMPLE B: 3-DOOR COMMAND DECK (Interactive Switcher)
+   ========================================== */
+.sb-nav{padding:16px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);background:#141519}
+.sb-hero{padding:48px 36px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:#141519}
+.sb-hero h3{font:700 clamp(26px,3.2vw,40px)/1.1 var(--sans);margin-bottom:12px}
+.sb-hero h3 em{font:italic 600 1.08em var(--display);color:var(--secure)}
+.sb-hero p{color:rgba(255,255,255,.72);margin-bottom:22px;max-width:42ch}
+.sb-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.sb-tab{font:600 11px var(--mono);padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
+.sb-tab.active{background:var(--grow);color:#111;border-color:var(--grow)}
+.sb-panel{background:#1c1e24;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px;min-height:175px}
+.sb-panel .ptag{font:11px var(--mono);color:var(--grow);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.sb-panel h4{font:600 22px var(--display);margin-bottom:8px}
+.sb-panel p{font:16px/1.5 var(--serif);color:rgba(255,255,255,.78)}
+
+/* ==========================================
+   SAMPLE C: SWISS EDITORIAL GRID
+   ========================================== */
+.sc-body{background:#16171a;padding:48px 40px;display:grid;grid-template-columns:1.35fr 1px .85fr;gap:36px;align-items:center}
+.sc-eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--grow);text-transform:uppercase;margin-bottom:12px}
+.sc-title{font:700 clamp(28px,3.6vw,44px)/1.06 var(--sans);margin-bottom:14px}
+.sc-title em{font:italic 600 1.08em var(--display);color:var(--secure)}
+.sc-div{height:100%;min-height:180px;background:rgba(255,255,255,.12)}
+.sc-rows{display:flex;flex-direction:column;gap:16px}
+.sc-row{border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px}
+.sc-row:last-child{border-bottom:none;padding-bottom:0}
+.sc-row b{display:block;font:600 11px var(--mono);letter-spacing:.12em;color:var(--grow);text-transform:uppercase;margin-bottom:3px}
+.sc-row span{font:16px var(--serif);color:rgba(255,255,255,.82)}
+
+/* ==========================================
+   SAMPLE D: WARM IVORY ATELIER (Light Mode)
+   ========================================== */
+.sd-wrap{background:#f6f4ee;color:#141518;padding:48px 36px;text-align:center}
+.sd-pill{display:inline-block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.14);color:#333;margin-bottom:16px}
+.sd-wrap h3{font:700 clamp(30px,4vw,48px)/1.06 var(--sans);max-width:16ch;margin:0 auto 14px}
+.sd-wrap h3 em{font:italic 600 1.08em var(--display);color:#207548}
+.sd-wrap .lead{color:#4a4d52;max-width:50ch;margin:0 auto 26px}
+.sd-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left;margin-top:32px}
+.sd-card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:18px}
+.sd-card b{display:block;font:600 12px var(--sans);margin-bottom:4px}
+.sd-card span{font:14px/1.4 var(--serif);color:#555}
+
+/* ==========================================
+   SAMPLE E: DARK BENTO & GLOW (Modern SaaS)
+   ========================================== */
+.se-wrap{
+  background:radial-gradient(circle at 50% 0%, rgba(155,227,176,.14), transparent 55%), #111216;
+  padding:50px 36px;text-align:center;
+}
+.se-wrap h3{font:700 clamp(28px,3.6vw,44px)/1.08 var(--sans);margin-bottom:10px}
+.se-wrap p.lead{color:rgba(255,255,255,.72);max-width:52ch;margin:0 auto 28px}
+.se-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.se-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--grow);border-radius:14px;padding:20px}
+.se-card.s{border-top-color:var(--secure)}
+.se-card.i{border-top-color:var(--inv)}
+.se-card small{font:11px var(--mono);color:rgba(255,255,255,.55);letter-spacing:.12em;text-transform:uppercase}
+.se-card h4{font:600 22px var(--display);margin:6px 0}
+.se-card p{font:15px/1.45 var(--serif);color:rgba(255,255,255,.74)}
+
+/* ==========================================
+   SAMPLE F: EXECUTIVE BRIEF (Minimalist Consultancy)
+   ========================================== */
+.sf-wrap{background:#151619;padding:48px 44px}
+.sf-box{border-left:3px solid var(--grow);padding-left:28px;max-width:66ch}
+.sf-box .tag{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--secure);margin-bottom:10px}
+.sf-box h3{font:700 clamp(26px,3.2vw,38px)/1.12 var(--sans);margin-bottom:12px}
+.sf-box p{color:rgba(255,255,255,.76);font:18px/1.55 var(--serif);margin-bottom:22px}
+.sf-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.sf-btn{background:#fff;color:#111;font:700 12px var(--sans);padding:11px 20px;border-radius:999px}
+.sf-meta{font:12px var(--mono);color:rgba(255,255,255,.55)}
+
+@media(max-width:860px){
+  .sa-hero,.sb-hero,.sc-body,.sd-bento,.se-grid{grid-template-columns:1fr}
+  .sc-div{display:none}
+  .sa-links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="banner">WEBSITE STYLE SAMPLES · Sample A Kept + 5 New Directions · Not a live page</div>
+
+<div class="wrap">
+  <div class="top-head">
+    <p>SatyaDigi · Web Direction Samples</p>
+    <h1>Sample A + 5 More Website Ideas</h1>
+    <p class="sub">Sample A is preserved from your reference; Samples B–F explore five distinct ways to present SatyaDigi's Grow, Secure, and Ongoing Care story using Montserrat + Cormorant/EB Garamond + DM Mono.</p>
+  </div>
+
+  <!-- SAMPLE A (KEPT) -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>Sample A · Architectural Hero (Kept)</h2>
+      <span>Light top nav + dark high-contrast hero + pill CTA</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com</span></div>
+      <div class="sa-nav">
+        <div class="sa-logo">SATYADIGI</div>
+        <div class="sa-links"><span>Grow</span><span>Secure</span><span>Investigate</span><span>About</span><span>Enquire</span></div>
+      </div>
+      <div class="sa-hero">
+        <div>
+          <h3>Websites Built for <em>Growth</em> &amp; Security</h3>
+          <p>Custom websites, search visibility (SEO, AEO, GEO), and ongoing account &amp; email protection for businesses worldwide.</p>
+          <span class="sa-cta">Request a Free Quote</span>
+        </div>
+        <div class="sa-preview-card">
+          <div class="tag">Included in Every Build</div>
+          <ul>
+            <li>✓ Mobile-first design &amp; fast load</li>
+            <li>✓ SPF, DKIM, DMARC email protection</li>
+            <li>✓ 2FA, backups &amp; ongoing care</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE B -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>Sample B · Interactive 3-Door Command Deck</h2>
+      <span>Visitors can click Grow / Secure / Ongoing Care right inside the hero</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com/grow</span></div>
+      <div class="sb-nav">
+        <div class="sa-logo" style="color:#fff">SATYADIGI</div>
+        <div class="sa-links" style="color:rgba(255,255,255,.65)"><span>Grow</span><span>Secure</span><span>Plans</span><span>Enquire</span></div>
+      </div>
+      <div class="sb-hero">
+        <div>
+          <h3>Grow Online. Stay <em>Secure</em>.</h3>
+          <p>Explore how we build websites, improve search &amp; AI visibility, and look after your accounts day-to-day.</p>
+          <span class="sa-cta">Start an Enquiry →</span>
+        </div>
+        <div>
+          <div class="sb-tabs">
+            <button type="button" class="sb-tab active" onclick="showTab(0,this)">01 · Grow</button>
+            <button type="button" class="sb-tab" onclick="showTab(1,this)">02 · Secure</button>
+            <button type="button" class="sb-tab" onclick="showTab(2,this)">03 · Ongoing Care</button>
+          </div>
+          <div class="sb-panel" id="sb-panel">
+            <div class="ptag">Grow</div>
+            <h4>Websites, SEO/AEO/GEO &amp; Ads</h4>
+            <p>Fast, mobile-first sites paired with structured search visibility and measurable performance campaigns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE C -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>Sample C · Swiss Editorial Grid</h2>
+      <span>Asymmetric split with crisp hairline proof rows</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com</span></div>
+      <div class="sc-body">
+        <div>
+          <div class="sc-eyebrow">Growth · Security · Ongoing Support</div>
+          <div class="sc-title">Digital presence built to <em>perform</em> and endure.</div>
+          <span class="sa-cta">Request a Quote</span>
+        </div>
+        <div class="sc-div"></div>
+        <div class="sc-rows">
+          <div class="sc-row"><b>01 · Visibility</b><span>Mobile-first websites, SEO, AEO &amp; GEO</span></div>
+          <div class="sc-row"><b>02 · Protection</b><span>SPF/DKIM/DMARC, 2FA &amp; DPDP readiness</span></div>
+          <div class="sc-row"><b>03 · Ongoing Care</b><span>Site updates, backups &amp; rapid incident help</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE D -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>Sample D · Warm Ivory Atelier (Light Edition)</h2>
+      <span>Clean light-mode option ideal for /grow &amp; SME audiences</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com/grow</span></div>
+      <div class="sd-wrap">
+        <div class="sd-pill">SatyaDigi Grow · Worldwide</div>
+        <h3>Websites &amp; Search Visibility, Built <em>Secure</em>.</h3>
+        <p class="lead">Everything an SME needs to get discovered on Google and AI assistants—without leaving accounts or customer data exposed.</p>
+        <span class="sa-cta" style="background:#141518;color:#fff">Explore Grow Plans</span>
+        <div class="sd-bento">
+          <div class="sd-card"><b>Websites</b><span>Fast, accessible, mobile-first builds.</span></div>
+          <div class="sd-card"><b>SEO / AEO / GEO</b><span>Structured for search &amp; AI answers.</span></div>
+          <div class="sd-card"><b>Security Baseline</b><span>2FA, email DNS &amp; clean backups.</span></div>
+          <div class="sd-card"><b>Ongoing Care</b><span>Routine updates &amp; rapid support.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE E -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>Sample E · Dark Bento &amp; Ambient Glow</h2>
+      <span>High-contrast 3-pillar SaaS/agency showcase</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com</span></div>
+      <div class="se-wrap">
+        <h3>One Brand. Three Clear Doors.</h3>
+        <p class="lead">Growth and security for businesses worldwide, kept visibly separate from independent digital forensics.</p>
+        <div class="se-grid">
+          <div class="se-card"><small>01 · Grow</small><h4>Get Discovered</h4><p>Websites, SEO/AEO/GEO, and performance marketing with clear reporting.</p></div>
+          <div class="se-card s"><small>02 · Secure</small><h4>Stay Protected</h4><p>Digital Security Audits, email authentication, DPDP readiness, and daily care.</p></div>
+          <div class="se-card i"><small>03 · Investigate</small><h4>Verify Evidence</h4><p>Independent mobile/computer forensics and Section 63 BSA 2023 reports.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE F -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>Sample F · Minimalist Executive Brief</h2>
+      <span>Consultancy-grade typography with a left accent spine</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com</span></div>
+      <div class="sf-wrap">
+        <div class="sf-box">
+          <div class="tag">SatyaDigi · Worldwide &amp; India</div>
+          <h3>We build your digital presence, harden your accounts, and stay on call after launch.</h3>
+          <p>No bloated retainers or ranking guarantees—just fast websites, clean search architecture, and practical security hygiene.</p>
+          <div class="sf-bar">
+            <span class="sf-btn">Tell us what you need →</span>
+            <span class="sf-meta">info@satyadigi.com · Chandigarh · Delhi NCR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const panels = [
+  { tag:'Grow', title:'Websites, SEO/AEO/GEO & Ads', text:'Fast, mobile-first sites paired with structured search visibility and measurable performance campaigns.' },
+  { tag:'Secure', title:'Audits, 2FA & Email Protection', text:'SPF, DKIM, DMARC setup, account access clean-up, and DPDPA 2023 readiness for small teams.' },
+  { tag:'Ongoing Care', title:'Day-to-Day Site & Security Support', text:'Routine updates, uptime & backup checks, plus quick help via your client portal whenever something looks off.' }
+];
+function showTab(idx, btn){
+  document.querySelectorAll('.sb-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = panels[idx];
+  document.getElementById('sb-panel').innerHTML = `<div class="ptag">${p.tag}</div><h4>${p.title}</h4><p>${p.text}</p>`;
+}
+</script>
+</body>
+</html>

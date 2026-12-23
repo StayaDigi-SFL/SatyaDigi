@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SatyaDigi | Interactive 3-Door Hero Switcher Styles</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500&family=Montserrat:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0f12;--surface:#16171c;--border:rgba(255,255,255,.1);
+  --grow:#9BE3B0;--secure:#8FC7FF;--ivory:#f6f4ee;
+  --sans:'Montserrat',system-ui,sans-serif;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --serif:'EB Garamond',Georgia,serif;
+  --mono:'DM Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:#fff;font:17px/1.5 var(--serif);padding-bottom:84px}
+.banner{background:#231f12;color:#f3dd93;text-align:center;font:12px var(--mono);padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.top-head{padding:44px 0 28px;border-bottom:1px solid var(--border);margin-bottom:44px}
+.top-head p{font:12px var(--mono);color:var(--grow);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.top-head h1{font:700 clamp(28px,4vw,44px)/1.1 var(--sans)}
+.top-head .sub{color:rgba(255,255,255,.68);margin-top:8px;max-width:62ch;font:18px var(--serif)}
+
+.sample-block{margin-bottom:64px}
+.sample-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.sample-meta h2{font:700 22px var(--sans)}
+.sample-meta span{font:12px var(--mono);color:var(--secure)}
+
+.browser{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#141519}
+.chrome{background:#1f2128;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}
+.url{margin-left:10px;font:11px var(--mono);color:rgba(255,255,255,.55);background:rgba(0,0,0,.28);padding:4px 14px;border-radius:999px}
+
+.nav{padding:16px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font:700 15px var(--sans);letter-spacing:.18em}
+.links{display:flex;gap:22px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.hero-grid{padding:48px 36px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero-left h3{font:700 clamp(26px,3.2vw,42px)/1.08 var(--sans);margin-bottom:14px}
+.hero-left h3 em{font:italic 600 1.08em var(--display);color:var(--grow)}
+.hero-left p{color:rgba(255,255,255,.74);max-width:44ch;margin-bottom:24px;font:18px/1.55 var(--serif)}
+.cta{display:inline-block;background:var(--grow);color:#111;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:13px 24px;border-radius:999px}
+
+/* STYLE 1: GLASS COMMAND DECK */
+.s1-bg{background:radial-gradient(circle at 82% 20%, rgba(155,227,176,.14), transparent 50%), #141519}
+.s1-tabs{display:inline-flex;background:rgba(255,255,255,.05);padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.12);margin-bottom:14px;gap:4px}
+.s1-tab{font:600 11px var(--mono);padding:8px 14px;border-radius:999px;border:none;background:transparent;color:rgba(255,255,255,.7);cursor:pointer;transition:all .2s}
+.s1-tab.active{background:var(--grow);color:#111}
+.s1-panel{background:rgba(255,255,255,.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px;min-height:195px}
+.s1-tag{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--secure);margin-bottom:6px}
+.s1-panel h4{font:600 24px var(--display);margin-bottom:8px}
+.s1-panel ul{list-style:none;margin-top:10px}
+.s1-panel li{font:15px/1.6 var(--serif);color:rgba(255,255,255,.8);border-top:1px solid rgba(255,255,255,.08);padding:5px 0}
+
+/* STYLE 2: VERTICAL ACCORDION STACK */
+.s2-stack{display:flex;flex-direction:column;gap:10px}
+.s2-item{
+  background:#1b1c22;border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--grow);
+  border-radius:12px;padding:14px 18px;cursor:pointer;transition:border-color .2s, background .2s;
+}
+.s2-item.s{border-left-color:var(--secure)}
+.s2-item.active{background:#22242c;border-color:rgba(255,255,255,.24)}
+.s2-head{display:flex;justify-content:space-between;align-items:center}
+.s2-head span{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.s2-head b{font:600 18px var(--display);color:#fff}
+.s2-body{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font:15.5px/1.5 var(--serif);color:rgba(255,255,255,.78)}
+.s2-item.active .s2-body{display:block}
+
+/* STYLE 3: LIGHT IVORY ATELIER */
+.s3-wrap{background:#f6f4ee;color:#141518}
+.s3-wrap .nav{border-bottom-color:rgba(0,0,0,.08)}
+.s3-wrap .links{color:#555}
+.s3-wrap .hero-left p{color:#4a4d52}
+.s3-wrap .hero-left h3 em{color:#1f7a4a}
+.s3-wrap .cta{background:#141518;color:#fff}
+.s3-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.s3-tab{font:600 11px var(--mono);padding:7px 14px;border-radius:8px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#333;cursor:pointer}
+.s3-tab.active{background:#141518;color:#fff;border-color:#141518}
+.s3-panel{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.05);min-height:185px}
+.s3-panel .s1-tag{color:#1f7a4a}
+.s3-panel h4{font:600 24px var(--display);color:#141518;margin-bottom:8px}
+.s3-panel p{color:#4a4d52;font:16px/1.55 var(--serif)}
+
+/* STYLE 4: TERMINAL / AUDIT CONSOLE */
+.s4-console{background:#0b0c0e;border:1px solid rgba(143,199,255,.28);border-radius:14px;overflow:hidden}
+.s4-bar{background:#13161b;padding:10px 14px;display:flex;gap:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.s4-cmd{font:500 11px var(--mono);padding:5px 11px;border-radius:6px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.6);cursor:pointer}
+.s4-cmd.active{background:rgba(155,227,176,.14);border-color:rgba(155,227,176,.4);color:var(--grow)}
+.s4-body{padding:20px;font:13px/1.7 var(--mono);color:rgba(255,255,255,.85);min-height:165px}
+.s4-body .dim{color:rgba(255,255,255,.45)}
+.s4-body .ok{color:var(--grow)}
+
+/* STYLE 5: SWITCHER + PRICING BADGE */
+.s5-card{background:#1b1d23;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:24px}
+.s5-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.s5-price{font:600 22px var(--display);color:var(--grow)}
+.s5-link{display:inline-block;margin-top:14px;font:600 12px var(--mono);color:var(--secure);text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.links{display:none}}
+</style>
+</head>
+<body>
+<div class="banner">INTERACTIVE 3-DOOR HERO SWITCHER · 5 Distinct Styles · Click tabs/rows to test</div>
+
+<div class="wrap">
+  <div class="top-head">
+    <p>SatyaDigi · Hero Switcher Explorations</p>
+    <h1>5 Styles for the Interactive 3-Door Hero</h1>
+    <p class="sub">Building on your favorite Sample B direction—five ways to present Grow, Secure, and Ongoing Care on the right side of the hero.</p>
+  </div>
+
+  <!-- STYLE 01 -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>01 · Glass Command Deck (Refined Sample B)</h2>
+      <span>Segmented pill switcher + frosted checklist card</span>
+    </div>
+    <div class="browser s1-bg">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com</span></div>
+      <div class="nav"><div class="logo">SATYADIGI</div><div class="links"><span>Grow</span><span>Secure</span><span>Plans</span><span>Enquire</span></div></div>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h3>Grow Online. Stay <em>Secure</em>.</h3>
+          <p>Websites, search visibility (SEO/AEO/GEO), and ongoing account &amp; email protection—built together from day one.</p>
+          <span class="cta">Start an Enquiry →</span>
+        </div>
+        <div>
+          <div class="s1-tabs" id="t1">
+            <button type="button" class="s1-tab active" onclick="setS1(0,this)">01 · Grow</button>
+            <button type="button" class="s1-tab" onclick="setS1(1,this)">02 · Secure</button>
+            <button type="button" class="s1-tab" onclick="setS1(2,this)">03 · Care</button>
+          </div>
+          <div class="s1-panel" id="p1">
+            <div class="s1-tag">Grow</div>
+            <h4>Websites &amp; Search Visibility</h4>
+            <ul>
+              <li>✓ Fast, mobile-first custom websites</li>
+              <li>✓ SEO, AEO &amp; GEO for Google and AI answers</li>
+              <li>✓ Measurable performance ad campaigns</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STYLE 02 -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>02 · Vertical Accordion Doors</h2>
+      <span>3 stacked expandable cards with color-coded left borders</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com/grow</span></div>
+      <div class="nav"><div class="logo">SATYADIGI</div><div class="links"><span>Grow</span><span>Secure</span><span>Plans</span><span>Enquire</span></div></div>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h3>Three Pillars. One <em>Reliable</em> Partner.</h3>
+          <p>Click any pillar on the right to see what we deliver for SMEs and growing teams worldwide.</p>
+          <span class="cta">Request a Quote →</span>
+        </div>
+        <div class="s2-stack" id="s2">
+          <div class="s2-item active" onclick="setS2(this)">
+            <div class="s2-head"><b>Websites, SEO/AEO/GEO &amp; Ads</b><span style="color:var(--grow)">01 · Grow</span></div>
+            <div class="s2-body">Mobile-first builds, structured schema for search &amp; AI citations, and tracked ad campaigns.</div>
+          </div>
+          <div class="s2-item s" onclick="setS2(this)">
+            <div class="s2-head"><b>Audits, 2FA &amp; Email Protection</b><span style="color:var(--secure)">02 · Secure</span></div>
+            <div class="s2-body">SPF, DKIM, DMARC setup, account access clean-up, and DPDPA 2023 safeguards review.</div>
+          </div>
+          <div class="s2-item s" onclick="setS2(this)">
+            <div class="s2-head"><b>Ongoing Site &amp; Security Care</b><span style="color:var(--secure)">03 · Care</span></div>
+            <div class="s2-body">Routine updates, verified backups, and quick incident help tracked in your client portal.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STYLE 03 -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>03 · Warm Ivory Atelier (Light Mode)</h2>
+      <span>Clean bone-white edition for /grow &amp; SME audiences</span>
+    </div>
+    <div class="browser s3-wrap">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com/grow</span></div>
+      <div class="nav"><div class="logo">SATYADIGI</div><div class="links"><span>Grow</span><span>Secure</span><span>Plans</span><span>Enquire</span></div></div>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h3 style="color:#141518">Websites &amp; Search Built <em>Secure</em>.</h3>
+          <p>Get discovered on Google and AI assistants while keeping your business email, domains, and accounts locked down.</p>
+          <span class="cta">Explore Grow Plans</span>
+        </div>
+        <div>
+          <div class="s3-tabs">
+            <button type="button" class="s3-tab active" onclick="setS3(0,this)">Grow</button>
+            <button type="button" class="s3-tab" onclick="setS3(1,this)">Secure</button>
+            <button type="button" class="s3-tab" onclick="setS3(2,this)">Ongoing Care</button>
+          </div>
+          <div class="s3-panel" id="p3">
+            <div class="s1-tag">01 · Grow</div>
+            <h4>Websites, Search &amp; Campaigns</h4>
+            <p>Clean architecture, fast loading, and transparent reporting on traffic and enquiries—with zero ranking promises.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STYLE 04 -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>04 · Security &amp; Growth Console</h2>
+      <span>Monospace CLI-inspired switcher for tech-savvy buyers</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com</span></div>
+      <div class="nav"><div class="logo">SATYADIGI</div><div class="links"><span>Grow</span><span>Secure</span><span>Plans</span><span>Enquire</span></div></div>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h3>Visibility Without <em>Vulnerability</em>.</h3>
+          <p>Every website and campaign we launch includes baseline email authentication, 2FA, and versioned backups.</p>
+          <span class="cta">Book a Security Audit</span>
+        </div>
+        <div class="s4-console">
+          <div class="s4-bar">
+            <button type="button" class="s4-cmd active" onclick="setS4(0,this)">&gt; grow</button>
+            <button type="button" class="s4-cmd" onclick="setS4(1,this)">&gt; secure</button>
+            <button type="button" class="s4-cmd" onclick="setS4(2,this)">&gt; support</button>
+          </div>
+          <div class="s4-body" id="p4">
+            <div class="dim">// SatyaDigi Grow Scope</div>
+            <div><span class="ok">[✓]</span> Custom mobile-first website</div>
+            <div><span class="ok">[✓]</span> SEO, AEO &amp; GEO structured markup</div>
+            <div><span class="ok">[✓]</span> Conversion-tracked ad campaigns</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STYLE 05 -->
+  <div class="sample-block">
+    <div class="sample-meta">
+      <h2>05 · Switcher + Starting Price Badge</h2>
+      <span>Pairs each door with its transparent USD starting point</span>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">satyadigi.com</span></div>
+      <div class="nav"><div class="logo">SATYADIGI</div><div class="links"><span>Grow</span><span>Secure</span><span>Plans</span><span>Enquire</span></div></div>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h3>Clear Scope. Clear <em>Pricing</em>.</h3>
+          <p>Start with a one-time audit, launch a secure website, or combine ongoing growth and security hygiene.</p>
+          <span class="cta">Tell Us What You Need →</span>
+        </div>
+        <div class="s5-card">
+          <div class="s5-top">
+            <div class="s1-tabs" style="margin-bottom:0">
+              <button type="button" class="s1-tab active" onclick="setS5(0,this)">Launch</button>
+              <button type="button" class="s1-tab" onclick="setS5(1,this)">Audit</button>
+              <button type="button" class="s1-tab" onclick="setS5(2,this)">Ongoing</button>
+            </div>
+            <div class="s5-price" id="p5-price">from $499</div>
+          </div>
+          <div id="p5-body">
+            <h4 style="font:600 22px var(--display);margin-bottom:6px">Secure Launch</h4>
+            <p style="color:rgba(255,255,255,.76);font:16px/1.5 var(--serif)">Custom mobile-first website with SPF/DKIM/DMARC email protection, 2FA, and SEO basics.</p>
+            <a class="s5-link" href="/contact">Request a quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const d1 = [
+  { tag:'Grow', title:'Websites & Search Visibility', items:['Fast, mobile-first custom websites','SEO, AEO & GEO for Google and AI answers','Measurable performance ad campaigns'] },
+  { tag:'Secure', title:'Audits, 2FA & Email Hardening', items:['Digital Security Audit with written report','SPF, DKIM & DMARC domain protection','Team 2FA & DPDPA 2023 safeguards'] },
+  { tag:'Ongoing Care', title:'Day-to-Day Support After Launch', items:['Routine site updates & broken-link checks','Verified backups & email hygiene checks','Quick incident help via client portal'] }
+];
+function setS1(i, btn){
+  btn.parentElement.querySelectorAll('.s1-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = d1[i];
+  document.getElementById('p1').innerHTML = `<div class="s1-tag">${p.tag}</div><h4>${p.title}</h4><ul>${p.items.map(x=>`<li>✓ ${x}</li>`).join('')}</ul>`;
+}
+function setS2(el){
+  document.querySelectorAll('#s2 .s2-item').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+const d3 = [
+  { tag:'01 · Grow', title:'Websites, Search & Campaigns', text:'Clean architecture, fast loading, and transparent reporting on traffic and enquiries—with zero ranking promises.' },
+  { tag:'02 · Secure', title:'Email DNS, 2FA & DPDP Audits', text:'Protect your brand from domain spoofing, hijacked ad accounts, and avoidable data exposure.' },
+  { tag:'03 · Ongoing Care', title:'Updates, Backups & Incident Help', text:'We stay on call after launch to keep your site updated, backed up, and protected against suspicious activity.' }
+];
+function setS3(i, btn){
+  btn.parentElement.querySelectorAll('.s3-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = d3[i];
+  document.getElementById('p3').innerHTML = `<div class="s1-tag">${p.tag}</div><h4>${p.title}</h4><p>${p.text}</p>`;
+}
+const d4 = [
+  `<div class="dim">// SatyaDigi Grow Scope</div><div><span class="ok">[✓]</span> Custom mobile-first website</div><div><span class="ok">[✓]</span> SEO, AEO &amp; GEO structured markup</div><div><span class="ok">[✓]</span> Conversion-tracked ad campaigns</div>`,
+  `<div class="dim">// SatyaDigi Secure Scope</div><div><span class="ok">[✓]</span> SPF, DKIM &amp; DMARC email authentication</div><div><span class="ok">[✓]</span> 2FA &amp; least-privilege access clean-up</div><div><span class="ok">[✓]</span> DPDPA 2023 safeguards review</div>`,
+  `<div class="dim">// SatyaDigi Ongoing Care</div><div><span class="ok">[✓]</span> Routine updates &amp; uptime checks</div><div><span class="ok">[✓]</span> Versioned backups &amp; restore testing</div><div><span class="ok">[✓]</span> Quick incident help in client portal</div>`
+];
+function setS4(i, btn){
+  btn.parentElement.querySelectorAll('.s4-cmd').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('p4').innerHTML = d4[i];
+}
+const d5 = [
+  { price:'from $499', title:'Secure Launch', text:'Custom mobile-first website with SPF/DKIM/DMARC email protection, 2FA, and SEO basics.' },
+  { price:'$149 one-time', title:'One-Time Audit', text:'Security review for up to 3 business accounts, 2FA setup, and a clear written findings report.' },
+  { price:'$199+ / mo', title:'Grow + Protect', text:'Ongoing SEO/AEO/GEO, performance ad management, monthly security hygiene, and day-to-day support.' }
+];
+function setS5(i, btn){
+  btn.parentElement.querySelectorAll('.s1-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = d5[i];
+  document.getElementById('p5-price').textContent = p.price;
+  document.getElementById('p5-body').innerHTML = `<h4 style="font:600 22px var(--display);margin-bottom:6px">${p.title}</h4><p style="color:rgba(255,255,255,.76);font:16px/1.5 var(--serif)">${p.text}</p><a class="s5-link" href="/contact">Request a quote →</a>`;
+}
+</script>
+</body>
+</html>

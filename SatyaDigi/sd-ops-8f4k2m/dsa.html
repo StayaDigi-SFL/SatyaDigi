@@ -5,25 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-<title>SatyaDigi — Digital Security Audit Portal</title>
+<title>SatyaDigi — Grow &amp; Secure Operations</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --bg:#e8f4ff; --bg2:#d4eaf9; --bg3:#c0dff5; --bg4:#eef7ff;
-  --card:#ffffff;
-  --border:rgba(37,99,235,0.12); --border2:rgba(37,99,235,0.22);
-  --text:#0f1f3d; --text2:#374151; --text3:#6b7280;
-  --accent:#2563eb; --accent2:rgba(37,99,235,0.08);
-  --amber:#D4A020; --amber-bg:rgba(212,160,32,0.08);
-  --new:#059669; --new-bg:rgba(5,150,105,0.08);
-  --progress:#2563eb; --progress-bg:rgba(37,99,235,0.08);
-  --resolved:#7c3aed; --resolved-bg:rgba(124,58,237,0.08);
-  --critical:#dc2626; --critical-bg:rgba(220,38,38,0.08);
-  --muted:#6b7280; --dim:rgba(15,31,61,0.15); --faint:rgba(37,99,235,0.04);
+  --bg:#f4f0e6; --bg2:#ebe5d6; --bg3:#e1d9c5; --bg4:#faf7f0;
+  --card:rgba(255,253,249,0.88);
+  --border:rgba(42,107,74,0.14); --border2:rgba(197,160,89,0.34);
+  --text:#1E3A2F; --text2:#2D150B; --text3:#6b6257;
+  --accent:#2A6B4A; --dsa-accent:#1E3A2F; --accent2:rgba(42,107,74,0.09);
+  --amber:#D9822B; --amber-bg:rgba(217,130,43,0.1);
+  --new:#2A6B4A; --new-bg:rgba(42,107,74,0.1);
+  --progress:#1E3A2F; --progress-bg:rgba(30,58,47,0.08);
+  --resolved:#C5A059; --resolved-bg:rgba(197,160,89,0.12);
+  --critical:#B84A39; --critical-bg:rgba(184,74,57,0.1);
+  --muted:#6b6257; --dim:rgba(30,58,47,0.28); --faint:rgba(42,107,74,0.04);
+  --serif:'EB Garamond',Georgia,serif;
+  --mono:'DM Mono',monospace;
+  --sidebar:224px;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{height:100%;overflow:hidden;}
-body { background:var(--bg); color:var(--text); font-family:var(--mono),monospace; font-size:13px; margin:0; padding:0; }
+body { background:radial-gradient(circle at 15% 15%, rgba(42,107,74,0.08), transparent 45%), radial-gradient(circle at 85% 80%, rgba(197,160,89,0.10), transparent 50%), var(--bg); color:var(--text); font-family:var(--mono),monospace; font-size:13px; margin:0; padding:0; }
 
 /* ── LOGIN ── */
 #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:1000;}
@@ -32,9 +35,9 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 .login-title{font-size:20px;font-weight:400;letter-spacing:4px;margin-bottom:4px;}
 .login-sub{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
 .login-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--dsa-accent);border:1px solid var(--dsa-accent);padding:3px 10px;display:inline-block;margin-bottom:32px;}
-.login-input{width:100%;background:rgba(255,255,255,0.60);border:1px solid #333;color:var(--text);font-family:var(--mono);font-size:16px;padding:14px;text-align:center;letter-spacing:6px;outline:none;transition:border .2s;margin-bottom:12px;}
+.login-input{width:100%;background:rgba(255,253,249,0.85);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-family:var(--mono);font-size:16px;padding:14px;text-align:center;letter-spacing:6px;outline:none;transition:border .2s;margin-bottom:12px;}
 .login-input:focus{border-color:var(--dsa-accent);}
-.login-btn{width:100%;background:var(--dsa-accent);color:var(--bg);border:none;padding:13px;font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+.login-btn{width:100%;background:var(--dsa-accent);color:var(--bg);border:none;border-radius:999px;padding:13px;font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .2s;}
 .login-btn:hover{opacity:0.85;}
 .login-err{font-family:var(--mono);font-size:10px;color:#c05050;margin-top:10px;display:none;}
 .login-switch{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:20px;letter-spacing:1px;}
@@ -43,7 +46,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 
 /* ── LAYOUT ── */
 #app{display:none;height:100vh;flex-direction:column;}
-.topbar{height:52px;background:rgba(255,255,255,0.85);border-bottom:1px solid #222;display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;}
+.topbar{height:52px;background:rgba(255,253,249,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;}
 .topbar-brand{font-family:var(--serif);font-size:16px;letter-spacing:4px;font-weight:400;margin-right:auto;}
 .topbar-badge{font-family:var(--mono);font-size:8px;letter-spacing:2px;color:var(--bg);background:var(--dsa-accent);padding:2px 7px;text-transform:uppercase;}
 .topbar-btn{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;cursor:pointer;background:none;border:none;padding:6px 10px;transition:color .2s;}
@@ -51,7 +54,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 .main-area{display:flex;flex:1;overflow:hidden;}
 
 /* ── SIDEBAR ── */
-.sidebar{width:var(--sidebar);background:rgba(255,255,255,0.85);border-right:1px solid #1e1e1e;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.sidebar{width:var(--sidebar);background:rgba(255,253,249,0.82);backdrop-filter:blur(16px);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
 .sidebar-section{padding:16px 0 8px;}
 .sidebar-label{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;padding:0 16px 8px;}
 .nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent;}
@@ -71,8 +74,10 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 .page-view.active{display:block;}
 
 /* ── STAT CARDS ── */
-.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
-.stat-card{background:rgba(255,255,255,0.85);border:1px solid #222;padding:16px 20px;}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+.stat-card{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(145deg,rgba(255,253,249,0.92),rgba(248,244,235,0.80));backdrop-filter:blur(16px) saturate(120%);border:1px solid var(--border);padding:18px 22px;box-shadow:0 12px 28px rgba(30,58,47,0.07),inset 0 1px 0 rgba(255,255,255,0.85);}
+.stat-card::before{content:"";position:absolute;top:-2rem;right:-1.4rem;width:6.5rem;height:6.5rem;border-radius:9999px;background:radial-gradient(circle,rgba(197,160,89,0.14) 0%,rgba(197,160,89,0) 72%);pointer-events:none;}
+.stat-card::after{content:"";position:absolute;bottom:-2.2rem;left:-1.4rem;width:5rem;height:5rem;border-radius:9999px;border:1px solid rgba(42,107,74,0.09);pointer-events:none;}
 .stat-num{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1;margin-bottom:4px;}
 .stat-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
 .stat-card.accent .stat-num{color:var(--dsa-accent);}
@@ -81,13 +86,29 @@ body { background:var(--bg); color:var(--text); font-family:var(--mono),monospac
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
 .section-title{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:1px;}
 .section-sub{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
-.btn-primary { background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border-radius:6px; transition:opacity 0.2s; }
-.btn-primary:hover{opacity:0.85;}
-.btn-ghost{background:none;color:var(--text3);border:1px solid #333;padding:7px 14px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
-.btn-ghost:hover{border-color:var(--text3);color:var(--text);}
+.btn-primary { background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border-radius:999px; transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .2s; }
+.btn-primary:hover{opacity:0.88;}
+.btn-ghost{background:rgba(255,253,249,0.72);color:var(--text);border:1px solid var(--border2);border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;}
+.btn-ghost:hover{border-color:var(--accent);background:rgba(42,107,74,0.08);}
 .btn-sm{padding:5px 12px;font-size:8px;}
-.btn-danger{background:none;color:var(--critical);border:1px solid var(--critical);padding:5px 12px;font-family:var(--mono);font-size:8px;letter-spacing:1px;cursor:pointer;transition:all .2s;}
+.btn-danger{background:rgba(184,74,57,0.08);color:var(--critical);border:1px solid rgba(184,74,57,0.35);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:8px;letter-spacing:1px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s;}
 .btn-danger:hover{background:var(--critical-bg);}
+.stat-card,.topbar-btn,.nav-item{transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s ease,box-shadow .22s ease,background .18s ease,color .18s ease;}
+@media(hover:hover){
+  .stat-card:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.985);box-shadow:0 16px 34px rgba(30,58,47,0.11),inset 0 1px 0 rgba(255,255,255,0.92);border-color:rgba(197,160,89,0.45);}
+  .btn-primary:hover,.btn-ghost:hover,.btn-danger:hover,.login-btn:hover,.topbar-btn:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.982);}
+  .nav-item:hover{transform:translateX(3px);}
+}
+.stat-card:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.962);}
+.btn-primary:active,.btn-ghost:active,.btn-danger:active,.login-btn:active,.topbar-btn:active,.nav-item:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.942);}
+.page-view.active{animation:dsaViewEnter .28s cubic-bezier(.2,.8,.2,1);}
+.stat-card{animation:dsaViewEnter .32s cubic-bezier(.2,.8,.2,1) both;}
+.stat-card:nth-child(2){animation-delay:45ms;}
+.stat-card:nth-child(3){animation-delay:90ms;}
+.stat-card:nth-child(4){animation-delay:135ms;}
+.login-input:focus,.panel input:focus,.panel select:focus,.panel textarea:focus{box-shadow:0 0 0 3px rgba(42,107,74,0.15);}
+@keyframes dsaViewEnter{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.stat-card,.btn-primary,.btn-ghost,.btn-danger,.login-btn,.topbar-btn,.nav-item,.page-view.active{transition:none;animation:none;}.stat-card:is(:hover,:active),.btn-primary:is(:hover,:active),.btn-ghost:is(:hover,:active),.btn-danger:is(:hover,:active),.login-btn:is(:hover,:active),.topbar-btn:is(:hover,:active),.nav-item:is(:hover,:active){transform:none;}}
 
 /* ── TABLE ── */
 .table-wrap{overflow-x:auto;}
@@ -192,6 +213,11 @@ tr.clickable{cursor:pointer;}
 .portal-output-title{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:6px;}
 .portal-output-link{font-family:var(--mono);font-size:11px;word-break:break-all;color:var(--text);}
 </style>
+<link rel="stylesheet" href="/assets/engagements.css">
+<script src="/assets/report-prices.js"></script>
+<script src="/assets/engagements.js"></script>
+<style>#search-reports .wf-detail{margin:16px 0}#search-reports .table-wrap{max-height:420px;overflow:auto}#search-reports td{max-width:360px;white-space:normal}</style>
+<script defer src="/assets/search-intelligence.js"></script>
 </head>
 <body>
 
@@ -200,7 +226,7 @@ tr.clickable{cursor:pointer;}
   <div class="login-wrap">
     <div class="login-logo">🔐</div>
     <div class="login-title">SATYADIGI</div>
-    <div class="login-sub">Digital Security Audit Portal</div>
+    <div class="login-sub">Grow &amp; Secure Operations</div>
     <div class="login-badge">DSA Operations</div>
     <input class="login-input" id="login-pw" type="password" placeholder="••••••••" maxlength="64" onkeydown="if(event.key==='Enter')doLogin()"/>
     <button class="login-btn" onclick="doLogin()">Enter Portal</button>
@@ -212,7 +238,7 @@ tr.clickable{cursor:pointer;}
 <!-- ── APP ── -->
 <div id="app">
   <div class="topbar">
-    <div class="topbar-brand">SATYADIGI <span class="topbar-badge">DSA</span></div>
+    <div class="topbar-brand">SATYADIGI <span class="topbar-badge">Operations</span></div>
     <button class="topbar-btn" onclick="refreshAll()">↻ Refresh</button>
     <button class="topbar-btn" onclick="showPanel('new-audit-panel')">+ New Audit</button>
     <button class="topbar-btn" onclick="showPanel('new-client-panel')">+ New Client</button>
@@ -224,9 +250,11 @@ tr.clickable{cursor:pointer;}
     <div class="sidebar">
       <div class="sidebar-section">
         <div class="sidebar-label">Overview</div>
+        <div class="nav-item" id="nav-search" onclick="showView('search',this)">Search intelligence</div>
+        <div class="nav-item" id="nav-work"  onclick="showView('work',this)">Engagements<span id="work-count"></span></div>
         <div class="nav-item active" id="nav-dashboard" onclick="showView('dashboard',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2"/></svg>
-          <span class="nav-item-label">Dashboard</span>
+          <span class="nav-item-label">Audit dashboard</span>
         </div>
       </div>
       <div class="sidebar-section">
@@ -251,7 +279,15 @@ tr.clickable{cursor:pointer;}
         <div class="sidebar-label">Records</div>
         <div class="nav-item" id="nav-clients" onclick="showView('clients',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <span class="nav-item-label">Clients</span>
+          <span class="nav-item-label">Audit clients</span>
+        </div>
+        <div class="nav-item" id="nav-grow-leads" onclick="showView('grow-leads',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 9l2-2 1.5 1.5L10 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-item-label">Grow Leads</span>
+        </div>
+        <div class="nav-item" id="nav-prospects" onclick="showView('prospects',this)">
+          <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="nav-item-label">Lead Prospects</span>
         </div>
         <div class="nav-item" id="nav-activity" onclick="showView('activity',this)">
           <svg class="nav-item-icon" viewBox="0 0 14 14" fill="none"><path d="M1 7h2l2-4 2 8 2-4 1 2h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -358,6 +394,116 @@ tr.clickable{cursor:pointer;}
             <tbody id="clients-body"><tr><td colspan="8" class="loading">Loading...</td></tr></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- GROW LEADS -->
+      <div class="page-view" id="view-search">
+  <div class="section-title">Search intelligence</div>
+  <div class="wf" id="search-reports">
+    <section class="wf-detail">
+      <div class="wf-meta">Google Search Console · CSV import</div>
+      <h2>Organic search</h2>
+      <p>Export Queries, Pages or Dates from <a href="https://search.google.com/search-console/performance/search-analytics" target="_blank" rel="noopener">Search Console ↗</a>. Select an English CSV to inspect average positions. Totals cover the filtered export only.</p>
+      <div class="wf-tools">
+        <input type="file" id="si-file" accept=".csv" aria-label="Search Console CSV">
+        <input id="si-search" type="search" placeholder="Filter by query or URL" aria-label="Filter search data">
+        <select id="si-sort" aria-label="Sort search data"><option value="1">Most clicks</option><option value="2">Most impressions</option><option value="4">Best average position</option></select>
+      </div>
+      <p id="si-totals" role="status">No search export loaded.</p><div class="table-wrap" id="si-table"></div>
+    </section>
+    <section class="wf-detail">
+      <div class="wf-meta">Saved assessments · Last 30 days</div>
+      <h2>Scanner conversions</h2>
+      <p>Quoted and converted count distinct linked engagements per entry point. One engagement can appear under several sources. An accepted quote does not confirm payment.</p>
+      <div class="table-wrap" id="si-scans" role="status"></div>
+    </section>
+    <section class="wf-detail">
+      <div class="wf-meta">Manual observations</div><h2>Visibility and outcomes</h2>
+      <p>Use a dated source for each observation. For AI answers enter Citation, Mention or Absent and include the platform and market. For revenue record a currency and verified source, without customer information.</p>
+      <form id="si-observations" class="wf-tools">
+        <input type="date" name="date" required aria-label="Observation date">
+        <select name="metric" aria-label="Measure"><option>AI answer</option><option>Indexed pages</option><option>Organic sessions</option><option>LCP (s)</option><option>INP (ms)</option><option>CLS</option><option>Organic revenue</option></select>
+        <input name="subject" required aria-label="Page or prompt" placeholder="Page or prompt">
+        <input name="value" required aria-label="Value" placeholder="Value">
+        <input name="source" required aria-label="Source" placeholder="Source or evidence URL">
+        <button type="submit">Record</button>
+      </form>
+      <p id="si-summary" role="status">No observations recorded.</p>
+      <div class="table-wrap" id="si-log"></div>
+      <div class="wf-tools"><button id="si-export">Save observations</button><label>Restore <input type="file" accept=".json" id="si-restore"></label></div>
+      <p>Files and manual entries stay in this tab. Save your observations before reloading or signing out.</p>
+    </section>
+  </div>
+</div>
+      <div class="page-view" id="view-work"><div class="section-title">Client engagements</div><div class="wf" id="work-area"></div></div>
+      <div class="page-view" id="view-grow-leads">
+        <div class="section-head">
+          <div><div class="section-title">Grow Leads</div><div class="section-sub">Scanned domains, verification status &amp; CRM follow-up</div></div>
+          <button class="btn-ghost" onclick="loadGrowLeads()">Refresh</button>
+        </div>
+        <div class="table-wrap" id="grow-leads-table"><div class="loading">Loading...</div></div>
+      </div>
+
+      <div class="page-view" id="view-prospects">
+        <div class="section-head">
+          <div><div class="section-title">Lead Prospects</div><div class="section-sub">Manage direct enquiries, referrals, and filtered CSV exports</div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-ghost" onclick="exportProspectsCsv()">Export Filtered CSV</button>
+            <button class="btn-ghost" onclick="loadProspects()">Refresh</button>
+          </div>
+        </div>
+        <div class="wf" style="margin-bottom:16px">
+          <form class="wf-detail" onsubmit="addProspect(event)" style="padding:18px 20px">
+            <div class="wf-meta">New prospect</div>
+            <div class="wf-tools" style="margin:10px 0 0">
+              <select id="pr-origin" aria-label="Source"><option value="enquiry">Direct enquiry</option><option value="referral">Referral</option></select>
+              <input id="pr-name" placeholder="Business name" required maxlength="160">
+              <input id="pr-domain" placeholder="Business domain (optional)">
+              <input id="pr-phone" placeholder="Phone (optional)" maxlength="40">
+              <input id="pr-cat" placeholder="Business category (e.g. Dental Clinics, Law Firms)" list="pr-cat-list" style="flex:1 1 210px"/>
+              <datalist id="pr-cat-list">
+                <option value="Dental Clinics"></option><option value="Law Firms"></option><option value="Chartered Accountants"></option>
+                <option value="Real Estate Agencies"></option><option value="Manufacturers"></option><option value="Restaurants"></option><option value="Salons"></option>
+              </datalist>
+              <input id="pr-city" placeholder="City (optional)" style="flex:1 1 160px"/>
+              <input id="pr-country" placeholder="Country (e.g. India, UK, USA)" list="pr-country-list" style="flex:1 1 150px"/>
+              <datalist id="pr-country-list">
+                <option value="India"></option><option value="United Kingdom"></option><option value="United States"></option>
+                <option value="United Arab Emirates"></option><option value="Singapore"></option><option value="Canada"></option><option value="Australia"></option>
+              </datalist>
+              <button type="submit" id="pr-run-btn">Add prospect →</button>
+            </div>
+            <label><input type="checkbox" id="pr-confirm" required> I have permission to use these details and sourced them independently of Google Maps and Places.</label><br>
+            <label><input type="checkbox" id="pr-assess"> I have permission to check this domain. Run website and email checks now.</label>
+            <p id="pr-run-status" role="status" style="margin:8px 0 0"></p>
+          </form>
+        </div>
+        <div class="wf">
+          <div class="wf-tools">
+            <select id="pf-country" onchange="loadProspects(0)"><option value="">All countries</option></select>
+            <select id="pf-city" onchange="loadProspects(0)"><option value="">All cities</option></select>
+            <select id="pf-cat" onchange="loadProspects(0)"><option value="">All categories</option></select>
+            <select id="pf-bucket" onchange="loadProspects(0)">
+              <option value="">All buckets</option>
+              <option value="weak_seo">SEO review</option>
+              <option value="weak_email">Email review</option>
+              <option value="unassessed">Not assessed</option>
+              <option value="review">Manual review</option>
+              <option value="clear">No gaps detected</option>
+            </select>
+            <select id="pf-status" onchange="loadProspects(0)">
+              <option value="">All statuses</option>
+              <option value="new">New</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="contacted">Contacted</option>
+              <option value="promoted">Promoted</option>
+              <option value="ignored">Ignored</option>
+            </select>
+            <input id="pf-search" type="search" placeholder="Search business, domain or phone" oninput="clearTimeout(window._prTimer);window._prTimer=setTimeout(()=>loadProspects(0),250)"/>
+          </div>
+          <p id="pf-summary" role="status" style="margin-bottom:10px"></p>
+        </div>
+        <div class="table-wrap" id="prospects-table"><div class="loading">Open Lead Prospects to load...</div></div>
       </div>
 
       <!-- ACTIVITY -->
@@ -671,6 +817,7 @@ tr.clickable{cursor:pointer;}
 <script>
 // ── STATE ─────────────────────────────────────────────────
 let adminKey = '';
+const loadWork=createEngagements(document.getElementById('work-area'),true,()=>({'x-admin-key':adminKey}));
 let allAudits = [];
 let allClients = [];
 let allInvoices = [];
@@ -681,17 +828,22 @@ let currentPortalInvite = '';
 async function doLogin(){
   const pw = document.getElementById('login-pw').value.trim();
   if(!pw) return;
-  // Test against dsa-portal
+  // Commercial workspace can operate independently of the audit database.
   try {
-    const r = await fetch('/.netlify/functions/dsa-portal?action=dashboard', {
+    const r = await fetch('/.netlify/functions/engagements', {
       headers: {'x-admin-key': pw}
     });
     if(r.status === 401){ showErr('Incorrect password'); return; }
+    if(!r.ok){
+      const errData = await r.json().catch(()=>({}));
+      showErr(errData.error || `Server error (${r.status})`);
+      return;
+    }
     adminKey = pw;
     sessionStorage.setItem('dsa_key', pw);
     document.getElementById('login').style.display = 'none';
     document.getElementById('app').style.display = 'flex';
-    refreshAll();
+    showView('work',document.getElementById('nav-work'));
   } catch(e){ showErr('Connection error'); }
 }
 
@@ -714,7 +866,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
     adminKey = saved;
     document.getElementById('login').style.display = 'none';
     document.getElementById('app').style.display = 'flex';
-    refreshAll();
+    showView('work',document.getElementById('nav-work'));
   }
   document.getElementById('login-pw').focus();
   document.getElementById('login-pw').addEventListener('keydown', e => {
@@ -733,29 +885,49 @@ async function api(action, params={}){
 }
 
 async function post(action, payload={}){
-  const r = await fetch('/.netlify/functions/dsa-portal', {
-    method: 'POST',
-    headers: {'x-admin-key': adminKey, 'Content-Type': 'application/json'},
-    body: JSON.stringify({action, ...payload})
-  });
-  return r.json();
+  try {
+    const r = await fetch('/.netlify/functions/dsa-portal', {
+      method: 'POST',
+      headers: {'x-admin-key': adminKey, 'Content-Type': 'application/json'},
+      body: JSON.stringify({action, ...payload})
+    });
+    const data = await r.json().catch(()=>({ error: `Invalid server response (${r.status})` }));
+    if (!r.ok || data?.error) {
+      alert(data?.error || `Request failed (${r.status})`);
+      return null;
+    }
+    return data;
+  } catch (e) {
+    alert(e.message || 'Network error while saving.');
+    return null;
+  }
 }
 
 // ── VIEWS ─────────────────────────────────────────────────
-function showView(id, el){
+function showView(id, el, reference=''){
   document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('view-'+id).classList.add('active');
   if(el) el.classList.add('active');
+  if(id==='search')loadIntelligence(adminKey);
   if(id==='dashboard') loadDashboard();
   if(id==='audits') loadAudits();
   if(id==='retainers') loadRetainers();
   if(id==='invoices') loadInvoices();
   if(id==='clients') loadClients();
   if(id==='activity') loadActivity();
+  if(id==='work'){
+    if(el)loadWork.resetFilters();
+    if(reference)document.querySelector('#work-area input[type=search]').value='SD-'+reference;
+    loadWork(reference);
+  }
+  if(id==='grow-leads') loadGrowLeads();
+  if(id==='prospects') loadProspects(0);
 }
 
 function refreshAll(){
+  if(document.getElementById('view-search').classList.contains('active'))return loadIntelligence(adminKey);
+  if(document.getElementById('view-work').classList.contains('active'))loadWork();
   loadDashboard();
   loadAudits();
   loadClients();
@@ -763,6 +935,78 @@ function refreshAll(){
 }
 
 // ── DASHBOARD ─────────────────────────────────────────────
+const growText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+async function manageAssessment(btn,action){
+  const plan=btn.closest('td').querySelector('textarea')?.value;
+  if(!confirm(action==='approve'?'Confirm the managed plan and activate monthly monitoring?':'Update the private client plan? An empty plan removes it.'))return;
+  const endpoint=action==='approve'?'report-monitor':'portal-scans';
+  btn.disabled=true;
+  try{
+    const res=await fetch('/.netlify/functions/'+endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':adminKey},
+      body:JSON.stringify({action,id:btn.dataset.id,plan,email:btn.dataset.email,domain:btn.dataset.domain})});
+    const data=await res.json();
+    if(!res.ok)throw Error(data.error);
+    await loadGrowLeads();
+  }catch(e){alert(e.message);}finally{btn.disabled=false;}
+}
+function openEngagement(id){
+  showView('work',document.getElementById('nav-work'),String(id));
+}
+async function loadGrowLeads(){
+  const el = document.getElementById('grow-leads-table');
+  el.innerHTML = '<div class="loading">Loading Grow Leads...</div>';
+  try {
+    const r = await fetch('/.netlify/functions/portal-scans?scope=leads', { headers: { 'x-admin-key': adminKey } });
+    const d = await r.json();
+    if(!r.ok || !d.success) throw new Error(d.error || 'Failed to load leads');
+    const leads = d.leads || [];
+    if(!leads.length){ el.innerHTML = '<div class="empty"><div class="empty-text">No Grow scans yet</div></div>'; return; }
+    const statuses = ['New','Report opened','Contacted','Consultation booked','Converted','Not a fit'];
+    el.innerHTML = `<table><thead><tr><th>Domain</th><th>Email / Unlocked</th><th>SEO / Email</th><th>Status</th><th>Owner &amp; Notes</th><th>Action</th></tr></thead><tbody>${leads.map(l => {
+      const id = l.id;
+      return `<tr>
+        <td><strong>${growText(l.domain)}</strong>${l.engagement_id?`<div><button class="topbar-btn" onclick="openEngagement('${l.engagement_id}')">Open SD-${l.engagement_id} →</button></div>`:''}<div>${growText(l.summary_json?.reference||'Legacy')}</div><div style="font-size:10px;color:var(--text3)">${growText(l.business_type || 'General')} · ${new Date(l.created_at).toLocaleDateString()}</div></td>
+        <td>${l.unlocked_by ? `<span style="color:#2A6B4A">✓ ${growText(l.unlocked_by)}</span>` : (growText(l.business_email) || '<span style="color:var(--text3)">Anonymous</span>')}</td>
+        <td><strong>${l.seo_score??'Incomplete'}</strong> / <strong>${l.email_score??'Incomplete'}</strong><div style="font-size:10px;color:var(--text3)">${l.readiness_label}${l.summary_json?.version==='3.1'?'':' · Earlier method'}</div></td>
+        <td><select id="gl-st-${id}" style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:11px">${statuses.map(s => `<option ${l.engagement_id && (s==='Converted'||l.lead_status==='Converted')?'disabled':''} ${l.lead_status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+        <td>
+          <input id="gl-ow-${id}" placeholder="Owner" value="${(l.follow_up_owner || '').replace(/"/g,'&quot;')}" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;margin-bottom:4px"/>
+          <input id="gl-nt-${id}" placeholder="Notes..." value="${(l.lead_notes || '').replace(/"/g,'&quot;')}" style="width:180px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px"/>
+        </td>
+        <td><button class="btn-ghost btn-sm" onclick="saveGrowLead('${id}', this)">Save</button>
+        ${l.unlocked_by && l.lead_status==='Converted'?`<details><summary>Private plan</summary>
+          <textarea maxlength="5000" aria-label="Private implementation plan">${growText(l.client_plan)}</textarea>
+          <button class="btn-ghost" data-id="${growText(id)}" onclick="manageAssessment(this,'publish_plan')">Publish to client</button></details>`:''}
+        ${l.monitoring==='Verified'?`<button class="btn-ghost" data-domain="${growText(l.domain)}" data-email="${growText(l.unlocked_by)}" onclick="manageAssessment(this,'approve')">Approve monitoring</button>`:growText(l.monitoring)}
+        </td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+  } catch (e) {
+    el.innerHTML = `<div class="empty"><div class="empty-text">${e.message}</div></div>`;
+  }
+}
+
+async function saveGrowLead(id, btn){
+  const lead_status = document.getElementById('gl-st-' + id).value;
+  const follow_up_owner = document.getElementById('gl-ow-' + id).value.trim();
+  const lead_notes = document.getElementById('gl-nt-' + id).value.trim();
+  btn.textContent = '...';
+  try {
+    const r = await fetch('/.netlify/functions/portal-scans', {
+      method: 'POST',
+      headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'update_lead', id, lead_status, follow_up_owner, lead_notes })
+    });
+    const d = await r.json();
+    if(!r.ok || !d.success) throw new Error(d.error || 'Save failed');
+    btn.textContent = 'Saved ✓';
+    setTimeout(() => btn.textContent = 'Save', 1500);
+  } catch (e) {
+    btn.textContent = 'Save';
+    alert(e.message);
+  }
+}
+
 async function loadDashboard(){
   const d = await api('dashboard');
   if(!d) return;
@@ -1106,7 +1350,9 @@ function portalStatusBadge(status){
   return `<span class="badge ${cls}">${status}</span>`;
 }
 
-function showPortalInvite(link){
+function showPortalInvite(link,sent){
+  document.querySelector('.portal-output-title').textContent=sent
+    ? 'Invitation submitted for email delivery' : 'Email unavailable · share this invitation privately';
   currentPortalInvite = link;
   document.getElementById('portal-output-link').textContent = link;
   document.getElementById('portal-output').classList.add('active');
@@ -1136,7 +1382,7 @@ async function createPortalUser(){
   if(!clientId || !full_name || !email){ alert('Client, full name, and email are required.'); return; }
   const res = await post('create_portal_user', {client_id: clientId, full_name, email, role});
   if(res?.success){
-    showPortalInvite(res.invite_url);
+    showPortalInvite(res.invite_url,res.email_sent);
     document.getElementById('pu-name').value = '';
     document.getElementById('pu-email').value = '';
     await loadPortalUsers();
@@ -1148,7 +1394,7 @@ async function createPortalUser(){
 async function adminResetPortalUser(userId){
   const res = await post('admin_reset_portal_user', {user_id: userId});
   if(res?.success){
-    showPortalInvite(res.invite_url);
+    showPortalInvite(res.invite_url,res.email_sent);
     await loadPortalUsers();
   } else if(res?.error){
     alert(res.error);
@@ -1367,6 +1613,164 @@ function payBadge(s){
 function fmtINR(v){ return Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0}); }
 function fmtDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
 function fmtTime(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' '+new Date(d).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+// Direct enquiries and referrals
+let PROSPECT_ITEMS = [];
+let PROSPECT_OFFSET=0, prospectRequest=0;
+
+function fillFacet(selId, items, allLabel) {
+  const sel = document.getElementById(selId);
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">${allLabel}</option>` + (items || []).map(v => `<option value="${growText(v)}">${growText(v)}</option>`).join('');
+  if (items && items.includes(cur)) sel.value = cur;
+}
+
+function prospectFilterQs(offset = 0, extra = {}) {
+  return new URLSearchParams({
+    collection: 'direct',
+    country: document.getElementById('pf-country')?.value || '',
+    city: document.getElementById('pf-city')?.value || '',
+    category: document.getElementById('pf-cat')?.value || '',
+    bucket: document.getElementById('pf-bucket')?.value || '',
+    status: document.getElementById('pf-status')?.value || '',
+    search: document.getElementById('pf-search')?.value || '',
+    offset: String(offset),
+    ...extra,
+  });
+}
+
+async function loadProspects(offset = PROSPECT_OFFSET) {
+  PROSPECT_OFFSET = offset; PROSPECT_ITEMS=[]; const request=++prospectRequest;
+  const wrap = document.getElementById('prospects-table');
+  const sum = document.getElementById('pf-summary');
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="loading">Loading prospects...</div>';
+  const qs = prospectFilterQs(offset);
+  try {
+    const res = await fetch('/.netlify/functions/prospects?' + qs, { headers: { 'x-admin-key': adminKey } });
+    const d = await res.json();
+    if(request!==prospectRequest)return;
+    if (!res.ok || !d.success) throw new Error(d.error || 'Failed to load prospects');
+    PROSPECT_ITEMS = d.items || [];
+    fillFacet('pf-country', d.facets?.countries, 'All countries');
+    fillFacet('pf-city', d.facets?.cities, 'All cities');
+    fillFacet('pf-cat', d.facets?.categories, 'All categories');
+    const c = d.counts || {};
+    const bucketNames = {unassessed:'Not assessed',review:'Manual review',weak_seo:'SEO review',weak_email:'Email review',clear:'No gaps detected'};
+    if(sum) sum.textContent='All prospects · '+Object.entries(bucketNames).map(([k,v])=>v+' '+(c[k]||0)).join(' · ');
+    if (!PROSPECT_ITEMS.length) {
+      wrap.innerHTML = '<div class="empty"><div class="empty-text">No prospects match these filters.</div></div>';
+      return;
+    }
+
+    wrap.innerHTML = `<table><thead><tr><th>Business</th><th>Location</th><th>Source</th><th>Assessment</th><th>Evidence &amp; Offer</th><th>Status</th><th>Actions</th></tr></thead><tbody>` +
+      PROSPECT_ITEMS.map(p => {
+        const ev = Array.isArray(p.evidence_json) ? p.evidence_json : [];
+        const site = growText(p.domain || '—');
+        return `<tr>
+          <td><strong>${growText(p.business_name)}</strong><div style="font-size:11px;color:var(--dim)">${growText(p.category)} · ${growText(p.phone || 'No phone')}</div></td>
+          <td>${[p.city,p.country].filter(Boolean).map(growText).join(", ")||"—"}</td>
+          <td>${growText(p.origin)}</td>
+          <td><span class="badge badge-${p.bucket==="clear"||p.bucket==="healthy"?"resolved":"high"}">${growText(bucketNames[p.bucket] || p.bucket)}</span></td>
+          <td style="max-width:260px"><strong>${growText(p.recommended_offer)}</strong><div style="font-size:11px;color:var(--dim)">${ev.map(growText).join(' · ')}</div><div style="margin-top:4px">${site}</div></td>
+          <td><select ${p.engagement_id?"disabled":""} onchange="updateProspectStatus(${p.id}, this.value)" style="font-size:11px;padding:4px 6px">
+            ${(p.engagement_id?['promoted']:['new','reviewed','contacted','ignored']).map(s => `<option value="${s}" ${p.status===s?'selected':''}>${s}</option>`).join('')}
+          </select></td>
+          <td>${p.engagement_id
+            ? `<button class="btn-ghost" onclick="showView('work',document.getElementById('nav-work'),${p.engagement_id})">SD-${p.engagement_id} →</button>`
+            : `<button class="btn-ghost" onclick="promoteProspect(${p.id})">Promote →</button>`}</td>
+        </tr>`;
+      }).join('') + `</tbody></table>` +
+      `<div style="display:flex;gap:10px;margin-top:12px">${offset > 0 ? `<button class="btn-ghost" onclick="loadProspects(${Math.max(0, offset - 50)})">← Previous</button>` : ''}${d.more ? `<button class="btn-ghost" onclick="loadProspects(${offset + 50})">Next →</button>` : ''}</div>`;
+  } catch (err) {
+    if(request===prospectRequest) wrap.textContent=err.message;
+  }
+}
+
+async function addProspect(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById('pr-run-btn');
+  const status = document.getElementById('pr-run-status');
+  btn.disabled = true;
+  const form=ev.currentTarget, assess=document.getElementById('pr-assess').checked;
+  status.textContent=assess?'Checking domain…':'Saving…';
+  try {
+    const res = await fetch('/.netlify/functions/prospects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+      body: JSON.stringify({
+        action:'add', assess, confirmed:document.getElementById('pr-confirm').checked,
+        name:document.getElementById('pr-name').value, origin:document.getElementById('pr-origin').value,
+        domain:document.getElementById('pr-domain').value, phone:document.getElementById('pr-phone').value,
+        category: document.getElementById('pr-cat').value,
+        city: document.getElementById('pr-city').value,
+        country: document.getElementById('pr-country').value,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok || !d.success) throw new Error(d.error || 'Could not save prospect');
+    status.textContent=assess&&!d.assessed?'Saved. Check unavailable. No findings recorded.':'Prospect saved.';
+    form.reset();
+    for(const k of ['country','city','cat','bucket','status','search']) document.getElementById('pf-'+k).value='';
+    await loadProspects(0);
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function updateProspectStatus(id, status) {
+  const collection = 'direct';
+  const res=await fetch('/.netlify/functions/prospects', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+    body: JSON.stringify({ action: 'status', collection, id, status }),
+  });
+  if(!res.ok) alert('Status could not be saved.');
+  await loadProspects();
+}
+
+async function promoteProspect(id) {
+  const collection = 'direct';
+  const email = prompt('Contact email for Engagement (leave blank to auto-generate placeholder):', '') ?? null;
+  if (email === null) return;
+  const res = await fetch('/.netlify/functions/prospects', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+    body: JSON.stringify({ action: 'promote', collection, id, email }),
+  });
+  const d = await res.json();
+  if (!res.ok || !d.success) { alert(d.error || 'Could not promote'); return; }
+  await loadProspects();
+}
+
+function prospectCsv(rows) {
+  const columns=['business_name','origin','category','city','country','phone','domain','bucket','recommended_offer','status'];
+  function cell(value) {
+    let text=String(value ?? '').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ');
+    if (/^[\s\p{Cf}]*[=+@-]/u.test(text.normalize('NFKC'))) text="'"+text;
+    return '"'+text.replaceAll('"','""')+'"';
+  }
+  const allowed=rows.filter(r=>['enquiry','referral'].includes(r.origin) && !('place_id' in r));
+  return [columns,...allowed.map(r=>columns.map(k=>r[k]))].map(row=>row.map(cell).join(',')).join('\r\n');
+}
+
+async function exportProspectsCsv() {
+  try {
+    const qs = prospectFilterQs(0, {export:'1'});
+    const res = await fetch('/.netlify/functions/prospects?' + qs, {headers:{'x-admin-key':adminKey}});
+    const d = await res.json();
+    if (!res.ok || !d.success) throw new Error(d.error || 'Could not export prospects');
+    if (!d.items?.length) return alert('No matching prospects to export.');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff',prospectCsv(d.items)], {type:'text/csv;charset=utf-8'}));
+    a.download = 'satyadigi-prospects-direct-'+new Date().toISOString().slice(0,10)+'.csv';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  } catch (err) { alert(err.message); }
+}
 </script>
+<script defer src="/assets/portal-motion.js"></script>
 </body>
 </html>

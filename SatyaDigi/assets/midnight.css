@@ -1,0 +1,38 @@
+html:root{
+ --bg:#0c1119;--bg2:#121b26;--bg3:#1b2531;--card:#131c26;
+ --ivory:#f6f2ea;--text:var(--ivory);--text2:#d6d4ce;--text3:#bcbec4;
+ --muted:#bcc1c9;--accent:#dfbf89;--accent2:#dfbf8918;
+ --grow:var(--accent);--secure:var(--accent);--inv:var(--accent);
+ --border:#ffffff20;--border2:#dfbf8960;--display:Georgia,serif;
+ --serif:Arial,sans-serif;--sans:Arial,sans-serif;
+ color-scheme:dark;scroll-padding-top:108px
+}
+html body{background:var(--bg);color:var(--ivory);font:17px/1.65 Arial,sans-serif;overflow-wrap:anywhere}
+body>header,body>nav,nav.site-nav{background:#0c1119f5;border-color:var(--border)}
+body .wrap{max-width:1440px;margin-inline:auto;padding-inline:5vw}
+body nav.wrap{padding-block:18px}
+body .logo,body .brand-name{font:normal 28px Georgia;letter-spacing:-1px;color:var(--ivory)}
+body .links{font:14px Arial;letter-spacing:0;text-transform:none}
+body h1,body .hero h1,body h2,body h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;color:var(--ivory)}
+body h1,body .hero h1{font-size:clamp(40px,5.2vw,80px);line-height:1.06}
+body h1 em,body .hero h1 em{color:var(--accent);-webkit-text-fill-color:currentColor;font:italic 1em Georgia}
+body :is(.btn-primary,.btn-next,.btn-submit,.nav-cta,.btn-cta,.cta-btn-white,.btn.solid,button.btn:not(.ghost)){background:var(--accent);color:var(--bg);border-radius:99px;box-shadow:none;border-color:transparent}
+body .links a.nav-cta:hover{background:#f5d9a9;color:#111}
+body .card,body .scan-box{background:var(--bg2);border:1px solid var(--border2);border-radius:18px}
+body :is(.card,.grid article,.score-card,.finding,.sd-list article,.sd-resources a){transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s ease}
+@media(hover:hover){body :is(.card,.grid article,.score-card,.finding,.sd-list article,.sd-resources a):hover{transform:scale(.984)}}
+body :is(.card,.grid article,.score-card,.finding,.sd-list article,.sd-resources a):active{transform:scale(.962)}
+@media(prefers-reduced-motion:reduce){body :is(.card,.grid article,.score-card,.finding,.sd-list article,.sd-resources a){transition:none}body :is(.card,.grid article,.score-card,.finding,.sd-list article,.sd-resources a):is(:hover,:active){transform:none}}
+body #s-domain{border-radius:99px;padding-inline:20px}
+body :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){body .links{gap:12px;font-size:13px}body nav.wrap{padding-block:12px;gap:12px}body .logo{font-size:24px}}
+body nav.site-nav{height:auto;min-height:68px;padding-block:12px;background:var(--bg)}
+body .brand-name,body .nav-brand-name{font:26px Georgia;white-space:nowrap;letter-spacing:-1px;text-transform:none}
+body .site-nav .nav-links a.cta{border-radius:99px;background:var(--accent);color:var(--bg)}
+body h1.hero-title{font-size:clamp(36px,4vw,64px);max-width:none}
+@media(max-width:960px){
+ body nav.site-nav{display:grid;grid-template-columns:100%;gap:10px;position:static}
+ body nav.site-nav .nav-links{gap:8px 14px}
+ body nav.site-nav .nav-links a{font:13px Arial;letter-spacing:0;text-transform:none}
+ body nav.site-nav .nav-links a.cta{padding:6px 12px}
+}

@@ -20,3 +20,6 @@ package-lock.json
 .netlify/
 .agents/
 .env*
+scripts/
+*prospect*.csv
+.~lock.*

@@ -1,0 +1,17 @@
+Clients/
+Documentation*/
+Posts/
+Website/
+database/
+docs/
+mockups/
+scripts/
+public-build/
+.public-build-owned
+.env*
+*.md
+*.csv
+*.zip
+*.sql
+*.xlsx
+*.pptx

@@ -1,5 +1,6 @@
 const { getDb } = require('./_db');
 const { ensurePortalSchema } = require('./_portal-schema');
+const { createLogger } = require('./_logger');
 const {
   buildInviteUrl,
   createInviteToken,
@@ -11,7 +12,7 @@ const {
 } = require('./_portal-auth');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-admin-key',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Content-Type': 'application/json',
@@ -49,6 +50,7 @@ function formatClient(row) {
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: HEADERS, body: '' };
   if (event.httpMethod !== 'POST') return fail('Method not allowed', 405);
+  const log = createLogger('client-auth', event);
 
   const secret = process.env.CLIENT_PORTAL_JWT_SECRET;
   if (!secret) return fail('CLIENT_PORTAL_JWT_SECRET environment variable not set.', 500);
@@ -186,12 +188,13 @@ exports.handler = async (event) => {
         success: true,
         user: formatUser(created[0]),
         invite_url: inviteUrl,
+        email_sent: await require('./_portal-auth').sendInviteEmail({to:email,inviteUrl}),
       });
     }
 
     return fail('Unknown action.');
   } catch (error) {
-    console.error('client-auth error:', error);
-    return fail(error.message || 'Internal error', 500);
+    log.error('client-auth error', error);
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ success: false, error: error.message || 'Internal error', requestId: log.requestId }) };
   }
 };

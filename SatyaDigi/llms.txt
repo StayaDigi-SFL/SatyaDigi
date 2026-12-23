@@ -1,9 +1,11 @@
 # SatyaDigi Forensics Limited
 
-> Digital Forensics, Cyber Investigations, and Digital Security Audits serving individuals, law firms, and organisations across India (Chandigarh, Delhi, and pan-India).
+> Websites, SEO/AEO/GEO, Performance Marketing, and Digital Security Audits for businesses worldwide, paired with independent Digital Forensics and Section 63 BSA 2023 certification across India.
 
 ## Services
-- [SatyaDigi Grow (Websites, SEO/AEO/GEO & Performance Marketing)](https://satyadigi.com/grow)
+- [SatyaDigi Grow (Websites, SEO/AEO/GEO, Performance Marketing & Technical Support)](https://satyadigi.com/grow)
+- [One-time technical support](https://satyadigi.com/grow#fix)
+- [Monthly technical support](https://satyadigi.com/grow#maintenance)
 - [Mobile Forensics](https://satyadigi.com/services/mobile-forensics)
 - [UPI & Financial Fraud Investigation](https://satyadigi.com/services/upi-fraud)
 - [Corporate IP Theft & Insider Threat](https://satyadigi.com/services/corporate-ip-theft)
@@ -22,10 +24,8 @@
 - [BNSS 2023 & BNS 2023 Digital Evidence Rules](https://satyadigi.com/guides/bnss-2023-digital-evidence)
 - [DPDPA 2023 SME Security Safeguards Checklist](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
 
-## Regional Practices & Policies
+## Policies
 - [About SatyaDigi Forensics Limited (Standards & Leadership)](https://satyadigi.com/about)
-- [Digital Forensics in Chandigarh & Tricity](https://satyadigi.com/chandigarh)
-- [Digital Forensics in Delhi NCR](https://satyadigi.com/delhi)
 - [Privacy Policy (DPDPA 2023)](https://satyadigi.com/privacy)
 - [Terms of Engagement](https://satyadigi.com/terms)
 
@@ -35,6 +35,48 @@
 - XML Sitemap: https://satyadigi.com/sitemap.xml
 
 ## Contact
+- Confidential Enquiry: https://satyadigi.com/contact
 - Email: info@satyadigi.com
 - X: https://x.com/SatyaDigi_SFL
 - LinkedIn: https://www.linkedin.com/company/satyadigi/
+
+## Service directory
+- [Secure](https://satyadigi.com/secure)
+- [Investigate](https://satyadigi.com/investigate)
+- [Plans](https://satyadigi.com/plans)
+- [Insights](https://satyadigi.com/insights)
+
+## Service details, tools and research
+- [Business website development](https://satyadigi.com/grow/website-development)
+- [SEO services for business websites](https://satyadigi.com/grow/seo-services)
+- [AI search optimisation, AEO and GEO](https://satyadigi.com/grow/ai-search-optimisation)
+- [Performance marketing and paid search](https://satyadigi.com/grow/performance-marketing)
+- [One-time website technical support](https://satyadigi.com/grow/technical-support)
+- [Monthly website maintenance](https://satyadigi.com/grow/website-maintenance)
+- [Digital security audit for business accounts](https://satyadigi.com/secure/digital-security-audit)
+- [Business email security and authentication](https://satyadigi.com/secure/email-security)
+- [Domain protection and ownership review](https://satyadigi.com/secure/domain-protection)
+- [Business access and security audit](https://satyadigi.com/secure/business-security-audit)
+- [Managed cyber hygiene for small teams](https://satyadigi.com/secure/managed-cyber-hygiene)
+- [Website SEO checker](https://satyadigi.com/tools/seo-checker)
+- [AI visibility readiness checker](https://satyadigi.com/tools/ai-visibility)
+- [Email security checker](https://satyadigi.com/tools/email-security)
+- [Website health checker](https://satyadigi.com/tools/website-health)
+- [DMARC record checker](https://satyadigi.com/tools/dmarc-checker)
+- [SPF record checker](https://satyadigi.com/tools/spf-checker)
+- [HTTP security header checker](https://satyadigi.com/tools/security-headers)
+- [JSON-LD schema checker](https://satyadigi.com/tools/schema-checker)
+- [Free website and domain tools](https://satyadigi.com/tools)
+- [SEO, AEO and GEO explained](https://satyadigi.com/guides/seo-aeo-geo)
+- [SPF, DKIM and DMARC for business email](https://satyadigi.com/guides/email-authentication)
+- [How much does a business website cost?](https://satyadigi.com/guides/website-costs)
+- [How the domain assessment is scored](https://satyadigi.com/methodology)
+- [A structural review of 26 SatyaDigi pages](https://satyadigi.com/research/site-structure)
+- [Worked examples for website and email projects](https://satyadigi.com/case-studies)
+- [Prince Sharma, founder of SatyaDigi](https://satyadigi.com/founder)
+
+## Additional public pages
+- [Free Website SEO & Email Security Scan | SatyaDigi](https://satyadigi.com/grow/scan)
+- [Free DMARC, SPF, DKIM & BIMI Checker | SatyaDigi](https://satyadigi.com/grow/dmarc-spf-dkim-checker)
+- [Website SEO & AI Visibility Checker | SatyaDigi](https://satyadigi.com/grow/seo-ai-visibility-checker)
+- [Website, GBP & Email Launch Checklist | SatyaDigi](https://satyadigi.com/grow/business-launch-checklist)

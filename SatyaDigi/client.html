@@ -4,56 +4,50 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-<title>Client Portal — SatyaDigi Forensics</title>
+<title>Client Workspace — SatyaDigi</title>
 <meta name="robots" content="noindex,nofollow"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --bg:#060b18;
-  --glass:rgba(255,255,255,0.06);
-  --glass2:rgba(255,255,255,0.10);
-  --glass3:rgba(255,255,255,0.14);
-  --border:rgba(255,255,255,0.10);
-  --border2:rgba(255,255,255,0.18);
-  --text:#ffffff;
-  --text2:rgba(255,255,255,0.80);
-  --text3:rgba(255,255,255,0.55);
-  --dim:rgba(255,255,255,0.30);
-  --aurora-teal:#00d4b8;
-  --aurora-blue:#4a9eff;
-  --aurora-violet:#a855f7;
-  --aurora-green:#34d399;
-  --critical:#f87171;
-  --critical-bg:rgba(248,113,113,0.12);
-  --high:#fb923c;
-  --high-bg:rgba(251,146,60,0.12);
-  --medium:#facc15;
-  --medium-bg:rgba(250,204,21,0.10);
-  --low:#34d399;
-  --low-bg:rgba(52,211,153,0.10);
-  --resolved:#a855f7;
-  --resolved-bg:rgba(168,85,247,0.12);
+  --bg:#f4f0e6;
+  --glass:linear-gradient(145deg,rgba(255,253,249,0.90),rgba(248,244,235,0.78));
+  --glass2:linear-gradient(145deg,rgba(255,253,249,0.95),rgba(248,244,235,0.88));
+  --glass3:rgba(255,253,249,0.96);
+  --border:rgba(42,107,74,0.14);
+  --border2:rgba(197,160,89,0.34);
+  --text:#1E3A2F;
+  --text2:#2D150B;
+  --text3:#6b6257;
+  --dim:rgba(30,58,47,0.35);
+  --aurora-teal:#2A6B4A;
+  --aurora-blue:#1E3A2F;
+  --aurora-violet:#C5A059;
+  --aurora-green:#2A6B4A;
+  --critical:#B84A39;
+  --critical-bg:rgba(184,74,57,0.10);
+  --high:#D9822B;
+  --high-bg:rgba(217,130,43,0.12);
+  --medium:#C5A059;
+  --medium-bg:rgba(197,160,89,0.14);
+  --low:#2A6B4A;
+  --low-bg:rgba(42,107,74,0.10);
+  --resolved:#C5A059;
+  --resolved-bg:rgba(197,160,89,0.14);
   --mono:'DM Mono',monospace;
   --serif:'EB Garamond',Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6;overflow-x:hidden;min-height:100vh;}
+body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transparent 42%),radial-gradient(circle at 88% 82%,rgba(197,160,89,0.11),transparent 48%),var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6;overflow-x:hidden;min-height:100vh;}
 
-/* ── AURORA BACKGROUND ── */
-.aurora-bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;}
-.aurora-orb{position:absolute;border-radius:50%;filter:blur(120px);animation:drift 20s ease-in-out infinite;}
-.orb-1{width:700px;height:700px;background:radial-gradient(circle,rgba(0,212,184,0.18) 0%,transparent 70%);top:-200px;left:-150px;animation-delay:0s;}
-.orb-2{width:600px;height:600px;background:radial-gradient(circle,rgba(168,85,247,0.15) 0%,transparent 70%);top:30%;right:-100px;animation-delay:-7s;}
-.orb-3{width:500px;height:500px;background:radial-gradient(circle,rgba(74,158,255,0.12) 0%,transparent 70%);bottom:-100px;left:30%;animation-delay:-14s;}
-.orb-4{width:400px;height:400px;background:radial-gradient(circle,rgba(52,211,153,0.08) 0%,transparent 70%);top:60%;left:10%;animation-delay:-5s;}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(40px,-30px) scale(1.05);}66%{transform:translate(-30px,40px) scale(0.95);}}
-
-/* ── GLASS UTIL ── */
-.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:12px;}
-.glass-strong{background:var(--glass2);border:1px solid var(--border2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;}
+/* ── FORESTED GLASS UTIL ── */
+.aurora-bg{display:none;}
+.glass,.glass-strong{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);border-radius:14px;box-shadow:0 12px 28px rgba(30,58,47,0.07),inset 0 1px 0 rgba(255,255,255,0.85);}
+.glass::before,.glass-strong::before{content:"";position:absolute;top:-2.25rem;right:-1.5rem;width:7.5rem;height:7.5rem;border-radius:9999px;background:radial-gradient(circle,rgba(197,160,89,0.13) 0%,rgba(197,160,89,0) 72%);pointer-events:none;}
+.glass::after,.glass-strong::after{content:"";position:absolute;bottom:-2.5rem;left:-1.5rem;width:5.5rem;height:5.5rem;border-radius:9999px;border:1px solid rgba(42,107,74,0.09);pointer-events:none;}
+.glass-strong{background:var(--glass2);border-color:var(--border2);}
 
 /* ── LOGIN ── */
 #login-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:var(--bg);}
@@ -68,7 +62,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 .login-input{width:100%;background:rgba(255,255,255,0.07);border:1px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:13px;padding:12px 16px;border-radius:8px;outline:none;transition:border-color 0.2s;}
 .login-input:focus{border-color:var(--aurora-teal);background:rgba(255,255,255,0.10);}
 .login-input::placeholder{color:var(--dim);}
-.login-btn{width:100%;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;padding:14px;border-radius:8px;cursor:pointer;margin-top:8px;transition:opacity 0.2s;font-weight:500;}
+.login-btn{width:100%;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#fffdf9;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;padding:14px;border-radius:8px;cursor:pointer;margin-top:8px;transition:opacity 0.2s;font-weight:500;}
 .login-btn:hover{opacity:0.88;}
 .login-err{color:var(--critical);font-size:11px;margin-top:12px;display:none;}
 .login-privacy{font-size:10px;color:var(--dim);margin-top:20px;line-height:1.6;}
@@ -79,22 +73,30 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 #app{display:none;position:relative;z-index:1;min-height:100vh;}
 
 /* ── NAV ── */
-.app-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(6,11,24,0.80);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.app-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(255,253,249,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
 .nav-logo-wrap{display:flex;align-items:center;gap:10px;}
 .nav-brand{font-size:12px;letter-spacing:3px;color:var(--text);}
 .nav-right{display:flex;align-items:center;gap:20px;}
 .nav-client-name{font-size:11px;letter-spacing:1px;color:var(--text3);}
-.nav-client-badge{background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;font-weight:500;}
+.nav-client-badge{background:linear-gradient(135deg,#1E3A2F,#2A6B4A);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;font-weight:500;}
 .nav-logout{background:none;border:1px solid var(--border2);color:var(--text3);font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all 0.2s;}
 .nav-logout:hover{border-color:var(--aurora-teal);color:var(--aurora-teal);}
 
 /* ── SIDEBAR ── */
 .app-layout{display:flex;padding-top:64px;min-height:100vh;}
-.sidebar{width:220px;flex-shrink:0;background:rgba(6,11,24,0.60);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--border);padding:28px 0;position:fixed;top:64px;bottom:0;overflow-y:auto;}
+.sidebar{width:220px;flex-shrink:0;background:rgba(255,253,249,0.80);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--border);padding:28px 0;position:fixed;top:64px;bottom:0;overflow-y:auto;}
 .sidebar-section{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);padding:0 20px;margin:20px 0 8px;}
 .sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;color:var(--text3);cursor:pointer;transition:all 0.2s;border-left:2px solid transparent;font-size:12px;letter-spacing:0.5px;}
-.sidebar-item:hover{background:rgba(255,255,255,0.04);color:var(--text2);}
-.sidebar-item.active{background:rgba(0,212,184,0.08);color:var(--aurora-teal);border-left-color:var(--aurora-teal);}
+.sidebar-item:hover{background:rgba(42,107,74,0.06);color:var(--text);}
+.sidebar-item.active{background:rgba(42,107,74,0.10);color:#1E3A2F;border-left-color:#2A6B4A;font-weight:500;}
+.ring-wrap{display:grid;place-items:center;position:relative;width:76px;height:76px}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-val{position:absolute;font:600 18px var(--serif);color:var(--text)}
+.scan-card{padding:24px;margin-bottom:18px}
+.scan-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.scan-rings{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.delta-pill{font:500 10px var(--mono);padding:2px 8px;border-radius:999px;background:rgba(42,107,74,0.12);color:#2A6B4A}
+.delta-pill.neg{background:rgba(184,74,57,0.12);color:#B84A39}
 .sidebar-item svg{width:16px;height:16px;flex-shrink:0;}
 .sidebar-divider{height:1px;background:var(--border);margin:12px 20px;}
 
@@ -201,7 +203,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 .dpdpa-val-pass{color:var(--low);font-size:11px;letter-spacing:0.5px;}
 .dpdpa-val-fail{color:var(--critical);font-size:11px;letter-spacing:0.5px;}
 .dpdpa-val-warn{color:var(--medium);font-size:11px;letter-spacing:0.5px;}
-.download-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#060b18;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;transition:opacity 0.2s;margin-top:24px;font-weight:500;}
+.download-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--aurora-teal),var(--aurora-blue));color:#fffdf9;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;transition:opacity 0.2s;margin-top:24px;font-weight:500;}
 .download-btn:hover{opacity:0.88;}
 
 /* ── SECTION HEADER ── */
@@ -234,17 +236,104 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 .profile-help{font-size:11px;color:var(--text3);line-height:1.6;margin-top:10px;}
 .role-admin-only{display:none;}
 
+/* ── FORESTED GROW WORKSPACE ── */
+.fg-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 28px;margin-bottom:22px;}
+.fg-hero-title{font-family:var(--serif);font-size:28px;color:var(--text);line-height:1.15;margin-bottom:4px;}
+.fg-hero-sub{font-size:12px;color:var(--text3);}
+.fg-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:0.8px;border:1px solid rgba(42,107,74,0.22);background:rgba(42,107,74,0.08);color:var(--aurora-teal);}
+.fg-pill.warn{border-color:rgba(217,130,43,0.35);background:rgba(217,130,43,0.12);color:#9c530e;}
+.fg-rings{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;}
+.fg-ring-card{padding:20px 18px;display:flex;align-items:center;gap:16px;}
+.fg-ring-svg{position:relative;width:72px;height:72px;flex-shrink:0;display:grid;place-items:center;}
+.fg-ring-svg svg{transform:rotate(-90deg);}
+.fg-ring-val{position:absolute;font-family:var(--serif);font-size:20px;color:var(--text);}
+.fg-ring-label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.fg-ring-note{font-size:11px;color:var(--text2);}
+.fg-grid-2{display:grid;grid-template-columns:7fr 5fr;gap:18px;margin-bottom:22px;}
+.fg-panel{padding:22px 24px;}
+.fg-panel-hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:12px;}
+.fg-panel-title{font-family:var(--serif);font-size:20px;color:var(--text);}
+.fg-panel-meta{font-size:11px;color:var(--text3);}
+.fg-chart-wrap{position:relative;width:100%;height:170px;}
+.fg-chart-tip{position:absolute;top:6px;right:8px;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.94);border:1px solid var(--border2);font-size:11px;color:var(--text);pointer-events:none;opacity:0;transition:opacity 0.15s;}
+.fg-chart-tip.show{opacity:1;}
+.fg-setup-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;margin-bottom:20px;border-color:rgba(217,130,43,0.34);}
+.fg-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+.fg-toggle{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.45);cursor:pointer;font-size:12px;color:var(--text);}
+.fg-toggle input{accent-color:var(--aurora-teal);width:15px;height:15px;}
+.fg-status{font-size:11px;margin-top:10px;min-height:16px;color:var(--aurora-teal);}
+.dash-card,.scan-card,.fg-ring-card,.fg-panel,.finding-card,.login-btn,.nav-logout,.mini-btn,.sidebar-item{transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s ease,box-shadow .22s ease,background .18s ease,opacity .18s ease;}
+@media(hover:hover){
+  .dash-card:hover,.scan-card:hover,.fg-ring-card:hover,.fg-panel:hover,.finding-card:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.984);box-shadow:0 16px 34px rgba(30,58,47,0.11),inset 0 1px 0 rgba(255,255,255,0.92);border-color:rgba(197,160,89,0.45);}
+  .login-btn:hover,.nav-logout:hover,.mini-btn:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.982);}
+  .sidebar-item:hover{transform:translateX(3px);}
+}
+.dash-card:active,.scan-card:active,.fg-ring-card:active,.fg-panel:active,.finding-card:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.962);}
+.login-btn:active,.nav-logout:active,.mini-btn:active,.sidebar-item:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.942);}
+.view.active{animation:fgViewEnter .28s cubic-bezier(.2,.8,.2,1);}
+.fg-ring-card,.dash-card{animation:fgViewEnter .32s cubic-bezier(.2,.8,.2,1) both;}
+.fg-ring-card:nth-child(2),.dash-card:nth-child(2){animation-delay:45ms;}
+.fg-ring-card:nth-child(3),.dash-card:nth-child(3){animation-delay:90ms;}
+.fg-ring-card:nth-child(4),.dash-card:nth-child(4){animation-delay:135ms;}
+.fg-ring-svg circle:nth-child(2),.ring-wrap circle:nth-child(2){transition:stroke-dashoffset .85s cubic-bezier(.2,.8,.2,1);}
+.login-input:focus,.profile-input:focus{box-shadow:0 0 0 3px rgba(42,107,74,0.15);}
+@keyframes fgViewEnter{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dash-card,.scan-card,.fg-ring-card,.fg-panel,.finding-card,.login-btn,.nav-logout,.mini-btn,.sidebar-item,.view.active,.fg-ring-svg circle:nth-child(2),.ring-wrap circle:nth-child(2){transition:none;animation:none;}.dash-card:hover,.scan-card:hover,.fg-ring-card:hover,.fg-panel:hover,.finding-card:hover,.dash-card:active,.scan-card:active,.fg-ring-card:active,.fg-panel:active,.finding-card:active,.login-btn:hover,.nav-logout:hover,.mini-btn:hover,.login-btn:active,.nav-logout:active,.mini-btn:active,.sidebar-item:hover,.sidebar-item:active{transform:none;}}
+
 /* ── AURORA BADGE ── */
 .aurora-badge{background:linear-gradient(135deg,rgba(0,212,184,0.15),rgba(74,158,255,0.15));border:1px solid rgba(0,212,184,0.25);color:var(--aurora-teal);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
 
 @media(max-width:768px){
   .sidebar{display:none;}
   .main-content{margin-left:0;}
-  .dash-grid{grid-template-columns:1fr 1fr;}
+  .dash-grid,.fg-rings,.fg-grid-2,.fg-form-grid{grid-template-columns:1fr 1fr;}
+  .fg-grid-2,.fg-form-grid{grid-template-columns:1fr;}
   .report-stat-grid{grid-template-columns:1fr 1fr;}
   .team-form-grid{grid-template-columns:1fr;}
 }
+/* Keep workspace navigation accessible on small screens. */
+.main-content{flex:1;min-width:0;overflow-wrap:anywhere}
+.nav-client-name{max-width:35vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-item:focus-visible,.mini-btn:focus-visible,.profile-input:focus-visible{outline:2px solid var(--aurora-teal);outline-offset:-2px}
+.fg-form-grid>div,.fg-panel,.fg-ring-card{min-width:0}
+.fg-hero .mini-btn,.fg-panel .mini-btn,#profile-card .mini-btn,.scan-card .mini-btn{letter-spacing:.5px;font:500 13px Arial;border-radius:40px;padding:11px 15px;text-decoration:none;color:var(--aurora-teal)}
+.fg-hero .mini-btn:first-of-type:is(a){background:var(--text);color:var(--glass3)}
+.fg-panel-meta,.fg-ring-note,.fg-toggle,.fg-status{font:13px/1.5 Arial}
+#profile-card{margin-bottom:24px}
+#profile-card .profile-input{background:#fffdf9c9;border-radius:12px;font:15px Arial}
+#profile-card .login-label{line-height:1.4;letter-spacing:.8px}
+#profile-card .fg-toggle input{flex-shrink:0}
+#profile-card .fg-toggle{color:var(--text)}
+.fg-panel-hdr{flex-wrap:wrap}
+@media(max-width:1200px){.fg-rings{grid-template-columns:repeat(2,minmax(0,1fr))}.fg-grid-2{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .app-nav{padding:0 16px;height:56px}
+ .nav-client-name,.nav-client-badge,.sidebar-section,.sidebar-divider{display:none}
+ .nav-brand{font:19px Georgia;letter-spacing:0}
+ .nav-logo-wrap svg{display:none}
+ .app-layout{display:block;padding-top:56px}
+ .sidebar{position:sticky;display:flex;inset:56px auto auto;z-index:10;overflow-x:auto;width:100%;padding:0;border-bottom:1px solid var(--border)}
+ .sidebar-item{flex:1;justify-content:center;white-space:nowrap;min-height:46px;padding:10px 12px;border:0}
+ .sidebar-item.active{box-shadow:inset 0 -2px var(--aurora-teal)}
+ .sidebar-item svg{display:none}
+ .main-content{margin:0;padding:20px 16px}
+ .fg-hero,.fg-panel,#profile-card{padding:20px!important}
+ .fg-form-grid{grid-template-columns:minmax(0,1fr)}
+ #profile-card .profile-input{font-size:16px}
+}
+@media(max-width:560px){
+ .scan-rings{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:16px}
+ .fg-rings{gap:10px}
+ .fg-ring-card{padding:14px 10px;display:block;text-align:center}
+ .fg-ring-svg{margin:0 auto 8px}
+ .fg-ring-label{letter-spacing:.5px}
+ .fg-hero .mini-btn{padding:10px}
+ .profile-pair{flex-direction:column;gap:4px}
+}
 </style>
+<link rel="stylesheet" href="/assets/engagements.css">
+<script src="/assets/report-prices.js"></script>
+<script src="/assets/engagements.js"></script>
 </head>
 <body>
 
@@ -287,6 +376,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
         <input type="password" id="l-pass" class="login-input" placeholder="Your password" autocomplete="current-password"/>
       </div>
       <button class="login-btn" onclick="doLogin()">Sign In &rarr;</button>
+      <button type="button" class="login-btn" id="workspace-link" style="display:none" onclick="requestWorkspace(this)">Email me a workspace link</button>
+      <div role="status" id="link-message" style="margin-top:12px;font-size:13px">Need access? Contact info@satyadigi.com.</div>
+      <div id="client-google-btn"  style="margin-top:12px;display:flex;justify-content:center"></div>
       <div class="login-err" id="login-err">Invalid credentials. Please try again or contact info@satyadigi.com</div>
     </div>
     <div id="invite-form" style="display:none">
@@ -305,7 +397,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
       <div class="login-err" id="invite-err">This invite link is invalid or has expired.</div>
       <span class="login-back-link" onclick="showLoginForm()">Back to sign in</span>
     </div>
-    <div class="login-privacy">&#128274; Your session is encrypted. We never share your data with third parties. All access is logged for security.</div>
+    <div class="login-privacy">&#128274; Use your own account. Keep sign-in links private and sign out on shared devices.</div>
   </div>
 </div>
 
@@ -323,7 +415,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
         <line x1="1" y1="20" x2="6" y2="20" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
         <line x1="34" y1="20" x2="39" y2="20" stroke="rgba(0,212,184,0.6)" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <span class="nav-brand">SATYADIGI CLIENT PORTAL</span>
+      <span class="nav-brand">SatyaDigi Portal</span>
     </div>
     <div class="nav-right">
       <span class="nav-client-name" id="nav-client-name"></span>
@@ -348,6 +440,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4l3 2"/><circle cx="8" cy="8" r="6"/></svg>
         Findings
       </div>
+      <div class="sidebar-item" onclick="showView('work',this)">Projects<span id="work-count"></span></div>
+      <div class="sidebar-item" onclick="showView('scans',this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5 10l2-2 2 1.5L12 6"/></svg>
+        Grow Scans
+      </div>
       <div class="sidebar-item" onclick="showView('reports',this)">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3M5 7h6M5 10h4"/></svg>
         Reports
@@ -369,22 +466,27 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 
       <!-- DASHBOARD VIEW -->
       <div class="view active" id="view-dashboard">
-        <div class="view-title">Dashboard</div>
-        <div class="view-sub" id="dash-greeting"></div>
-        <div class="dash-grid">
-          <div class="dash-card glass"><div class="dash-num" id="d-total-audits">—</div><div class="dash-label">Total Audits</div></div>
-          <div class="dash-card glass"><div class="dash-num amber" id="d-open-findings">—</div><div class="dash-label">Open Findings</div></div>
-          <div class="dash-card glass"><div class="dash-num violet" id="d-resolved">—</div><div class="dash-label">Resolved</div></div>
-          <div class="dash-card glass"><div class="dash-num green" id="d-next-review">—</div><div class="dash-label">Days to Review</div></div>
+        <div id="workspace-greeting"></div>
+        <div class="wf" id="work-home"></div><small id="dashboard-sync" class="wf-sync" aria-live="polite"></small>
+        <div id="dsa-dashboard-panel">
+          <div class="view-title">Dashboard</div>
+          <div class="view-sub" id="dash-greeting"></div>
+          <div class="dash-grid">
+            <div class="dash-card glass"><div class="dash-num" id="d-total-audits">—</div><div class="dash-label">Total Audits</div></div>
+            <div class="dash-card glass"><div class="dash-num amber" id="d-open-findings">—</div><div class="dash-label">Open Findings</div></div>
+            <div class="dash-card glass"><div class="dash-num violet" id="d-resolved">—</div><div class="dash-label">Resolved</div></div>
+            <div class="dash-card glass"><div class="dash-num green" id="d-next-review">—</div><div class="dash-label">Days to Review</div></div>
+          </div>
+          <div class="section-header">
+            <div><div class="section-hdr-title">Recent Audits</div></div>
+          </div>
+          <div class="audit-list" id="dash-audits"></div>
+          <div class="section-header">
+            <div><div class="section-hdr-title">Open Findings</div><div class="section-hdr-sub">Requiring your attention</div></div>
+          </div>
+          <div class="findings-list" id="dash-findings"></div>
         </div>
-        <div class="section-header">
-          <div><div class="section-hdr-title">Recent Audits</div></div>
-        </div>
-        <div class="audit-list" id="dash-audits"></div>
-        <div class="section-header">
-          <div><div class="section-hdr-title">Open Findings</div><div class="section-hdr-sub">Requiring your attention</div></div>
-        </div>
-        <div class="findings-list" id="dash-findings"></div>
+        <div id="grow-dashboard-panel" style="display:none"></div>
       </div>
 
       <!-- AUDITS VIEW -->
@@ -399,6 +501,15 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
         <div class="view-title">Findings</div>
         <div class="view-sub">All findings across your audits. Sorted by severity. Resolved findings are shown at the bottom.</div>
         <div class="findings-list" id="all-findings-list"></div>
+      </div>
+
+      <!-- GROW SCANS VIEW -->
+      <div class="view" id="view-work"><h2>Projects &amp; quotations</h2><div class="wf" id="work-area"></div></div>
+      <div class="view" id="view-scans">
+        <div class="view-title">Grow Scans</div>
+        <div class="view-sub">Your saved assessments for SEO, AI discoverability, web security and email security.</div>
+        <div style="margin-bottom:18px"><a class="nav-logout" href="/grow/scan" style="display:inline-block;text-decoration:none">+ Run New Domain Scan</a></div>
+        <div id="grow-scans-list"></div>
       </div>
 
       <!-- REPORTS VIEW -->
@@ -448,9 +559,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 
       <!-- PROFILE VIEW -->
       <div class="view" id="view-profile">
-        <div class="view-title">Profile</div>
-        <div class="view-sub">Your account details. Contact info@satyadigi.com to update your information.</div>
-        <div class="glass-strong" style="padding:32px;max-width:500px" id="profile-card"></div>
+        <div class="view-title">Account &amp; Setup</div>
+        <div class="view-sub">Your workspace profile, primary domain, and alert preferences.</div>
+        <div class="glass-strong" style="padding:32px;max-width:680px" id="profile-card"></div>
       </div>
 
     </main>
@@ -458,6 +569,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13
 </div>
 
 <script>
+const mountWork=()=>createEngagements(document.getElementById('work-area'),false,()=>({Authorization:'Bearer '+AUTH_TOKEN}));
+let loadWork=mountWork();
 let AUTH_TOKEN = sessionStorage.getItem('sd_client_token') || '';
 let CLIENT = null;
 let CURRENT_USER = null;
@@ -602,7 +715,14 @@ function doLogout(showLogin = true) {
   PORTAL_USERS = [];
   CURRENT_INVITE = '';
   ACTIVE_INVITE_TOKEN = '';
+  GROW_ACCOUNT_DATA=null;
+  loadWork.dispose();
+  loadWork=mountWork();
+  for(const id of ['workspace-greeting','grow-dashboard-panel','profile-card','grow-scans-list'])document.getElementById(id).replaceChildren();
+  document.getElementById('grow-dashboard-panel').style.display='none';
+  document.getElementById('dsa-dashboard-panel').style.display='block';
   sessionStorage.removeItem('sd_client_token');
+  localStorage.removeItem('sd_grow_token');
   if (!showLogin) return;
   document.getElementById('app').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
@@ -615,6 +735,7 @@ function doLogout(showLogin = true) {
 }
 
 function loadApp() {
+  setGrowSidebarMode(false);
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   document.getElementById('nav-client-name').textContent = `${CURRENT_USER.name} — ${CLIENT.org || CLIENT.name}`;
@@ -629,6 +750,7 @@ function loadApp() {
   loadReports();
   loadProfile();
   if (isAdmin) loadTeam();
+  if(location.hash==='#work')return showView('work');
   showView('dashboard', document.querySelector(`.sidebar-item[onclick*="'dashboard'"]`));
 }
 
@@ -750,6 +872,8 @@ async function createTeamUser() {
     document.getElementById('team-name').value = '';
     document.getElementById('team-email').value = '';
     CURRENT_INVITE = data.invite_url;
+    document.querySelector('.invite-output-title').textContent=data.email_sent
+      ? 'Invitation submitted for email delivery' : 'Email unavailable · share this invitation privately';
     renderInviteOutput();
     loadTeam();
   } catch (error) {
@@ -795,6 +919,8 @@ async function resetTeamInvite(userId) {
     const user = PORTAL_USERS.find((entry) => entry.id === userId);
     if (user) user.status = 'invited';
     CURRENT_INVITE = data.invite_url;
+    document.querySelector('.invite-output-title').textContent=data.email_sent
+      ? 'Invitation submitted for email delivery' : 'Email unavailable · share this invitation privately';
     renderInviteOutput();
     loadTeam();
   } catch (error) {
@@ -848,7 +974,7 @@ async function changePassword() {
 }
 
 function profileRow(key, value) {
-  return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">${key}</span><span style="color:var(--text)">${value}</span></div>`;
+  return `<div class="profile-pair" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">${escHtml(key)}</span><span style="color:var(--text)">${escHtml(value)}</span></div>`;
 }
 
 function auditRowHTML(a) {
@@ -919,7 +1045,7 @@ function controlStatus(findings, pattern, auditDone) {
   const openHit = hits.find((f) => f.status !== 'resolved');
   if (openHit) return '<span class="dpdpa-val-fail">&#10007; Open finding</span>';
   if (hits.length) return '<span class="dpdpa-val-pass">&#10003; Remediated</span>';
-  if (auditDone) return '<span class="dpdpa-val-pass">&#10003; Verified</span>';
+  if (auditDone) return '<span class="dpdpa-val-warn">No matching finding</span>';
   return '<span class="dpdpa-val-warn">&#9888; Audit in progress</span>';
 }
 
@@ -928,8 +1054,10 @@ function reportCardHTML(a) {
   const critical = findings.filter((f) => f.severity === 'critical').length;
   const high = findings.filter((f) => f.severity === 'high').length;
   const resolved = findings.filter((f) => f.status === 'resolved').length;
-  const riskColor = critical ? 'ring-critical' : high ? 'ring-high' : findings.some((f) => f.severity === 'medium') ? 'ring-medium' : 'ring-low';
-  const riskLabel = a.risk ? String(a.risk).toUpperCase().slice(0, 4) : (critical ? 'HIGH' : high ? 'HIGH' : findings.some((f) => f.severity === 'medium') ? 'MED' : 'LOW');
+  const risk = String(a.risk || '').toLowerCase();
+  const ratings = {critical:'CRIT',high:'HIGH',medium:'MED',low:'LOW'};
+  const riskColor = Object.hasOwn(ratings,risk) ? 'ring-'+risk : '';
+  const riskLabel = riskColor ? ratings[risk] : '—';
   const auditDone = a.status === 'delivered' || a.status === 'completed';
   return `<div class="report-card glass" style="margin-bottom:24px">
     <div class="report-header">
@@ -982,7 +1110,21 @@ function emptyState(title, body) {
   return `<div class="empty-state"><div class="empty-icon">&#128274;</div><div class="empty-title">${title}</div><div class="empty-body">${body}</div></div>`;
 }
 
+document.querySelectorAll('.sidebar-item').forEach(item=>{
+  item.tabIndex=0;
+  item.setAttribute('role','button');
+  item.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();item.click();}};
+});
+window.addEventListener('hashchange',()=>{
+  if(new URLSearchParams(location.hash.slice(1)).has('access'))return location.reload();
+  const view=location.hash.slice(1)||'dashboard';
+  if (!AUTH_TOKEN || document.getElementById('app').style.display==='none') return;
+  if (['work','scans','profile','dashboard'].includes(view)) showView(view);
+});
 function showView(id, el) {
+  if(!CLIENT_DATA && !['dashboard','profile','scans','work'].includes(id))return;
+  if(!CLIENT_DATA && AUTH_TOKEN && location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
   document.querySelectorAll('.sidebar-item').forEach((item) => item.classList.remove('active'));
   document.getElementById(`view-${id}`).classList.add('active');
@@ -992,6 +1134,11 @@ function showView(id, el) {
     const match = document.querySelector(`.sidebar-item[onclick*="'${id}'"]`);
     if (match) match.classList.add('active');
   }
+  if(id==='work'||id==='dashboard'){
+    if(id==='work'&&el)loadWork?.resetFilters?.();
+    loadWork?.();
+  }
+  if (id === 'scans') loadGrowScans();
 }
 
 function formatDateTime(value) {
@@ -1025,17 +1172,432 @@ function downloadReport(auditId) {
 document.getElementById('l-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
 document.getElementById('invite-pass-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter') activateInvite(); });
 
-window.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-monitor]');
+  if(!btn)return;
+  const action=btn.dataset.monitor;
+  if(action==='stop'&&!confirm('Stop monitoring for this domain?'))return;
+  const msg=btn.parentElement.querySelector('[role=status]');
+  btn.disabled=true;
+  try{
+    const r=await fetch('/.netlify/functions/report-monitor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+AUTH_TOKEN},body:JSON.stringify({action,domain:btn.dataset.domain})});
+    const d=await r.json();
+    if(r.ok && action!=='verify')await loadGrowScans();
+    const target=[...document.querySelectorAll('[data-monitor]')].find(x=>x.dataset.domain===btn.dataset.domain);
+    (target?.parentElement.querySelector('[role=status]')||msg).textContent=d.message||d.error;
+  }catch{msg.textContent='Please retry later.';}finally{btn.disabled=false;}
+});
+async function loadGrowScans() {
+  const el = document.getElementById('grow-scans-list');
+  if (!el) return;
+  const tok = AUTH_TOKEN || localStorage.getItem('sd_grow_token');
+  if (!tok) {
+    el.innerHTML = emptyState('No Grow scans linked yet', 'Run a free scan at /grow/scan and sign in to track your domain history here.');
+    return;
+  }
+  el.innerHTML = '<div class="empty-body">Loading Grow Scans...</div>';
   try {
+    const r = await fetch('/.netlify/functions/portal-scans', { headers: { Authorization: `Bearer ${tok}` } });
+    const d = await r.json();
+    if (!r.ok || !d.success) throw new Error(d.error || 'Could not load Grow Scans.');
+    if (!d.domains || !d.domains.length) {
+      el.innerHTML = emptyState('No scans found for ' + escHtml(d.email), 'Scan your website at /grow/scan to start tracking SEO & email security scores.');
+      return;
+    }
+    const ringSvg = (score, color) => {
+      const r = 30, c = 2 * Math.PI * r, off = c - (Math.max(0, Math.min(100, score)) / 100) * c;
+      return `<div class="ring-wrap"><svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" fill="none" stroke="rgba(42,107,74,0.12)" stroke-width="6"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><span class="ring-val">${score}</span></div>`;
+    };
+    const deltaHtml = (v) => v === null ? '' : `<span class="delta-pill ${v < 0 ? 'neg' : ''}">${v >= 0 ? '+' : ''}${v} pts</span>`;
+    el.innerHTML = d.domains.map(dom => `
+      <div class="glass scan-card">
+        <div class="scan-top">
+          <div>
+            <div style="font-family:var(--serif);font-size:24px;color:var(--text)">${escHtml(dom.domain)}</div>
+            <div style="font-size:11px;color:var(--text3)">Last scanned: ${formatDateTime(dom.lastScannedAt)} · ${dom.historyCount} scan(s) · ${escHtml(dom.readinessLabel)}${dom.summary?.version==='3.1'?'':' · Earlier method'}</div>
+          </div>
+          <div class="scan-rings" style="flex-wrap:wrap">
+            ${Object.entries(dom.summary?.categories||{website_seo:{score:dom.seoScore},email_security:{score:dom.emailScore}}).map(([key,item])=>`<div style="text-align:center">${item.score==null?'Incomplete':ringSvg(item.score,'#966e29')}<div>${({website_seo:'SEO',ai_discoverability:'AI',web_security:'Web',email_security:'Email'})[key]||''}</div></div>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <a class="mini-btn" href="/grow/scan?domain=${encodeURIComponent(dom.domain)}">↻ Rescan</a>
+          <a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(dom.latestScanId)}">Open Full Report / PDF</a>
+          <span style="font-size:11px;color:var(--text3);align-self:center">Open: ${dom.openCount} · ${dom.resolvedCount==null?'Baseline assessment':'Resolved since last scan: '+dom.resolvedCount}</span>
+        </div>
+        <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--aurora-teal)">Assessment history · ${dom.history.length}</summary>
+         ${dom.history.map(h=>`<p><a class="mini-btn" href="/grow/scan?scanId=${encodeURIComponent(h.id)}">${formatDateTime(h.createdAt)} · ${h.overall??'—'} · ${h.version==='3.1'?'Method 3.1':'Earlier method · '+escHtml(h.version||'Legacy')} →</a></p>`).join('')}
+        </details>
+        <div style="margin-top:12px;color:var(--text2);font-size:14px">
+          <strong>Monthly monitoring</strong> · Managed plans only
+          <p>${escHtml(dom.monitor?.notice||'Verify domain ownership before activation.')}</p>
+          ${dom.monitor?.next_run?'Next review '+formatDateTime(dom.monitor.next_run):''}
+          ${(dom.monitor?['request','verify','stop']:['request']).map(action=>`<button class="mini-btn" data-monitor="${action}" data-domain="${escHtml(dom.domain)}">${({request:'Show verification record',verify:'Check ownership',stop:'Stop monitoring'})[action]}</button>`).join('')}
+          <p role="status" style="overflow-wrap:anywhere"></p>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    el.innerHTML = emptyState('Unable to load Grow Scans', escHtml(err.message));
+  }
+}
+
+let GROW_ACCOUNT_DATA = null;
+
+function fgProgressRing(pct, color, label, note, aria) {
+  const clean = pct === null || pct === undefined ? 0 : Math.max(0, Math.min(100, Number(pct) || 0));
+  const display = pct === null || pct === undefined ? '—' : `${clean}%`;
+  const r = 28, c = 2 * Math.PI * r, off = c - (clean / 100) * c;
+  return `<div class="glass fg-ring-card">
+    <div class="fg-ring-svg" role="img" aria-label="${escHtml(aria)}">
+      <svg width="72" height="72" viewBox="0 0 72 72">
+        <circle cx="36" cy="36" r="${r}" fill="none" stroke="rgba(42,107,74,0.12)" stroke-width="6"/>
+        <circle cx="36" cy="36" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+      </svg>
+      <span class="fg-ring-val">${display}</span>
+    </div>
+    <div>
+      <div class="fg-ring-label">${escHtml(label)}</div>
+      <div class="fg-ring-note">${escHtml(note)}</div>
+    </div>
+  </div>`;
+}
+
+function fgTrendSvg(trend) {
+  if (!trend || !trend.length) {
+    return '<div class="empty-body" style="padding:28px 0">Run at least one domain scan to plot your readiness trend.</div>';
+  }
+  const w = 520, h = 150, padX = 20, padY = 18;
+  const pts = trend.map((t, i) => {
+    const x = trend.length === 1 ? w / 2 : padX + (i * (w - padX * 2)) / (trend.length - 1);
+    const val = Math.max(0, Math.min(100, Number(t.overall) || 0));
+    const y = h - padY - (val / 100) * (h - padY * 2);
+    return { x, y, ...t };
+  });
+  let line = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const p0 = pts[i - 1], p1 = pts[i];
+    const cx = ((p0.x + p1.x) / 2).toFixed(1);
+    line += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+  }
+  const area = `${line} L ${pts[pts.length - 1].x.toFixed(1)} ${(h - padY).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(h - padY).toFixed(1)} Z`;
+  const dots = pts.map((p, idx) =>
+    `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#fffdf9" stroke="#2A6B4A" stroke-width="2" tabindex="0" data-tip="${escHtml(p.domain)} · ${p.overall}/100 · ${formatDateTime(p.date)}" onmouseenter="showFgTip(this)" onfocus="showFgTip(this)" onmouseleave="hideFgTip()" onblur="hideFgTip()"/>`
+  ).join('');
+  return `<div class="fg-chart-wrap">
+    <div id="fg-chart-tip" class="fg-chart-tip"></div>
+    <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none" role="img" aria-label="Domain readiness score trend">
+      <defs>
+        <linearGradient id="fgAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(42,107,74,0.24)"/>
+          <stop offset="100%" stop-color="rgba(42,107,74,0)"/>
+        </linearGradient>
+      </defs>
+      <path d="${area}" fill="url(#fgAreaGrad)"/>
+      <path d="${line}" fill="none" stroke="#2A6B4A" stroke-width="2.5" stroke-linecap="round"/>
+      ${dots}
+    </svg>
+  </div>`;
+}
+
+function showFgTip(el) {
+  const tip = document.getElementById('fg-chart-tip');
+  if (!tip) return;
+  tip.textContent = el.getAttribute('data-tip') || '';
+  tip.classList.add('show');
+}
+function hideFgTip() {
+  const tip = document.getElementById('fg-chart-tip');
+  if (tip) tip.classList.remove('show');
+}
+
+function computeSetupCompletion(acc) {
+  if (!acc) return 0;
+  const fields = [acc.full_name, acc.org_name, acc.primary_domain, acc.business_type];
+  const filled = fields.filter((v) => String(v || '').trim().length > 0).length;
+  return Math.round((filled / fields.length) * 100);
+}
+
+function onboardingKey(acc){
+  return 'sd_onboarding_dismissed:'+acc.email.trim().toLowerCase();
+}
+function dismissOnboarding() {
+  try { localStorage.setItem(onboardingKey(GROW_ACCOUNT_DATA.account), '1'); } catch {}
+  document.getElementById('grow-onboarding-card')?.remove();
+}
+
+function renderGrowDashboard(data) {
+  const panel = document.getElementById('grow-dashboard-panel');
+  const dsaPanel = document.getElementById('dsa-dashboard-panel');
+  if (!panel || !data?.account) return;
+  if (dsaPanel) dsaPanel.style.display = 'none';
+  panel.style.display = 'block';
+
+  const acc = data.account;
+  const m = data.metrics || {};
+  const setupPct = computeSetupCompletion(acc);
+  let onboardingDismissed = false;
+  try { onboardingDismissed = localStorage.getItem(onboardingKey(acc)) === '1'; } catch {}
+  const showOnboarding = !acc.setup_completed && !onboardingDismissed;
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const displayName = (acc.full_name || acc.email || '').split(' ')[0];
+  const monitorPct = m.domainsTracked ? Math.round((Math.min(m.monitoredCount, m.domainsTracked) / m.domainsTracked) * 100) : 0;
+
+  document.getElementById("workspace-greeting").innerHTML = `
+    <div class="glass-strong fg-hero">
+      <div>
+        <div class="fg-hero-title">${greeting}, ${escHtml(displayName)}</div>
+        <div class="fg-hero-sub">${escHtml(acc.org_name || 'Your SatyaDigi Grow Workspace')}${acc.primary_domain ? ' · ' + escHtml(acc.primary_domain) : ''}</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="fg-pill ${acc.setup_completed ? '' : 'warn'}">${acc.setup_completed ? 'Workspace Active' : 'Setup Incomplete · ' + setupPct + '%'}</span>
+        <a class="mini-btn" href="/grow/scan${acc.primary_domain ? '?domain=' + encodeURIComponent(acc.primary_domain) : ''}">+ Scan Domain</a>
+        <button class="mini-btn" onclick="showView('profile')">Account Setup</button>
+      </div>
+    </div>`;
+  panel.innerHTML = `
+    ${showOnboarding ? `<div id="grow-onboarding-card" class="glass-strong fg-setup-banner" style="margin-bottom:18px">
+      <div>
+        <div style="font-family:var(--serif);font-size:20px;color:var(--text)">Complete your workspace setup (${setupPct}%)</div>
+        <div style="font-size:12px;color:var(--text3)">Add your organisation name, primary domain, and alert preferences to personalise your Grow workspace.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="mini-btn" onclick="showView('profile')">Set Up Account →</button>
+        <button class="mini-btn" type="button" onclick="dismissOnboarding()">Dismiss</button>
+      </div>
+    </div>` : ''}
+    <div class="fg-rings">
+      ${fgProgressRing(m.avgSeo, '#2A6B4A', 'Avg SEO · v3', m.domainsTracked ? `${m.domainsTracked} domain(s) tracked` : 'No scans yet', `Average SEO score: ${m.avgSeo==null?'Unavailable':m.avgSeo+'%'}`)}
+      ${fgProgressRing(m.avgEmail, '#C5A059', 'Avg Email · v3', `${m.openFindings || 0} open finding(s)`, `Average email security: ${m.avgEmail==null?'Unavailable':m.avgEmail+'%'}`)}
+      ${fgProgressRing(m.domainsTracked ? monitorPct : 0, '#D9822B', 'Monitoring Coverage', `${m.monitoredCount || 0} of ${m.domainsTracked || 0} active`, `Monitoring coverage: ${monitorPct}%`)}
+      ${fgProgressRing(setupPct, setupPct === 100 ? '#2A6B4A' : '#B84A39', 'Account Setup', acc.setup_completed ? 'Preferences saved' : 'Finish profile details', `Account setup: ${setupPct}%`)}
+    </div>
+
+    <div class="glass fg-panel">
+      <div class="fg-panel-hdr">
+        <div class="fg-panel-title">Readiness Trend</div>
+        <div class="fg-panel-meta">${escHtml(data.trend?.[0]?.domain||"")} · ${data.trend?.length || 0} scored scans · Method 3.1</div>
+      </div>
+      ${fgTrendSvg(data.trend)}
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="mini-btn" onclick="showView('scans')">View All Scans →</button>
+        <button class="mini-btn" onclick="showView('profile')">Edit Setup</button>
+      </div>
+    </div>`;
+}
+
+function renderGrowProfile(acc) {
+  const card = document.getElementById('profile-card');
+  if (!card || !acc) return;
+  const types = ['', 'Local business', 'Professional services', 'E-commerce', 'B2B / Industrial', 'SaaS / Startup', 'Non-profit'];
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal)">Workspace &amp; Account Setup</div>
+        <div style="font-family:var(--serif);font-size:24px;color:var(--text);margin-top:4px">${escHtml(acc.org_name || acc.full_name || acc.email)}</div>
+      </div>
+      <span class="fg-pill ${acc.setup_completed ? '' : 'warn'}">${acc.setup_completed ? 'Setup Complete' : 'Action Needed'}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
+      ${profileRow('Signed-in Email', acc.email)}
+      ${profileRow('Sign-in Method', acc.auth_provider === 'magic_link' ? 'Passwordless Magic Link' : acc.auth_provider==='google'?'Google Sign-In':'Client portal')}
+      ${profileRow('Member Since', acc.created_at ? formatDateTime(acc.created_at) : 'Today')}
+    </div>
+    <div class="fg-form-grid">
+      <div>
+        <label class="login-label" for="ga-name">Full Name</label>
+        <input id="ga-name" class="profile-input" value="${escHtml(acc.full_name || '')}" placeholder="Your name"/>
+      </div>
+      <div>
+        <label class="login-label" for="ga-org">Organisation / Business Name</label>
+        <input id="ga-org" class="profile-input" value="${escHtml(acc.org_name || '')}" placeholder="Acme Pvt Ltd"/>
+      </div>
+      <div>
+        <label class="login-label" for="ga-domain">Primary Website Domain</label>
+        <input id="ga-domain" class="profile-input" value="${escHtml(acc.primary_domain || '')}" placeholder="example.com"/>
+      </div>
+      <div>
+        <label class="login-label" for="ga-type">Business Category</label>
+        <select id="ga-type" class="profile-input">
+          ${types.map((t) => `<option value="${escHtml(t)}" ${acc.business_type === t ? 'selected' : ''}>${escHtml(t || 'Select category...')}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <p class="profile-help">Email preferences are saved for future delivery. Monitoring updates currently appear in Grow Scans only.</p>
+    <div class="fg-form-grid" style="margin-top:14px">
+      <label class="fg-toggle"><input type="checkbox" id="ga-alerts" ${acc.security_alerts !== false ? 'checked' : ''}/><span>Domain and DNS alert emails</span></label>
+      <label class="fg-toggle"><input type="checkbox" id="ga-digest" ${acc.weekly_digest ? 'checked' : ''}/><span>Monthly readiness digest</span></label>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button class="login-btn" style="max-width:240px;margin-top:0" onclick="saveGrowAccountSetup()">Save Workspace Setup →</button>
+      ${acc.primary_domain ? `<a class="mini-btn" href="/grow/scan?domain=${encodeURIComponent(acc.primary_domain)}">Scan ${escHtml(acc.primary_domain)} ↗</a>` : ''}
+    </div>
+    <div id="ga-status" role="status" class="fg-status"></div>`;
+}
+
+async function saveGrowAccountSetup() {
+  const statusEl = document.getElementById('ga-status');
+  const tok = AUTH_TOKEN || localStorage.getItem('sd_grow_token');
+  if (!tok) return;
+  statusEl.textContent = 'Saving workspace setup...';
+  try {
+    const res = await fetch('/.netlify/functions/grow-account', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+      body: JSON.stringify({
+        fullName: document.getElementById('ga-name')?.value || '',
+        orgName: document.getElementById('ga-org')?.value || '',
+        primaryDomain: document.getElementById('ga-domain')?.value || '',
+        businessType: document.getElementById('ga-type')?.value || '',
+        securityAlerts: document.getElementById('ga-alerts')?.checked ?? true,
+        weeklyDigest: document.getElementById('ga-digest')?.checked ?? false,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok || !d.success) throw new Error(d.error || 'Could not save setup.');
+    await loadGrowAccount();
+    const s = document.getElementById('ga-status');
+    if (s) s.textContent=d.account.setup_completed?'Workspace saved.':'Progress saved. Complete all four profile fields to finish setup.';
+    if(d.account.setup_completed && s){
+      const link=document.createElement('button');
+      link.className='mini-btn';link.textContent='Open dashboard →';link.onclick=()=>showView('dashboard');
+      s.append(' ',link);
+    }
+  } catch (err) {
+    statusEl.style.color = 'var(--critical)';
+    statusEl.textContent = err.message || 'Unable to save setup.';
+  }
+}
+
+async function loadGrowAccount() {
+  const tok = AUTH_TOKEN || localStorage.getItem('sd_grow_token');
+  if (!tok) return null;
+  const res = await fetch('/.netlify/functions/grow-account', {
+    headers: { Authorization: `Bearer ${tok}` },
+  });
+  const d = await res.json();
+  if (!res.ok || !d.success) {
+    if(res.status===401)doLogout();
+    throw new Error(d.error || 'Unable to load account.');
+  }
+  if(tok!==AUTH_TOKEN)return null;
+  GROW_ACCOUNT_DATA = d;
+  const acc = d.account;
+  const navName = document.getElementById('nav-client-name');
+  if (navName && acc) navName.textContent = acc.org_name ? `${acc.full_name || acc.email} — ${acc.org_name}` : (acc.full_name || acc.email);
+  if (!CLIENT_DATA) {
+    renderGrowDashboard(d);
+    renderGrowProfile(acc);
+  }
+  return d;
+}
+
+function setGrowSidebarMode(growOnly) {
+  ['audits', 'findings', 'reports'].forEach((v) => {
+    const item = document.querySelector(`.sidebar-item[onclick*="'${v}'"]`);
+    if (item) item.style.display = growOnly ? 'none' : 'flex';
+  });
+}
+
+async function enterGrowWorkspace(token, fallbackEmail = '') {
+  AUTH_TOKEN = token;
+  const workspace=await loadGrowAccount();
+  if(!workspace || AUTH_TOKEN!==token)return;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById("nav-team").style.display="none";
+  document.getElementById('nav-client-plan').textContent = 'GROW WORKSPACE';
+  setGrowSidebarMode(true);
+
+  const hashView = (location.hash || '').replace('#', '');
+  const target = ['dashboard', 'scans', 'profile','work'].includes(hashView)
+    ? hashView
+    : (GROW_ACCOUNT_DATA?.account && !GROW_ACCOUNT_DATA.account.setup_completed ? 'profile' : 'dashboard');
+  showView(target, document.querySelector(`.sidebar-item[onclick*="'${target}'"]`));
+}
+
+async function workspaceLink(body){
+  const response=await fetch('/.netlify/functions/auth-request-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error);
+  return data;
+}
+async function requestWorkspace(button){
+  const message=document.getElementById('link-message');
+  button.disabled=true;
+  try{message.textContent=(await workspaceLink({email:document.getElementById('l-email').value})).message;}
+  catch(error){message.textContent=error.message;}
+  finally{button.disabled=false;}
+}
+async function initClientGoogle() {
+  try {
+    const cfg = await fetch('/.netlify/functions/public-config').then(r => r.json());
+    if (cfg.emailAccess) {
+      document.getElementById('workspace-link').style.display='';
+      document.getElementById('link-message').textContent='';
+    }
+    if (!cfg.googleClientId) return;
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.onload = () => {
+      if (!window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: cfg.googleClientId,
+        callback: async (resp) => {
+          try {
+          const d = await fetch('/.netlify/functions/auth-request-link', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'google', credential: resp.credential }),
+          }).then(r => r.json());
+          if (d.portalToken) {
+            localStorage.setItem('sd_grow_token', d.portalToken);
+            await enterGrowWorkspace(d.portalToken, d.email);
+          } else throw Error(d.error||'Google sign-in failed.');
+          }catch(error){doLogout();setError('login-err',error.message);}
+        }
+      });
+      const wrap = document.getElementById('client-google-btn');
+      if (wrap) window.google.accounts.id.renderButton(wrap, { theme: 'outline', size: 'large', shape: 'pill' });
+    };
+    document.head.appendChild(s);
+  } catch {}
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  initClientGoogle();
+  try {
+    const access=new URLSearchParams(location.hash.slice(1)).get('access');
+    if(access){
+      history.replaceState(null,'','#work');
+      const {portalToken}=await workspaceLink({action:'workspace-login',token:access});
+      sessionStorage.removeItem('sd_client_token');
+      localStorage.setItem('sd_grow_token',portalToken);
+      await enterGrowWorkspace(portalToken);
+      return;
+    }
     const inviteMode = await loadInviteFromUrl();
     if (inviteMode) return;
     showLoginForm();
-    if (AUTH_TOKEN) await bootstrapPortal();
+    if (AUTH_TOKEN) {
+      try {
+        await bootstrapPortal();
+        setGrowSidebarMode(false);
+      } catch {
+        // Fallback for Grow-only Google / Magic-Link JWT sessions
+        await enterGrowWorkspace(AUTH_TOKEN);
+      }
+    } else if (localStorage.getItem('sd_grow_token')) {
+      await enterGrowWorkspace(localStorage.getItem('sd_grow_token'));
+    }
   } catch (error) {
-    setError('login-err', error.message);
     doLogout();
+    setError('login-err', error.message);
   }
 });
 </script>
+<script defer src="/assets/portal-motion.js"></script>
 </body>
 </html>

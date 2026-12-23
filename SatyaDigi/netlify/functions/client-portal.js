@@ -1,5 +1,6 @@
 const { getDb } = require('./_db');
 const { ensurePortalSchema } = require('./_portal-schema');
+const { createLogger } = require('./_logger');
 const {
   buildInviteUrl,
   createInviteToken,
@@ -13,7 +14,7 @@ const {
 } = require('./_portal-auth');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Content-Type': 'application/json',
@@ -97,6 +98,7 @@ function formatPortalUser(row) {
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: HEADERS, body: '' };
+  const log = createLogger('client-portal', event);
 
   try {
     const sql = getSql();
@@ -375,7 +377,7 @@ exports.handler = async (event) => {
 
     return fail('Method not allowed.', 405);
   } catch (error) {
-    console.error('client-portal error:', error);
-    return fail(error.message || 'Internal error', 500);
+    log.error('client-portal error', error);
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ success: false, error: error.message || 'Internal error', requestId: log.requestId }) };
   }
 };

@@ -2,17 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5NSW8ZXN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
   gtag('js', new Date());
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGPDRCGF"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>SatyaDigi | Grow Online, Stay Secure &amp; Investigate</title>
-<meta name="description" content="Websites, SEO/AEO/GEO and performance marketing for businesses worldwide, paired with Digital Security Audits (DPDPA 2023) and Section 63 BSA 2023 digital forensics.">
+<meta name="description" content="Websites, SEO/AEO/GEO and performance marketing worldwide, paired with Digital Security Audits (DPDPA 2023) and Section 63 BSA 2023 forensics.">
 <link rel="canonical" href="https://satyadigi.com/">
 <link rel="describedby" href="/llms.txt" type="text/plain">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -32,7 +38,7 @@
 <meta name="theme-color" content="#1a1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,10 +56,18 @@
         "height": 512
       },
       "email": "info@satyadigi.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "info@satyadigi.com",
+        "areaServed": "Worldwide",
+        "availableLanguage": ["English", "Hindi"]
+      },
       "founder": {
+        "@id": "https://satyadigi.com/founder#person",
         "@type": "Person",
         "name": "Prince Sharma",
-        "jobTitle": "Founder & Lead Examiner (CHFI)"
+        "jobTitle": "Founder & Lead Examiner"
       },
       "sameAs": [
         "https://x.com/SatyaDigi_SFL",
@@ -77,10 +91,13 @@
       "parentOrganization": { "@id": "https://satyadigi.com/#organization" },
       "description": "Growth services (websites, SEO/AEO/GEO, performance marketing), Digital Security Audits (DPDPA 2023), and independent digital forensics (Section 63 BSA 2023).",
       "email": "info@satyadigi.com",
-      "address": [
-        { "@type": "PostalAddress", "addressLocality": "Chandigarh", "addressCountry": "IN" },
-        { "@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN" }
-      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "info@satyadigi.com",
+        "areaServed": "Worldwide",
+        "availableLanguage": ["English", "Hindi"]
+      },
       "areaServed": ["Worldwide", "India"],
       "serviceType": [
         "Website Creation",
@@ -98,518 +115,130 @@
 }
 </script>
 <style>
-:root{
-  color-scheme:dark;
-  scrollbar-color:#555555 #1a1a1a;
-  --bg:#1a1a1a;
-  --bg2:#222222;
-  --border:rgba(255,255,255,.10);
-  --border2:rgba(255,255,255,.20);
-  --ivory:#ffffff;
-  --muted:rgba(255,255,255,.66);
-  --grow:#9BE3B0;
-  --secure:#8FC7FF;
-  --inv:#B7ABFF;
-  --serif:'EB Garamond',Georgia,serif;
-  --display:'Cormorant Garamond',Georgia,serif;
-  --mono:'DM Mono',monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--ivory);font:19px/1.6 var(--serif)}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--secure);outline-offset:3px}
-.skip-link{position:absolute;left:-9999px;top:8px;background:var(--secure);color:#111;padding:10px 16px;border-radius:8px;font:13px var(--mono);z-index:30}
-.skip-link:focus{left:16px}
+*{box-sizing:border-box}body{margin:0;background:#0c1119;color:#f6f2ea;font:16px/1.5 Arial,sans-serif;--gold:#dfbf89}
+header,main,footer{width:min(88%,1440px);margin:auto}header,nav,form,footer{display:flex;align-items:center;gap:2vw}
+header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff20}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible,em{color:var(--gold)}
+header strong{font:32px Georgia;letter-spacing:-1.6px}nav{font-size:14px}
+.story{height:245vh}.stage{position:sticky;top:0;height:calc(100svh - 88px);min-height:540px;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto;align-items:center}
+canvas{width:112%;margin-left:-6%;aspect-ratio:1;max-height:67vh;object-fit:contain;pointer-events:none}
+h1{font:normal min(6.5vw,106px)/1.01 Georgia;letter-spacing:-.054em;margin:18px 0}
+.stage p{font-size:clamp(16px,1.4vw,21px);color:#c7c8ca;max-width:42ch;margin:22px 0 32px}
+small{font:11px monospace;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+form{gap:4px;padding:5px;border:1px solid #ad996f88;border-radius:999px;background:#141b25;padding-left:14px;max-width:550px}
+form:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #dfbf8922}input::placeholder{color:#adb2bc}input,button{background:none;color:inherit;border:none;font:inherit;cursor:pointer}
+input{flex:1;min-width:0;cursor:text;padding:10px;outline:none}form button{background:var(--gold);color:#141922;border-radius:999px;padding:14px 18px}
 
-.wrap{max-width:100%;margin:0;padding-left:24px;padding-right:24px}
-header{position:sticky;top:0;background:rgba(26,26,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:20}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
-.logo{font:600 22px var(--display);letter-spacing:.18em}
-.links{display:flex;gap:24px;font:13px var(--mono);color:var(--muted);flex-wrap:wrap;align-items:center}
-.links a:hover{color:#fff}
-.nav-cta{background:#fff;color:#111;padding:9px 18px;border-radius:999px;font-weight:500}
-.nav-cta:hover{background:var(--secure);color:#111}
+.rail{grid-column:1/-1;display:flex;gap:3vw;padding-bottom:30px}
+.rail button{flex:1;border-top:1px solid #ffffff38;text-align:left;padding:17px 0;font:clamp(20px,2vw,34px) Georgia;color:#aaa}
+.rail button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.rail small{margin-right:12px}.rail span{float:right;font:14px Arial}
+footer{border-top:1px solid #ffffff30;padding:8vh 0;flex-wrap:wrap}
+@media(max-width:760px){
+header{padding:14px 0}header strong{font-size:24px}nav a:not(:last-child){display:none}
+.stage{height:calc(100svh - 60px);min-height:560px;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;padding-top:4vh}
+h1{font-size:11vw;margin:10px 0}.stage p{margin:12px 0 18px;font-size:15px}canvas{height:100%;width:100%;margin:0}
+.rail span{display:none}.rail small{display:block;margin-bottom:6px}.rail{padding-bottom:4px}
+form button{font-size:14px;padding:12px 13px}label{font-size:12px}}
+@media(prefers-reduced-motion:reduce),(max-height:610px){.story{height:auto}.stage{position:relative}}
 
-.hero{padding-top:72px;padding-bottom:52px;text-align:center}
-.eyebrow{font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font:600 clamp(42px,7vw,80px)/1.04 var(--display);margin:18px auto 20px;max-width:14ch;text-wrap:balance}
-h2{font:600 clamp(30px,4.5vw,46px)/1.12 var(--display);margin-bottom:12px;text-wrap:balance}
-h3{font:600 28px/1.15 var(--display);margin-bottom:8px}
-.lead{color:var(--muted);max-width:58ch;margin:0 auto}
-.btns{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.btn{font:14px var(--mono);padding:14px 24px;border-radius:999px;border:1px solid var(--border2);display:inline-block;cursor:pointer;background:transparent;color:var(--ivory);transition:border-color .2s ease,background-color .2s ease,opacity .2s ease,translate .18s ease}
-.btn.solid{background:#fff;color:#111;border-color:#fff;font-weight:500}
-.btn.grow-solid{background:var(--grow);color:#111;border-color:var(--grow);font-weight:500}
-.btn:hover{opacity:.92;border-color:var(--ivory)}
-@media(prefers-reduced-motion:no-preference){
-  .btn:hover{translate:0 -1px}
-  .btn:active{translate:0 0;transform:scale(.985)}
-}
-
-section{padding-top:56px;padding-bottom:56px}
-.head{margin-bottom:30px}
-.head p{color:var(--muted);max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:border-color .22s ease,box-shadow .22s ease,translate .22s ease}
-.card:hover{border-color:var(--c,var(--border2));box-shadow:0 12px 30px rgba(0,0,0,.28)}
-.more{margin-top:auto;font:13px var(--mono);color:var(--c,var(--secure));display:inline-flex;align-items:center;gap:6px;transition:translate .2s ease}
-@media(prefers-reduced-motion:no-preference){
-  .card:hover{translate:0 -3px}
-  .card:hover .more{translate:3px 0}
-}
-.card p,.card li{color:var(--muted)}
-.card ul{list-style:none;margin:16px 0 22px}
-.card li{border-top:1px solid var(--border);padding:9px 0;font-size:17px}
-.tag{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--secure));margin-bottom:12px}
-.door{border-top:3px solid var(--c,var(--secure))}
-.more{margin-top:auto;font:13px var(--mono);color:var(--c,var(--secure))}
-.g{--c:var(--grow)}
-.s{--c:var(--secure)}
-.i{--c:var(--inv)}
-
-.price{font:600 34px var(--display);color:var(--ivory);margin:6px 0 4px}
-.price small{font:13px var(--mono);color:var(--muted)}
-.feature{border-color:var(--grow)}
-.steps{counter-reset:n}
-.steps .card{background:var(--bg)}
-.steps .card:before{counter-increment:n;content:"0" counter(n);font:13px var(--mono);color:var(--secure);margin-bottom:12px}
-.band{background:var(--bg2);border-block:1px solid var(--border)}
-
-.clients-band{border-block:1px solid var(--border);background:radial-gradient(circle at 78% 35%,rgba(155,227,176,.09),transparent 45%),var(--bg2);padding:0}
-.deck-scroll-track{position:relative;min-height:240vh}
-.deck-sticky{position:sticky;top:68px;min-height:calc(100vh - 68px);display:flex;align-items:center;padding:48px 0}
-.deck-split{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:48px;align-items:center;width:100%}
-.deck-side p{color:var(--muted);margin-bottom:18px}
-.deck-controls{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.deck-btn{font:12px var(--mono);padding:10px 18px;border-radius:999px;border:1px solid var(--border2);background:rgba(255,255,255,.05);color:var(--ivory);cursor:pointer;transition:border-color .2s ease,background-color .2s ease,translate .18s ease}
-.deck-btn:hover{border-color:var(--grow)}
-.deck-btn.active{background:var(--grow);color:#111;border-color:var(--grow);font-weight:500}
-.deck-stage{position:relative;min-height:430px;display:grid;place-items:center;padding:20px 0}
-.deck-card{
-  position:absolute;width:min(100%,700px);cursor:pointer;
-  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.30);
-  border-radius:24px;padding:38px 40px;
-  box-shadow:0 26px 56px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
-}
-@media(prefers-reduced-motion:no-preference){
-  .deck-btn:hover{translate:0 -1px}
-  .deck-card{transition:transform .42s cubic-bezier(.22,.8,.24,1),opacity .35s ease,border-color .25s ease}
-}
-.deck-card[data-pos="0"]{z-index:4;transform:translate3d(0,0,0) scale(1);opacity:1;border-color:var(--grow)}
-.deck-card[data-pos="1"]{z-index:3;transform:translate3d(32px,24px,0) scale(.96);opacity:.80}
-.deck-card[data-pos="2"]{z-index:2;transform:translate3d(64px,48px,0) scale(.92);opacity:.58}
-.deck-card[data-pos="3"]{z-index:1;transform:translate3d(96px,72px,0) scale(.88);opacity:.38}
-.deck-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grow)}
-.deck-card h3{font-size:36px;margin-bottom:10px}
-.deck-card p{color:var(--muted);font-size:19px}
-.deck-card ul{list-style:none;margin:18px 0 22px}
-.deck-card li{border-top:1px solid var(--border);padding:9px 0;font-size:16px;color:var(--muted)}
-.deck-url{font:13px var(--mono);color:var(--secure);display:inline-block}
-.deck-url:hover{text-decoration:underline}
-
-.pill-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pill-links a{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:12px var(--mono);color:var(--ivory);transition:border-color .2s ease,color .2s ease,translate .18s ease}
-.pill-links a:hover{border-color:var(--inv);color:var(--inv)}
-@keyframes heroRise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
-@keyframes scrollReveal{from{opacity:.45;translate:0 18px}to{opacity:1;translate:0 0}}
-@media(prefers-reduced-motion:no-preference){
-  .pill-links a:hover{translate:0 -1px}
-  .hero .eyebrow,.hero h1,.hero .lead,.hero .btns{animation:heroRise .55s cubic-bezier(.2,.7,.2,1) both}
-  .hero h1{animation-delay:.06s}
-  .hero .lead{animation-delay:.12s}
-  .hero .btns{animation-delay:.18s}
-  @supports(animation-timeline:view()){
-    section .card,section .head{animation:scrollReveal linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
-  }
-}
-
-.form-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:780px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:16px}
-.field label{display:block;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--ivory);font:17px var(--serif)}
-.field textarea{min-height:110px;resize:vertical}
-.form-note{font:13px var(--mono);color:var(--muted);margin:14px 0 20px;line-height:1.55}
-.form-success{display:none;background:var(--bg);border:1px solid var(--grow);border-radius:14px;padding:24px;margin-top:16px}
-.form-success h3{color:var(--grow)}
-
-.deferred-section{content-visibility:auto;contain-intrinsic-size:auto none auto 380px}
-footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);color:var(--muted)}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
-.foot-title{color:var(--ivory);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;font-size:12px}
-.foot-links{display:flex;flex-direction:column;gap:8px}
-.foot-links a:hover{color:#fff}
-.foot-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-@media(max-width:960px){
-  .grid,.foot-grid,.deck-split{grid-template-columns:1fr}
-  .deck-stage{min-height:460px;padding-bottom:64px}
-  .deck-card{padding:28px 24px}
-  .deck-card[data-pos="1"]{transform:translate3d(12px,18px,0) scale(.97)}
-  .deck-card[data-pos="2"]{transform:translate3d(24px,36px,0) scale(.94)}
-  .deck-card[data-pos="3"]{transform:translate3d(36px,54px,0) scale(.91)}
-}
-@media(max-width:720px),(prefers-reduced-motion:reduce){
-  .deck-scroll-track{min-height:auto}
-  .deck-sticky{position:static;min-height:auto;padding:48px 0}
-}
-@media(max-width:720px){
-  .grid,.grid-2,.form-row,.foot-grid{grid-template-columns:1fr}
-  .hero{padding-top:48px}
-  section{padding-top:44px;padding-bottom:44px}
-  .links{gap:14px;width:100%}
-  header{position:static}
-}
-@media(max-width:400px){
-  .wrap{padding-left:16px;padding-right:16px}
-  .card,.form-box{padding:22px 18px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .marquee{overflow:visible;-webkit-mask-image:none;mask-image:none}
-  .marquee-track{width:auto;flex-wrap:wrap;animation:none}
-  .marquee-dup{display:none}
+.skip{position:absolute;left:-9999px}.skip:focus{left:4px}
+.story{width:100%}
+.rest,footer{line-height:1.6;overflow-wrap:anywhere}
+.rest section{padding:64px 0;border-top:1px solid #ffffff24}
+.rest h2,.rest h3{font:normal clamp(34px,4vw,60px)/1.1 Georgia;letter-spacing:-.04em;margin:14px 0 22px}
+.rest h3{font-size:32px}
+.rest p,.rest li,footer{color:#c5c7cc}
+.rest .tag,.scroll-index,.foot-title{font:12px monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.grid,.foot-grid,.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid{margin-top:32px}.grid .card,article{padding:clamp(22px,3vw,44px);border:1px solid #dfbf8938;border-radius:18px;background:#111923;display:flex;flex-direction:column}
+.rest ul{list-style:none;padding:0;margin:22px 0}
+.rest li{padding:9px 0;border-top:1px solid #ffffff18}
+.rest .price{font:28px Georgia;color:var(--gold)}.price small{display:block;margin-top:8px}
+.btn,.pill-links a{display:inline-block;border:1px solid #dfbf8977;padding:10px 18px;border-radius:99px;align-self:start;margin-top:auto}
+.btn:hover,.pill-links a:hover{background:var(--gold);color:#111}
+.pill-links,.btns,.foot-bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.clients{grid-template-columns:2fr 3fr;align-items:start}
+.clients .head,article{position:sticky;top:12vh}
+article{top:calc(12vh + var(--n)*22px);margin-bottom:18vh;box-shadow:0 -18px 40px #080e1744;background:color-mix(in srgb,#111923, #43392e calc(var(--n)*12%))}
+article:last-child{margin-bottom:8vh}
+.deck-url,.rest .more{color:var(--gold)}
+.foot-grid{grid-template-columns:2fr repeat(3,1fr)}.foot-links{display:grid;gap:7px}footer{display:block;font-size:14px}.foot-bottom{justify-content:space-between}
+@media(max-width:900px){.grid,.clients,.foot-grid{grid-template-columns:100%}.clients .head{position:static}}
+@media(prefers-reduced-motion:reduce),(max-height:640px){article,.clients .head{position:static;margin-bottom:16px}}
+@media(max-width:760px){
+ header{flex-wrap:wrap;gap:8px}
+ header nav{width:100%;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:6px 10px}
+ header nav a:not(:last-child){display:block}
+ .stage{height:calc(100svh - 96px)}
 }
 </style>
-</head>
+
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><style>.more-tools{display:inline-block;color:var(--accent);margin-top:14px;font-size:14px}.stage:has(#more:not([hidden])) .more-tools{display:none}</style></head>
 <body>
-<a class="skip-link" href="#top">Skip to main content</a>
-<header>
-  <nav class="wrap" aria-label="Main navigation">
-    <a class="logo" href="/">SATYADIGI</a>
-    <div class="links">
-      <a href="/grow">Grow</a>
-      <a href="/dsa">Secure</a>
-      <a href="#investigate">Investigate</a>
-      <a href="#plans">Plans</a>
-      <a href="/about">About</a>
-      <a class="nav-cta" href="#contact">Enquire</a>
-    </div>
-  </nav>
-</header>
+<a class="skip" href="#top">Skip to content</a><nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
+  <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
+    <div class="sd-menu"><a href="/grow/website-development">Websites</a><a href="/grow/seo-services">SEO services</a><a href="/grow/ai-search-optimisation">AI visibility</a><a href="/grow/performance-marketing">Marketing</a><a href="/grow/technical-support">Technical support</a><a href="/grow/website-maintenance">Monthly support</a><a href="/grow/scan">Free domain scanner</a><a href="/tools">All free tools</a><a href="/grow#plans">Grow plans</a></div></div>
+  <div class="sd-drop"><a href="/secure">Secure</a><button aria-expanded="false" aria-label="Secure services">⌄</button>
+    <div class="sd-menu"><a href="/secure/digital-security-audit">Security audit</a><a href="/secure/email-security">Email security</a><a href="/secure/domain-protection">Domain protection</a><a href="/secure/business-security-audit">Business audit</a><a href="/secure/managed-cyber-hygiene">Managed cyber hygiene</a><a href="/secure#plans">Secure plans</a></div></div>
+  <div class="sd-drop"><a href="/investigate">Investigate</a><button aria-expanded="false" aria-label="Investigate services">⌄</button>
+    <div class="sd-menu"><a href="/investigate#forensics">Digital forensics</a><a href="/investigate#cyber">Cyber investigations</a><a href="/investigate#evidence">Electronic evidence</a><a href="/investigate#plans">Confidential quotes</a></div></div>
+  <a href="/plans">Plans</a><a href="/about">About</a><a href="/client.html">Login</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav><main id="top"><div class="story"><div class="stage"><div>
+<small id="chapter">01 / Discoverability</small>
+<h1>Grow online.<br><em>Stay secure.</em></h1>
+<p>See how search engines read your website and check your domain’s email protection.</p>
+<form action="/grow/scan" ><input type="hidden" name="entry" value="home">
+<input id="domain" aria-label="Website domain" name="domain" placeholder="yourdomain.com" required maxlength="2048" autocapitalize="none" spellcheck="false" inputmode="url">
+<button>Scan my domain ↗</button></form>
 
-<main id="top">
-  <!-- HERO -->
-  <div class="wrap hero">
-    <p class="eyebrow">Growth · Security · Forensics</p>
-    <h1>Grow online. Stay secure.</h1>
-    <p class="lead">We build websites and help businesses get discovered on search and AI assistants, harden accounts and email, and provide independent digital forensics when an incident occurs.</p>
-    <div class="btns">
-      <a class="btn grow-solid" href="/grow">Grow my business</a>
-      <a class="btn" href="/dsa">Audit my security</a>
-      <a class="btn" href="#investigate">I need an investigation</a>
-    </div>
-  </div>
+<a href="/tools" class="more-tools">Explore free tools ↗</a>
+<a id="more" hidden href="/investigate">Explore investigations ↗</a>
+</div><canvas aria-hidden="true" width="1200" height="1200"></canvas>
+<div class="rail"><button><small>01</small>Grow<span>↓</span></button><button><small>02</small>Secure<span>↓</span></button><button><small>03</small>Investigate<span>↓</span></button></div>
+</div></div>
 
-  <!-- THREE DOORS -->
-  <section class="wrap" style="padding-top:16px">
-    <div class="grid">
-      <a class="card door g" href="/grow">
-        <span class="tag">Grow</span>
-        <h3>Be the business people find</h3>
-        <p>Websites, search visibility and paid campaigns for businesses worldwide.</p>
-        <ul>
-          <li>Website design and build</li>
-          <li>SEO, AEO and GEO</li>
-          <li>Performance marketing</li>
-        </ul>
-        <span class="more">Explore Grow →</span>
-      </a>
-      <a class="card door s" href="/dsa">
-        <span class="tag">Secure</span>
-        <h3>Protect what you build</h3>
-        <p>Digital Security Audits and ongoing cyber hygiene for SMEs and teams.</p>
-        <ul>
-          <li>Account &amp; 2FA hardening</li>
-          <li>Email protection: SPF, DKIM, DMARC</li>
-          <li>DPDPA 2023 safeguards review</li>
-        </ul>
-        <span class="more">Explore Security Audits →</span>
-      </a>
-      <a class="card door i" href="#investigate">
-        <span class="tag">Investigate</span>
-        <h3>Find out what happened</h3>
-        <p>Independent digital forensics and court-ready evidence certification.</p>
-        <ul>
-          <li>Mobile, computer &amp; cloud forensics</li>
-          <li>UPI fraud, IP theft &amp; deepfakes</li>
-          <li>Section 63 BSA 2023 (65B) reports</li>
-        </ul>
-        <span class="more">Explore Forensics →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- CLIENT STACKS (SCROLL-DRIVEN FANNED GLASS DECK) -->
-  <section class="clients-band" aria-label="Platforms and businesses">
-    <div class="deck-scroll-track">
-      <div class="deck-sticky">
-        <div class="wrap deck-split">
-          <div class="deck-side">
-            <p class="tag g">Platforms &amp; Businesses</p>
-            <h2>Growth &amp; security built for real brands.</h2>
-            <p>Scroll through this section — or click any card or button — to stack each brand forward and inspect how websites, search visibility, and email/account hardening come together.</p>
-            <div class="deck-controls">
-              <button type="button" class="deck-btn active" onclick="setDeck(0)">Shoonaya</button>
-              <button type="button" class="deck-btn" onclick="setDeck(1)">SaPrié</button>
-              <button type="button" class="deck-btn" onclick="setDeck(2)">Om Electrical</button>
-              <button type="button" class="deck-btn" onclick="setDeck(3)">Khana Peena</button>
-            </div>
-          </div>
-          <div class="deck-stage" id="client-deck">
-            <article class="deck-card" data-pos="0" onclick="nextDeck()">
-              <div class="deck-meta"><span>01 · Digital Platform</span><span>Scroll or click →</span></div>
-              <h3>Shoonaya</h3>
-              <p>Technical SEO/AEO architecture, structured knowledge pages, domain email authentication, and cloud console hardening.</p>
-              <ul>
-                <li>SEO, AEO &amp; structured JSON-LD knowledge graph</li>
-                <li>SPF, DKIM &amp; DMARC email protection + cloud 2FA</li>
-              </ul>
-              <a class="deck-url" href="https://shoonaya.com" target="_blank" rel="noopener" onclick="event.stopPropagation()">shoonaya.com ↗</a>
-            </article>
-            <article class="deck-card" data-pos="1" onclick="nextDeck()">
-              <div class="deck-meta"><span>02 · Handmade E-Commerce</span><span>Scroll or click →</span></div>
-              <h3>SaPrié</h3>
-              <p>Mobile-first storefront setup, clean product discovery metadata, admin 2FA enforcement, and DNS/domain protection.</p>
-              <ul>
-                <li>Fast mobile storefront &amp; product search metadata</li>
-                <li>Admin 2FA &amp; registrar/DNS security hygiene</li>
-              </ul>
-              <a class="deck-url" href="https://saprie.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">saprie.in ↗</a>
-            </article>
-            <article class="deck-card" data-pos="2" onclick="nextDeck()">
-              <div class="deck-meta"><span>03 · Industrial &amp; Panels</span><span>Scroll or click →</span></div>
-              <h3>Om Electrical Works</h3>
-              <p>PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p>
-              <ul>
-                <li>PAN-India B2B search visibility &amp; lead capture</li>
-                <li>Business email &amp; account protection baseline</li>
-              </ul>
-              <a class="deck-url" href="https://omelectricalworks.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">omelectricalworks.in ↗</a>
-            </article>
-            <article class="deck-card" data-pos="3" onclick="nextDeck()">
-              <div class="deck-meta"><span>04 · Food &amp; Delivery</span><span>Scroll or click →</span></div>
-              <h3>Khana Peena Ghar Se</h3>
-              <p>Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p>
-              <ul>
-                <li>Local discovery &amp; mobile-first ordering flow</li>
-                <li>Account access controls &amp; clean backups</li>
-              </ul>
-              <a class="deck-url" href="https://khanapeenagharse.in" target="_blank" rel="noopener" onclick="event.stopPropagation()">khanapeenagharse.in ↗</a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GROW -->
-  <section class="wrap g" id="grow">
-    <div class="head">
-      <p class="tag">Grow</p>
-      <h2>Visibility you can measure</h2>
-      <p>We report enquiries, traffic and Search Console progress cleanly. We never promise rankings or AI citations.</p>
-    </div>
-    <div class="grid">
-      <div class="card"><h3>Website creation</h3><p>Fast, mobile-first sites with clear enquiry paths, schema markup, and security defaults configured from day one.</p></div>
-      <div class="card"><h3>Search visibility</h3><p>SEO, plus answer and generative engine optimisation: clear pages, local listings, and structured content search and AI tools can cite.</p></div>
-      <div class="card"><h3>Performance marketing</h3><p>Search and social campaigns wired with conversion tracking so you see what each dollar produces.</p></div>
-    </div>
-    <div class="btns" style="justify-content:flex-start;margin-top:24px"><a class="btn" href="/grow">See full Grow scope →</a></div>
-  </section>
-
-  <!-- SECURE -->
-  <div class="band s deferred-section" id="secure">
-    <section class="wrap">
-      <div class="head">
-        <p class="tag">Secure</p>
-        <h2>Security built into growth</h2>
-        <p>More visibility also attracts more phishing, impersonation, and account takeovers. Our Digital Security Audit covers that cleanly.</p>
-      </div>
-      <div class="grid steps">
-        <div class="card"><h3>Audit</h3><p>Business accounts, email DNS (SPF/DKIM/DMARC), cloud sharing, and third-party access, with a written report.</p></div>
-        <div class="card"><h3>Harden</h3><p>Two-factor login, email authentication, backups, and permission clean-up across your team.</p></div>
-        <div class="card"><h3>Maintain</h3><p>Ongoing reviews, client portal tracking, and rapid support when something looks wrong.</p></div>
-      </div>
-      <div class="btns" style="justify-content:flex-start;margin-top:24px"><a class="btn" href="/dsa">Explore Digital Security Audit →</a></div>
-    </section>
-  </div>
-
-  <!-- PLANS (USD) -->
-  <section class="wrap deferred-section" id="plans">
-    <div class="head">
-      <p class="tag g">Plans (USD)</p>
-      <h2>Start where you are</h2>
-      <p>Billed in USD for worldwide clients. Direct ad spend and applicable taxes are extra.</p>
-    </div>
-    <div class="grid">
-      <div class="card door s">
-        <p class="tag">Security check</p>
-        <h3>One-Time Audit</h3>
-        <p class="price">$149 <small>one-time</small></p>
-        <ul>
-          <li>Up to 3 business accounts</li>
-          <li>2FA setup and session review</li>
-          <li>Written findings report</li>
-        </ul>
-        <a class="btn" href="/dsa">Get started</a>
-      </div>
-      <div class="card door feature g">
-        <p class="tag">New business</p>
-        <h3>Secure Launch</h3>
-        <p class="price">Custom <small>from $499 · quoted per site</small></p>
-        <ul>
-          <li>Custom mobile-first website</li>
-          <li>SPF, DKIM, DMARC email protection</li>
-          <li>2FA, backups, and SEO basics</li>
-        </ul>
-        <a class="btn grow-solid" href="#contact">Request a quote</a>
-      </div>
-      <div class="card door g">
-        <p class="tag">Ongoing</p>
-        <h3>Grow + Protect</h3>
-        <p class="price">$199+ <small>per month</small></p>
-        <ul>
-          <li>Search visibility (SEO, AEO, GEO)</li>
-          <li>Performance ad management</li>
-          <li>Monthly security hygiene</li>
-        </ul>
-        <a class="btn" href="#contact">Talk to us</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- INVESTIGATE (SEPARATE FORENSICS) -->
-  <section class="wrap i deferred-section" id="investigate">
-    <div class="card door">
-      <p class="tag">Investigate · Independent Forensics Practice</p>
-      <h2>Digital forensics and cyber investigation</h2>
-      <p>ISO/IEC 27037 and NIST SP 800-72 evidence handling, SHA-256 hash verification, and Section 63(4)(c) BSA 2023 (formerly Sec 65B) certification for advocates, individuals, and organisations. Forensic engagements are handled separately from growth and marketing work, with a conflict check before we accept a case.</p>
-      <div class="pill-links">
-        <a href="/services/mobile-forensics">Mobile Forensics</a>
-        <a href="/services/upi-fraud">UPI &amp; Financial Fraud</a>
-        <a href="/services/corporate-ip-theft">Corporate IP Theft</a>
-        <a href="/services/email-social-forensics">Email &amp; Social Forensics</a>
-        <a href="/services/computer-forensics">Computer Forensics</a>
-        <a href="/services/data-recovery">Data Recovery</a>
-        <a href="/services/drone-iot-forensics">Drone &amp; IoT Forensics</a>
-        <a href="/services/vehicle-forensics">Vehicle Forensics</a>
-        <a href="/services/ai-deepfake-detection">AI &amp; Deepfake Detection</a>
-        <a href="/services/section-63-bsa-certificate">Section 63 BSA Certificate</a>
-      </div>
-      <div class="pill-links" style="margin-top:12px">
-        <a href="/guides/section-63-bsa-2023">Guide: Section 63 BSA 2023</a>
-        <a href="/guides/chain-of-custody-hashes">Guide: Chain of Custody &amp; Hashes</a>
-        <a href="/guides/bnss-2023-digital-evidence">Guide: BNSS 2023 Evidence</a>
-        <a href="/chandigarh">Chandigarh Practice</a>
-        <a href="/delhi">Delhi NCR Practice</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ENQUIRY FORM -->
+<div class="rest">
+<section id="services"><div class="grid">
+<a class="card" href="/grow"><h3>Grow ↗</h3><p>Websites, search, marketing and technical support.</p></a>
+<a class="card" href="/secure"><h3>Secure ↗</h3><p>Account protection and business email audits.</p></a>
+<a class="card" href="/investigate"><h3>Investigate ↗</h3><p>Independent digital forensics and evidence review.</p></a>
+</div></section>
+<section class="clients"><div class="head"><span class="tag">Platforms &amp; businesses</span><h2>Built for real brands.</h2><p>Scroll through four client projects.</p></div><div>
+<article class="brand-scroll-card" style="--n:0"><span class="scroll-index">01 · Digital Platform</span><h3>Shoonaya</h3><p>Technical SEO/AEO architecture, structured knowledge pages, domain email authentication, and cloud console hardening.</p><ul><li>SEO, AEO &amp; structured JSON-LD knowledge graph</li><li>SPF, DKIM &amp; DMARC + cloud 2FA</li></ul><a class="deck-url" href="https://shoonaya.com" target="_blank" rel="noopener">shoonaya.com ↗</a></article>
+<article class="brand-scroll-card" style="--n:1"><span class="scroll-index">02 · Handmade E-Commerce</span><h3>SaPrié</h3><p>Mobile-first storefront setup, clean product discovery metadata, admin 2FA enforcement, and DNS/domain protection.</p><ul><li>Fast mobile storefront &amp; product search metadata</li><li>Admin 2FA &amp; registrar/DNS hygiene</li></ul><a class="deck-url" href="https://saprie.in" target="_blank" rel="noopener">saprie.in ↗</a></article>
+<article class="brand-scroll-card" style="--n:2"><span class="scroll-index">03 · Industrial &amp; Panels</span><h3>Om Electrical Works</h3><p>PAN-India B2B search positioning for industrial panels and motor repair, paired with clear enquiry capture and domain hygiene.</p><ul><li>PAN-India B2B search visibility &amp; lead capture</li><li>Business email &amp; account protection</li></ul><a class="deck-url" href="https://omelectricalworks.in" target="_blank" rel="noopener">omelectricalworks.in ↗</a></article>
+<article class="brand-scroll-card" style="--n:3"><span class="scroll-index">04 · Food &amp; Delivery</span><h3>Khana Peena Ghar Se</h3><p>Local search visibility, fast mobile ordering experience, and account protection for homemade food and achar delivery.</p><ul><li>Local discovery &amp; mobile-first ordering</li><li>Account access controls &amp; clean backups</li></ul><a class="deck-url" href="https://khanapeenagharse.in" target="_blank" rel="noopener">khanapeenagharse.in ↗</a></article>
+</div></section>
+<section class="wrap" style="padding:56px 0"><small>Why SatyaDigi</small><h2>One team, clear responsibilities.</h2><p>Keep ownership of your accounts as we build and protect your online presence. Forensic work follows a separate, confidential intake process.</p><div class="btns"><a class="btn" href="/plans">Compare plans →</a><a class="btn" href="/insights">Read our guides →</a></div></section>
+  <!-- ENQUIRY CTA -->
   <section class="wrap deferred-section" id="contact">
-    <div class="head">
-      <p class="tag s">Confidential Enquiry</p>
-      <h2>Tell us what you need</h2>
-      <p>For Grow, Security Audits, or Digital Forensics. Please do not send passwords or sensitive evidence files in this initial form.</p>
-    </div>
-    <div class="form-box">
-      <div id="query-form-fields">
-        <div class="form-row">
-          <div class="field">
-            <label for="f-name">Your Name *</label>
-            <input type="text" id="f-name" placeholder="Full name" required>
-          </div>
-          <div class="field">
-            <label for="f-org">Organisation (optional)</label>
-            <input type="text" id="f-org" placeholder="Business or law firm">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="f-email">Email Address *</label>
-            <input type="email" id="f-email" placeholder="you@company.com" required>
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone / WhatsApp (optional)</label>
-            <input type="tel" id="f-phone" placeholder="+91 / +1 ...">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="f-type">I Am Enquiring As *</label>
-            <select id="f-type" required>
-              <option value="">Select one</option>
-              <option>Business / SME Owner</option>
-              <option>Advocate / Law Firm</option>
-              <option>Individual</option>
-              <option>Corporate / Enterprise</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-service">Area / Service *</label>
-            <select id="f-service" required>
-              <option value="">Select a service</option>
-              <option>Grow — Secure Launch (Website + Security)</option>
-              <option>Grow — Search Visibility (SEO, AEO, GEO)</option>
-              <option>Grow — Performance Marketing</option>
-              <option>Grow + Protect ($199+/mo)</option>
-              <option>Secure — Digital Security Audit</option>
-              <option>Investigate — Mobile Forensics</option>
-              <option>Investigate — UPI &amp; Financial Fraud</option>
-              <option>Investigate — Corporate IP Theft</option>
-              <option>Investigate — AI &amp; Deepfake Detection</option>
-              <option>Investigate — Section 63 BSA (65B) Certificate</option>
-              <option>Not Sure — Please Advise</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-urgency">Timeline</label>
-          <select id="f-urgency">
-            <option value="">Select timeline</option>
-            <option>Standard (5–10 days)</option>
-            <option>Priority (2–4 days)</option>
-            <option>Emergency (within 48 hours)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-desc">Brief Summary *</label>
-          <textarea id="f-desc" placeholder="Describe your website, audit, or forensic requirement briefly." required></textarea>
-        </div>
-        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden" aria-hidden="true">
-          <label for="f-website">Website</label>
-          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-        <p class="form-note">🔒 Protected by strict confidentiality and NDA-first intake. <strong>Lawful Mandate Only:</strong> SatyaDigi strictly declines requests for unauthorised device access, covert phone monitoring, or hacking under the IT Act 2000 &amp; BNS 2023.</p>
-        <button type="button" class="btn solid form-submit" onclick="submitQuery()">Submit Enquiry →</button>
+    <div class="card" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div>
+        <p class="tag s">Confidential Enquiry</p>
+        <h2>Tell us what you need</h2>
+        <p style="color:var(--muted);max-width:52ch">For Grow, Security Audits, or Digital Forensics. Protected by strict confidentiality and NDA-first intake.</p>
       </div>
-      <div class="form-success" id="form-success">
-        <h3>Enquiry received.</h3>
-        <p style="margin-top:8px;color:var(--muted)">Thank you. We will respond to <strong id="success-email" style="color:#fff"></strong> within 24 hours, or email <a href="mailto:info@satyadigi.com" style="color:var(--secure)">info@satyadigi.com</a> directly.</p>
+      <div class="btns" style="margin-top:0">
+        <a class="btn solid" href="/contact">Start an enquiry →</a>
+        <a class="btn" href="mailto:info@satyadigi.com">info@satyadigi.com</a>
       </div>
     </div>
   </section>
-</main>
+</div></main>
 
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
         <div class="foot-title">SatyaDigi Forensics Limited</div>
-        <p>Grow online, stay secure, and investigate with court-ready digital forensics. Serving businesses worldwide and legal clients across Chandigarh, Delhi NCR, and pan-India.</p>
+        <p>Grow online, stay secure, and investigate with court-ready digital forensics. Serving businesses worldwide and legal clients across India.</p>
       </div>
       <div>
         <div class="foot-title">Grow &amp; Secure</div>
         <div class="foot-links">
           <a href="/grow">SatyaDigi Grow</a>
-          <a href="/dsa">Digital Security Audit</a>
-          <a href="/guides/dpdpa-2023-sme-checklist">DPDPA 2023 Checklist</a>
+          <a href="/secure">Security services</a>
+          <a href="/insights">Insights &amp; guides</a>
           <a href="/client.html">Client Portal</a>
         </div>
       </div>
@@ -626,95 +255,79 @@ footer{border-top:1px solid var(--border);padding:36px 0;font:13px var(--mono);c
         <div class="foot-title">Company</div>
         <div class="foot-links">
           <a href="/about">About &amp; Standards</a>
-          <a href="/chandigarh">Chandigarh</a>
-          <a href="/delhi">Delhi NCR</a>
           <a href="mailto:info@satyadigi.com">info@satyadigi.com</a>
         </div>
       </div>
     </div>
     <div class="foot-bottom">
-      <div>© 2026 SatyaDigi Forensics Limited · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Engagement</a></div>
+      <div>© 2026 SatyaDigi Forensics Limited · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Engagement</a> · <a href="#cookies" onclick="if(window.sdOpenConsent)window.sdOpenConsent();return false;">Cookie Preferences</a></div>
       <div><a href="https://x.com/SatyaDigi_SFL" target="_blank" rel="noopener">𝕏 @SatyaDigi_SFL</a> · <a href="https://www.linkedin.com/company/satyadigi/" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
   </div>
 </footer>
 
-<script>
-let deckIdx = 0;
-function setDeck(i) {
-  deckIdx = i;
-  const cards = document.querySelectorAll('#client-deck .deck-card');
-  const btns = document.querySelectorAll('.deck-controls .deck-btn');
-  cards.forEach((c, idx) => c.setAttribute('data-pos', (idx - deckIdx + cards.length) % cards.length));
-  btns.forEach((b, idx) => b.classList.toggle('active', idx === deckIdx));
-}
-function nextDeck() { setDeck((deckIdx + 1) % 4); }
-(function(){
-  const track = document.querySelector('.deck-scroll-track');
-  if (!track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let ticking = false;
-  function updateOnScroll() {
-    ticking = false;
-    if (window.innerWidth <= 720) return;
-    const rect = track.getBoundingClientRect();
-    const scrollable = track.offsetHeight - window.innerHeight;
-    if (scrollable <= 0) return;
-    const progress = Math.min(0.999, Math.max(0, -rect.top / scrollable));
-    const targetIdx = Math.floor(progress * 4);
-    if (targetIdx !== deckIdx) setDeck(targetIdx);
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(updateOnScroll);
-    }
-  }, { passive: true });
-})();
 
-async function submitQuery() {
-  const name = document.getElementById('f-name').value.trim();
-  const org = document.getElementById('f-org').value.trim();
-  const email = document.getElementById('f-email').value.trim();
-  const phone = document.getElementById('f-phone').value.trim();
-  const clientType = document.getElementById('f-type').value;
-  const service = document.getElementById('f-service').value;
-  const urgency = document.getElementById('f-urgency').value;
-  const description = document.getElementById('f-desc').value.trim();
-  const website = document.getElementById('f-website')?.value || '';
-
-  if (!name || !email || !clientType || !service || !description) {
-    alert('Please fill in all required fields before submitting.');
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert('Please enter a valid email address.');
-    return;
-  }
-
-  const btn = document.querySelector('.form-submit');
-  btn.textContent = 'Submitting...';
-  btn.disabled = true;
-
-  try {
-    const res = await fetch('/.netlify/functions/submit-query', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, org, email, phone, clientType, service, urgency, description, website })
-    });
-    const data = await res.json();
-    if (data.success) {
-      document.getElementById('query-form-fields').style.display = 'none';
-      document.getElementById('success-email').textContent = email;
-      document.getElementById('form-success').style.display = 'block';
-    } else {
-      throw new Error(data.error || 'Submission failed');
-    }
-  } catch (err) {
-    btn.textContent = 'Submit Enquiry →';
-    btn.disabled = false;
-    alert(err.message || 'Unable to submit right now. Please email info@satyadigi.com.');
+<script type="module">
+if(location.protocol==='file:'){
+  document.querySelector('form').action='https://satyadigi.com/grow/scan'
+  for(const link of document.querySelectorAll('a[href^="/"]')){
+    const [path,anchor]=link.getAttribute('href').split('#')
+    link.href=(path==='/'?'index.html':path.slice(1)+(path.endsWith('.html')?'':'.html'))+(anchor?'#'+anchor:'')
   }
 }
+const domainField=document.getElementById('domain')
+domainField.addEventListener('input',()=>domainField.setCustomValidity(''))
+domainField.form.addEventListener('submit',event=>{
+  const raw=domainField.value.trim()
+  try{
+    const url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)
+    const host=url.hostname.replace(/\.$/,'')
+    if(url.username || url.password || host.length>253 ||
+       !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(host)) throw Error()
+    domainField.value=host
+  }catch{
+    event.preventDefault()
+    domainField.setCustomValidity('Enter a website domain like example.com or paste its full URL.')
+    domainField.reportValidity()
+  }
+})
+import {createArtwork} from '/assets/gold-art.js'
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),buttons=[...document.querySelectorAll('.rail button')]
+const staticView=matchMedia('(prefers-reduced-motion:reduce), (max-height:610px)')
+const chapters=[
+ ['01 / Discoverability','Grow online.','Stay secure.','See how search engines read your website and check your domain’s email protection.'],
+ ['02 / Email security','Protect your','domain.','Check the public DNS records that help mail providers recognise messages from your business.'],
+ ['03 / Digital forensics','Trace the','evidence.','When something goes wrong, our forensic team can help preserve digital evidence and reconstruct what happened.']]
+const paint=createArtwork(c)
+let active=-1
+function draw(progress){
+ const current=Math.round(progress)
+ if(active!==current){
+ active=current
+ const [label,title,line,copy]=chapters[current]
+ $('#chapter').textContent=label;$('h1').innerHTML=title+'<br><em>'+line+'</em>';$('p').textContent=copy
+ $('form').hidden=current===2
+ $('form').style.display=current===2?'none':'flex';
+ $('#more').hidden=current!==2
+ buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
+ }
+ paint(progress)
+}
+const track=$('.story'),stage=$('.stage')
+function range(){return track.offsetHeight-stage.offsetHeight}
+let pending=false,shown=0
+function update(){
+ pending=false
+ if(staticView.matches){draw(Math.max(0,active));return}
+ const goal=Math.min(2,Math.max(0,-2*track.getBoundingClientRect().top/range()))
+ shown=Math.abs(goal-shown)<.002?goal:shown+(goal-shown)*.24
+ draw(shown)
+ if(shown!==goal){pending=true;requestAnimationFrame(update)}
+}
+buttons.forEach((el,i)=>el.onclick=()=>staticView.matches?draw(i):scrollTo({top:track.offsetTop+range()*i/2,behavior:'smooth'}))
+addEventListener('scroll',()=>{if(!pending&&!staticView.matches){pending=true;requestAnimationFrame(update)}})
+addEventListener('resize',update);staticView.onchange=update;update()
 </script>
+<script defer src="/assets/consent.js"></script>
 </body>
 </html>

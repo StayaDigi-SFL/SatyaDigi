@@ -8,11 +8,14 @@ const connections = new Map();
  * Configured for serverless functions (short idle timeout, SSL required).
  */
 function getDb(envVar = 'DATABASE_URL') {
-  const url = process.env[envVar];
+  const effectiveVar = (envVar === 'DSA_DATABASE_URL' && !process.env.DSA_DATABASE_URL && process.env.DATABASE_URL)
+    ? 'DATABASE_URL'
+    : envVar;
+  const url = process.env[effectiveVar];
   if (!url) {
     throw new Error(`${envVar} environment variable not set.`);
   }
-  if (!connections.has(envVar)) {
+  if (!connections.has(effectiveVar)) {
     const isLocal = url.includes('localhost') || url.includes('127.0.0.1');
     const client = postgres(url, {
       ssl: isLocal ? false : 'require',
@@ -21,9 +24,9 @@ function getDb(envVar = 'DATABASE_URL') {
       connect_timeout: 10,
       prepare: false, // Required for Supabase Transaction Pooler (port 6543)
     });
-    connections.set(envVar, client);
+    connections.set(effectiveVar, client);
   }
-  return connections.get(envVar);
+  return connections.get(effectiveVar);
 }
 
 module.exports = { getDb };

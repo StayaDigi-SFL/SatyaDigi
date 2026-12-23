@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGPDRCGF"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Free Website SEO &amp; Email Security Scan | SatyaDigi</title>
+<meta name="description" content="Run a free instant snapshot of your website SEO, AI discoverability, and domain email security (MX, SPF, DMARC, DKIM) with evidence-based findings.">
+<link rel="canonical" href="https://satyadigi.com/grow/scan">
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Free Website SEO &amp; Email Security Scan | SatyaDigi">
+<meta property="og:description" content="Instant evidence-based check for website SEO, structured data, and domain email security (SPF, DMARC, DKIM, MX).">
+<meta property="og:url" content="https://satyadigi.com/grow/scan">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://satyadigi.com/og-image.png">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500&family=Montserrat:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://satyadigi.com/grow/scan#app",
+      "name": "SatyaDigi Free Website & Email Security Scanner",
+      "url": "https://satyadigi.com/grow/scan",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web",
+      "provider": { "@id": "https://satyadigi.com/#organization" },
+      "description": "Evidence-based technical snapshot checking website SEO, structured data, and domain email security (MX, SPF, DMARC, DKIM)."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://satyadigi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Grow", "item": "https://satyadigi.com/grow" },
+        { "@type": "ListItem", "position": 3, "name": "Free Domain Scanner", "item": "https://satyadigi.com/grow/scan" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#1a1a1a;--bg2:#222;--border:rgba(255,255,255,.1);--border2:rgba(255,255,255,.22);--ivory:#fff;--muted:rgba(255,255,255,.68);--grow:#9BE3B0;--secure:#8FC7FF;--warn:#F3C88B;--fail:#ff8a80;--serif:'EB Garamond',Georgia,serif;--display:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--mono:'DM Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ivory);font:19px/1.6 var(--serif)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--grow);outline-offset:3px}
+.wrap{max-width:100%;margin:0;padding:0 24px}
+header{position:sticky;top:0;background:rgba(26,26,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:20}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.logo{font:700 18px var(--sans);letter-spacing:.2em}
+.links{display:flex;gap:22px;font:500 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap;align-items:center}
+.links a:hover{color:#fff}
+.nav-cta{border:1px solid var(--border2);padding:8px 16px;border-radius:999px;color:var(--ivory)}
+
+main{padding:52px 0 72px}
+.eyebrow{display:inline-block;width:fit-content;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--grow) 11%,rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--grow) 30%,rgba(255,255,255,.1));font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--grow);margin-bottom:14px}
+h1{font:700 clamp(32px,5vw,54px)/1.08 var(--sans);margin-bottom:12px;max-width:18ch}
+h1 em{font:italic 600 1.06em var(--display);color:var(--grow)}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:32px}
+
+.scan-box{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:32px}
+.form-grid{display:grid;grid-template-columns:1.35fr 1.15fr 1fr auto;gap:14px;align-items:end}
+.field label{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap;font:11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;height:16px}
+.field .tick{color:var(--grow);font-weight:700;opacity:0;transform:scale(.5);transition:opacity .2s ease,transform .25s cubic-bezier(.2,1.4,.4,1)}
+.field.is-valid .tick{opacity:1;transform:scale(1)}
+.field.is-valid input,.field.is-valid select{border-color:rgba(155,227,176,.55)}
+.field input,.field select{width:100%;height:46px;background:var(--bg);border:1px solid var(--border2);border-radius:999px;padding:0 20px;color:var(--ivory);font:16px/44px var(--serif);transition:border-color .2s ease;-webkit-appearance:none;appearance:none}
+.field select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23ffffff' stroke-opacity='.65' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.btn{font:600 13px var(--sans);letter-spacing:.04em;height:46px;padding:0 22px;border-radius:999px;border:none;background:var(--grow);color:#111;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
+.btn:active,.nav-cta:active,.f-btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--border2)}
+.btn.sm{padding:8px 14px;font-size:11.5px}
+.btn:disabled{opacity:.6;cursor:wait}
+.trust-line{font:12.5px var(--mono);color:var(--muted);margin-top:14px}
+#scan-outage{margin-top:16px;padding:18px;border:1px solid var(--border2);border-radius:14px;color:var(--ivory)}
+#scan-outage strong,#scan-outage a{color:var(--grow)}
+#scan-outage p{margin:4px 0 8px;color:var(--muted)}
+.err-box{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:rgba(255,138,128,.12);border:1px solid rgba(255,138,128,.35);color:var(--fail);font:13px var(--mono)}
+.ok-box{display:none;margin-top:12px;padding:12px 16px;border-radius:10px;background:rgba(155,227,176,.12);border:1px solid rgba(155,227,176,.35);color:var(--grow);font:13px var(--mono)}
+
+.results{display:none}
+.score-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;margin-bottom:24px}
+.score-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px}
+.tag{display:inline-block;width:fit-content;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--secure);margin-bottom:10px}
+.score-num{font:700 44px/1 var(--sans);color:#fff;margin-bottom:6px}
+.score-num small{font:400 16px var(--mono);color:var(--muted)}
+.findings{display:grid;gap:14px;margin-bottom:24px}
+.finding{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:14px;padding:20px 22px}
+.finding.fail{border-left-color:var(--fail)}
+.finding.pass{border-left-color:var(--grow)}
+.finding-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.finding h3{font:600 22px var(--display)}
+.badge{font:11px var(--mono);padding:3px 10px;border-radius:999px;text-transform:uppercase}
+.badge.fail{background:rgba(255,138,128,.15);color:var(--fail)}
+.badge.warn{background:rgba(243,200,139,.15);color:var(--warn)}
+.badge.pass{background:rgba(155,227,176,.15);color:var(--grow)}
+.finding p{font:16px/1.5 var(--serif);color:var(--muted);margin-top:4px}
+.finding code{font:12.5px var(--mono);color:#fff;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;word-break:break-word}
+
+.unlock-box{background:linear-gradient(145deg,rgba(155,227,176,.09),rgba(143,199,255,.06));border:1px solid rgba(155,227,176,.3);border-radius:16px;padding:28px;margin-bottom:24px}
+.unlock-row{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.magic-form{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.magic-form input{flex:1;min-width:210px;background:var(--bg);border:1px solid var(--border2);border-radius:999px;padding:11px 16px;color:#fff;font:15px var(--serif)}
+.full-report{display:none;margin-top:24px}
+.report-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.filters{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--border);flex-wrap:wrap}
+.f-slider{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:999px;background:var(--grow);transition:transform .28s cubic-bezier(.2,.85,.25,1),width .28s cubic-bezier(.2,.85,.25,1);pointer-events:none;z-index:0}
+.f-btn{position:relative;z-index:1;font:11.5px var(--mono);padding:6px 13px;border-radius:999px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:color .2s ease,transform .15s ease}
+.f-btn.active{color:#111;font-weight:500}
+.disclaimer{margin:28px 0 32px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font:12px/1.6 var(--mono);color:var(--muted)}
+
+footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);color:var(--muted)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.form-grid,.score-grid,.unlock-row{grid-template-columns:1fr}}
+@media print{
+  header,footer,.scan-box,.unlock-box,.filters,.report-actions{display:none !important}
+  body{background:#fff;color:#111}
+  .score-card,.finding{background:#fff;color:#111;border-color:#ccc}
+  .finding p,.score-card p{color:#333}
+  .score-num{color:#111}
+}
+@media screen {
+  main.wrap{padding-block:clamp(30px,5vw,76px)}
+  main .lead{max-width:60ch}
+  #support{padding:40px 0;border-top:1px solid var(--border)}
+  #support small,#support summary span{font:12px var(--mono);letter-spacing:.12em;color:var(--accent)}
+  #support h2{font-size:clamp(32px,4vw,54px);margin:12px 0}
+  #support p{color:var(--muted);max-width:70ch;margin:0 0 26px}
+  #support details{border-top:1px solid var(--border2)}
+  #support summary{display:grid;grid-template-columns:36px 1fr auto 24px;gap:16px;align-items:center;cursor:pointer;padding:22px 0;list-style:none}
+  #support summary::-webkit-details-marker{display:none}
+  #support summary:after{content:'+';font-size:24px;color:var(--accent)}
+  #support [open] summary:after{content:'−'}
+  #support strong{font:normal clamp(22px,2.2vw,32px) Georgia}
+  #support b{font:15px Arial}
+  #support details div{padding:0 4% 28px}
+  #support h3{font:normal 19px/1.5 Arial;margin-bottom:8px}
+  #support summary:hover,#support [open] strong,.help-path a,#support a,.trust-line a{color:var(--accent)}
+  .help-path{margin-block:20px;display:flex;gap:12px;flex-wrap:wrap}
+  #support .terms{border-top:1px solid var(--border2);padding-top:18px;font-size:14px}
+  #support .faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:16px;font:normal clamp(18px,2vw,24px)/1.35 Georgia}
+  #support .faq-list summary span{font:inherit;letter-spacing:normal;color:inherit}
+  #support .faq-list summary code{font:13px var(--mono);color:var(--accent);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px}
+  #support .faq-list summary:after{flex-shrink:0}
+  #support .faq-list details p{margin:0 0 22px;max-width:72ch}
+  @media(prefers-reduced-motion:no-preference){
+    #scan-btn{will-change:transform;transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+  }
+  @media(max-width:640px){
+    #support summary{grid-template-columns:24px 1fr 18px;gap:8px}
+    #support b{grid-column:2}
+    #support summary:after{grid-area:1/3}
+    body>header{position:static}
+    #scan-btn{width:100%;justify-content:center}
+    .scan-box{padding:18px}
+  }
+}
+@media print{#support,.help-path{display:none}}
+</style>
+<link rel="stylesheet" media="screen" href="../assets/midnight.css">
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/assets/assessment.css"><style>
+.staff-preview .sd-nav,.staff-preview main> :not(#results),.staff-preview footer,.staff-preview [data-owner],.staff-preview #proposal{display:none!important}
+.staff-preview main.wrap{padding-top:20px}
+</style>
+</head>
+<body>
+<nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
+  <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
+    <div class="sd-menu"><a href="/grow/website-development">Websites</a><a href="/grow/seo-services">SEO services</a><a href="/grow/ai-search-optimisation">AI visibility</a><a href="/grow/performance-marketing">Marketing</a><a href="/grow/technical-support">Technical support</a><a href="/grow/website-maintenance">Monthly support</a><a href="/grow/scan">Free domain scanner</a><a href="/tools">All free tools</a><a href="/grow#plans">Grow plans</a></div></div>
+  <div class="sd-drop"><a href="/secure">Secure</a><button aria-expanded="false" aria-label="Secure services">⌄</button>
+    <div class="sd-menu"><a href="/secure/digital-security-audit">Security audit</a><a href="/secure/email-security">Email security</a><a href="/secure/domain-protection">Domain protection</a><a href="/secure/business-security-audit">Business audit</a><a href="/secure/managed-cyber-hygiene">Managed cyber hygiene</a><a href="/secure#plans">Secure plans</a></div></div>
+  <div class="sd-drop"><a href="/investigate">Investigate</a><button aria-expanded="false" aria-label="Investigate services">⌄</button>
+    <div class="sd-menu"><a href="/investigate#forensics">Digital forensics</a><a href="/investigate#cyber">Cyber investigations</a><a href="/investigate#evidence">Electronic evidence</a><a href="/investigate#plans">Confidential quotes</a></div></div>
+  <a href="/plans">Plans</a><a href="/about">About</a><a href="/client.html">Login</a><a class="sd-contact" href="/contact">Contact ↗</a></div></nav>
+
+<main class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <span class="eyebrow"><a href="/grow">← Back to Grow</a> / <a href="/tools">Free tools</a> / <a href="/methodology">Methodology</a></span>
+    <span id="grow-account-pill" class="eyebrow" style="display:none;color:var(--ivory);text-transform:none;letter-spacing:.04em"></span>
+  </div>
+  <h1>Check your website<br>and <em>email security.</em></h1>
+  <p class="lead">See four category scores, see the evidence and find out what to fix first. Only your domain is required.</p>
+
+  <section id="scan" class="scan-box" aria-label="Domain scanner">
+    <div class="form-grid">
+      <div class="field">
+        <label for="s-domain">Website Domain *</label>
+        <input type="text" id="s-domain" placeholder="example.com" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="s-email">Business Email (optional)</label>
+        <input type="email" id="s-email" placeholder="you@company.com">
+      </div>
+      <div class="field">
+        <label for="s-type">Business Type (optional)</label>
+        <select id="s-type">
+          <option value="">Select category</option>
+          <option>Local business</option>
+          <option>Professional services</option>
+          <option>E-commerce</option>
+          <option>B2B / Industrial</option>
+          <option>SaaS / Startup</option>
+          <option>Non-profit</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn" id="scan-btn" onclick="runScan()">Scan Domain →</button>
+      </div>
+    </div>
+    <p class="trust-line">We check public website and DNS records. No password needed. <a href="#support">Need help with a fix? ↓</a></p>
+    <div class="err-box" role="alert" id="err-box"></div>
+    <div id="scan-outage" hidden role="status">
+      <strong>Assessment temporarily unavailable</strong>
+      <p>Please try again shortly. Your details are still in the form.</p>
+      <a href="/contact">Contact SatyaDigi →</a>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-live="polite">
+    <div id="health"></div>
+    <div id="proposal"></div>
+    <div id="teaser-wrap">
+      <h2 style="font:600 28px var(--display);margin-bottom:14px">What to fix first</h2>
+      <div class="findings" id="r-findings"></div>
+    </div>
+
+
+    <div class="unlock-box" id="unlock-box">
+      <div class="unlock-row">
+        <div>
+          <span class="tag" style="color:var(--grow)">Complete Technical Report</span>
+          <h3 style="font:600 26px var(--display);margin-bottom:6px"><span id="unlock-count">View the complete assessment</span></h3>
+          <p id="access-note" style="color:var(--muted);font-size:16px">For help accessing your report, contact info@satyadigi.com.</p>
+          <div class="magic-form" style="display:none">
+            <input type="email" id="u-email" placeholder="you@company.com">
+            <button type="button" class="btn" id="magic-btn" onclick="requestMagicLink()">Send Magic Link →</button>
+          </div>
+          <div class="ok-box" id="u-ok"></div>
+          <div class="err-box" id="u-err"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <div id="google-btn-wrap"></div>
+          <a class="btn ghost sm" href="/contact?service=review">Request a technical review →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="full-report" id="full-report">
+      <div class="report-bar">
+        <div>
+          <span class="tag" style="color:var(--grow)">Unlocked Full Report</span>
+          <h2 style="font:600 30px var(--display)" id="fr-title">Complete Technical Breakdown</h2>
+          <p id="fr-cat-summary" style="color:var(--muted);font:12.5px var(--mono);margin-top:6px"></p>
+        </div>
+        <a data-owner href="/client.html">Client portal ↗</a>
+        <div class="report-actions" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn sm" data-owner onclick="rescanCurrent()">↻ Rescan</button>
+          <button type="button" class="btn ghost sm" onclick="window.print()">Download / Print PDF</button>
+          <button type="button" class="btn ghost sm" id="share-btn" data-owner onclick="shareAction()">Share 7-Day Link</button>
+          <button type="button" data-owner class="btn ghost sm" onclick="shareAction(true)">Revoke all links</button>
+        </div>
+      </div>
+      <div class="ok-box" id="share-ok"></div>
+      <div class="filters" id="f-tabs" style="margin-bottom:16px">
+
+        <button type="button" class="f-btn active" onclick="filterChecks('all',this)">All</button>
+        <button type="button" class="f-btn" onclick="filterChecks('fail',this)">Failed</button>
+        <button type="button" class="f-btn" onclick="filterChecks('warn',this)">Warnings</button>
+        <button type="button" class="f-btn" onclick="filterChecks('pass',this)">Passed</button>
+        <button class="f-btn" onclick="filterChecks('unknown',this)">Unable to verify</button>
+        <button class="f-btn" onclick="filterChecks('info',this)">Informational</button>
+      </div>
+      <p id="filter-empty" hidden>No checks match this filter.</p><div class="findings" id="fr-checks"></div>
+    </div>
+
+    <p class="disclaimer" id="r-meta"></p>
+  </section>
+  <section id="support"><h2>Need help with a fix?</h2>
+    <div class="sd-actions"><a href="/grow#fix">One-time repair →</a><a href="/grow#maintenance">Monthly support →</a><a href="/secure#email">Email security →</a><a href="/plans">Compare all plans →</a></div>
+    <h2 style="margin-top:34px">Scanner FAQs &amp; Guides</h2>
+    <div class="faq-list">
+      <details><summary><span>What does a DMARC <code>p=reject</code> policy do?</span></summary><p>It tells receiving mail servers to reject unauthenticated emails pretending to come from your domain, blocking spoofing and phishing while protecting inbox deliverability.</p></details>
+      <details><summary><span>What is BIMI and why is it optional?</span></summary><p>Brand Indicators for Message Identification (BIMI) lets supported inboxes display your verified SVG brand logo next to authenticated emails once DMARC enforcement is active.</p></details>
+      <details><summary><span>What does AI discoverability check?</span></summary><p>It checks crawlability, structured JSON-LD identity, clear headings, and machine-readable metadata so search engines and AI assistants can accurately interpret your business.</p></details>
+      <details><summary><span>Does this scanner access private accounts or servers?</span></summary><p>No. It inspects only public HTTP HTML responses and public DNS records (MX, SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI, CAA). No login credentials are requested.</p></details>
+    </div>
+    <div class="sd-actions" style="margin-top:18px"><a href="/grow/dmarc-spf-dkim-checker">DMARC &amp; SPF guide →</a><a href="/grow/seo-ai-visibility-checker">SEO &amp; AI visibility guide →</a><a href="/grow/business-launch-checklist">Business launch checklist →</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-bottom">
+    <div>© 2026 SatyaDigi Forensics Limited · <a href="mailto:info@satyadigi.com">info@satyadigi.com</a></div>
+    <div><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="#cookies" onclick="if(window.sdOpenConsent)window.sdOpenConsent();return false;">Cookie Preferences</a></div>
+  </div>
+</footer>
+
+<script src="/assets/report-prices.js"></script><script src="/assets/assessment.js"></script>
+<script>
+let currentScanId = null;
+let currentDomain = '';
+let allUnlockedChecks = [];
+
+function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');}
+const CAT_LABELS = {
+  website_seo: 'Website SEO',
+  ai_discoverability: 'AI Discoverability',
+  web_security: 'Web Security',
+  email_security: 'Email Security',
+};
+
+async function runScan(){
+  const domain = document.getElementById('s-domain').value.trim();
+  const email = document.getElementById('s-email').value.trim();
+  const businessType = document.getElementById('s-type').value;
+  const errBox = document.getElementById('err-box');
+  const btn = document.getElementById('scan-btn');
+  if(btn.disabled)return;
+  const outage = document.getElementById('scan-outage');
+  outage.hidden = true;
+
+  errBox.style.display = 'none';
+  if(!domain){ errBox.textContent = 'Please enter a domain (e.g. example.com).'; errBox.style.display = 'block'; return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Scanning...';
+
+  try {
+    const r = await fetch('/.netlify/functions/site-scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(30000),
+      body: JSON.stringify({ domain, entry:new URLSearchParams(location.search).get("entry"), email: email || undefined, businessType: businessType || undefined })
+    });
+    if(r.status===503){outage.hidden=false;return;}
+    const raw = await r.text();
+    let d = {};
+    try { d = raw ? JSON.parse(raw) : {}; } catch {}
+    if(!r.ok || !d.success) throw new Error(d.error || 'Unable to scan this domain right now.');
+
+    if(email) document.getElementById('u-email').value = email;
+    showScoreHeader(d);
+
+    byId('proposal').replaceChildren();
+    byId('full-report').style.display='none';
+    byId('unlock-count').textContent='View all '+d.checksCount+' checks and recommended outcomes';
+    const savedJwt = d.saved && sessionToken();
+    if(savedJwt){
+      try {await unlockWithParams({scanId:d.scanId},savedJwt);return;}
+      catch(e){errBox.textContent=e.message;errBox.style.display='block';}
+    }
+
+    document.getElementById('teaser-wrap').style.display = 'block';
+    byId('unlock-box').style.display = d.saved?'block':'none';
+    if(!d.saved)byId('r-meta').textContent='Preview only. This report could not be saved. Please retry later.';
+    document.getElementById('full-report').style.display = 'none';
+
+    const fEl = document.getElementById('r-findings');
+    fEl.innerHTML = (!d.topFindings || !d.topFindings.length)
+      ? '<div class="finding pass"><h3>No confirmed priority findings</h3><p>Review any unverified checks before drawing conclusions.</p></div>'
+      : d.topFindings.map(renderCheckCard).join('');
+
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch(e) {
+    errBox.textContent = e.message;
+    errBox.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = outage.hidden ? 'Scan Domain →' : 'Try again →';
+  }
+}
+
+async function requestMagicLink(){
+  const email = document.getElementById('u-email').value.trim();
+  const okEl = document.getElementById('u-ok');
+  const errEl = document.getElementById('u-err');
+  const btn = document.getElementById('magic-btn');
+  okEl.style.display = 'none'; errEl.style.display = 'none';
+
+  if(!email){ errEl.textContent = 'Enter your business email address.'; errEl.style.display = 'block'; return; }
+  btn.disabled = true; btn.textContent = 'Sending...';
+  try {
+    const r = await fetch('/.netlify/functions/auth-request-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, scanId: currentScanId })
+    });
+    const d = await r.json();
+    if(!r.ok || !d.success) throw new Error(d.error || 'Could not send magic link.');
+    okEl.textContent = d.message;
+    okEl.style.display = 'block';
+  } catch(e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Send Magic Link →';
+  }
+}
+
+async function unlockWithParams(payload, bearer){
+  const headers = { 'Content-Type': 'application/json' };
+  if(bearer) headers.Authorization = `Bearer ${bearer}`;
+  const r = await fetch('/.netlify/functions/report-unlock', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload)
+  });
+  const d = await r.json();
+  if(!r.ok || !d.success){
+    if(r.status === 401) localStorage.removeItem('sd_grow_token');
+    throw new Error(d.error || 'Could not unlock report.');
+  }
+  if(d.portalToken) localStorage.setItem('sd_grow_token', d.portalToken);
+  fullReport(d);
+  return d;
+}
+
+document.querySelectorAll('.scan-box .field').forEach(field => {
+  const input = field.querySelector('input,select');
+  const lbl = field.querySelector('label');
+  if(!input || !lbl) return;
+  const tick = document.createElement('span');
+  tick.className = 'tick';
+  tick.textContent = '✓';
+  lbl.appendChild(tick);
+  const validate = () => {
+    const v = input.value.trim();
+    const ok = input.id === 's-domain'
+      ? /^(?:[a-z0-9-]+\.)+[a-z]{2,24}$/i.test(v.replace(/^https?:\/\//,'').split('/')[0])
+      : input.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v.length > 0;
+    field.classList.toggle('is-valid', ok);
+  };
+  input.addEventListener('input', validate);
+  input.addEventListener('change', validate);
+});
+
+async function rescanCurrent(){
+  if(!currentDomain) return;
+  document.getElementById('s-domain').value = currentDomain;
+  await runScan();
+}
+
+async function initGoogleSignIn(){
+  try {
+    const r = await fetch('/.netlify/functions/public-config');
+    const cfg = await r.json();
+    const note=document.getElementById('access-note');
+    if(cfg.emailAccess)document.querySelector('.magic-form').style.display='flex';
+    if(cfg.emailAccess||cfg.googleClientId)note.textContent='Sign in to review the evidence, print your report or share it for seven days.';
+    if(!cfg.googleClientId) return;
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.onerror=()=>{if(!cfg.emailAccess)note.textContent='Google sign-in is unavailable. Contact info@satyadigi.com for help.';};
+    s.onload = () => {
+      if(!window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: cfg.googleClientId,
+        ux_mode: 'popup',
+        callback: async (resp) => {
+          const okEl = document.getElementById('u-ok');
+          const errEl = document.getElementById('u-err');
+          okEl.style.display = 'none'; errEl.style.display = 'none';
+          try {
+            okEl.textContent = 'Verifying Google sign-in...';
+            okEl.style.display = 'block';
+            const r2 = await fetch('/.netlify/functions/auth-request-link', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'google', credential: resp.credential, scanId: currentScanId })
+            });
+            const d2 = await r2.json();
+            if(!r2.ok || !d2.portalToken) throw new Error(d2.error || 'Google sign-in failed.');
+            localStorage.setItem('sd_grow_token', d2.portalToken);
+            renderAccountPill();
+            if(currentScanId){
+              await unlockWithParams({ scanId: currentScanId }, d2.portalToken);
+            } else {
+              okEl.textContent = `Signed in as ${d2.email}. Enter a domain above to scan and view your full report.`;
+            }
+          } catch(err) {
+            okEl.style.display = 'none';
+            errEl.textContent = err.message || 'Google sign-in could not be completed.';
+            errEl.style.display = 'block';
+          }
+        }
+      });
+      window.google.accounts.id.renderButton(document.getElementById('google-btn-wrap'), { theme: 'outline', size: 'large', shape: 'pill' });
+    };
+    document.head.appendChild(s);
+  } catch{}
+}
+
+function renderAccountPill() {
+  const pill = document.getElementById('grow-account-pill');
+  const tok = localStorage.getItem('sd_grow_token');
+  if (!pill || !tok) return;
+  try {
+    const payload = JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (payload.exp && payload.exp * 1000 < Date.now()) return;
+    const label = esc(payload.name || payload.email || 'Signed in');
+    pill.innerHTML = `${label} · <a href="/client.html#work" style="color:var(--grow)">Workspace</a> · <a href="/client.html#profile" style="color:var(--grow)">Account Setup ↗</a>`;
+    pill.style.display = 'inline-block';
+  } catch {}
+}
+
+window.addEventListener('hashchange',()=>{
+  if(new URLSearchParams(location.hash.slice(1)).has('token'))location.reload();
+});
+window.addEventListener('DOMContentLoaded', async () => {
+  if(location.hash==='#staff-preview'&&window.parent!==window){
+    document.body.classList.add('staff-preview');
+    return;
+  }
+  renderAccountPill();
+  initGoogleSignIn();
+  const qs = new URLSearchParams(location.search);
+  const token = new URLSearchParams(location.hash.slice(1)).get('token') || qs.get('token');
+  const scanId = qs.get('scanId');
+  const share = qs.get('share');
+  const domainParam = qs.get('domain');
+  try {
+    if(share){
+      await unlockWithParams({ share });
+    } else if(token){
+      history.replaceState(null,'','/grow/scan?scanId='+encodeURIComponent(scanId));
+      await unlockWithParams({ token, scanId });
+      renderAccountPill();
+    } else if(scanId && sessionToken()){
+      await unlockWithParams({scanId},sessionToken());
+    } else if(scanId){
+      currentScanId=scanId;
+      byId('results').style.display='block';
+      byId('teaser-wrap').style.display='none';
+      byId('unlock-box').style.display='block';
+    } else if(domainParam){
+      document.getElementById('s-domain').value = domainParam;
+      await runScan();
+    }
+  } catch(e) {
+    const errBox = document.getElementById('err-box');
+    errBox.textContent = e.message;
+    errBox.style.display = 'block';
+  }
+});
+
+document.getElementById('s-domain').addEventListener('keydown', e => { if(e.key === 'Enter') runScan(); });
+(function(){
+  const btn = document.getElementById('scan-btn');
+  if (!btn || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+  btn.addEventListener('pointermove', (e) => {
+    if (btn.disabled) return;
+    const r = btn.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 14;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 10;
+    btn.style.transition = 'transform .08s ease-out';
+    btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  });
+  const reset = () => {
+    btn.style.transition = 'transform .32s cubic-bezier(.2,.9,.3,1)';
+    btn.style.transform = '';
+  };
+  btn.addEventListener('pointerleave', reset);
+  btn.addEventListener('pointerdown', reset);
+})();
+</script>
+<script defer src="/assets/consent.js"></script>
+</body>
+</html>

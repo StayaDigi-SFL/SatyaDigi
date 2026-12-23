@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cage Cafe — 3 Website Redesign Concepts | SatyaDigi Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0c0d10;
+      color: #f3f4f6;
+      line-height: 1.5;
+    }
+
+    /* ── SatyaDigi Pitch Toolbar ── */
+    .pitch-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 13, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pitch-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pitch-badge {
+      background: #1e3a2f;
+      color: #d9f99d;
+      border: 1px solid rgba(217, 249, 157, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .concept-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .concept-tab {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .concept-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .concept-tab.active {
+      background: #f59e0b;
+      color: #111827;
+      border-color: #f59e0b;
+    }
+    .audit-toggle {
+      appearance: none;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fcd34d;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .audit-drawer {
+      display: none;
+      background: #14161c;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 16px 24px;
+    }
+    .audit-drawer.open { display: block; }
+    .audit-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .audit-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .audit-item strong {
+      display: block;
+      font-size: 12px;
+      color: #fbbf24;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .audit-item p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    /* ── Concept Panels ── */
+    .concept-panel { display: none; }
+    .concept-panel.active { display: block; }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       CONCEPT 1: THE LOCKUP LOUNGE (Dark Industrial / Tungsten)
+       ============================================================ */
+    .c1 {
+      background: #0d0e11;
+      color: #f4f4f5;
+      position: relative;
+      overflow: hidden;
+    }
+    .c1-bars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 92px,
+        rgba(255, 255, 255, 0.035) 92px,
+        rgba(255, 255, 255, 0.035) 96px
+      );
+    }
+    .c1-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .c1-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .c1-logo span {
+      display: inline-block;
+      width: 18px;
+      height: 22px;
+      border: 2px solid #f59e0b;
+      background: repeating-linear-gradient(90deg, transparent 0 3px, #f59e0b 3px 5px);
+    }
+    .c1-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: #a1a1aa;
+    }
+    .c1-links a { color: inherit; text-decoration: none; }
+    .c1-links a:hover { color: #f59e0b; }
+    .c1-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .c1-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f4f4f5;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 11px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .c1-hero {
+      position: relative;
+      z-index: 2;
+      padding: 76px 0 64px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .c1-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+    .c1-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 76px);
+      line-height: 0.96;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+    .c1-hero p {
+      color: #a1a1aa;
+      font-size: 16px;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .c1-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .c1-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: #d4d4d8;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .c1-card-visual {
+      background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18), rgba(24, 24, 27, 0.95) 65%);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .c1-cell-frame {
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 24px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.25) 0,
+        rgba(0, 0, 0, 0.25) 36px,
+        rgba(255, 255, 255, 0.06) 36px,
+        rgba(255, 255, 255, 0.06) 40px
+      );
+    }
+    .c1-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .c1-cell-frame h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .c1-cell-frame ul {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #e4e4e7;
+    }
+    .c1-section {
+      position: relative;
+      z-index: 2;
+      padding: 56px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .c1-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .c1-section-head h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 0.04em;
+    }
+    .c1-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .c1-dish {
+      background: #16181d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .c1-veg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #86efac;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .c1-veg::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid #22c55e;
+      background: radial-gradient(circle, #22c55e 45%, transparent 48%);
+      display: inline-block;
+    }
+    .c1-dish h3 { font-size: 17px; margin-bottom: 6px; }
+    .c1-dish p { font-size: 13px; color: #a1a1aa; }
+    .c1-footer {
+      position: relative;
+      z-index: 2;
+      padding: 36px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: #a1a1aa;
+    }
+
+    /* ============================================================
+       CONCEPT 2: NEON CELLBLOCK (Gen-Z / Instagram-First)
+       ============================================================ */
+    .c2 {
+      background: #090b14;
+      color: #f8fafc;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+    .c2-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+    .c2-logo {
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .c2-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(251, 146, 60, 0.4);
+    }
+    .c2-hero {
+      padding: 56px 0 64px;
+      text-align: center;
+      background: radial-gradient(ellipse at top, rgba(249, 115, 22, 0.16), transparent 60%);
+    }
+    .c2-hero h1 {
+      font-size: clamp(40px, 5.6vw, 66px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 14px auto 18px;
+    }
+    .c2-hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #fb923c, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .c2-hero p {
+      color: #94a3b8;
+      max-width: 580px;
+      margin: 0 auto 28px;
+      font-size: 16px;
+    }
+    .c2-cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .c2-btn-primary {
+      background: linear-gradient(90deg, #f97316, #eab308);
+      color: #090b14;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .c2-btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .c2-bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+    .c2-bento-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .c2-bento-card.highlight {
+      border-color: rgba(251, 146, 60, 0.45);
+      background: linear-gradient(145deg, rgba(249, 115, 22, 0.14), rgba(15, 23, 42, 0.8));
+    }
+    .c2-bento-card span.kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fb923c;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .c2-bento-card h3 { font-size: 20px; margin-bottom: 6px; }
+    .c2-bento-card p { font-size: 13.5px; color: #94a3b8; }
+    .c2-strip {
+      margin-top: 48px;
+      padding: 28px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* ============================================================
+       CONCEPT 3: PURE VEG PARTY BISTRO (Warm & Family-Friendly)
+       ============================================================ */
+    .c3 {
+      background: #faf6ef;
+      color: #1c1917;
+    }
+    .c3-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid #e7dfd1;
+    }
+    .c3-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+    .c3-logo small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #15803d;
+      font-weight: 700;
+    }
+    .c3-btn {
+      background: #1c1917;
+      color: #faf6ef;
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .c3-btn-green {
+      background: #15803d;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .c3-hero {
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .c3-veg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #dcfce7;
+      color: #166534;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .c3-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4.6vw, 54px);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .c3-hero p {
+      color: #57534e;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    .c3-info-card {
+      background: #ffffff;
+      border: 1px solid #e7dfd1;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.06);
+    }
+    .c3-info-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    .c3-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      color: #44403c;
+      margin-bottom: 20px;
+    }
+    .c3-cards {
+      padding: 48px 0 64px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .c3-card {
+      background: #ffffff;
+      border: 1px solid #e7dfd1;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .c3-card h4 { font-size: 17px; margin-bottom: 6px; color: #1c1917; }
+    .c3-card p { font-size: 13.5px; color: #57534e; }
+    .c3-footer {
+      border-top: 1px solid #e7dfd1;
+      padding: 28px 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: #57534e;
+    }
+
+    @media (max-width: 860px) {
+      .c1-hero, .c3-hero { grid-template-columns: 1fr; }
+      .c2-bento { grid-template-columns: 1fr; }
+      .c1-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SatyaDigi Pitch Switcher -->
+  <header class="pitch-bar">
+    <div class="pitch-brand">
+      <span class="pitch-badge">SatyaDigi Sample Pitch</span>
+      <span><strong>The Cage Cafe</strong> — Krishna Nagar, East Delhi</span>
+    </div>
+    <div class="concept-tabs" role="tablist" aria-label="Design concepts">
+      <button class="concept-tab active" data-target="concept-1">1. The Lockup Lounge</button>
+      <button class="concept-tab" data-target="concept-2">2. Neon Cellblock</button>
+      <button class="concept-tab" data-target="concept-3">3. Pure Veg Party Bistro</button>
+    </div>
+    <button class="audit-toggle" id="auditToggle">Why Upgrade? (4 Live Issues)</button>
+  </header>
+
+  <section class="audit-drawer" id="auditDrawer">
+    <div class="audit-grid">
+      <div class="audit-item">
+        <strong>1. Default React Meta Tag</strong>
+        <p>Live site still shows <code>"Web site created using create-react-app"</code> in HTML metadata, with no Krishna Nagar SEO keywords.</p>
+      </div>
+      <div class="audit-item">
+        <strong>2. Invisible to AI &amp; Crawlers</strong>
+        <p>100% client-side SPA (<code>&lt;div id="root"&gt;</code>), 404 on <code>sitemap.xml</code> &amp; <code>llms.txt</code>, and no Restaurant JSON-LD schema.</p>
+      </div>
+      <div class="audit-item">
+        <strong>3. Heavy CDN &amp; Hotlinked Images</strong>
+        <p>Loads dev Tailwind Play CDN + 543 KB JS bundle, and relies on external blog/ImgBB image URLs that can break.</p>
+      </div>
+      <div class="audit-item">
+        <strong>4. Missing Email Security</strong>
+        <p>No MX records, no SPF, and no DMARC on <code>thecagecafe.com</code>, leaving the domain open to spoofing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONCEPT 1: THE LOCKUP LOUNGE
+       ============================================================ -->
+  <main id="concept-1" class="concept-panel active c1">
+    <div class="c1-bars"></div>
+    <div class="container">
+      <nav class="c1-nav">
+        <div class="c1-logo"><span></span>THE CAGE CAFE</div>
+        <div class="c1-links">
+          <a href="#c1-menu">Menu</a>
+          <a href="#c1-cells">Book a Cell</a>
+          <a href="https://instagram.com/thecagecafeofficial" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <a class="c1-btn" href="tel:+919818180106">Book a Cell • +91 98181 80106</a>
+      </nav>
+
+      <section class="c1-hero">
+        <div>
+          <div class="c1-eyebrow">F-2/8A, Krishna Nagar • East Delhi • 100% Pure Veg</div>
+          <h1>JAIL YOU NEVER<br />WANNA ESCAPE.</h1>
+          <p>
+            Dine behind iron bars in East Delhi's original jail-themed pure veg cafe.
+            Char-grilled starters, North Indian classics, thick shakes, and private cell setups for birthdays &amp; group hangouts.
+          </p>
+          <div class="c1-ctas">
+            <a class="c1-btn" href="https://wa.me/919818180106?text=Hi%20The%20Cage%20Cafe%2C%20I%20would%20like%20to%20book%20a%20table." target="_blank" rel="noopener">Reserve via WhatsApp</a>
+            <a class="c1-btn-outline" href="https://www.zomato.com/ncr/the-cage-cafe-krishna-nagar-new-delhi" target="_blank" rel="noopener">Order on Zomato</a>
+          </div>
+          <div class="c1-meta">
+            <span><strong>4.1 ★</strong> on Google (4,806 reviews)</span>
+            <span><strong>₹400–₹650</strong> approx. for two</span>
+            <span><strong>Pure Vegetarian</strong> Kitchen</span>
+          </div>
+        </div>
+
+        <div class="c1-card-visual">
+          <div class="c1-cell-frame">
+            <span class="c1-tag">CELLBLOCK BOOKINGS</span>
+            <h3>PRIVATE CELLS FOR GROUPS &amp; BIRTHDAYS</h3>
+            <p style="font-size:13.5px; color:#d4d4d8;">
+              Skip the waitlist. Reserve a themed cell for college reunions, family dinners, or weekend celebrations.
+            </p>
+            <ul>
+              <li>✓ Instant WhatsApp confirmation</li>
+              <li>✓ Steel-plate jail-style presentation</li>
+              <li>✓ North Indian, Chinese &amp; Thick Shakes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="c1-menu" class="c1-section">
+        <div class="c1-section-head">
+          <div>
+            <div class="c1-eyebrow">Most Ordered</div>
+            <h2>SIGNATURE LOCKUP MENU</h2>
+          </div>
+          <a class="c1-btn-outline" href="https://www.zomato.com/ncr/the-cage-cafe-krishna-nagar-new-delhi" target="_blank" rel="noopener">Full Menu on Zomato →</a>
+        </div>
+        <div class="c1-menu-grid">
+          <article class="c1-dish">
+            <span class="c1-veg">PURE VEG</span>
+            <h3>Malai Chaap</h3>
+            <p>Tender soy chaap marinated in creamy malai, char-grilled to order.</p>
+          </article>
+          <article class="c1-dish">
+            <span class="c1-veg">PURE VEG</span>
+            <h3>Paneer Tikka Masala</h3>
+            <p>Charred paneer tikka simmered in a rich, spiced masala gravy.</p>
+          </article>
+          <article class="c1-dish">
+            <span class="c1-veg">PURE VEG</span>
+            <h3>Nachos Chaat &amp; Manchurian</h3>
+            <p>Crowd-favourite fusion starters built for sharing across the table.</p>
+          </article>
+          <article class="c1-dish">
+            <span class="c1-veg">PURE VEG</span>
+            <h3>KitKat, Oreo &amp; Cold Coffee</h3>
+            <p>Thick shakes and cold coffee with ice cream to pair with your meal.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer id="c1-cells" class="c1-footer">
+        <div><strong>The Cage Cafe</strong> — F-2/8A, Krishna Nagar, Delhi 110051</div>
+        <div>Call / WhatsApp: +91 98181 80106 • @thecagecafeofficial</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       CONCEPT 2: NEON CELLBLOCK
+       ============================================================ -->
+  <main id="concept-2" class="concept-panel c2">
+    <div class="container">
+      <nav class="c2-nav">
+        <div class="c2-logo">
+          THE CAGE CAFE <span class="c2-pill">KRISHNA NAGAR</span>
+        </div>
+        <a class="c2-btn-ghost" href="https://instagram.com/thecagecafeofficial" target="_blank" rel="noopener">@thecagecafeofficial</a>
+      </nav>
+
+      <section class="c2-hero">
+        <span class="c2-pill">4.1 ★ GOOGLE • 4,806 REVIEWS • 100% PURE VEG</span>
+        <h1>Lock Your Squad In.<br /><em>Jail You Never Wanna Escape.</em></h1>
+        <p>
+          East Delhi’s viral jail-themed hangout spot. Shoot reels inside real iron-bar cells,
+          split Nachos Chaat &amp; Malai Chaap, and sip thick shakes without breaking the budget.
+        </p>
+        <div class="c2-cta-row">
+          <a class="c2-btn-primary" href="https://wa.me/919818180106?text=Hi%20The%20Cage%20Cafe%2C%20I%20want%20to%20book%20a%20cell%20for%20a%20group." target="_blank" rel="noopener">Book a Cell on WhatsApp</a>
+          <a class="c2-btn-ghost" href="https://www.zomato.com/ncr/the-cage-cafe-krishna-nagar-new-delhi" target="_blank" rel="noopener">Order Delivery (Zomato)</a>
+        </div>
+
+        <div class="c2-bento">
+          <div class="c2-bento-card highlight">
+            <span class="kicker">Ambience</span>
+            <h3>Real Iron-Bar Cells</h3>
+            <p>Photogenic prison-cell booths with steel-plate serving for standout Instagram reels and stories.</p>
+          </div>
+          <div class="c2-bento-card">
+            <span class="kicker">Pocket-Friendly</span>
+            <h3>₹400 – ₹650 for Two</h3>
+            <p>Generous North Indian, Chinese &amp; fast-food portions built for college squads and weekend plans.</p>
+          </div>
+          <div class="c2-bento-card">
+            <span class="kicker">Pure Veg</span>
+            <h3>Starters to Shakes</h3>
+            <p>Malai Chaap, Paneer Achari Tikka, Dal Makhani, KitKat &amp; Oreo Shakes, and Cold Coffee.</p>
+          </div>
+        </div>
+
+        <div class="c2-strip">
+          <div>
+            <strong>Planning a Birthday or Farewell?</strong>
+            <div style="font-size:13.5px; color:#94a3b8;">F-2/8A, Krishna Nagar, Delhi 110051 • Direct booking line: +91 98181 80106</div>
+          </div>
+          <a class="c2-btn-primary" href="tel:+919818180106">Call +91 98181 80106</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       CONCEPT 3: PURE VEG PARTY BISTRO
+       ============================================================ -->
+  <main id="concept-3" class="concept-panel c3">
+    <div class="container">
+      <nav class="c3-nav">
+        <div class="c3-logo">
+          The Cage Cafe
+          <small>100% Pure Vegetarian • Krishna Nagar</small>
+        </div>
+        <a class="c3-btn" href="tel:+919818180106">Call +91 98181 80106</a>
+      </nav>
+
+      <section class="c3-hero">
+        <div>
+          <span class="c3-veg-pill">● 100% Pure Veg Kitchen • 4.1 ★ (4,806 Google Reviews)</span>
+          <h1>East Delhi’s Favourite Jail-Themed Family &amp; Party Cafe.</h1>
+          <p>
+            Located at F-2/8A, Krishna Nagar, The Cage Cafe brings together a fun, memorable jail-cell ambience
+            with generous pure-vegetarian North Indian, Chinese, and shake favourites at pocket-friendly prices.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="c3-btn-green" href="https://wa.me/919818180106?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20a%20table%20or%20party%20booking." target="_blank" rel="noopener">Book a Table / Party</a>
+            <a class="c3-btn" href="https://www.zomato.com/ncr/the-cage-cafe-krishna-nagar-new-delhi" target="_blank" rel="noopener">Order on Zomato</a>
+          </div>
+        </div>
+
+        <div class="c3-info-card">
+          <h3>Visit or Order Direct</h3>
+          <ul class="c3-list">
+            <li><strong>Address:</strong> F-2/8A, Krishna Nagar, Delhi 110051</li>
+            <li><strong>Approx. Cost:</strong> ₹400–₹650 for two people</li>
+            <li><strong>Must-Try:</strong> Malai Chaap, Paneer Tikka Masala, Dal Makhani, Nachos Chaat, Oreo Shake</li>
+            <li><strong>Phone:</strong> +91 98181 80106</li>
+          </ul>
+          <a class="c3-btn-green" style="width:100%; display:block; text-align:center;" href="https://instagram.com/thecagecafeofficial" target="_blank" rel="noopener">Follow @thecagecafeofficial</a>
+        </div>
+      </section>
+
+      <section class="c3-cards">
+        <div class="c3-card">
+          <h4>Family &amp; Group Friendly</h4>
+          <p>Dedicated themed seating bays ideal for birthday get-togethers, family dinners, and college groups.</p>
+        </div>
+        <div class="c3-card">
+          <h4>Fast Local SEO &amp; AI Ready</h4>
+          <p>Structured Restaurant &amp; Menu schema so locals searching Krishna Nagar cafes find accurate hours &amp; dishes.</p>
+        </div>
+        <div class="c3-card">
+          <h4>Reliable Self-Hosted Photos</h4>
+          <p>Zero broken WhatsApp or external blog image links—fast, crisp visuals hosted on your own domain.</p>
+        </div>
+      </section>
+
+      <footer class="c3-footer">
+        <span>The Cage Cafe • F-2/8A, Krishna Nagar, Delhi 110051</span>
+        <span>Website Concept by SatyaDigi</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.concept-tab');
+    const panels = document.querySelectorAll('.concept-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    const auditToggle = document.getElementById('auditToggle');
+    const auditDrawer = document.getElementById('auditDrawer');
+    auditToggle.addEventListener('click', () => {
+      auditDrawer.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

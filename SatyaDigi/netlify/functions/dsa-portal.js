@@ -1,9 +1,10 @@
 const { getDb } = require('./_db');
 const { ensurePortalSchema } = require('./_portal-schema');
+const { createLogger } = require('./_logger');
 const { buildInviteUrl, createInviteToken, hashInviteToken, sendInviteEmail, verifyAdminKey } = require('./_portal-auth');
 
 const HEADERS = {
-  'Access-Control-Allow-Origin': process.env.URL || 'https://satyadigi.com',
+  'Access-Control-Allow-Origin': require("./_origin").origin() || 'https://satyadigi.com',
   'Access-Control-Allow-Headers': 'Content-Type, x-admin-key',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Content-Type': 'application/json',
@@ -22,26 +23,29 @@ function inviteExpiryIso(hours = 72) {
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers: HEADERS, body: '' };
+  const log = createLogger('dsa-portal', event);
 
-  if (!verifyAdminKey(event)) return err('Unauthorised', 401);
-
-  const sql = getSql();
-  await ensurePortalSchema(sql);
-
-  const clientIP = event.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
-
-  const logActivity = async (entityType, entityId, action, oldVal, newVal, description) => {
-    try {
-      await sql`
-        INSERT INTO dsa_activity_log (entity_type, entity_id, action, old_value, new_value, description, ip_address)
-        VALUES (${entityType}, ${entityId}, ${action}, ${oldVal}, ${newVal}, ${description}, ${clientIP})
-      `;
-    } catch {
-      // Logging should not block the primary operation.
-    }
-  };
+  if (!verifyAdminKey(event)) {
+    log.warn('Unauthorised request');
+    return err('Unauthorised', 401);
+  }
 
   try {
+    const sql = getSql();
+    await ensurePortalSchema(sql);
+
+    const clientIP = event.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
+
+    const logActivity = async (entityType, entityId, action, oldVal, newVal, description) => {
+      try {
+        await sql`
+          INSERT INTO dsa_activity_log (entity_type, entity_id, action, old_value, new_value, description, ip_address)
+          VALUES (${entityType}, ${entityId}, ${action}, ${oldVal}, ${newVal}, ${description}, ${clientIP})
+        `;
+      } catch {
+        // Logging should not block the primary operation.
+      }
+    };
     if (event.httpMethod === 'GET') {
       const { action } = event.queryStringParameters || {};
 
@@ -544,7 +548,7 @@ exports.handler = async (event) => {
 
     return err('Method not allowed', 405);
   } catch (e) {
-    console.error('DSA portal error:', e);
-    return err(e.message || 'Internal error', 500);
+    log.error('DSA portal error', e);
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ error: e.message || 'Internal error', requestId: log.requestId }) };
   }
 };

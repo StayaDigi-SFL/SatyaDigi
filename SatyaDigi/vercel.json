@@ -1,0 +1,77 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/.netlify/functions/:fn",
+      "destination": "/api/:fn"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/delhi",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/delhi.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/chandigarh",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/chandigarh.html",
+      "destination": "/about",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Link",
+          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+        }
+      ]
+    },
+    {
+      "source": "/sd-ops-8f4k2m/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/client(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/monthly-monitor",
+      "schedule": "0 4 * * *"
+    }
+  ],
+  "buildCommand": "node build-public.cjs",
+  "outputDirectory": "public-build"
+}

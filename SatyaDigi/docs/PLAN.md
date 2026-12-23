@@ -22,7 +22,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 | 1 | Sample homepage | Done (sample only) |
 | 2 | Grow page (`docs/briefs/01-grow-page.md`) | Done (drafted with `noindex`, awaiting review) |
 | 3 | Replace live homepage with the approved design (`docs/briefs/02-home-upgrade.md`) | Done |
-| 4 | Service pages: websites, search visibility, performance marketing | No brief yet |
+| 4 | Service pages: websites, search visibility, performance marketing | Implemented locally · [Search visibility](briefs/17-search-visibility.md) |
 | 5 | Update sitemap, `llms.txt`, `llms-full.txt` and structured data | No brief yet |
 
 ## Open questions for the owner
@@ -30,3 +30,23 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 - Does the company's objects clause cover marketing and web work? Check with the CA.
 - Who delivers ads, content and web work?
 - Verify DPDP dates against the official notification before publishing them.
+
+## Assessment engine
+
+[Phase 0 · Scanner safeguards](briefs/18-scan-safety.md) is implemented and tested locally. [Phase 1 · Email and scoring](briefs/19-email-scoring.md) is implemented locally for review. [Phase 1.1 · Email checks and layout](briefs/20-email-layout.md) passed local review. [Phase 2 · Website, crawler and header checks](briefs/21-website-assessment.md) is implemented locally for review.
+
+## Prospects
+
+[Direct enquiries and referrals](briefs/22-direct-prospects.md) are implemented locally. Deployment and the database change are on hold.
+
+## Launch readiness
+
+[Phases 1–4](briefs/23-launch-readiness.md) cover client access, notifications, contact routing, regional sales materials and release verification. Local rehearsal passed. Staging, real delivery checks and deployment remain on hold.
+
+### Phase 4.1 — local verification complete
+
+Shared static allowlist, hosting-aware rate identity and HTTPS origins, and protected Vercel monitoring are implemented locally. Both Saprie rehearsals passed. See [launch readiness](briefs/23-launch-readiness.md) for configuration and outstanding hosted checks. No deployment.
+
+### Phase 4.2 — proposed
+
+[Hosted staging verification](briefs/24-hosted-staging.md) awaits separate authorisation. No hosting changes have been made.

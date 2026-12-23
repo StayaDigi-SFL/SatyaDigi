@@ -21,7 +21,7 @@ function htmlToMarkdown(html, canonicalUrl) {
   let md = '';
   if (titleMatch) md += `<!-- Source: ${canonicalUrl} -->\n`;
 
-  const blocks = source.matchAll(/<(h1|h2|h3|p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi);
+  const blocks = source.matchAll(/<(h1|h2|h3|p|li|summary)\b[^>]*>([\s\S]*?)<\/\1>/gi);
   const seen = new Set();
   for (const m of blocks) {
     const tag = m[1].toLowerCase();
@@ -30,11 +30,18 @@ function htmlToMarkdown(html, canonicalUrl) {
     seen.add(text);
     if (tag === 'h1') md += `# ${text}\n\n`;
     else if (tag === 'h2') md += `\n## ${text}\n\n`;
-    else if (tag === 'h3') md += `### ${text}\n\n`;
+    else if (tag === 'h3' || tag === 'summary') md += `### ${text}\n\n`;
     else if (tag === 'li') md += `- ${text}\n`;
     else md += `${text}\n\n`;
   }
 
+  const links = new Map();
+  for (const m of source.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const label=stripTags(m[2]).split('↗')[0].trim();
+    if(!label||!/^https:\/\/|^\/[^/]/.test(m[1]))continue;
+    links.set(new URL(m[1].replace(/&amp;/g,'&'),canonicalUrl).href,label);
+  }
+  if(links.size)md+='\n## Related pages\n'+[...links].map(([url,label])=>'- ['+label+']('+url+')').join('\n')+'\n';
   if (!md.trim() && descMatch) {
     md = `# ${stripTags(titleMatch?.[1] || 'SatyaDigi Forensics')}\n\n${stripTags(descMatch[1])}\n`;
   }

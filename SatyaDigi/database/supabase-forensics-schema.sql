@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS team (
 );
 
 INSERT INTO team (name, email, role, certifications)
-  VALUES ('Prince', 'prince@satyadigi.com', 'founder', ARRAY['CHFI'])
+  VALUES ('Prince', 'prince@satyadigi.com', 'founder', ARRAY[]::TEXT[])
   ON CONFLICT (email) DO NOTHING;
 
 
