@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assessment Details — 3 Visual Style Samples | SatyaDigi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500&family=Montserrat:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1119;--bg2:#121b26;--bg3:#182332;--gold:#dfbf89;--hair:rgba(223,191,137,.22);
+  --ivory:#f6f2ea;--muted:#aeb7c2;--fail:#ff8a80;--warn:#f3c88b;--pass:#9be3b0;--info:#8fc7ff;
+  --serif:'EB Garamond',Georgia,serif;--display:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 15% 10%,rgba(223,191,137,.07),transparent 42%),var(--bg);color:var(--ivory);font:15px/1.55 var(--sans);padding:28px 5vw 64px}
+.top{max-width:1160px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--hair);padding-bottom:18px}
+.kicker{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:block}
+h1{font:500 clamp(28px,3.6vw,44px)/1.08 Georgia;letter-spacing:-.03em}
+.switcher{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:var(--bg2);color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:10px 18px;font:600 12px var(--sans);cursor:pointer;transition:transform .16s ease,background .16s ease,color .16s ease}
+.tab:hover{transform:scale(.98);color:var(--ivory)}
+.tab.active{background:var(--gold);color:#0c1119;border-color:var(--gold)}
+.stage{max-width:1160px;margin:0 auto}
+.panel{display:none;animation:rise .24s ease}
+.panel.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.subtitle{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+
+/* Shared pills */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.pill.fail{background:rgba(255,138,128,.14);color:var(--fail);border:1px solid rgba(255,138,128,.35)}
+.pill.warn{background:rgba(243,200,139,.14);color:var(--warn);border:1px solid rgba(243,200,139,.35)}
+.pill.pass{background:rgba(155,227,176,.12);color:var(--pass);border:1px solid rgba(155,227,176,.3)}
+.pill.info{background:rgba(143,199,255,.12);color:var(--info);border:1px solid rgba(143,199,255,.3)}
+
+/* ── STYLE 1: PRIORITY TRIAGE + COMPACT PASSED GRID ── */
+.s1-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.s1-chip{background:var(--bg2);border:1px solid var(--hair);color:var(--muted);border-radius:999px;padding:7px 14px;font:500 12px var(--mono);cursor:pointer}
+.s1-chip.on{background:rgba(223,191,137,.16);color:var(--gold);border-color:var(--gold)}
+.s1-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.s1-card{background:linear-gradient(145deg,#141e2b,#0f1722);border:1px solid var(--hair);border-left:3px solid var(--warn);border-radius:14px;padding:18px 20px}
+.s1-card.fail{border-left-color:var(--fail)}
+.s1-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.s1-card h3{font:500 21px/1.2 Georgia;color:var(--ivory)}
+.s1-ev{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:9px 12px;font:12.5px/1.45 var(--mono);color:#dce2ea;margin-bottom:10px}
+.s1-why{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.s1-card details summary{cursor:pointer;color:var(--gold);font:600 12px var(--sans);list-style:none}
+.s1-card details p{margin-top:8px;font-size:13px;color:#cfd6df;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
+.s1-passed-title{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pass);margin-bottom:10px}
+.s1-passed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.s1-pass-item{background:rgba(155,227,176,.04);border:1px solid rgba(155,227,176,.18);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.s1-pass-item strong{font:600 13.5px var(--sans);display:block;color:var(--ivory)}
+.s1-pass-item span{font:12px var(--mono);color:var(--muted)}
+
+/* ── STYLE 2: 4-PILLAR ACCORDION LEDGER ── */
+.s2-group{background:var(--bg2);border:1px solid var(--hair);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.s2-ghdr{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--hair);background:rgba(223,191,137,.04)}
+.s2-ghdr h3{font:500 21px Georgia}
+.s2-prog{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--gold)}
+.s2-bar{width:110px;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.s2-bar i{display:block;height:100%;background:var(--gold)}
+.s2-row{border-bottom:1px solid rgba(255,255,255,.06)}
+.s2-row:last-child{border-bottom:none}
+.s2-row summary{padding:13px 20px;display:grid;grid-template-columns:120px 210px 1fr 22px;gap:12px;align-items:center;cursor:pointer;list-style:none}
+.s2-row summary:hover{background:rgba(255,255,255,.025)}
+.s2-row b{font-size:13.5px;color:var(--ivory)}
+.s2-row span.ev{font:12.5px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s2-body{padding:0 20px 16px 152px;display:grid;gap:6px;font-size:13px;color:#cfd6df}
+.s2-body strong{color:var(--gold);font-weight:600;margin-right:6px}
+
+/* ── STYLE 3: SPLIT-PANE MASTER-DETAIL INSPECTOR ── */
+.s3-wrap{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.s3-list{background:var(--bg2);border:1px solid var(--hair);border-radius:16px;padding:10px;display:grid;gap:6px}
+.s3-item{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:11px 13px;color:var(--ivory);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.s3-item:hover{background:rgba(255,255,255,.04)}
+.s3-item.active{background:rgba(223,191,137,.12);border-color:var(--gold)}
+.s3-item small{display:block;font:11px var(--mono);color:var(--muted)}
+.s3-detail{background:linear-gradient(145deg,#151f2d,#101823);border:1px solid var(--hair);border-radius:16px;padding:24px 28px;position:sticky;top:20px}
+.s3-detail h2{font:500 28px Georgia;margin:6px 0 14px}
+.s3-box{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.s3-box label{display:block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+
+@media(max-width:860px){
+  .s1-grid,.s1-passed,.s3-wrap{grid-template-columns:1fr}
+  .s2-row summary{grid-template-columns:110px 1fr 20px}
+  .s2-row span.ev{display:none}
+  .s2-body{padding-left:20px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <span class="kicker">SatyaDigi / Assessment Details Redesign</span>
+    <h1>Compare 3 Visual Report Styles</h1>
+  </div>
+  <div class="switcher" role="tablist">
+    <button class="tab active" onclick="pick(1,this)">1 · Priority Triage + Grid</button>
+    <button class="tab" onclick="pick(2,this)">2 · 4-Pillar Accordion Ledger</button>
+    <button class="tab" onclick="pick(3,this)">3 · Split-Pane Inspector</button>
+  </div>
+</div>
+
+<div class="stage">
+  <!-- STYLE 1 -->
+  <section class="panel active" id="p1">
+    <p class="subtitle">Highlights high-priority &amp; review items in clean 2-column cards, keeps scope/verification collapsed until needed, and condenses passed checks into a compact 2-column matrix.</p>
+    <div class="s1-bar">
+      <button class="s1-chip on">All (10)</button>
+      <button class="s1-chip">High priority (1)</button>
+      <button class="s1-chip">Review (3)</button>
+      <button class="s1-chip">Passed (5)</button>
+      <button class="s1-chip">Informational (1)</button>
+    </div>
+    <div class="s1-grid">
+      <article class="s1-card fail">
+        <div class="s1-head"><div><span class="kicker">Email Security</span><h3>DMARC spoofing policy</h3></div><span class="pill fail">High priority</span></div>
+        <div class="s1-ev">Checked _dmarc.example.com → v=DMARC1; p=none</div>
+        <p class="s1-why">Monitoring-only policy does not stop attackers from spoofing your domain in client inboxes.</p>
+        <details><summary>Show scope &amp; verification ▾</summary><p><strong>Scope:</strong> Align legitimate senders (SPF/DKIM) before moving to p=quarantine or p=reject.<br><strong>Verify:</strong> Re-run DNS check after publishing policy.</p></details>
+      </article>
+      <article class="s1-card">
+        <div class="s1-head"><div><span class="kicker">Web Security</span><h3>Content Security Policy (CSP)</h3></div><span class="pill warn">Review</span></div>
+        <div class="s1-ev">Header Content-Security-Policy not present in response</div>
+        <p class="s1-why">CSP limits which scripts and frames can run, reducing cross-site script injection risk.</p>
+        <details><summary>Show scope &amp; verification ▾</summary><p><strong>Scope:</strong> Inventory scripts/embeds and roll out a staged Report-Only policy first.<br><strong>Verify:</strong> Retest forms, analytics, and checkout.</p></details>
+      </article>
+      <article class="s1-card">
+        <div class="s1-head"><div><span class="kicker">AI Discoverability</span><h3>Organization &amp; SameAs Links</h3></div><span class="pill warn">Review</span></div>
+        <div class="s1-ev">JSON-LD found, but sameAs social/directory links are missing</div>
+        <p class="s1-why">Connecting verified profiles helps search engines and AI assistants disambiguate your brand.</p>
+        <details><summary>Show scope &amp; verification ▾</summary><p><strong>Scope:</strong> Add verified LinkedIn, Google Business Profile, and directory URLs to sameAs.<br><strong>Verify:</strong> Re-validate JSON-LD.</p></details>
+      </article>
+      <article class="s1-card">
+        <div class="s1-head"><div><span class="kicker">Website &amp; SEO</span><h3>Initial HTML Response Speed</h3></div><span class="pill warn">Review</span></div>
+        <div class="s1-ev">TTFB measured at 1,140 ms (target &lt; 600 ms)</div>
+        <p class="s1-why">Slow server response delays First Contentful Paint and crawl efficiency on mobile.</p>
+        <details><summary>Show scope &amp; verification ▾</summary><p><strong>Scope:</strong> Enable edge/CDN caching and optimize heavy server queries.<br><strong>Verify:</strong> Compare multiple runs.</p></details>
+      </article>
+    </div>
+    <div class="s1-passed-title">Passed &amp; Informational Checks (6)</div>
+    <div class="s1-passed">
+      <div class="s1-pass-item"><div><strong>HTTPS &amp; TLS Redirect</strong><span>200 OK · valid cert</span></div><span class="pill pass">Passed</span></div>
+      <div class="s1-pass-item"><div><strong>Title &amp; Meta Description</strong><span>54 chars · 148 chars</span></div><span class="pill pass">Passed</span></div>
+      <div class="s1-pass-item"><div><strong>XML Sitemap &amp; Robots.txt</strong><span>26 URLs · valid</span></div><span class="pill pass">Passed</span></div>
+      <div class="s1-pass-item"><div><strong>SPF Record</strong><span>v=spf1 ~all valid</span></div><span class="pill pass">Passed</span></div>
+      <div class="s1-pass-item"><div><strong>Mobile Viewport &amp; H1</strong><span>Single H1 · responsive</span></div><span class="pill pass">Passed</span></div>
+      <div class="s1-pass-item"><div><strong>BIMI Logo Record</strong><span>Optional · requires DMARC</span></div><span class="pill info">Optional</span></div>
+    </div>
+  </section>
+
+  <!-- STYLE 2 -->
+  <section class="panel" id="p2">
+    <p class="subtitle">Groups every check into 4 clean category ledgers with progress bars and single-line expandable rows. Zero visual clutter.</p>
+    <div class="s2-group">
+      <div class="s2-ghdr"><h3>Email &amp; Domain Security</h3><div class="s2-prog"><span>1 / 3 passed</span><div class="s2-bar"><i style="width:33%"></i></div></div></div>
+      <details class="s2-row" open><summary><span class="pill fail">High priority</span><b>DMARC Spoofing Policy</b><span class="ev">_dmarc → v=DMARC1; p=none</span><span>▾</span></summary><div class="s2-body"><div><strong>Why it matters:</strong>Monitoring-only policy does not block spoofed mail.</div><div><strong>Scope:</strong>Reconcile SPF/DKIM senders, then move to p=quarantine / p=reject.</div></div></details>
+      <details class="s2-row"><summary><span class="pill pass">Passed</span><b>SPF Sender Policy</b><span class="ev">v=spf1 include:_spf.mail.hostinger.com ~all</span><span>▾</span></summary><div class="s2-body"><div><strong>Evidence:</strong>Valid SPF record within 10-lookup limit.</div></div></details>
+      <details class="s2-row"><summary><span class="pill info">Optional</span><b>BIMI Brand Logo</b><span class="ev">default._bimi → NXDOMAIN</span><span>▾</span></summary><div class="s2-body"><div><strong>Note:</strong>Optional; requires DMARC enforcement first.</div></div></details>
+    </div>
+    <div class="s2-group">
+      <div class="s2-ghdr"><h3>Website &amp; Technical SEO</h3><div class="s2-prog"><span>4 / 5 passed</span><div class="s2-bar"><i style="width:80%"></i></div></div></div>
+      <details class="s2-row"><summary><span class="pill warn">Review</span><b>Initial HTML Response Speed</b><span class="ev">TTFB 1,140 ms</span><span>▾</span></summary><div class="s2-body"><div><strong>Scope:</strong>Enable edge caching and reduce origin latency.</div></div></details>
+      <details class="s2-row"><summary><span class="pill pass">Passed</span><b>HTTPS, Canonical &amp; Sitemap</b><span class="ev">200 OK · self-canonical · 26 URLs</span><span>▾</span></summary><div class="s2-body"><div><strong>Evidence:</strong>All core indexability signals verified.</div></div></details>
+    </div>
+  </section>
+
+  <!-- STYLE 3 -->
+  <section class="panel" id="p3">
+    <p class="subtitle">Master-detail workspace: scan all checks on the left, click any row to inspect full evidence, scope, and verification on the right.</p>
+    <div class="s3-wrap">
+      <div class="s3-list" id="s3-list"></div>
+      <div class="s3-detail" id="s3-detail"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+function pick(n, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === n - 1));
+}
+const s3Data = [
+  { cat:'Email Security', label:'DMARC spoofing policy', status:'fail', badge:'High priority', ev:'Checked _dmarc.example.com → v=DMARC1; p=none', why:'Monitoring-only policy does not stop attackers from spoofing your domain.', scope:'Align SPF & DKIM across all active senders before enforcing p=quarantine or p=reject.', ver:'Re-run DNS assessment after updating TXT record.' },
+  { cat:'Web Security', label:'Content Security Policy', status:'warn', badge:'Review', ev:'Content-Security-Policy header absent', why:'Limits unauthorized script execution and framing risks.', scope:'Document required script/frame sources and deploy in Report-Only mode first.', ver:'Retest enquiry forms and analytics.' },
+  { cat:'AI Discoverability', label:'Organization sameAs links', status:'warn', badge:'Review', ev:'JSON-LD present without verified sameAs URLs', why:'Links your domain identity to official social and business profiles.', scope:'Add verified LinkedIn, X, and GBP URLs to Organization schema.', ver:'Validate JSON-LD output.' },
+  { cat:'Website & SEO', label:'HTTPS & TLS redirect', status:'pass', badge:'Passed', ev:'HTTP → HTTPS 301 · valid TLS certificate', why:'Protects visitor traffic and is a baseline search trust signal.', scope:'No action needed.', ver:'Monitored on next scan.' }
+];
+function showS3(idx) {
+  const list = document.getElementById('s3-list');
+  list.innerHTML = s3Data.map((d, i) => `<button class="s3-item ${i === idx ? 'active' : ''}" onclick="showS3(${i})"><div><strong>${d.label}</strong><small>${d.cat}</small></div><span class="pill ${d.status}">${d.badge}</span></button>`).join('');
+  const d = s3Data[idx];
+  document.getElementById('s3-detail').innerHTML = `<span class="kicker">${d.cat}</span><h2>${d.label}</h2>
+    <div class="s3-box"><label>Evidence Detected</label>${d.ev}</div>
+    <div class="s3-box"><label>Why It Matters</label>${d.why}</div>
+    <div class="s3-box"><label>Remediation Scope</label>${d.scope}</div>
+    <div class="s3-box"><label>Verification</label>${d.ver}</div>`;
+}
+showS3(0);
+</script>
+</body>
+</html>

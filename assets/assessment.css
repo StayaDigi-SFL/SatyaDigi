@@ -109,6 +109,42 @@
 #results .report-heading{text-align:right;max-width:68%}
 #results .report-recipient{font:14px/1.5 Arial;color:var(--faint);margin-top:4px}
 #results .report-recipient strong{font:20px/1.25 Georgia;letter-spacing:-.02em;color:var(--gold);margin-left:4px}
+
+/* Priority Triage + Compact Passed Grid (#fr-checks) */
+#results #fr-checks{display:block}
+#results .triage-section-title{font:500 11px/1.4 monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+#results .triage-section-title.passed{color:#9be3b0;margin-top:24px}
+#results .triage-section-title.info{color:#8fc7ff;margin-top:20px}
+#results .triage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:8px}
+#results .triage-card{background:linear-gradient(145deg,#141e2b,#0f1722);border:1px solid var(--hair);border-left:3px solid #f3c88b;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
+#results .triage-card.fail{border-left-color:#ff8a80}
+#results .triage-card.unknown{border-left-color:#aeb7c2}
+#results .triage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#results .triage-head h3{font:normal 21px/1.22 Georgia;color:#f6f2ea;margin:3px 0 0}
+#results .triage-ev{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 11px;font:12px/1.45 monospace;color:#dce2ea;word-break:break-word}
+#results .triage-why{font:14px/1.5 Arial;color:#c4cbd4;margin:0}
+#results .triage-details{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:9px}
+#results .triage-details summary{cursor:pointer;color:var(--gold);font:600 12px/1.4 Arial;list-style:none;user-select:none}
+#results .triage-details summary::-webkit-details-marker{display:none}
+#results .triage-more{margin-top:8px;display:grid;gap:8px;font:13px/1.5 Arial;color:#cfd6df}
+#results .triage-more p{margin:0;display:grid;gap:2px}
+#results .triage-more strong{color:var(--gold);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+
+#results .passed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#results .passed-item{background:rgba(155,227,176,.04);border:1px solid rgba(155,227,176,.2);border-radius:10px;padding:11px 14px;break-inside:avoid}
+#results .passed-item.info{background:rgba(143,199,255,.04);border-color:rgba(143,199,255,.22)}
+#results .passed-item summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}
+#results .passed-item summary::-webkit-details-marker{display:none}
+#results .passed-meta{min-width:0}
+#results .passed-meta strong{display:block;font:600 13.5px/1.35 Arial;color:#f6f2ea}
+#results .passed-meta span{display:block;font:12px/1.4 monospace;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#results .passed-more{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08);font:13px/1.45 Arial;color:#cfd6df}
+#results .passed-more p{margin:0;display:grid;gap:2px}
+#results .passed-more strong{color:var(--gold);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+
+@media screen and (max-width:760px){
+  #results .triage-grid,#results .passed-grid{grid-template-columns:1fr}
+}
 @media screen and (max-width:640px){
   #results .report-heading{max-width:100%;width:100%;text-align:left}
   #results .report-recipient strong{font-size:18px}
@@ -116,4 +152,8 @@
 @media print{
   #results .report-recipient{font-size:9pt}
   #results .report-recipient strong{font-size:13pt;color:var(--gold)}
+  #results .triage-grid,#results .passed-grid{grid-template-columns:1fr;gap:8px}
+  #results .triage-card,#results .passed-item{background:#121b26;padding:10px 12px}
+  #results .triage-head h3{font-size:13pt}
+  #results .passed-meta span{white-space:normal}
 }

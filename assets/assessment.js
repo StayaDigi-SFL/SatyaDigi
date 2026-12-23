@@ -13,6 +13,26 @@ function renderCheckCard(f){
     ${issue||f.status==='unknown'?`<p><strong>Verification</strong><span>${esc(f.verification)}</span></p>`:''}
   </article>`;
 }
+function renderTriageCard(f){
+  const issue=['fail','warn'].includes(f.status);
+  return `<article class="triage-card ${esc(f.status)}" data-status="${esc(f.status)}">
+    <div class="triage-head"><div><div class="cap">${esc(CAT_LABELS[f.category])}</div><h3>${esc(f.label)}</h3></div>
+    <span class="badge ${esc(f.status)}">${esc(statuses[f.status])}</span></div>
+    <div class="triage-ev">${esc(f.evidence)}</div>
+    <p class="triage-why">${esc(f.why)}</p>
+    ${issue||f.status==='unknown'?`<details class="triage-details"><summary>Scope &amp; verification ▾</summary><div class="triage-more">
+      ${issue?`<p><strong>Remediation scope</strong><span>${esc(f.scope)}</span></p>`:''}
+      <p><strong>Verification</strong><span>${esc(f.verification)}</span></p>
+    </div></details>`:''}
+  </article>`;
+}
+function renderCompactCheck(f){
+  return `<details class="passed-item ${esc(f.status)}" data-status="${esc(f.status)}">
+    <summary><div class="passed-meta"><strong>${esc(f.label)}</strong><span>${esc(CAT_LABELS[f.category])} · ${esc(f.evidence)}</span></div>
+    <span class="badge ${esc(f.status)}">${esc(statuses[f.status])}</span></summary>
+    <div class="passed-more"><p><strong>Why it matters</strong><span>${esc(f.why)}</span></p></div>
+  </details>`;
+}
 function dial(score){
   const n=score??0;
   return `<svg class="health-ring" viewBox="-126 -126 252 252" role="img" aria-label="Readiness ${score??'unavailable'}">
@@ -81,14 +101,34 @@ function renderProposal(d) {
 function filterChecks(status,btn){
   document.querySelectorAll('.f-btn').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
   const list=byId('fr-checks');
-  if(status==='all')list.innerHTML=allUnlockedChecks.map(renderCheckCard).join('');
-  let shown=0;
-  for(const node of list.children){
-    const hide=status!=='all'&&node.dataset.status!==status;
-    node.classList.toggle('health-hide',hide);
-    if(!hide)shown++;
+  const items=status==='all'?allUnlockedChecks:allUnlockedChecks.filter(c=>c.status===status);
+  byId('filter-empty').hidden=!!items.length;
+  if(!items.length){list.innerHTML='';return;}
+  if(status==='pass'||status==='info'){
+    list.innerHTML=`<div class="passed-grid">${items.map(renderCompactCheck).join('')}</div>`;
+    return;
   }
-  byId('filter-empty').hidden=!!shown;
+  if(status!=='all'){
+    list.innerHTML=`<div class="triage-grid">${items.map(renderTriageCard).join('')}</div>`;
+    return;
+  }
+  const priority=items.filter(c=>['fail','warn','unknown'].includes(c.status));
+  const passed=items.filter(c=>c.status==='pass');
+  const info=items.filter(c=>c.status==='info');
+  let html='';
+  if(priority.length){
+    html+=`<div class="triage-section-title">Priority &amp; review (${priority.length})</div><div class="triage-grid">${priority.map(renderTriageCard).join('')}</div>`;
+  }
+  if(passed.length){
+    html+=`<div class="triage-section-title passed">Passed checks (${passed.length})</div><div class="passed-grid">${passed.map(renderCompactCheck).join('')}</div>`;
+  }
+  if(info.length){
+    html+=`<div class="triage-section-title info">Informational (${info.length})</div><div class="passed-grid">${info.map(renderCompactCheck).join('')}</div>`;
+  }
+  list.innerHTML=html;
+}
+if(typeof window!=='undefined'){
+  window.addEventListener('beforeprint',()=>document.querySelectorAll('#fr-checks .triage-details').forEach(d=>{d.open=true;}));
 }
 function fullReport(d) {
   showScoreHeader(d);
