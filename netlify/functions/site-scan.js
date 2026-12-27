@@ -15,6 +15,8 @@ const HEADERS = {
 
 const {safeFetchText, bounded, certificateProblem, connectionProblem} = require('./_scan-network');
 const DNS_TIMEOUT_MS = 3500;
+// A sleeping serverless database can take several seconds to answer its first query.
+const LIMIT_TIMEOUT_MS = 8000;
 
 function json(statusCode, body) {
   return { statusCode, headers: HEADERS, body: JSON.stringify(body) };
@@ -306,9 +308,9 @@ async function scan(event, ip) {
     let sql;
     try {
       sql = getDb('DATABASE_URL');
-      if (!await bounded(checkRateLimit(sql, 'ip:'+ip, 15, 60), 2000))
+      if (!await bounded(checkRateLimit(sql, 'ip:'+ip, 15, 60), LIMIT_TIMEOUT_MS))
         return json(429,{error:'Rate limit reached. Please try again in a little while.'});
-      if (!await bounded(checkRateLimit(sql, 'dom:'+domain, 5, 10), 2000))
+      if (!await bounded(checkRateLimit(sql, 'dom:'+domain, 5, 10), LIMIT_TIMEOUT_MS))
         return json(429,{error:'This domain was scanned recently. Please wait a few minutes.'});
     } catch {
       log.warn('Scan paused because rate limiting is unavailable');
