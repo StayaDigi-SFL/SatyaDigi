@@ -24,6 +24,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 | 3 | Replace live homepage with the approved design (`docs/briefs/02-home-upgrade.md`) | Done |
 | 4 | Service pages: websites, search visibility, performance marketing | Implemented locally · [Search visibility](briefs/17-search-visibility.md) |
 | 5 | Update sitemap, `llms.txt`, `llms-full.txt` and structured data | No brief yet |
+| 6 | UK AI visibility (`docs/briefs/25-uk-ai-visibility.md`) | Plan written, waiting for owner answers |
 
 ## Open questions for the owner
 - Prices: Grow plans are billed in **USD** for worldwide customers (`One-Time Audit` `$149`, `Secure Launch` custom from `$499`, `Grow + Protect` `$199+/month` — confirmed by owner).
