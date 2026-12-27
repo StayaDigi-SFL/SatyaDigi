@@ -55,7 +55,7 @@ test('both builds use a restricted public directory and preserve the legacy API 
   const files=require('../public-files.json');
   for(const name of ['index.html','grow/scan.html','client.html','sd-ops-8f4k2m/dsa.html','assets/email-policy.js'])assert.ok(files.includes(name));
   for(const name of files) {
-    assert.match(name,/^(?:assets\/[\w.-]+\.(?:css|png|js)|[\w.-]+\.(?:html|svg|png|xml|txt)|(?:sd-ops-8f4k2m|grow|guides|research|secure|services|tools)\/[\w.-]+\.html)$/);
+    assert.match(name,/^(?:assets\/[\w.-]+\.(?:css|png|webp|js)|[\w.-]+\.(?:html|svg|png|xml|txt)|(?:sd-ops-8f4k2m|grow|guides|research|secure|services|tools)\/[\w.-]+\.html)$/);
     assert.ok(fs.statSync(path.join(__dirname,'..',name)).isFile());
   }
 });

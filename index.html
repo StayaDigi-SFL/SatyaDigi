@@ -144,6 +144,9 @@ form button{font-size:14px;padding:12px 13px}label{font-size:12px}}
 
 .skip{position:absolute;left:-9999px}.skip:focus{left:4px}
 .story{width:100%}
+.stage{isolation:isolate}
+.stage::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;pointer-events:none;background:url(/assets/obsidian.webp) center/100% 100% no-repeat}
+@media(max-width:760px){.stage::before{background-size:155% 79%;background-position:70% 74%;opacity:.8;mask-image:linear-gradient(transparent 27%,black 62%,black 83%,transparent 94%)}}
 .rest,footer{line-height:1.6;overflow-wrap:anywhere}
 .rest section{padding:64px 0;border-top:1px solid #ffffff24}
 .rest h2,.rest h3{font:normal clamp(34px,4vw,60px)/1.1 Georgia;letter-spacing:-.04em;margin:14px 0 22px}
@@ -174,7 +177,16 @@ article:last-child{margin-bottom:8vh}
 }
 </style>
 
-<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><style>.more-tools{display:inline-block;color:var(--accent);margin-top:14px;font-size:14px}.stage:has(#more:not([hidden])) .more-tools{display:none}</style><style>
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><style>#locate{font:14px Arial;color:var(--gold);margin-left:14px;padding:10px 0}
+#locate::before{content:"◎";margin-right:5px}
+#locate:hover{text-decoration:underline}
+#location-note:not([hidden]){display:block;color:#ccc;font:13px/1.45 Arial;max-width:54ch}
+#location-note strong{color:var(--gold);font:22px Georgia;margin-right:9px}
+#location-note:not([hidden]):has(strong){border-left:1px solid #dfbf8970;padding-left:12px;margin-top:4px}
+@media(prefers-reduced-motion:no-preference){#location-note strong{animation:welcome .7s ease-out}}
+@keyframes welcome{from{opacity:0}to{opacity:1}}
+@media(max-width:420px){#locate,.more-tools{font-size:12px!important}#locate{margin-left:6px}}
+.more-tools{display:inline-block;color:var(--accent);margin-top:14px;font-size:14px}.stage:has(#more:not([hidden])) .more-tools{display:none}</style><style>
 #template-check{width:min(90%,1240px);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:clamp(44px,6vw,92px) 0;align-items:center;border-top:1px solid #d3b37538}
 #template-check small,#template-check a{color:var(--gold)}
 #template-check h2{font-size:clamp(30px,3.2vw,50px);line-height:1.1;letter-spacing:-.035em;margin:20px 0}
@@ -212,6 +224,8 @@ article:last-child{margin-bottom:8vh}
 <button>Scan my domain ↗</button></form>
 
 <a href="/tools" class="more-tools">Explore free tools ↗</a>
+<button id="locate" type="button" hidden aria-pressed="false" aria-describedby="location-note">Show my location</button>
+<span id="location-note" role="status"></span>
 <a id="more" hidden href="/investigate">Explore investigations ↗</a>
 </div><canvas aria-hidden="true" width="1200" height="1200"></canvas>
 <div class="rail"><button><small>01</small>Grow<span>↓</span></button><button><small>02</small>Secure<span>↓</span></button><button><small>03</small>Investigate<span>↓</span></button></div>
@@ -335,6 +349,7 @@ domainField.form.addEventListener('submit',event=>{
     domainField.reportValidity()
   }
 })
+import {glassGlobe} from '/assets/glass-globe.js'
 import {createArtwork} from '/assets/gold-art.js'
 const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),buttons=[...document.querySelectorAll('.rail button')]
 const staticView=matchMedia('(prefers-reduced-motion:reduce), (max-height:610px)')
@@ -342,12 +357,69 @@ const chapters=[
  ['UK-based · Serving worldwide','Grow online.','Stay secure.','See how search engines read your website and check your domain’s email protection.'],
  ['02 / Email security','Protect your','domain.','Check the public DNS records that help mail providers recognise messages from your business.'],
  ['03 / Digital forensics','Trace the','evidence.','When something goes wrong, our forensic team can help preserve digital evidence and reconstruct what happened.']]
-const paint=createArtwork(c)
+const visitor={pin:null,rotation:0,tilt:20}
+const paint=createArtwork(c,glassGlobe(c,visitor))
+const locate=$('#locate'),note=$('#location-note')
+let spin=0
+function welcome(pin){
+ const greetings={en:'Hello',hi:'नमस्ते',pa:'ਸਤ ਸ੍ਰੀ ਅਕਾਲ',gu:'નમસ્તે',mr:'नमस्कार',ta:'வணக்கம்',te:'నమస్కారం',bn:'নমস্কার',ur:'سلام',ml:'നമസ്കാരം',kn:'ನಮಸ್ಕಾರ',fr:'Bonjour',de:'Hallo',es:'Hola',pt:'Olá',it:'Ciao',nl:'Hallo',cy:'Helo',ga:'Dia dhuit',pl:'Cześć',ar:'مرحباً',he:'שלום',ja:'こんにちは',ko:'안녕하세요',zh:'你好',ru:'Здравствуйте',tr:'Merhaba',uk:'Вітаю',sv:'Hej',da:'Hej',fi:'Hei',el:'Γεια σας',th:'สวัสดี',vi:'Xin chào',id:'Halo',sw:'Jambo'}
+ const lang=(navigator.languages || [navigator.language]).map(l=>l.split('-')[0]).find(l=>Object.hasOwn(greetings,l)) || 'en'
+ const greeting=document.createElement('strong')
+ greeting.lang=lang
+ greeting.dir='auto'
+ greeting.textContent=greetings[lang]+'!'
+ const km=Math.round(Math.abs(pin.lat)*111.2/100)*100
+ const distance=new Intl.NumberFormat(navigator.language,{style:'unit',unit:'kilometer'}).format(km)
+ const north=pin.lat>0
+ const facts={
+  hi:'आपका पिन भूमध्य रेखा से लगभग '+distance+' '+(north?'उत्तर':'दक्षिण')+' में है।',
+  fr:'Votre repère est à environ '+distance+' au '+(north?'nord':'sud')+' de l’équateur.',
+  es:'Tu ubicación está a unos '+distance+' al '+(north?'norte':'sur')+' del ecuador.',
+  de:'Dein Standort liegt etwa '+distance+' '+(north?'nördlich':'südlich')+' des Äquators.',
+  en:'Your pin is about '+distance+' '+(north?'north':'south')+' of the equator.'
+ }
+ const fact=km?(facts[lang]||facts.en):'Your pin sits on the equator, halfway between the poles.'
+ note.replaceChildren(greeting,document.createTextNode(' '+fact))
+}
+function showPin(pin){
+ cancelAnimationFrame(spin)
+ visitor.pin=pin
+ locate.textContent=pin?'Hide my location':'Show my location'
+ locate.setAttribute('aria-pressed',String(Boolean(pin)))
+ if(pin)welcome(pin);else note.replaceChildren()
+ const start=performance.now(), angle=visitor.rotation, tilt=visitor.tilt
+ const target=pin?((pin.lon-49+540)%360-180)*Math.PI/180:0
+ const pitch=pin?pin.lat*.72:20
+ function rotate(now){
+   const t=staticView.matches||active!==0?1:Math.min(1,(now-start)/850)
+   const ease=t*t*(3-2*t)
+   visitor.rotation=angle+(target-angle)*ease
+   visitor.tilt=tilt+(pitch-tilt)*ease
+   if(active===0)paint(staticView.matches?0:shown)
+   if(t<1)spin=requestAnimationFrame(rotate)
+ }
+ rotate(start)
+}
+locate.onclick=()=>{
+ if(visitor.pin){showPin(null);return}
+ if(!navigator.geolocation){note.textContent='Location is unavailable in this browser.';return}
+ locate.disabled=true
+ note.textContent='Waiting for your device location…'
+ navigator.geolocation.getCurrentPosition(({coords})=>{
+   locate.disabled=false
+   // Only retain whole degrees for the decorative marker.
+   showPin({lat:Math.round(coords.latitude),lon:Math.round(coords.longitude)})
+ },err=>{
+   locate.disabled=false
+   note.textContent=err.code===1?'Location access is off. You can enable it in your browser settings.':'Location unavailable. Please try again later.'
+ },{enableHighAccuracy:false,timeout:10000,maximumAge:300000})
+}
 let active=-1
 function draw(progress){
  const current=Math.round(progress)
  if(active!==current){
  active=current
+ locate.hidden=note.hidden=current!==0
  const [label,title,line,copy]=chapters[current]
  $('#chapter').textContent=label;$('h1').innerHTML=title+'<br><em>'+line+'</em>';$('p').textContent=copy
  $('form').hidden=current===2

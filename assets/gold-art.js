@@ -1,4 +1,4 @@
-export function createArtwork(c) {
+export function createArtwork(c, polishedEarth) {
 let particle='#f3d5a0',lineColor='#e3c48c',halo='#c39853'
 const points=[],pi=Math.PI
 for(let j=0;j<64;j++)for(let i=0;i<120;i++){
@@ -19,7 +19,7 @@ const atlas=new Path2D([
 'M-81 9L-69 12 -49 0 -35 -7 -42 -22 -52 -32 -68 -55 -75 -47 -70 -25 -81 -6Z M-168 66L-140 70 -93 73 -58 52 -79 34 -81 25 -97 27 -86 16 -78 9 -91 14 -117 31 -126 51 -150 60Z M-52 60L-72 77 -21 83 -25 68Z'
 ].join(' '))
 const land=[]
-for(let lat=-80;lat<80;lat+=1.35){
+if(!polishedEarth)for(let lat=-80;lat<80;lat+=1.35){
  const y=lat*pi/180,r=Math.cos(y)
  for(let lon=-180;lon<180;lon+=1.35/r){
   if(atlas && c.isPointInPath(atlas,lon,lat))land.push([r*Math.sin((lon-38)*pi/180),Math.sin(y),r*Math.cos((lon-38)*pi/180)])
@@ -67,7 +67,7 @@ return function draw(progress, drift=0) {
  }
  lastX=X;lastY=Y
  }
- if(progress<1)earth(turn,1-k)
+ if(progress<1)(polishedEarth || earth)(turn,1-k)
  const edge=1-Math.min(1,Math.abs(progress-1)*4)
  if(edge>0){
    c.save();c.globalAlpha=edge*.84;c.strokeStyle=lineColor;c.lineWidth=.005
@@ -76,7 +76,7 @@ return function draw(progress, drift=0) {
  }
  c.globalAlpha=Math.max(0,1-progress*2)
  c.strokeStyle=lineColor;c.lineWidth=.002
- for(let i=0;i<3;i++){
+ if(!polishedEarth)for(let i=0;i<3;i++){
  c.beginPath();c.ellipse(0,0,1.08,.29,-.54+i*.27,0,2*pi);c.stroke()
  const t=.6+i*2.4-progress*4,angle=-.54+i*.27
  c.beginPath();c.arc(1.08*Math.cos(t)*Math.cos(angle)-.29*Math.sin(t)*Math.sin(angle),1.08*Math.cos(t)*Math.sin(angle)+.29*Math.sin(t)*Math.cos(angle),.014,0,2*pi);c.fill()
