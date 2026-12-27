@@ -90,7 +90,7 @@ async function advance(tx,input,user){
       break;
     case 'quote':{
       allow('Lead','Renewal','Quotation','Revision');
-      if(!['USD','INR'].includes(input.currency)||!/^[1-9]\d{0,8}(\.\d{1,2})?$/.test(String(input.amount)))throw new Problem('Choose a currency and a positive price.');
+      if(!['USD','INR','GBP','EUR'].includes(input.currency)||!/^[1-9]\d{0,8}(\.\d{1,2})?$/.test(String(input.amount)))throw new Problem('Choose a currency and a positive price.');
       if(!['One time','Monthly','Annual'].includes(input.term))throw new Problem('Choose the billing frequency.');
       const quote={version:row.proposals.length+1,publishedAt:new Date().toISOString(),scope:field(input.scope,2400),currency:input.currency,amount:input.amount,term:input.term,
         validUntil:date(input.due),renewal:row.stage==='Renewal'||(['Quotation','Revision'].includes(row.stage)&&!!row.quote?.renewal)};

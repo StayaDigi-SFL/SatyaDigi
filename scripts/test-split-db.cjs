@@ -48,6 +48,17 @@ async function main(){
     assert.equal((await d`select * from queries`).length,1);
     assert.equal((await c`select to_regclass('queries') as t`)[0].t,null);
     assert.equal((await d`select to_regclass('engagements') as t`)[0].t,null);
+    const {advance}=require('../netlify/functions/_engagements');
+    for(const currency of ['GBP','EUR','INR','USD']){
+      const email=currency.toLowerCase()+'@example.invalid';
+      const [{id}]=await c`INSERT INTO engagements(source,email,service) VALUES('Contact',${email},'Grow') RETURNING id`;
+      const due=new Date(Date.now()+86400000).toISOString().slice(0,10);
+      await c.begin(tx=>advance(tx,{id,revision:0,action:'quote',due,currency,amount:'75',term:'Monthly',scope:'Test maintenance'},null));
+      await c.begin(tx=>advance(tx,{id,revision:1,action:'accept',due},email));
+      const [saved]=await c`SELECT accepted_terms FROM engagements WHERE id=${id}`;
+      assert.equal(saved.accepted_terms.currency,currency);
+    }
+    console.log('Four quote currencies retained through acceptance');
     console.log('Split databases, denied cross-connections, schema access and enquiry routing passed');
   } finally {await Promise.all([c.end(),d.end()]);}
 }

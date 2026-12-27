@@ -58,16 +58,18 @@
   function region(currency) {
     window.sdCurrency=currency;
     selects.forEach(select=>select.value=currency);
-    document.querySelectorAll('[data-usd]').forEach(el=>el.textContent=el.dataset[currency.toLowerCase()]);
+    document.querySelectorAll('[data-usd]').forEach(el=>{
+      const link=el.closest('article')?.querySelector('a[href^="/contact?service="]');
+      const key=link && new URL(link.href).searchParams.get('service');
+      el.textContent=window.sdOffers?.[key]?.[currency] || el.dataset[currency.toLowerCase()] || el.dataset.usd;
+    });
     document.querySelectorAll('.sd-list:not([data-group="investigate"]) article a[href^="/contact"]').forEach(a=>{
       const url=new URL(a.href);
       url.searchParams.set('currency',currency);
       a.href=url.pathname+url.search;
     });
   }
-  let currency = Intl.DateTimeFormat().resolvedOptions().timeZone.match(/^Asia\/(Kolkata|Calcutta)$/) ? 'INR' : 'USD';
-  try { currency=localStorage.getItem('sd-region')||currency; } catch {}
-  region(currency==='INR'?'INR':'USD');
+  region(window.sdCurrency || 'USD');
   selects.forEach(select=>select.onchange=()=>{
     region(select.value);
     try {localStorage.setItem('sd-region',select.value);} catch {}

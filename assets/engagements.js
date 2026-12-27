@@ -63,7 +63,7 @@ function createEngagements(root,admin,headers){
     const tabs={overview:'Overview',tasks:'Action required ('+todoCount+')',services:admin?'Client 360°':'My services',catalogue:'Service catalogue'};
     const nav=`<div class="wf-tabs">${Object.entries(tabs).map(([k,label])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${label}</button>`).join('')}</div>`;
     const stats=`<div class="wf-stats">${[[todoCount,'Action required'],[activeCount,'Active services'],[monthlyText,'Monthly terms']].map(([v,l])=>`<div><small>${l}</small><strong>${v}</strong></div>`).join('')}</div>`;
-    const catalogue=`<div class="wf-catalogue">${planList.map(([,p])=>`<article><small>${e(p.group)}</small><b>${e(p.title)}</b>${e(p.INR)} · ${e(p.USD)} ${e(p.unit)}</article>`).join('')}</div>`;
+    const catalogue=`<div class="wf-catalogue">${planList.map(([,p])=>`<article><small>${e(p.group)}</small><b>${e(p.title)}</b>${e(p[window.sdCurrency] || p.USD)} ${e(p.unit)}</article>`).join('')}</div>`;
     const profiles=[...grouped.values()].map(list=>{
       const r=list[0];
       return `<button class="wf-task" data-account="${e(r.email)}"><span><b>${e(r.organisation||r.name)}</b> · ${e(r.name)}<small>${e(r.email)} · ${list.length} engagements · ${summary(list)} monthly</small></span><strong>View profile →</strong></button>`;
@@ -172,10 +172,10 @@ function createEngagements(root,admin,headers){
     const r=current,q=r.quote;
     const due=`<label>${action==='quote'?'Valid through':action==='start'?'Target delivery':'Review date'}<input type="date" name="due" min="${today()}" required></label>`;
     const note=`<label>${({assign:'Internal note (optional)',deliver:'Delivery summary and handover instructions',start:'Project scope',progress:'Client-visible update',correct:'What needs correcting?',decline:'What needs changing?',reject:'Why are you declining this quotation?',close:'Reason for closing'})[action]||'Note'}<textarea name="note" maxlength="${action==='close'?500:['decline','reject','correct'].includes(action)?1000:action==='deliver'?2400:action==='assign'?800:1600}" ${action==='assign'?'':'required'}></textarea></label>`;
-    const quote=`<label>Service catalogue<select name="plan"><option value="">Custom terms</option>${planList.map(([k,p])=>`<option value="${k}">${e(p.title)} · ${e(p.INR)} / ${e(p.USD)}</option>`).join('')}</select></label>
+    const quote=`<label>Service catalogue<select name="plan"><option value="">Custom terms</option>${planList.map(([k,p])=>`<option value="${k}">${e(p.title)}</option>`).join('')}</select></label>
       <label>Scope and terms<textarea name="scope" required maxlength="2400">${e(q?.scope||'')}</textarea></label>
       <label>Price<input name="amount" type="number" required min="1" step=".01" value="${e(q?.amount)}"></label>
-      <label>Currency<select name="currency"><option>USD</option><option>INR</option></select></label>
+      <label>Currency<select name="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>INR</option></select></label>
       <label>Billing<select name="term"><option>One time</option><option>Monthly</option><option>Annual</option></select></label>${due}<p>Publishing makes the terms available in the customer’s portal. You’ll see whether the email was submitted. Acceptance does not collect payment.</p>`;
     const content={completeFollowup:'Mark this follow-up as done? Other deadlines will stay unchanged.',assign:`<label>Consultant<input name="assignee" maxlength="90" value="${e(r.assigned_to)}" required></label>${due}${note}`,quote,start:note+due,progress:note,deliver:note,decline:note,reject:note,schedule:due,close:note,
       correct:note,confirm:'Accept this handover and move to aftercare? Monitoring requires separate approval.',
@@ -185,7 +185,7 @@ function createEngagements(root,admin,headers){
     $('.wf-editor').innerHTML=`<form data-op="${action}"><h3>${labels[action]}</h3>${content[action]||'Confirm this change to the project timeline.'}
       <div class="wf-actions"><button type="submit">Confirm</button><button type="button" data-cancel>Cancel</button></div><p role="alert"></p></form>`;
     if(action==='quote'){
-      $('[name=currency]').value=q?.currency||(r.service.includes('INR')||r.source==='Security audit'?'INR':'USD');
+      $('[name=currency]').value=q?.currency||r.service.match(/\((USD|GBP|EUR|INR)\)$/)?.[1]||(r.source==='Security audit'?'INR':'USD');
       $('[name=term]').value=q?.term||'One time';
       const plan=$('[name=plan]'), currency=$('[name=currency]');
       plan.onchange=currency.onchange=()=>{

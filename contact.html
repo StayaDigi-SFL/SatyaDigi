@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
 @media(max-width:400px){.wrap{padding-left:16px;padding-right:16px}.form-box{padding:22px 18px}}
 </style>
 <link rel="stylesheet" media="screen" href="assets/midnight.css">
-<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script></head>
+<link rel="stylesheet" href="/assets/offers.css"><script src="/assets/report-prices.js"></script><script defer src="/assets/divisions.js"></script></head>
 <body>
 <nav class="sd-nav" aria-label="Main navigation"><a class="sd-brand" href="/">SatyaDigi</a><button class="sd-toggle" aria-expanded="false" aria-controls="sd-links">Menu ☰</button><div class="sd-links" id="sd-links">
   <div class="sd-drop"><a href="/grow">Grow</a><button aria-expanded="false" aria-label="Grow services">⌄</button>
@@ -235,8 +235,8 @@ const choice = [...serviceSelect.options].find(o => o.dataset.key === requestedS
 if(choice) {
   choice.selected = true;
   const note = document.createElement('p');
-  const currency = new URLSearchParams(location.search).get('currency');
-  const region = /^(Grow|Secure) —/.test(choice.text) && ['USD','INR'].includes(currency) ? ' · ' + currency : '';
+  const currency = window.sdCurrency;
+  const region = /^(Grow|Secure) —/.test(choice.text) && window.sdCurrencies.includes(currency) ? ' · ' + currency : '';
   note.textContent = choice.text + region + (attachReport ? ' · Your assessment reference will be included.' : '. You can change the service below.');
   document.querySelector('h1').after(note);
   serviceSelect.addEventListener('change', () => note.remove(), {once:true});
@@ -269,10 +269,10 @@ async function submitQuery() {
   const email = document.getElementById('f-email').value.trim();
   const phone = document.getElementById('f-phone').value.trim();
   const clientType = document.getElementById('f-type').value;
-  const currency = new URLSearchParams(location.search).get('currency');
+  const currency = window.sdCurrency;
   const selected = serviceSelect.selectedOptions[0];
   const priced = /^(Grow|Secure) —/.test(selected.text);
-  const service = serviceSelect.value + (priced && ['USD','INR'].includes(currency) ? ' ('+currency+')' : '');
+  const service = serviceSelect.value + (priced && window.sdCurrencies.includes(currency) ? ' ('+currency+')' : '');
   const urgency = document.getElementById('f-urgency').value;
   const description = document.getElementById('f-desc').value.trim();
   const website = document.getElementById('f-website')?.value || '';
