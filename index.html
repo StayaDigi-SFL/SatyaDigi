@@ -136,10 +136,31 @@ input{flex:1;min-width:0;cursor:text;padding:10px;outline:none}form button{backg
 footer{border-top:1px solid #ffffff30;padding:8vh 0;flex-wrap:wrap}
 @media(max-width:760px){
 header{padding:14px 0}header strong{font-size:24px}nav a:not(:last-child){display:none}
-.stage{height:calc(100svh - 60px);min-height:560px;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;padding-top:4vh}
-h1{font-size:11vw;margin:10px 0}.stage p{margin:12px 0 18px;font-size:15px}canvas{height:100%;width:100%;margin:0}
-.rail span{display:none}.rail small{display:block;margin-bottom:6px}.rail{padding-bottom:4px}
+.stage{
+ height:calc(100svh - var(--visible-nav,60px));
+ height:calc(100dvh - var(--visible-nav,60px));
+ min-height:min-content;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto minmax(160px,1fr) auto;
+ padding-top:clamp(6px,calc(4svh - 16px),16px);
+ padding-bottom:env(safe-area-inset-bottom,0px)
+}
+.stage h1{font-size:min(11vw,6svh);margin:7px 0}
+.stage p{margin:9px 0 12px;font-size:15px}
+.stage canvas{height:100%;width:98vw;min-height:0;min-width:0;max-height:none;justify-self:center;margin:0}
+.stage .more-tools{margin-top:6px}
+.rail button{padding:10px 0;font-size:clamp(16px,5vw,20px)}
+.rail span{display:none}.rail small{display:block;margin-bottom:2px}.rail{padding-bottom:2px}
 form button{font-size:14px;padding:12px 13px}label{font-size:12px}}
+@media(max-width:760px) and (max-height:740px){
+ body nav.sd-nav[aria-label]{padding-block:9px}
+ .stage{padding-top:5px}
+ .stage h1{margin:5px 0}
+ .stage p{margin:6px 0 8px}
+ .stage form{padding-block:3px}
+ .stage form button{padding-block:10px}
+ .rail button{padding:0;min-height:44px}
+ .rail small{display:none}
+}
 @media(prefers-reduced-motion:reduce),(max-height:610px){.story{height:auto}.stage{position:relative}}
 
 .skip{position:absolute;left:-9999px}.skip:focus{left:4px}
@@ -174,7 +195,7 @@ article:last-child{margin-bottom:8vh}
  header{flex-wrap:wrap;gap:8px}
  header nav{width:100%;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:6px 10px}
  header nav a:not(:last-child){display:block}
- .stage{height:calc(100svh - 96px)}
+
 }
 </style>
 
@@ -430,15 +451,30 @@ function draw(progress){
  $('#more').hidden=current!==2
  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
  }
- paint(progress)
+ // Keep the flatter fingerprint facing the viewer during the mobile morph.
+ const morph=mobileHero.matches?Math.max(0,progress-1):0
+ const drift=.55*Math.sin(morph*Math.PI)-morph*2*Math.PI
+ paint(progress,drift)
 }
 const track=$('.story'),stage=$('.stage')
-function range(){return track.offsetHeight-stage.offsetHeight}
+const mobileHero=matchMedia('(max-width:760px)')
+// Only reserve the portion of the mobile header still visible above the sticky stage.
+function fitHero(top){
+ if(!mobileHero.matches)return
+ const visible=Math.max(0,Math.round(top))+'px'
+ if(stage.style.getPropertyValue('--visible-nav')!==visible)stage.style.setProperty('--visible-nav',visible)
+}
+function range(){
+ const header=mobileHero.matches?Math.max(0,track.getBoundingClientRect().top):0
+ return track.offsetHeight-stage.offsetHeight-header
+}
 let pending=false,shown=0
 function update(){
  pending=false
+ const top=track.getBoundingClientRect().top
+ fitHero(top)
  if(staticView.matches){draw(Math.max(0,active));return}
- const goal=Math.min(2,Math.max(0,-2*track.getBoundingClientRect().top/range()))
+ const goal=top>=0?0:Math.min(2,-2*top/range())
  shown=Math.abs(goal-shown)<.002?goal:shown+(goal-shown)*.24
  draw(shown)
  if(shown!==goal){pending=true;requestAnimationFrame(update)}
