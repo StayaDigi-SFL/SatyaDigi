@@ -138,7 +138,7 @@ test('outage shows retry action, preserves domain and resets on retry',async()=>
   getElementById('s-domain').value='example.org';
   let status=503;
   const run=vm.runInNewContext(page.slice(page.indexOf('async function runScan'),page.indexOf('async function requestMagicLink'))+';runScan',
-    {document:{getElementById},location:{search:''},URLSearchParams,AbortSignal,fetch:async()=>({status,json:async()=>({error:'Limit'})})});
+    {document:{getElementById},location:{search:''},URLSearchParams,AbortSignal,fetch:async()=>({status,text:async()=>JSON.stringify({error:'Limit'})})});
   await run();assert.equal(nodes['scan-outage'].hidden,false);assert.equal(nodes['scan-btn'].disabled,false);
   assert.match(nodes['scan-btn'].textContent,/Try again/);assert.equal(nodes['s-domain'].value,'example.org');
   status=429;await run();assert.ok(nodes['scan-outage'].hidden);assert.equal(nodes['err-box'].textContent,'Limit');
