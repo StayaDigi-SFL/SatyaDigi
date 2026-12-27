@@ -50,3 +50,7 @@ Shared static allowlist, hosting-aware rate identity and HTTPS origins, and prot
 ### Phase 4.2 — proposed
 
 [Hosted staging verification](briefs/24-hosted-staging.md) awaits separate authorisation. No hosting changes have been made.
+
+### Homepage scoring chart
+
+The homepage chart uses the overall score weights in _assessment.js. Review these together when changing assessment methodology. Desktop and mobile rendering tested locally.
