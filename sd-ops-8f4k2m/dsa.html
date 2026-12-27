@@ -451,7 +451,7 @@ tr.clickable{cursor:pointer;}
               <select id="pr-origin" aria-label="Source"><option value="enquiry">Direct enquiry</option><option value="referral">Referral</option></select>
               <input id="pr-name" placeholder="Business name" required maxlength="160">
               <input id="pr-domain" placeholder="Business domain (optional)">
-              <input id="pr-phone" placeholder="Phone (optional)" maxlength="40">
+              <input type="tel" id="pr-phone" placeholder="Phone (optional) · +44 7700 900123" maxlength="40">
               <input id="pr-cat" placeholder="Business category (e.g. Dental Clinics, Law Firms)" list="pr-cat-list" style="flex:1 1 210px"/>
               <datalist id="pr-cat-list">
                 <option value="Dental Clinics"></option><option value="Law Firms"></option><option value="Chartered Accountants"></option>
@@ -590,7 +590,7 @@ tr.clickable{cursor:pointer;}
     <div class="form-row">
       <div class="field-group">
         <div class="field-label">Phone</div>
-        <input class="field-input" id="nc-phone" placeholder="+91 98..."/>
+        <input class="field-input" type="tel" id="nc-phone" placeholder="+44 7700 900123"/>
       </div>
       <div class="field-group">
         <div class="field-label">Client Type *</div>
