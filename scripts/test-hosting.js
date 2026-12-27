@@ -53,9 +53,9 @@ test('both builds use a restricted public directory and preserve the legacy API 
   assert.match(fs.readFileSync(path.join(__dirname,'../netlify.toml'),'utf8'),/publish = "public-build"/);
   assert.ok(config.rewrites.some(r=>r.source==='/.netlify/functions/:fn' && r.destination==='/api/:fn'));
   const files=require('../public-files.json');
-  for(const name of ['index.html','grow/scan.html','client.html','sd-ops-8f4k2m/dsa.html','assets/email-policy.js','assets/horizontal-midnight.svg','assets/horizontal-paper.svg','apple-touch-icon.png','favicon.svg','logo.png'])assert.ok(files.includes(name));
+  for(const name of ['index.html','grow/scan.html','client.html','sd-ops-8f4k2m/dsa.html','assets/email-policy.js','assets/horizontal-midnight.svg','assets/horizontal-paper.svg','assets/mark-gold.svg','apple-touch-icon.png','favicon.svg','logo.png'])assert.ok(files.includes(name));
   for(const name of files) {
-    assert.match(name,/^(?:assets\/horizontal-(?:midnight|paper)\.svg|assets\/[\w.-]+\.(?:css|png|webp|js)|[\w.-]+\.(?:html|svg|png|xml|txt)|(?:sd-ops-8f4k2m|grow|guides|research|secure|services|tools)\/[\w.-]+\.html)$/);
+    assert.match(name,/^(?:assets\/(?:horizontal-(?:midnight|paper)|mark-gold)\.svg|assets\/[\w.-]+\.(?:css|png|webp|js)|[\w.-]+\.(?:html|svg|png|xml|txt)|(?:sd-ops-8f4k2m|grow|guides|research|secure|services|tools)\/[\w.-]+\.html)$/);
     assert.ok(fs.statSync(path.join(__dirname,'..',name)).isFile());
   }
 });
