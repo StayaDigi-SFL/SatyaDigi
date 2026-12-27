@@ -354,8 +354,12 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
   <div class="login-box glass-strong">
     <div class="login-logo"><img src="/assets/horizontal-paper.svg" alt="SatyaDigi" width="198" height="42" style="vertical-align:middle;max-width:100%;height:auto"></div>
     <div id="login-form">
-      <div class="login-title">Client Portal</div>
-      <div class="login-sub">Authorised access only. Each account is isolated to your organisation. Contact info@satyadigi.com if you need access.</div>
+      <div class="login-title">Sign In</div>
+      <div id="google-access" style="display:none">
+        <div class="login-sub" style="margin-bottom:14px">Ran a free scan? Sign in with Google to see your reports.</div>
+        <div id="client-google-btn" style="display:flex;justify-content:center"></div>
+      </div>
+      <div class="login-sub" style="margin:28px 0 16px;padding-top:20px;border-top:1px solid rgba(128,128,128,.25)">Managed clients (invite only). Each account is isolated to your organisation.</div>
       <div class="login-field">
         <label class="login-label">Email address</label>
         <input type="email" id="l-email" class="login-input" placeholder="you@company.com" autocomplete="email"/>
@@ -366,8 +370,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       </div>
       <button class="login-btn" onclick="doLogin()">Sign In &rarr;</button>
       <button type="button" class="login-btn" id="workspace-link" style="display:none" onclick="requestWorkspace(this)">Email me a workspace link</button>
-      <div role="status" id="link-message" style="margin-top:12px;font-size:13px">Need access? Contact info@satyadigi.com.</div>
-      <div id="client-google-btn"  style="margin-top:12px;display:flex;justify-content:center"></div>
+      <div role="status" id="link-message" style="margin-top:12px;font-size:13px">Need client access? Contact info@satyadigi.com.</div>
       <div class="login-err" id="login-err">Invalid credentials. Please try again or contact info@satyadigi.com</div>
     </div>
     <div id="invite-form" style="display:none">
@@ -1550,7 +1553,10 @@ async function initClientGoogle() {
         }
       });
       const wrap = document.getElementById('client-google-btn');
-      if (wrap) window.google.accounts.id.renderButton(wrap, { theme: 'outline', size: 'large', shape: 'pill' });
+      if (wrap) {
+        document.getElementById('google-access').style.display = 'block';
+        window.google.accounts.id.renderButton(wrap, { theme: 'outline', size: 'large', shape: 'pill' });
+      }
     };
     document.head.appendChild(s);
   } catch {}
