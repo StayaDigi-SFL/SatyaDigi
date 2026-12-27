@@ -36,6 +36,10 @@ exports.handler = async (event) => {
     const userEmail = await identity(sql, event);
     if (!userEmail) return json(401, { error: 'Please sign in to manage your account.' });
 
+    const records = require('./_account');
+    if (event.httpMethod === 'GET' && event.queryStringParameters?.action === 'export')
+      return json(200, { success: true, data: await records.exportData(sql, userEmail) });
+
     if (event.httpMethod === 'GET') {
       const account = await upsertGrowUser(sql, { email: userEmail });
 
@@ -93,11 +97,19 @@ exports.handler = async (event) => {
           openFindings,
         },
         trend,trendDomain,
+        journey: await records.journey(sql, userEmail, account.created_at),
+        deletion: await records.openDeletion(sql, userEmail),
       });
     }
 
     if (event.httpMethod === 'POST') {
       const body = JSON.parse(event.body || '{}');
+      if (body.action === 'request_deletion')
+        return json(200, { success: true, deletion: await records.requestDeletion(sql, userEmail) });
+      if (body.action === 'cancel_deletion') {
+        await records.cancelDeletion(sql, userEmail);
+        return json(200, { success: true, deletion: null });
+      }
       const fullName = String(body.fullName || '').trim().slice(0, 120);
       const orgName = String(body.orgName || '').trim().slice(0, 140);
       const primaryDomain = normalizeDomain(body.primaryDomain);
@@ -111,7 +123,7 @@ exports.handler = async (event) => {
       const weeklyDigest = Boolean(body.weeklyDigest);
       const securityAlerts = body.securityAlerts === undefined ? true : Boolean(body.securityAlerts);
 
-      await upsertGrowUser(sql, { email: userEmail, fullName });
+      const before = await upsertGrowUser(sql, { email: userEmail, fullName });
 
       const rows = await sql`
         UPDATE grow_users
@@ -128,6 +140,11 @@ exports.handler = async (event) => {
                   weekly_digest, security_alerts, auth_provider, setup_completed,
                   last_login_at, created_at, updated_at
       `;
+
+      // Record each change of an email choice, with the wording shown.
+      for (const [purpose, was, now] of [['alerts', before.security_alerts, securityAlerts], ['digest', before.weekly_digest, weeklyDigest]])
+        if (Boolean(was) !== now)
+          await records.recordConsent(sql, { email: userEmail, purpose, granted: now, source: 'account settings' });
 
       log.info('Updated Grow account setup', { email: userEmail, primaryDomain });
       return json(200, { success: true, account: rows[0] });

@@ -57,7 +57,11 @@ async function upsertGrowUser(sql, { email, fullName = '', authProvider = null }
   `;
   const {is_new: isNew, ...user} = rows[0];
   // Welcome only someone who signed themselves in; invited clients get an invitation instead.
-  if (isNew && provider !== 'portal') await require('./_emails').deliver(cleanEmail, 'welcome');
+  if (isNew && provider !== 'portal') {
+    await require('./_account').recordConsent(sql, { email: cleanEmail, purpose: 'terms',
+      source: provider === 'google' ? 'google sign-in' : 'email sign-in link' });
+    await require('./_emails').deliver(cleanEmail, 'welcome');
+  }
   return user;
 }
 

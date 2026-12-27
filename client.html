@@ -359,6 +359,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       <div id="google-access" style="display:none">
         <div class="login-sub" style="margin-bottom:14px">Ran a free scan? Sign in with Google to see your reports.</div>
         <div id="client-google-btn" style="display:flex;justify-content:center"></div>
+        <p style="font-size:11px;margin-top:10px;color:var(--text3)">By signing in you accept the <a href="/terms" style="color:inherit;text-decoration:underline">Terms</a> and the <a href="/privacy" style="color:inherit;text-decoration:underline">Privacy Policy</a>.</p>
       </div>
       <div class="login-sub" style="margin:28px 0 16px;padding-top:20px;border-top:1px solid rgba(128,128,128,.25)">Managed clients (invite only). Each account is isolated to your organisation.</div>
       <div class="login-field">
@@ -449,7 +450,7 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       <!-- DASHBOARD VIEW -->
       <div class="view active" id="view-dashboard">
         <div id="workspace-greeting"></div>
-        <div class="wf" id="work-home"></div><small id="dashboard-sync" class="wf-sync" aria-live="polite"></small>
+        <div id="journey-panel"></div><div class="wf" id="work-home"></div><small id="dashboard-sync" class="wf-sync" aria-live="polite"></small>
         <div id="dsa-dashboard-panel">
           <div class="view-title">Dashboard</div>
           <div class="view-sub" id="dash-greeting"></div>
@@ -1320,12 +1321,85 @@ function dismissOnboarding() {
   document.getElementById('grow-onboarding-card')?.remove();
 }
 
+function journeyDate(value) {
+  return new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function journeyLine(points) {
+  const step = 200 / (points.length - 1);
+  const path = points.map((p, i) => `${(i * step).toFixed(1)},${(44 - p.score * 0.4).toFixed(1)}`).join(' ');
+  return `<svg viewBox="-2 0 204 48" width="204" height="48" role="img" aria-label="Scores over time: ${points.map((p) => p.score).join(', ')}"><polyline points="${path}" fill="none" stroke="#2A6B4A" stroke-width="2.5"/></svg>`;
+}
+function renderJourney(journey) {
+  const panel = document.getElementById('journey-panel');
+  if (!panel) return;
+  if (!journey) { panel.innerHTML = ''; return; }
+  const growth = journey.growth.map((g) => {
+    const change = g.first == null ? null : g.latest - g.first;
+    return `<div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid rgba(128,128,128,.2)">
+      <div><strong>${escHtml(g.domain)}</strong><div style="font-size:12px;color:var(--text3)">${change == null
+        ? (g.latest == null ? 'No complete score yet.' : `Score ${g.latest}. Scan again later to see a change.`)
+        : `Score ${g.first} → ${g.latest} (${change > 0 ? '+' : ''}${change}) across ${g.points.length} scans`}</div></div>
+      ${g.points.length > 1 ? journeyLine(g.points) : ''}</div>`;
+  }).join('');
+  panel.innerHTML = `<div class="glass fg-panel" style="margin-bottom:18px">
+    <div class="fg-panel-hdr"><div>Your progress with us</div></div>
+    <p style="font-size:13px;color:var(--text3);margin-bottom:8px">With us since ${journeyDate(journey.joined)} · ${journey.scans} scan(s) · ${journey.domains} website(s)</p>
+    ${growth || '<p style="font-size:13px">Run your first scan to start your history.</p>'}
+    <ul style="list-style:none;margin:14px 0 0;padding:0;font-size:13px">${journey.timeline.map((t) =>
+      `<li style="padding:5px 0"><span style="color:var(--text3);display:inline-block;min-width:104px">${journeyDate(t.date)}</span>${escHtml(t.text)}</li>`).join('')}</ul>
+    <p style="font-size:11px;color:var(--text3);margin-top:10px">Scores are readiness checks, not search rankings or visitor numbers.</p>
+  </div>`;
+}
+function dataControls(deletion) {
+  return `<div style="margin-top:28px;padding-top:18px;border-top:1px solid rgba(128,128,128,.25)">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--aurora-teal)">Your data</div>
+    <p class="profile-help">${deletion
+      ? `Deletion requested. Your account is due to be deleted on ${journeyDate(deletion.due_at)}.`
+      : 'Download a copy of your account records, or ask us to delete your account.'}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="mini-btn" onclick="downloadMyData()">Download my data</button>
+      <button type="button" class="mini-btn" onclick="changeDeletion('${deletion ? 'cancel_deletion' : 'request_deletion'}')">${deletion ? 'Keep my account' : 'Request account deletion'}</button>
+    </div>
+    <div id="data-status" role="status" class="fg-status"></div>
+  </div>`;
+}
+async function accountRequest(query, body) {
+  const tok = AUTH_TOKEN || localStorage.getItem('sd_grow_token');
+  const res = await fetch('/.netlify/functions/grow-account' + query, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  const d = await res.json();
+  if (!res.ok || !d.success) throw new Error(d.error || 'Please try again.');
+  return d;
+}
+async function downloadMyData() {
+  const status = document.getElementById('data-status');
+  try {
+    const { data } = await accountRequest('?action=export');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    link.download = 'satyadigi-my-data.json';
+    link.click();
+    URL.revokeObjectURL(link.href);
+    status.textContent = 'Downloaded.';
+  } catch (error) { status.textContent = error.message; }
+}
+async function changeDeletion(action) {
+  if (action === 'request_deletion' && !confirm('Ask us to delete your account? You can cancel for 14 days.')) return;
+  try {
+    await accountRequest('', { action });
+    await loadGrowAccount();
+  } catch (error) { document.getElementById('data-status').textContent = error.message; }
+}
 function renderGrowDashboard(data) {
   const panel = document.getElementById('grow-dashboard-panel');
   const dsaPanel = document.getElementById('dsa-dashboard-panel');
   if (!panel || !data?.account) return;
   if (dsaPanel) dsaPanel.style.display = 'none';
   panel.style.display = 'block';
+  renderJourney(data.journey);
 
   const acc = data.account;
   const m = data.metrics || {};
@@ -1427,7 +1501,8 @@ function renderGrowProfile(acc) {
       <button class="login-btn" style="max-width:240px;margin-top:0" onclick="saveGrowAccountSetup()">Save Workspace Setup →</button>
       ${acc.primary_domain ? `<a class="mini-btn" href="/grow/scan?domain=${encodeURIComponent(acc.primary_domain)}">Scan ${escHtml(acc.primary_domain)} ↗</a>` : ''}
     </div>
-    <div id="ga-status" role="status" class="fg-status"></div>`;
+    <div id="ga-status" role="status" class="fg-status"></div>
+    ${dataControls(GROW_ACCOUNT_DATA?.deletion)}`;
 }
 
 async function saveGrowAccountSetup() {

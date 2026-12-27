@@ -199,6 +199,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font:13px var(--mono);c
         <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
       </div>
       <p class="form-note" id="contact-guidance"></p>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0"><input type="checkbox" id="f-consent" style="width:auto;margin-top:4px;flex-shrink:0"><span>I agree SatyaDigi may use these details to reply to my enquiry, as described in the <a href="/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy Policy</a>.</span></label>
       <button type="button" class="btn form-submit" onclick="submitQuery()">Submit Enquiry →</button>
     </div>
     <div class="form-success" id="form-success">
@@ -286,6 +287,12 @@ async function submitQuery() {
     return;
   }
 
+  const consent = document.getElementById('f-consent').checked;
+  if (!consent) {
+    alert('Please tick the box so we may reply to you.');
+    return;
+  }
+
   const btn = document.querySelector('.form-submit');
   btn.textContent = 'Submitting...';
   btn.disabled = true;
@@ -294,7 +301,7 @@ async function submitQuery() {
     const res = await fetch('/.netlify/functions/submit-query', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(reportToken&&/^(Grow|Secure|Technical review) —/.test(service)?{Authorization:'Bearer '+reportToken}:{}) },
-      body: JSON.stringify({ name, org, email, phone, clientType, service, urgency, description, website, domain:document.getElementById('customer-site').value, reportId:attachReport&&/^(Grow|Secure|Technical review) —/.test(service)?reportId:null })
+      body: JSON.stringify({ consent, name, org, email, phone, clientType, service, urgency, description, website, domain:document.getElementById('customer-site').value, reportId:attachReport&&/^(Grow|Secure|Technical review) —/.test(service)?reportId:null })
     });
     const data = await res.json();
     if (data.success) {

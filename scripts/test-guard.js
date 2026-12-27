@@ -40,7 +40,7 @@ test('requests without a key skip the counter, and an unreachable counter refuse
 });
 test('the contact form stops after five messages',async()=>{
   const send=()=>fn('submit-query').handler({httpMethod:'POST',headers:{'x-nf-client-connection-ip':'192.0.2.9'},
-    body:JSON.stringify({name:'A',email:'a@example.org',clientType:'SME',service:'Other',description:'Hi'})});
+    body:JSON.stringify({name:'A',email:'a@example.org',clientType:'SME',service:'Other',description:'Hi',consent:true})});
   for(let i=0;i<5;i++)assert.notEqual((await send()).statusCode,429);
   assert.equal((await send()).statusCode,429);
 });

@@ -13,7 +13,7 @@ exports.handler = async (event) => {
 
   try {
     const data = JSON.parse(event.body || '{}');
-    let { name, org, email, phone, clientType, service, urgency, description, website, source, city, designation, plan, platformsList } = data;
+    let { name, org, email, phone, clientType, service, urgency, description, website, source, city, designation, plan, platformsList, consent } = data;
 
     // Honeypot spam trap: silently succeed if bot filled hidden field
     if (website && String(website).trim().length > 0) {
@@ -25,6 +25,9 @@ exports.handler = async (event) => {
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim()))
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Please provide a valid email address' }) };
+
+    if (consent !== true)
+      return { statusCode: 400, headers, body: JSON.stringify({ error: 'Please tick the box so we may reply to you.' }) };
 
     if (String(description).length > 5000 || String(name).length > 200)
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Input exceeds maximum allowed length' }) };
@@ -79,6 +82,8 @@ exports.handler = async (event) => {
       }
     }
 
+    // Forensic enquiries stay in the restricted database, so only commercial ones are recorded here.
+    if (commercial) await require('./_account').recordConsent(sql, { email, purpose: 'enquiry', source: 'contact form' });
     const emails = require('./_emails');
     await Promise.all([
       emails.deliver(String(email).trim(), 'enquiryReceived', { ref: queryId }),

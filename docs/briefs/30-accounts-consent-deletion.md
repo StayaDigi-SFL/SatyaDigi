@@ -1,6 +1,6 @@
 # 30. User and admin details, GDPR consent, deletion
 
-Status: proposed, waiting for owner answers. Nothing is implemented.
+Status: partly implemented locally on 2026-12-28, not deployed.
 
 This builds the tools. It does not by itself make the business GDPR compliant; have the privacy wording and retention periods checked. Never describe this as "certification".
 
@@ -26,3 +26,16 @@ This builds the tools. It does not by itself make the business GDPR compliant; h
 
 ## Done when
 A test user can accept, change and withdraw consent, export their data and delete the account; forensic records are untouched.
+
+## Implemented (2026-12-28)
+- Consent box on the contact and security-audit forms, required by `submit-query.js`. Terms wording under both Google sign-in buttons.
+- Consent history (`sd_consents`): sign-up, commercial enquiries, changes to the two email choices. Forensic enquiries are not copied to the commercial database.
+- Workspace: "Download my data" and "Request account deletion" (14 days, cancellable). Tables in `database/accounts.sql`, also created by `_account.js` at runtime unless `SD_SCHEMA_MANAGED=yes`.
+
+## Still to do
+- **Deletion itself is manual.** A request is recorded and emailed (once mail is on); nothing is deleted automatically. Until then check: `SELECT * FROM sd_deletion_requests WHERE completed_at IS NULL AND cancelled_at IS NULL;` Waits on the retention answers.
+- Named admin users and activity log: deferred. The owner is the only admin (2026-12-28). Revisit before anyone else gets access.
+- Phone, country and time zone on the profile; analytics consent history.
+- Magic-link wording: the sign-in link form does not yet show the Terms line (hidden while mail is off).
+
+Tests: `scripts/test-account.js`. Not checked against a real database.

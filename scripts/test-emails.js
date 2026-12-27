@@ -34,7 +34,7 @@ test('a link to another site is never sent',async()=>{
 });
 test('an enquiry is acknowledged and the owner alerted, without repeating what was typed',async()=>{
   const res=await fn('submit-query').handler({httpMethod:'POST',headers:{},body:JSON.stringify({name:'Secret Name',
-    email:'victim@example.org',clientType:'Individual',service:'Mobile forensics',description:'private words'})});
+    email:'victim@example.org',clientType:'Individual',service:'Mobile forensics',description:'private words',consent:true})});
   assert.equal(res.statusCode,200);
   assert.deepEqual(sent.map(m=>m.To).sort(),['owner@example.org','victim@example.org']);
   for(const m of sent)assert(!/Secret Name|private words|Mobile forensics/.test(m.Subject+m.TextBody));

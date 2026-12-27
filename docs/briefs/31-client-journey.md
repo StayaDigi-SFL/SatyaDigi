@@ -1,6 +1,6 @@
 # 31. Client journey: "Your progress with us"
 
-Status: proposed. Build after brief 30. Nothing is implemented.
+Status: client view implemented locally on 2026-12-28, not deployed.
 
 ## Client view (workspace)
 - **Since you joined:** join date, scans run, domains, projects.
@@ -22,3 +22,6 @@ Mostly exists: `grow_users.created_at`, `grow_scans` (scores by date), `engageme
 
 ## Done when
 A test account with three scans and one project shows the correct timeline and trend, and a new account shows a clear empty state.
+
+## Implemented (2026-12-28)
+"Your progress with us" on the workspace dashboard: join date, scan and website counts, first-to-latest score per website (same method version only), and a timeline of joining, scans and project stages. Checked with example data only. Not built: admin timeline, suggested next step (the dashboard's existing findings cover part of it).

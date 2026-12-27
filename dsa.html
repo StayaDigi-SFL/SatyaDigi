@@ -1711,6 +1711,7 @@ footer{
 
           <div class="form-actions">
             <button class="btn-back" onclick="prevStep(4)">&larr; Back</button>
+            <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0"><input type="checkbox" id="f-consent" style="width:auto;margin-top:4px;flex-shrink:0"><span>I agree SatyaDigi may use these details to reply to my enquiry, as described in the <a href="/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy Policy</a>.</span></label>
             <button class="btn-submit" id="btn-submit" onclick="submitDSAForm()">Submit Enquiry &rarr;</button>
           </div>
         </div>
@@ -1861,11 +1862,17 @@ async function submitDSAForm() {
     notes:        document.getElementById('f-notes').value.trim()
   };
 
+  if (!document.getElementById('f-consent').checked) {
+    alert('Please tick the box so we may reply to you.');
+    return;
+  }
+
   try {
     const res = await fetch('/.netlify/functions/submit-query', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        consent:     true,
         name:        payload.name,
         org:         payload.business,
         email:       payload.email,

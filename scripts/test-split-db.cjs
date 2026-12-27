@@ -40,7 +40,7 @@ async function main(){
     await require('../netlify/functions/_grow-users').ensureGrowUsersSchema(c);
     const submit=require('../netlify/functions/submit-query').handler;
     for(const service of ['Grow — Website','Forensic enquiry']){
-      const body=JSON.stringify({name:'Fixture',email:'test@example.invalid',clientType:'Business',service,description:'Local rehearsal',domain:'saprie.in'});
+      const body=JSON.stringify({name:'Fixture',email:'test@example.invalid',clientType:'Business',consent:true,service,description:'Local rehearsal',domain:'saprie.in'});
       const res=await submit({httpMethod:'POST',headers:{},body});
       assert.equal(res.statusCode,200,res.body);
     }

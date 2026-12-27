@@ -29,8 +29,8 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 | 8 | Login and scan flow (`docs/briefs/27-login-and-scan-flow.md`) | Implemented locally, not deployed |
 | 9 | Site review fixes (`docs/briefs/28-site-review.md`) | Mostly implemented locally; enquiry alert waits on brief 29 |
 | 10 | Email communication (`docs/briefs/29-email-communication.md`) | Code implemented locally; waits on Postmark setup |
-| 11 | Accounts, consent and deletion (`docs/briefs/30-accounts-consent-deletion.md`) | Proposed, waiting for owner answers |
-| 12 | Client journey (`docs/briefs/31-client-journey.md`) | Proposed, after brief 30 |
+| 11 | Accounts, consent and deletion (`docs/briefs/30-accounts-consent-deletion.md`) | Partly implemented locally; deletion is manual, named admins not built |
+| 12 | Client journey (`docs/briefs/31-client-journey.md`) | Client view implemented locally |
 
 ## Open questions for the owner
 - Prices: Grow plans are billed in **USD** for worldwide customers (`One-Time Audit` `$149`, `Secure Launch` custom from `$499`, `Grow + Protect` `$199+/month` — confirmed by owner).
