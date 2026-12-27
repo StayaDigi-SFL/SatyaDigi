@@ -1,4 +1,9 @@
 async function ensurePortalSchema(sql) {
+  // Provisioned runtime roles have no DDL privileges.
+  if (process.env.SD_SCHEMA_MANAGED === 'yes') {
+    await sql`SELECT 1 FROM dsa_portal_users LIMIT 0`;
+    return;
+  }
   await sql`
     CREATE TABLE IF NOT EXISTS dsa_portal_users (
       id BIGSERIAL PRIMARY KEY,

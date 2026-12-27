@@ -54,3 +54,7 @@ Shared static allowlist, hosting-aware rate identity and HTTPS origins, and prot
 ### Homepage scoring chart
 
 The homepage chart uses the overall score weights in _assessment.js. Review these together when changing assessment methodology. Desktop and mobile rendering tested locally.
+
+### Database separation
+
+Local rehearsal complete. See [Phase 4.2](briefs/24-hosted-staging.md) for the pending hosted migration and release conditions.

@@ -15,7 +15,9 @@ exports.handler = async (event) => {
     return { statusCode: 401, headers: HEADERS, body: JSON.stringify({ error: 'Unauthorised' }) };
   }
 
-  const sql = getDb('DATABASE_URL');
+  let sql;
+  try { sql = getDb('DSA_DATABASE_URL'); }
+  catch { return {statusCode:503, headers:HEADERS, body:JSON.stringify({error:'Restricted workspace unavailable'})}; }
 
   // ── Extract request context for audit logging ──────────
   const clientIP = event.headers['x-forwarded-for']?.split(',')[0]?.trim()

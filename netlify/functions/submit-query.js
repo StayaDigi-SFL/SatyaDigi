@@ -29,13 +29,10 @@ exports.handler = async (event) => {
     if (String(description).length > 5000 || String(name).length > 200)
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Input exceeds maximum allowed length' }) };
 
-    if (!process.env.DATABASE_URL)
-      return { statusCode: 500, headers, body: JSON.stringify({ error: 'Database not configured' }) };
-
-    const sql = getDb('DATABASE_URL');
     const audit=source==='dsa-page' && service.startsWith('Digital Security Audit — ');
     const commercial=audit || /^(Grow — |Secure — |Technical review — Scan findings)/.test(service);
     if(data.reportId&&!commercial)return {statusCode:400,headers,body:JSON.stringify({error:'Reports can only be linked to Grow or Secure requests.'})};
+    const sql = getDb(commercial ? 'DATABASE_URL' : 'DSA_DATABASE_URL');
     const result=commercial ? [await require('./_engagements').enquiry(sql,event,data)] : await sql`
       INSERT INTO queries (contact_name, contact_org, contact_email, contact_phone, client_type, service, urgency, description, status, priority, source, created_at, updated_at)
       VALUES (${name}, ${org||null}, ${email}, ${phone||null}, ${clientType}, ${service}, ${urgency||null}, ${description}, 'new', 'normal', 'website', NOW(), NOW())

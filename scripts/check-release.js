@@ -34,7 +34,8 @@ if(config){
   const env=process.env;
   for(const name of ['DATABASE_URL','DSA_DATABASE_URL','CLIENT_PORTAL_JWT_SECRET','ADMIN_PASSWORD','COMMERCIAL_ADMIN_PASSWORD'])
     check(Boolean(env[name]),name+' present');
-  check(env.ADMIN_PASSWORD!==env.COMMERCIAL_ADMIN_PASSWORD,'Separate administration keys');
+  check(require('../netlify/functions/_db').separated(env),'Distinct commercial and restricted databases and roles');
+  check(env.ADMIN_PASSWORD && env.COMMERCIAL_ADMIN_PASSWORD && env.ADMIN_PASSWORD!==env.COMMERCIAL_ADMIN_PASSWORD,'Separate administration keys');
   check(require('../netlify/functions/_mail').configured(),'Transactional mail configuration');
   check(!!env.GOOGLE_CLIENT_ID,'Google sign-in configuration');
   if(env.VERCEL || env.VERCEL_URL)check(Boolean(env.CRON_SECRET?.trim()),'Vercel cron authentication');

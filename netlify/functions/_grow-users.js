@@ -1,6 +1,11 @@
 let schemaReady = null;
 
 async function ensureGrowUsersSchema(sql) {
+  // Provisioned runtime roles have no DDL privileges.
+  if (process.env.SD_SCHEMA_MANAGED === 'yes') {
+    await sql`SELECT 1 FROM grow_users LIMIT 0`;
+    return;
+  }
   if (!schemaReady) {
     schemaReady = (async () => {
       await sql`

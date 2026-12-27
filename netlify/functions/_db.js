@@ -3,14 +3,21 @@ const postgres = typeof postgresModule === 'function' ? postgresModule : postgre
 
 const connections = new Map();
 
-/**
- * Return a cached postgres.js tagged-template client for the given env var.
- * Configured for serverless functions (short idle timeout, SSL required).
- */
+// Distinct database names and roles are required even on one Neon branch.
+function separated(env = process.env) {
+  try {
+    const [a,b] = [env.DATABASE_URL,env.DSA_DATABASE_URL].map(value => new URL(value));
+    return [a,b].every(u => ['postgres:', 'postgresql:'].includes(u.protocol) &&
+      u.hostname && u.username && u.pathname.length > 1 && !u.searchParams.has('user') && !u.searchParams.has('dbname')) &&
+      decodeURIComponent(a.username) !== decodeURIComponent(b.username) &&
+      decodeURIComponent(a.pathname) !== decodeURIComponent(b.pathname);
+  } catch { return false; }
+}
 function getDb(envVar = 'DATABASE_URL') {
-  const effectiveVar = (envVar === 'DSA_DATABASE_URL' && !process.env.DSA_DATABASE_URL && process.env.DATABASE_URL)
-    ? 'DATABASE_URL'
-    : envVar;
+  if (envVar === 'DSA_DATABASE_URL' && !separated()) {
+    throw new Error('Restricted database requires a separate database and role.');
+  }
+  const effectiveVar = envVar;
   const url = process.env[effectiveVar];
   if (!url) {
     throw new Error(`${envVar} environment variable not set.`);
@@ -29,4 +36,4 @@ function getDb(envVar = 'DATABASE_URL') {
   return connections.get(effectiveVar);
 }
 
-module.exports = { getDb };
+module.exports = { getDb, separated };

@@ -22,3 +22,11 @@ Status: proposed only. Baseline 97570d2. No permission to push, deploy, change D
 ## Exit decision
 
 Recommend a primary host only after comparing results, cost and outstanding risks. Any skipped integration remains explicit. No automatic promotion.
+
+## Local database separation rehearsal
+
+Status — local fresh installation tested, hosted migration pending. Use database/split-fresh.sql only on an empty target through a direct psql connection as a migration owner. Run node scripts/test-split-db.cjs to rehearse in a disposable local cluster. No existing data is copied by that installer.
+
+Set distinct private passwords for sd_commercial_app and sd_restricted_app. Use DATABASE_URL for sd_commercial and DSA_DATABASE_URL for sd_restricted with the corresponding roles. Set SD_SCHEMA_MANAGED=yes to prevent runtime DDL. Verify provider role memberships, effective privileges and denied cross-connections. Neither role should inherit owner privileges. Both strings may be available to the application, so database separation alone does not isolate a compromised application runtime.
+
+Before cutover, back up and restore-test the existing shared database. Rehearse copying commercial tables to the commercial target and forensic and DSA tables including queries to the restricted target. Inventory legacy enquiries before classification. Preserve identifiers, sequence values and foreign keys. Check counts and report access, freeze writes for final reconciliation, switch both URLs and code together, then verify role isolation and both complete customer journeys. Retain a protected rollback copy and reconcile any writes before rollback. Do not deploy against the current shared settings. The restricted path deliberately refuses them.
