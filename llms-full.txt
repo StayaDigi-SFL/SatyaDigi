@@ -1,4 +1,4 @@
-# SatyaDigi Forensics Limited — Complete Knowledge Mirror
+# SatyaDigi Forensics — Complete Knowledge Mirror
 
 > SatyaDigi operates from the UK and serves clients worldwide. Our services include websites, SEO/AEO/GEO, performance marketing, and Digital Security Audits for businesses, alongside independent digital forensics and cyber investigation services in India. Forensic engagements operate separately from growth and marketing work.
 
@@ -72,7 +72,7 @@
 - [How the domain assessment is scored](https://satyadigi.com/methodology) — The assessment combines public website and email observations into four weighted categories. It does not measure your Google position or count AI citations.
 - [A structural review of 26 SatyaDigi pages](https://satyadigi.com/research/site-structure) — Our review of the original sitemap found a gap between technical consistency and dedicated coverage of the services a buyer could search for.
 - [Worked examples for website and email projects](https://satyadigi.com/case-studies) — These fictional scenarios show how to scope a project, choose evidence and verify completion. They describe no actual client or measured result.
-- [Prince Sharma, founder of SatyaDigi](https://satyadigi.com/founder) — Prince Sharma leads SatyaDigi Forensics Limited, connecting website consultancy and business security with a separately managed forensic practice.
+- [Prince Sharma, founder of SatyaDigi](https://satyadigi.com/founder) — Prince Sharma leads SatyaDigi Forensics, connecting website consultancy and business security with a separately managed forensic practice.
 
 ## Additional public pages
 - [Free Website SEO & Email Security Scan | SatyaDigi](https://satyadigi.com/grow/scan)
@@ -95,4 +95,4 @@
 - [BNSS 2023 Digital Evidence Rules | SatyaDigi](https://satyadigi.com/guides/bnss-2023-digital-evidence)
 - [DPDPA 2023 SME Security Checklist | SatyaDigi](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
 - [Privacy & Cookie Policy | SatyaDigi](https://satyadigi.com/privacy)
-- [Terms of Engagement | SatyaDigi Forensics Limited](https://satyadigi.com/terms)
+- [Terms of Engagement | SatyaDigi Forensics](https://satyadigi.com/terms)

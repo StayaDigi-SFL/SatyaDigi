@@ -366,7 +366,7 @@ exports.handler = async (event) => {
 
   } catch (err) {
     console.error('Admin portal error:', err);
-    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ error: err.message }) };
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ error: 'Something went wrong. Check the function logs.' }) };
   }
 };
 
@@ -384,3 +384,5 @@ async function logActivity(sql, ctx, entityType, entityId, action, oldValue, new
       VALUES (${entityType}, ${entityId}, ${action}, ${oldValue||null}, ${newValue||null}, ${description}, ${ip}, ${ua}, ${sid}, NOW())`;
   } catch(e) { /* non-blocking */ }
 }
+
+exports.handler = require('./_guard').guardAdmin(exports.handler,'forensics');

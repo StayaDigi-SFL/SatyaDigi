@@ -2,21 +2,23 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {assess,comparison,present}=require('../netlify/functions/_assessment');
 const row=(id,category,points)=>({id,category,label:id,points,maxPoints:10,status:points===10?'pass':'fail'});
-const base=[row('title','website_seo',10),row('content_depth','ai_discoverability',10),
-  row('hsts','web_security',0),row('spf','email_security',10)];
+// Every essential check needs a result, or the category score is withheld.
+const base=[...['title','https','indexing','x_robots_tag'].map(id=>row(id,'website_seo',10)),
+  row('content_depth','ai_discoverability',10),...['hsts','sec_headers','csp'].map(id=>row(id,'web_security',0)),
+  ...['mx','spf','dmarc'].map(id=>row(id,'email_security',10))];
 test('web security contributes a quarter and optional records never contribute',()=>{
-  const rows=[...base,row('llms','ai_discoverability',0),row('bimi','email_security',10),row('dkim','email_security',0)];
+  const rows=[...base,row('llms','ai_discoverability',0),row('bimi','email_security',10),{...row('dkim','email_security',0),status:'unknown'}];
   const {summary,topFindings}=assess(rows);
   assert.equal(summary.overall,75);
   assert.equal(summary.unknownCount,1);
   assert.equal(summary.infoCount,2);
-  assert.deepEqual(topFindings.map(c=>c.id),['hsts']);
+  assert.deepEqual(topFindings.map(c=>c.id),['hsts','sec_headers','csp']);
 });
 test('missing evidence is not a perfect or failing category',()=>{
   const data=assess(base.map(c=>c.id==='hsts'?{...c,status:'unknown'}:c));
   assert.equal(data.summary.overall,null);
   assert.equal(data.summary.categories.web_security.score,null);
-  assert.equal(data.topFindings.length,0);
+  assert.deepEqual(data.topFindings.map(c=>c.id),['sec_headers','csp']);
 });
 test('historical values and status survive without old instructions',()=>{
   const c=present({id:'dkim',status:'warn',fix:'old instructions',effort:'estimate'},true);

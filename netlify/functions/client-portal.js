@@ -378,6 +378,6 @@ exports.handler = async (event) => {
     return fail('Method not allowed.', 405);
   } catch (error) {
     log.error('client-portal error', error);
-    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ success: false, error: error.message || 'Internal error', requestId: log.requestId }) };
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ success: false, error: 'Something went wrong. Please try again or contact info@satyadigi.com.', requestId: log.requestId }) };
   }
 };

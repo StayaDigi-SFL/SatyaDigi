@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <title>Client Workspace — SatyaDigi</title>
+<meta name="description" content="Sign in to your SatyaDigi workspace to see your reports and projects.">
 <meta name="robots" content="noindex,nofollow"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -354,18 +355,18 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
   <div class="login-box glass-strong">
     <div class="login-logo"><img src="/assets/horizontal-paper.svg" alt="SatyaDigi" width="198" height="42" style="vertical-align:middle;max-width:100%;height:auto"></div>
     <div id="login-form">
-      <div class="login-title">Sign In</div>
+      <h1 class="login-title" style="margin-top:0;font-weight:400">Sign In</h1>
       <div id="google-access" style="display:none">
         <div class="login-sub" style="margin-bottom:14px">Ran a free scan? Sign in with Google to see your reports.</div>
         <div id="client-google-btn" style="display:flex;justify-content:center"></div>
       </div>
       <div class="login-sub" style="margin:28px 0 16px;padding-top:20px;border-top:1px solid rgba(128,128,128,.25)">Managed clients (invite only). Each account is isolated to your organisation.</div>
       <div class="login-field">
-        <label class="login-label">Email address</label>
+        <label class="login-label" for="l-email">Email address</label>
         <input type="email" id="l-email" class="login-input" placeholder="you@company.com" autocomplete="email"/>
       </div>
       <div class="login-field">
-        <label class="login-label">Password</label>
+        <label class="login-label" for="l-pass">Password</label>
         <input type="password" id="l-pass" class="login-input" placeholder="Your password" autocomplete="current-password"/>
       </div>
       <button class="login-btn" onclick="doLogin()">Sign In &rarr;</button>
@@ -378,11 +379,11 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
       <div class="login-sub">This invite activates your organisation-specific portal access.</div>
       <div class="login-note" id="invite-note"></div>
       <div class="login-field">
-        <label class="login-label">Create password</label>
+        <label class="login-label" for="invite-pass">Create password</label>
         <input type="password" id="invite-pass" class="login-input" placeholder="Minimum 10 characters" autocomplete="new-password"/>
       </div>
       <div class="login-field">
-        <label class="login-label">Confirm password</label>
+        <label class="login-label" for="invite-pass-confirm">Confirm password</label>
         <input type="password" id="invite-pass-confirm" class="login-input" placeholder="Repeat your password" autocomplete="new-password"/>
       </div>
       <button class="login-btn" onclick="activateInvite()">Activate Access &rarr;</button>
@@ -516,15 +517,15 @@ body{background:radial-gradient(circle at 12% 12%,rgba(42,107,74,0.08),transpare
           </div>
           <div class="team-form-grid">
             <div>
-              <label class="login-label">Full name</label>
+              <label class="login-label" for="team-name">Full name</label>
               <input id="team-name" class="profile-input" placeholder="Name"/>
             </div>
             <div>
-              <label class="login-label">Email address</label>
+              <label class="login-label" for="team-email">Email address</label>
               <input id="team-email" class="profile-input" type="email" placeholder="user@company.com"/>
             </div>
             <div>
-              <label class="login-label">Role</label>
+              <label class="login-label" for="team-role">Role</label>
               <select id="team-role" class="profile-input">
                 <option value="admin">Admin</option>
                 <option value="viewer">Viewer</option>
@@ -1047,7 +1048,7 @@ function reportCardHTML(a) {
         <div class="report-meta">
           ${escHtml(CLIENT.org || CLIENT.name)}<br/>
           Audit date: ${escHtml(a.date || '—')} &nbsp;&middot;&nbsp; Accounts audited: ${a.accounts || 0}<br/>
-          Auditor: SatyaDigi Forensics Limited &nbsp;&middot;&nbsp; Ref: ${escHtml(String(a.id).toUpperCase())}
+          Auditor: SatyaDigi Forensics &nbsp;&middot;&nbsp; Ref: ${escHtml(String(a.id).toUpperCase())}
         </div>
       </div>
       <div class="risk-score glass">

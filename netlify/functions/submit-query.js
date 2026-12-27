@@ -29,6 +29,13 @@ exports.handler = async (event) => {
     if (String(description).length > 5000 || String(name).length > 200)
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Input exceeds maximum allowed length' }) };
 
+    // Spam limit. If the counter is unreachable, accept the enquiry rather than lose it.
+    try {
+      const guard = require('./_guard');
+      if (!(await guard.reserve([['enquiry:' + guard.visitor(event), 5]])).allowed)
+        return { statusCode: 429, headers, body: JSON.stringify({ error: 'Too many messages. Please wait 15 minutes or email us at info@satyadigi.com' }) };
+    } catch { log.warn('Enquiry accepted without a spam limit: counter unavailable'); }
+
     const audit=source==='dsa-page' && service.startsWith('Digital Security Audit — ');
     const commercial=audit || /^(Grow — |Secure — |Technical review — Scan findings)/.test(service);
     if(data.reportId&&!commercial)return {statusCode:400,headers,body:JSON.stringify({error:'Reports can only be linked to Grow or Secure requests.'})};

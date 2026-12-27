@@ -1,4 +1,4 @@
-# SatyaDigi Forensics Limited
+# SatyaDigi Forensics
 
 > SatyaDigi operates from the UK and serves clients worldwide. Websites, SEO/AEO/GEO, Performance Marketing, and Digital Security Audits for businesses, paired with independent Digital Forensics and Section 63 BSA 2023 certification across India.
 
@@ -25,7 +25,7 @@
 - [DPDPA 2023 SME Security Safeguards Checklist](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
 
 ## Policies
-- [About SatyaDigi Forensics Limited (Standards & Leadership)](https://satyadigi.com/about)
+- [About SatyaDigi Forensics (Standards & Leadership)](https://satyadigi.com/about)
 - [Privacy Policy (DPDPA 2023)](https://satyadigi.com/privacy)
 - [Terms of Engagement](https://satyadigi.com/terms)
 

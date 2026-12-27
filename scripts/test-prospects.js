@@ -15,6 +15,8 @@ const mockSql=async(strings,...values)=>{
   return [];
 };
 require('../netlify/functions/_logger').createLogger=()=>({warn(){},info(){},error(){}});
+// The sign-in limit has its own tests in test-guard.js; here it must not touch the mock database.
+Object.assign(require('../netlify/functions/_rate'),{checkRateLimit:async()=>true,releaseRateLimit:async()=>{}});
 require('../netlify/functions/_portal-auth').verifyAdminKey=event=>event.headers?.['x-admin-key']==='test';
 mockSql.begin=fn=>fn(mockSql); let current=mockSql; db.getDb=()=>current;
 const prospects=require('../netlify/functions/prospects');

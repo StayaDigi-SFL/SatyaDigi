@@ -135,6 +135,8 @@ exports.handler = async (event) => {
     return json(200, { success: true, email: userEmail, domains });
   } catch (err) {
     log.error('portal-scans error', err);
-    return json(500, { error: err.message || 'Internal error', requestId: log.requestId });
+    return json(500, { error: 'Could not load your scans. Please try again.', requestId: log.requestId });
   }
 };
+
+exports.handler = require('./_guard').guardAdmin(exports.handler);

@@ -549,6 +549,8 @@ exports.handler = async (event) => {
     return err('Method not allowed', 405);
   } catch (e) {
     log.error('DSA portal error', e);
-    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ error: e.message || 'Internal error', requestId: log.requestId }) };
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ error: 'Something went wrong. Check the function logs using the request ID.', requestId: log.requestId }) };
   }
 };
+
+exports.handler = require('./_guard').guardAdmin(exports.handler);

@@ -284,3 +284,5 @@ exports.handler = async (event) => {
 };
 
 exports.qualifyWebsite = qualifyWebsite;
+
+exports.handler = require('./_guard').guardAdmin(exports.handler);

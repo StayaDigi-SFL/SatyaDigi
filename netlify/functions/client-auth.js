@@ -68,6 +68,13 @@ exports.handler = async (event) => {
       const password = String(body.password || '');
       if (!email || !password) return fail('Email and password are required.');
 
+      const guard = require('./_guard');
+      let attempt;
+      try {
+        attempt = await guard.reserve([['login:' + guard.visitor(event), 10]]);
+      } catch { return { ...guard.unavailable(), headers: { ...HEADERS, 'Retry-After': '60' } }; }
+      if (!attempt.allowed) return fail('Too many attempts. Please wait 15 minutes and try again.', 429);
+
       const rows = await sql`
         SELECT u.*, c.name AS client_name, c.org, c.phone, c.city, c.email AS client_email
         FROM dsa_portal_users u
@@ -80,6 +87,7 @@ exports.handler = async (event) => {
       if (user.status === 'disabled') return fail('This account has been disabled. Please contact SatyaDigi.', 403);
       if (!user.password_hash) return fail('This account has not been activated yet. Please use your invite link.', 403);
       if (!verifyPassword(password, user.password_hash)) return fail('Invalid credentials.', 401);
+      await attempt.release();
 
       await sql`
         UPDATE dsa_portal_users
@@ -195,6 +203,8 @@ exports.handler = async (event) => {
     return fail('Unknown action.');
   } catch (error) {
     log.error('client-auth error', error);
-    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ success: false, error: error.message || 'Internal error', requestId: log.requestId }) };
+    return { statusCode: 500, headers: HEADERS, body: JSON.stringify({ success: false, error: 'Something went wrong. Please try again or contact info@satyadigi.com.', requestId: log.requestId }) };
   }
 };
+
+exports.handler = require('./_guard').guardAdmin(exports.handler);

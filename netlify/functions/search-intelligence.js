@@ -58,3 +58,5 @@ exports.handler=async event=>{
     return reply(200,{days:days||'all',generatedAt:new Date().toISOString(),totals,sources,readiness,recent});
   }catch{return reply(503,{error:'Scan reporting is unavailable. Check the workspace schema and database connection.'});}
 };
+
+exports.handler = require('./_guard').guardAdmin(exports.handler);

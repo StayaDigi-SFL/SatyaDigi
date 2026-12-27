@@ -37,3 +37,5 @@ exports.handler=async event=>{
     return json(200,{message:row.approved_at?'Monthly monitoring approved.':row.verified_at?'Ownership verified. Awaiting plan approval.':'Add a TXT record at _satyadigi.'+domain+' with value '+row.challenge});
   }catch{return json(500,{error:'Monitoring unavailable.'});}
 };
+
+exports.handler = require('./_guard').guardAdmin(exports.handler);

@@ -39,4 +39,9 @@ async function checkRateLimit(sql, key, limit, windowMinutes) {
   return count <= limit;
 }
 
-module.exports={rateIdentity,checkRateLimit};
+async function releaseRateLimit(sql, key) {
+  const keyHash = crypto.createHash('sha256').update(key).digest('hex');
+  await sql`UPDATE grow_rate_limits SET hit_count = GREATEST(hit_count - 1, 0) WHERE key_hash = ${keyHash}`;
+}
+
+module.exports={rateIdentity,checkRateLimit,releaseRateLimit};

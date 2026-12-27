@@ -134,3 +134,5 @@ async function workspace(sql,admin,user,q){
   return reply(200,{items,...hub,profile,history,more:rows.length>20});
 }
 exports.workspace=workspace;
+
+exports.handler = require('./_guard').guardAdmin(exports.handler);
