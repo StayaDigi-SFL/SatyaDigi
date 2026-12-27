@@ -144,6 +144,7 @@ form button{font-size:14px;padding:12px 13px}label{font-size:12px}}
 
 .skip{position:absolute;left:-9999px}.skip:focus{left:4px}
 .story{width:100%}
+html{overflow-x:clip}
 .stage{isolation:isolate}
 .stage::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;pointer-events:none;background:url(/assets/obsidian.webp) center/100% 100% no-repeat}
 @media(max-width:760px){.stage::before{background-size:155% 79%;background-position:70% 74%;opacity:.8;mask-image:linear-gradient(transparent 27%,black 62%,black 83%,transparent 94%)}}
@@ -357,7 +358,9 @@ const chapters=[
  ['UK-based · Serving worldwide','Grow online.','Stay secure.','See how search engines read your website and check your domain’s email protection.'],
  ['02 / Email security','Protect your','domain.','Check the public DNS records that help mail providers recognise messages from your business.'],
  ['03 / Digital forensics','Trace the','evidence.','When something goes wrong, our forensic team can help preserve digital evidence and reconstruct what happened.']]
-const visitor={pin:null,rotation:0,tilt:20}
+// The globe's texture is centred on 49°E. Turn it to rest nearer the UK.
+const homeRotation=(10-49)*Math.PI/180
+const visitor={pin:null,rotation:homeRotation,tilt:20}
 const paint=createArtwork(c,glassGlobe(c,visitor))
 const locate=$('#locate'),note=$('#location-note')
 let spin=0
@@ -388,7 +391,7 @@ function showPin(pin){
  locate.setAttribute('aria-pressed',String(Boolean(pin)))
  if(pin)welcome(pin);else note.replaceChildren()
  const start=performance.now(), angle=visitor.rotation, tilt=visitor.tilt
- const target=pin?((pin.lon-49+540)%360-180)*Math.PI/180:0
+ const target=pin?((pin.lon-49+540)%360-180)*Math.PI/180:homeRotation
  const pitch=pin?pin.lat*.72:20
  function rotate(now){
    const t=staticView.matches||active!==0?1:Math.min(1,(now-start)/850)
