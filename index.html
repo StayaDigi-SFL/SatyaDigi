@@ -199,7 +199,8 @@ article:last-child{margin-bottom:8vh}
 }
 </style>
 
-<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><style>#locate{font:14px Arial;color:var(--gold);margin-left:14px;padding:10px 0}
+<link rel="stylesheet" href="/assets/offers.css"><script defer src="/assets/divisions.js"></script><style>#motion{font:14px Arial;color:var(--gold);margin-left:14px;padding:10px 0}#motion[hidden]{display:none}
+#locate{font:14px Arial;color:var(--gold);margin-left:14px;padding:10px 0}
 #locate::before{content:"◎";margin-right:5px}
 #locate:hover{text-decoration:underline}
 #location-note:not([hidden]){display:block;color:#ccc;font:13px/1.45 Arial;max-width:54ch}
@@ -249,6 +250,7 @@ article:last-child{margin-bottom:8vh}
 <button id="locate" type="button" hidden aria-pressed="false" aria-describedby="location-note">Show my location</button>
 <span id="location-note" role="status"></span>
 <a id="more" hidden href="/investigate">Explore investigations ↗</a>
+<button id="motion" type="button" hidden>Pause animation</button>
 </div><canvas aria-hidden="true" width="1200" height="1200"></canvas>
 <div class="rail"><button><small>01</small>Grow<span>↓</span></button><button><small>02</small>Secure<span>↓</span></button><button><small>03</small>Investigate<span>↓</span></button></div>
 </div></div>
@@ -373,6 +375,7 @@ domainField.form.addEventListener('submit',event=>{
 })
 import {glassGlobe} from '/assets/glass-globe.js'
 import {createArtwork} from '/assets/gold-art.js'
+import {createHeroStages} from '/assets/hero-stages.js'
 const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),buttons=[...document.querySelectorAll('.rail button')]
 const staticView=matchMedia('(prefers-reduced-motion:reduce), (max-height:610px)')
 const chapters=[
@@ -382,7 +385,24 @@ const chapters=[
 // The globe's texture is centred on 49°E. Turn it to rest nearer the UK.
 const homeRotation=(10-49)*Math.PI/180
 const visitor={pin:null,rotation:homeRotation,tilt:20}
-const paint=createArtwork(c,glassGlobe(c,visitor))
+const earth=glassGlobe(c,visitor)
+const paint=createArtwork(c,earth)
+const hero=createHeroStages(c,earth,paint)
+// The shield and fingerprint keep moving while on screen. Visitors can pause them.
+const pause=$('#motion')
+let clock=0,last=0,paused=false,looping=false,onScreen=true,level=0
+function loop(now){
+ looping=false
+ if(paused||!onScreen||document.hidden||staticView.matches||level<1){last=0;return}
+ if(last)clock+=Math.min(.05,(now-last)/1000)
+ last=now
+ hero(level,clock)
+ animate()
+}
+function animate(){if(!looping){looping=true;requestAnimationFrame(loop)}}
+pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Play animation':'Pause animation';animate()}
+document.addEventListener('visibilitychange',animate)
+new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;animate()}).observe($('canvas'))
 const locate=$('#locate'),note=$('#location-note')
 let spin=0
 function welcome(pin){
@@ -419,7 +439,7 @@ function showPin(pin){
    const ease=t*t*(3-2*t)
    visitor.rotation=angle+(target-angle)*ease
    visitor.tilt=tilt+(pitch-tilt)*ease
-   if(active===0)paint(staticView.matches?0:shown)
+   if(active===0)hero(staticView.matches?0:shown,clock,staticView.matches)
    if(t<1)spin=requestAnimationFrame(rotate)
  }
  rotate(start)
@@ -444,6 +464,7 @@ function draw(progress){
  if(active!==current){
  active=current
  locate.hidden=note.hidden=current!==0
+ pause.hidden=current===0||staticView.matches
  const [label,title,line,copy]=chapters[current]
  $('#chapter').textContent=label;$('h1').innerHTML=title+'<br><em>'+line+'</em>';$('p').textContent=copy
  $('form').hidden=current===2
@@ -451,10 +472,10 @@ function draw(progress){
  $('#more').hidden=current!==2
  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
  }
- // Keep the flatter fingerprint facing the viewer during the mobile morph.
- const morph=mobileHero.matches?Math.max(0,progress-1):0
- const drift=.55*Math.sin(morph*Math.PI)-morph*2*Math.PI
- paint(progress,drift)
+ level=progress
+ // Without motion, show each stage as a finished still.
+ hero(progress,clock,staticView.matches)
+ animate()
 }
 const track=$('.story'),stage=$('.stage')
 const mobileHero=matchMedia('(max-width:760px)')
