@@ -82,4 +82,11 @@
   }
   legacyLink();
   window.addEventListener('hashchange',legacyLink);
+  if (!['localhost', '127.0.0.1'].includes(location.hostname) && !document.querySelector('script[src="/_vercel/speed-insights/script.js"]')) {
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = '/_vercel/speed-insights/script.js';
+    document.head.append(s);
+  }
 })();
