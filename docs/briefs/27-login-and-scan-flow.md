@@ -23,3 +23,9 @@ Live site: `GOOGLE_CLIENT_ID` is set and the Google button renders on `/client`.
 ## Done when
 - A new visitor can tell from `/client.html` that Google sign-in is open to them.
 - A real Google sign-in on the live site reaches the dashboard (owner to test).
+
+## Follow-up: stale "Please sign in again" (2026-12-28)
+Live logs showed an old saved sign-in failing (401) right after a scan, then Google sign-in and the report succeeding (200). The first error stayed on screen. `grow/scan.html` now keeps quiet on that 401 after a new scan, clears the error when a report opens, hides the outdated account label, and shows the sign-in box on a saved report link. Checked with simulated responses (new-scan path only). Not deployed.
+
+## Follow-up: report length (2026-12-28)
+The method note now sits under the findings (`assets/assessment.js`, `grow/scan.html`). The compact "Priority Triage + Grid" report (commit 26d6964) is in the local code but not on the live site, so it needs a deploy. `docs/assessment.test.cjs` has one failing test (3 of 4 pass) both with and without these changes.

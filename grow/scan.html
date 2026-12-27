@@ -366,12 +366,12 @@ async function runScan(){
     const savedJwt = d.saved && sessionToken();
     if(savedJwt){
       try {await unlockWithParams({scanId:d.scanId},savedJwt);return;}
-      catch(e){errBox.textContent=e.message;errBox.style.display='block';}
+      catch(e){if(e.status!==401){errBox.textContent=e.message;errBox.style.display='block';}}
     }
 
     document.getElementById('teaser-wrap').style.display = 'block';
     byId('unlock-box').style.display = d.saved?'block':'none';
-    if(!d.saved)byId('r-meta').textContent='Preview only. This report could not be saved. Please retry later.';
+    if(!d.saved)byId('r-meta').prepend('Preview only. This report could not be saved. Please retry later. ');
     document.getElementById('full-report').style.display = 'none';
 
     const fEl = document.getElementById('r-findings');
@@ -426,9 +426,13 @@ async function unlockWithParams(payload, bearer){
   });
   const d = await r.json();
   if(!r.ok || !d.success){
-    if(r.status === 401) localStorage.removeItem('sd_grow_token');
-    throw new Error(d.error || 'Could not unlock report.');
+    if(r.status === 401){
+      localStorage.removeItem('sd_grow_token');
+      byId('grow-account-pill').style.display='none';
+    }
+    throw Object.assign(new Error(d.error || 'Could not unlock report.'), {status:r.status});
   }
+  byId('err-box').style.display='none';
   if(d.portalToken) localStorage.setItem('sd_grow_token', d.portalToken);
   fullReport(d);
   return d;
@@ -560,6 +564,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     const errBox = document.getElementById('err-box');
     errBox.textContent = e.message;
     errBox.style.display = 'block';
+    if(e.status === 401 && scanId){
+      currentScanId=scanId;
+      byId('results').style.display='block';
+      byId('teaser-wrap').style.display='none';
+      byId('unlock-box').style.display='block';
+    }
   }
 });
 
