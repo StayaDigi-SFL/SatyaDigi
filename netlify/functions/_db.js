@@ -14,7 +14,9 @@ function separated(env = process.env) {
   } catch { return false; }
 }
 function getDb(envVar = 'DATABASE_URL') {
-  if (envVar === 'DSA_DATABASE_URL' && !separated()) {
+  // One shared database is allowed only when the owner says so. Forensic records then
+  // have no database-level protection from the commercial functions.
+  if (envVar === 'DSA_DATABASE_URL' && !separated() && process.env.SD_SHARED_DATABASE !== 'yes') {
     throw new Error('Restricted database requires a separate database and role.');
   }
   const effectiveVar = envVar;

@@ -59,3 +59,16 @@ test('both builds use a restricted public directory and preserve the legacy API 
     assert.ok(fs.statSync(path.join(__dirname,'..',name)).isFile());
   }
 });
+
+test('one shared database works only when explicitly allowed',()=>{
+  const {getDb}=require('../netlify/functions/_db');
+  const saved={...process.env};
+  try{
+    const url='postgres://owner:x@localhost/shared';
+    Object.assign(process.env,{DATABASE_URL:url,DSA_DATABASE_URL:url});
+    delete process.env.SD_SHARED_DATABASE;
+    assert.throws(()=>getDb('DSA_DATABASE_URL'),/separate database/);
+    process.env.SD_SHARED_DATABASE='yes';
+    assert.ok(getDb('DSA_DATABASE_URL'));
+  }finally{process.env=saved;}
+});
