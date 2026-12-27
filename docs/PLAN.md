@@ -28,7 +28,7 @@ The owner approved the headline and confirmed keeping the **dark theme** (`#1a1a
 | 7 | Homepage Secure and Investigate animation (`docs/briefs/26-hero-secure-investigate.md`) | Implemented locally, not deployed |
 | 8 | Login and scan flow (`docs/briefs/27-login-and-scan-flow.md`) | Implemented locally, not deployed |
 | 9 | Site review fixes (`docs/briefs/28-site-review.md`) | Mostly implemented locally; enquiry alert waits on brief 29 |
-| 10 | Email communication (`docs/briefs/29-email-communication.md`) | Proposed, waiting for owner answers |
+| 10 | Email communication (`docs/briefs/29-email-communication.md`) | Code implemented locally; waits on Postmark setup |
 | 11 | Accounts, consent and deletion (`docs/briefs/30-accounts-consent-deletion.md`) | Proposed, waiting for owner answers |
 | 12 | Client journey (`docs/briefs/31-client-journey.md`) | Proposed, after brief 30 |
 

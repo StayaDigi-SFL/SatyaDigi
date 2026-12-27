@@ -79,6 +79,12 @@ exports.handler = async (event) => {
       }
     }
 
+    const emails = require('./_emails');
+    await Promise.all([
+      emails.deliver(String(email).trim(), 'enquiryReceived', { ref: queryId }),
+      emails.deliver(emails.alertAddress(), 'enquiryAlert', { ref: queryId, area: commercial ? 'Grow or Secure' : 'Forensics' }),
+    ]);
+
     return { statusCode: 200, headers, body: JSON.stringify({ success: true, queryId, requestId: log.requestId }) };
   } catch (err) {
     if(err instanceof require('./_engagements').Problem)return {statusCode:err.status,headers,body:JSON.stringify({error:err.message})};

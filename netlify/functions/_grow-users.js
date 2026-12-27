@@ -53,9 +53,12 @@ async function upsertGrowUser(sql, { email, fullName = '', authProvider = null }
       updated_at = NOW()
     RETURNING id, email, full_name, org_name, primary_domain, business_type,
               weekly_digest, security_alerts, auth_provider, setup_completed,
-              last_login_at, created_at, updated_at
+              last_login_at, created_at, updated_at, (xmax = 0) AS is_new
   `;
-  return rows[0];
+  const {is_new: isNew, ...user} = rows[0];
+  // Welcome only someone who signed themselves in; invited clients get an invitation instead.
+  if (isNew && provider !== 'portal') await require('./_emails').deliver(cleanEmail, 'welcome');
+  return user;
 }
 
 module.exports = { ensureGrowUsersSchema, upsertGrowUser };

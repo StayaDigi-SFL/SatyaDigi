@@ -91,8 +91,7 @@ exports.handler = async (event) => {
     const baseUrl = (require("./_origin").origin() || 'https://satyadigi.com').replace(/\/$/, '');
     const magicUrl = !scanId ? `${baseUrl}/client.html#access=${rawToken}` : `${baseUrl}/grow/scan?scanId=${encodeURIComponent(scanId || '')}#token=${encodeURIComponent(rawToken)}`;
 
-    const emailSent = await mail.send(email,'Your SatyaDigi sign-in link',
-      'Open this single-use link within 30 minutes. If you did not request access, ignore this email.',magicUrl);
+    const emailSent = await require('./_emails').deliver(email,'signInLink',{link:magicUrl});
     if(!emailSent){
       await sql`DELETE FROM grow_auth_tokens WHERE token_hash=${tokenHash}`;
       return json(503,{error:'The link could not be sent. Please try again later or contact info@satyadigi.com.'});

@@ -48,7 +48,7 @@ test('workspace and report access use private, single-use link formats',async()=
     const {url,data}=sent.at(-1);
     assert.equal(url,'https://api.postmarkapp.com/email');
     assert.equal(data.TrackLinks,'None');
-    const link=new URL(data.TextBody.split('\n\n')[1]);
+    const link=new URL(data.TextBody.split('\n\n').find(part=>part.startsWith('https://')));
     assert.equal(link.origin,process.env.URL);
     assert.equal(link.pathname,fields.scanId?'/grow/scan':'/client.html');
     const token=new URLSearchParams(link.hash.slice(1)).get(fields.scanId?'token':'access');

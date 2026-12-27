@@ -75,8 +75,15 @@ exports.handler = async (event) => {
       if(!userEmail)return json(401,{error:'Please sign in again.'});
     }
     if(!body.revoke && !body.createShare){
-      await sql`UPDATE grow_scans SET unlocked_by=${userEmail}, business_email=COALESCE(business_email,${userEmail})
-        WHERE id=${scanId} AND unlocked_by IS NULL AND (business_email IS NULL OR lower(business_email)=${userEmail})`;
+      const claimed=await sql`UPDATE grow_scans SET unlocked_by=${userEmail}, business_email=COALESCE(business_email,${userEmail})
+        WHERE id=${scanId} AND unlocked_by IS NULL AND (business_email IS NULL OR lower(business_email)=${userEmail})
+        RETURNING domain`;
+      // One email per website, so repeat scans do not fill the inbox.
+      if(claimed?.length){
+        const [earlier]=await sql`SELECT 1 FROM grow_scans
+          WHERE lower(unlocked_by)=${userEmail} AND domain=${claimed[0].domain} AND id<>${scanId} LIMIT 1`;
+        if(!earlier)await require('./_emails').deliver(userEmail,'reportReady',{scanId});
+      }
     }
     const [scan]=await sql`SELECT * FROM grow_scans WHERE id=${scanId} AND lower(unlocked_by)=${userEmail}`;
     if(!scan)return json(403,{error:'Use the email associated with this report.'});
