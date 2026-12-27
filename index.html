@@ -120,7 +120,8 @@ header,main,footer{width:min(88%,1440px);margin:auto}header,nav,form,footer{disp
 header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff20}
 a{color:inherit;text-decoration:none}a:hover,a:focus-visible,em{color:var(--gold)}
 header strong{font:32px Georgia;letter-spacing:-1.6px}nav{font-size:14px}
-.story{height:245vh}.stage{position:sticky;top:0;height:calc(100svh - 88px);min-height:540px;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto;align-items:center}
+.story{height:320vh}#chapter,.stage h1,.stage p{transition:opacity .55s ease,transform .55s ease}
+.stage.swapping #chapter,.stage.swapping h1,.stage.swapping p{opacity:0;transform:translateY(12px);transition-duration:.28s}.stage{position:sticky;top:0;height:calc(100svh - 88px);min-height:540px;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto;align-items:center}
 canvas{width:112%;margin-left:-6%;aspect-ratio:1;max-height:67vh;object-fit:contain;pointer-events:none}
 h1{font:normal min(6.5vw,106px)/1.01 Georgia;letter-spacing:-.054em;margin:18px 0}
 .stage p{font-size:clamp(16px,1.4vw,21px);color:#c7c8ca;max-width:42ch;margin:22px 0 32px}
@@ -458,18 +459,26 @@ locate.onclick=()=>{
    note.textContent=err.code===1?'Location access is off. You can enable it in your browser settings.':'Location unavailable. Please try again later.'
  },{enableHighAccuracy:false,timeout:10000,maximumAge:300000})
 }
-let active=-1
+let active=-1,swap=0
+function writeChapter(){
+ const [label,title,line,copy]=chapters[active]
+ $('#chapter').textContent=label;$('h1').innerHTML=title+'<br><em>'+line+'</em>';$('p').textContent=copy
+ $('form').hidden=active===2
+ $('form').style.display=active===2?'none':'flex';
+ $('#more').hidden=active!==2
+ stage.classList.remove('swapping')
+}
 function draw(progress){
  const current=Math.round(progress)
  if(active!==current){
+ const first=active<0
  active=current
  locate.hidden=note.hidden=current!==0
  pause.hidden=current===0||staticView.matches
- const [label,title,line,copy]=chapters[current]
- $('#chapter').textContent=label;$('h1').innerHTML=title+'<br><em>'+line+'</em>';$('p').textContent=copy
- $('form').hidden=current===2
- $('form').style.display=current===2?'none':'flex';
- $('#more').hidden=current!==2
+ // Fade the old words out before writing the new ones.
+ clearTimeout(swap)
+ if(first||staticView.matches)writeChapter()
+ else{stage.classList.add('swapping');swap=setTimeout(writeChapter,280)}
  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
  }
  level=progress
@@ -496,7 +505,7 @@ function update(){
  fitHero(top)
  if(staticView.matches){draw(Math.max(0,active));return}
  const goal=top>=0?0:Math.min(2,-2*top/range())
- shown=Math.abs(goal-shown)<.002?goal:shown+(goal-shown)*.24
+ shown=Math.abs(goal-shown)<.002?goal:shown+(goal-shown)*.11
  draw(shown)
  if(shown!==goal){pending=true;requestAnimationFrame(update)}
 }

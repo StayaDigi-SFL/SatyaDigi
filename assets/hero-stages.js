@@ -299,8 +299,8 @@ function scene(index,alpha,time,turn,still){
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=alpha;c.drawImage(target.el,0,0);c.restore()
 }
 return function draw(scroll,time,still=false){
-  // Hold each finished shape for a quarter of a step either side, and travel in between.
-  const base=Math.min(1,Math.floor(scroll)), progress=base+Math.max(0,Math.min(1,(scroll-base-.25)*2))
+  // Rest briefly on each finished shape and spread the change over the rest of the scroll.
+  const base=Math.min(1,Math.floor(scroll)), progress=base+Math.max(0,Math.min(1,(scroll-base-.08)/.84))
   if(progress<1.5)printStart=null;else if(printStart===null)printStart=time
   if(progress<.002){paintGlobe(0);return}
   const el=c.canvas
@@ -308,9 +308,11 @@ return function draw(scroll,time,still=false){
   if(pixels && pixels!==el.width)el.width=el.height=pixels
   const index=Math.min(1,Math.floor(progress)), f=Math.min(1,progress-index), k=f*f*(3-2*f)
   frame(c)
-  scene(index,1-f*2.6,time,k*TAU,still)
-  scene(index+1,(f-.62)*2.65,time,k*TAU,still)
-  const travel=Math.min(1,f*6,(1-f)*4)
+  // The two shapes overlap, so one dissolves into the next without an empty moment.
+  const ease=v=>{const n=Math.max(0,Math.min(1,v));return n*n*(3-2*n)}
+  scene(index,ease(1-f/.65),time,k*TAU,still)
+  scene(index+1,ease((f-.35)/.65),time,k*TAU,still)
+  const travel=ease(Math.min(f*3.5,(1-f)*3.5))
   if(travel>0){
     c.save();c.globalAlpha=travel*.9;c.fillStyle='#f3d5a0';c.beginPath()
     for(let i=0;i<N;i++){

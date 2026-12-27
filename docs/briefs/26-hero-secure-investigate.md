@@ -37,3 +37,6 @@ Globe dots gather into the shield, then into the fingerprint ridges, as now. Lab
 - Each stage is recognisable from a still screenshot without reading the heading.
 - Checked at mobile and desktop widths, with smooth scrolling and no console errors.
 - Hosting and discovery tests pass.
+
+## Follow-up: smoother transitions (2026-12-28)
+The owner found the changes abrupt on the live site. Each shape now rests for less of the scroll, old and new shapes overlap, the story section is longer (320vh) and the scroll follow is softer. The headline and copy now fade out and in between stages. Checked in the desktop pane only, not on a phone. The owner approved deploying it the same day.
