@@ -296,22 +296,13 @@ body { background:radial-gradient(circle at 15% 15%, rgba(42,107,74,0.08), trans
   .mc-btn-advance.override-mode{background:var(--progress-bg);color:var(--progress);border:1px solid var(--progress);}
   .mc-btn-advance:disabled{background:rgba(255,255,255,0.60);color:var(--dim);cursor:not-allowed;}
 </style>
-</head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body>
 
 <!-- LOGIN -->
 <div id="login">
   <div class="login-wrap">
-    <svg class="login-logo" width="56" height="56" viewBox="0 0 56 56" fill="none">
-      <circle cx="28" cy="28" r="26" stroke="#faf6ee" stroke-width="1.5"/>
-      <circle cx="28" cy="28" r="16" stroke="#c8bfa8" stroke-width="1.2"/>
-      <circle cx="28" cy="28" r="6" fill="#faf6ee"/>
-      <line x1="28" y1="1" x2="28" y2="9" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="28" y1="47" x2="28" y2="55" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="1" y1="28" x2="9" y2="28" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="47" y1="28" x2="55" y2="28" stroke="#faf6ee" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-    <div class="login-title">SATYADIGI</div>
+    <div class="login-logo" style="line-height:1"><img src="/assets/horizontal-paper.svg" alt="SatyaDigi" width="202" height="43" style="vertical-align:middle;max-width:100%;height:auto"></div>
     <div class="login-sub">Case Management Portal</div>
     <input class="login-input" type="password" id="pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
     <button class="login-btn" onclick="doLogin()">Enter Portal</button>
@@ -322,7 +313,7 @@ body { background:radial-gradient(circle at 15% 15%, rgba(42,107,74,0.08), trans
 <!-- APP -->
 <div id="app" style="display:none;height:100vh;flex-direction:column;">
   <div class="topbar">
-    <div class="topbar-brand">SATYADIGI</div>
+    <div class="topbar-brand"><img src="/assets/horizontal-paper.svg" alt="SatyaDigi" width="126" height="27" style="vertical-align:middle;max-width:100%;height:auto"></div>
     <span class="topbar-badge">Admin</span>
     <button class="topbar-btn" onclick="refresh()">Refresh</button>
     <button class="topbar-btn topbar-logout" onclick="doLogout()">Log Out</button>

@@ -218,14 +218,13 @@ tr.clickable{cursor:pointer;}
 <script src="/assets/engagements.js"></script>
 <style>#search-reports .wf-detail{margin:16px 0}#search-reports .table-wrap{max-height:420px;overflow:auto}#search-reports td{max-width:360px;white-space:normal}</style>
 <script defer src="/assets/search-intelligence.js"></script>
-</head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body>
 
 <!-- ── LOGIN ── -->
 <div id="login">
   <div class="login-wrap">
-    <div class="login-logo">🔐</div>
-    <div class="login-title">SATYADIGI</div>
+    <div class="login-logo" style="line-height:1"><img src="/assets/horizontal-paper.svg" alt="SatyaDigi" width="202" height="43" style="vertical-align:middle;max-width:100%;height:auto"></div>
     <div class="login-sub">Grow &amp; Secure Operations</div>
     <div class="login-badge">DSA Operations</div>
     <input class="login-input" id="login-pw" type="password" placeholder="••••••••" maxlength="64" onkeydown="if(event.key==='Enter')doLogin()"/>
@@ -238,7 +237,7 @@ tr.clickable{cursor:pointer;}
 <!-- ── APP ── -->
 <div id="app">
   <div class="topbar">
-    <div class="topbar-brand">SATYADIGI <span class="topbar-badge">Operations</span></div>
+    <div class="topbar-brand"><img src="/assets/horizontal-paper.svg" alt="SatyaDigi" width="126" height="27" style="vertical-align:middle;max-width:100%;height:auto"> <span class="topbar-badge">Operations</span></div>
     <button class="topbar-btn" onclick="refreshAll()">↻ Refresh</button>
     <button class="topbar-btn" onclick="showPanel('new-audit-panel')">+ New Audit</button>
     <button class="topbar-btn" onclick="showPanel('new-client-panel')">+ New Client</button>

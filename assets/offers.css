@@ -72,3 +72,6 @@ body .sd-nav .sd-links a,body .sd-nav .sd-brand{display:block}
 
 .sd-nav .sd-menu{max-height:calc(100dvh - 108px);overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:950px){.sd-nav .sd-menu{max-height:none;overflow:visible}}
+
+.sd-nav .sd-brand img{display:block;width:clamp(142px,16vw,174px);height:auto}
+@media(max-width:900px){.sd-nav .sd-brand img{width:142px}}

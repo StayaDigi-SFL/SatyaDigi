@@ -55,7 +55,7 @@ function showScoreHeader(d){
     s.failCount?'Review the highest-priority findings first. Confirm the business impact before making changes.':
     s.warnCount?'Review the flagged settings against your requirements.':'No high-priority findings in the checks completed.';
   const recipient = !d.shareExpiresAt && d.checks && (d.preparedFor?.trim() || d.email?.trim());
-  byId('health').innerHTML=`<div class="mast"><strong>SatyaDigi</strong><div class="report-heading"><span class="cap">Digital health assessment</span>
+  byId('health').innerHTML=`<div class="mast"><img src="/assets/horizontal-midnight.svg" alt="SatyaDigi" width="165" height="35" style="vertical-align:middle;max-width:100%;height:auto"><div class="report-heading"><span class="cap">Digital health assessment</span>
       ${recipient?`<div class="report-recipient">Prepared for <strong>${esc(recipient)}</strong></div>`:''}</div></div>
     <div class="health-hero"><div><div class="cap">${esc(d.readinessLabel)} · ${reportDate(d.scannedAt)}</div>
     <h2>${d.sample?'Sample <em>report</em>':esc(d.domain)}</h2>
