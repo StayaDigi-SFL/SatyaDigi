@@ -80,3 +80,7 @@
 - [Free DMARC, SPF, DKIM & BIMI Checker | SatyaDigi](https://satyadigi.com/grow/dmarc-spf-dkim-checker)
 - [Website SEO & AI Visibility Checker | SatyaDigi](https://satyadigi.com/grow/seo-ai-visibility-checker)
 - [Website, GBP & Email Launch Checklist | SatyaDigi](https://satyadigi.com/grow/business-launch-checklist)
+
+## Website and security tools
+- [Change Guard](https://satyadigi.com/grow/change-guard): check a page after a website update. It does not run scripts or confirm delivery.
+- [Supplier security pack](https://satyadigi.com/secure/supplier-security-pack): record security answers and proof. Preparation only, not certification.

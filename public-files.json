@@ -97,5 +97,9 @@
   "tools/seo-checker.html",
   "tools/spf-checker.html",
   "tools/website-health.html",
-  "verify.html"
+  "verify.html",
+  "assets/change-guard.js",
+  "assets/supplier-pack.js",
+  "grow/change-guard.html",
+  "secure/supplier-security-pack.html"
 ]

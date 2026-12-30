@@ -29,3 +29,6 @@
 .discovery .reading .sd-block{padding:25px 0}
 @media(max-width:780px){.discovery .tool-layout,.discovery .tiles,.discovery .steps{grid-template-columns:1fr}.discovery .tool-layout{padding:10px 0 32px}.discovery .sd-hero canvas{max-width:270px}}
 
+.discovery fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:18px 0}
+.discovery fieldset label{margin-top:10px}
+.discovery form select{display:block;margin-top:8px;padding:10px 14px;background:#0c1119;color:var(--paper);border:1px solid var(--rule);border-radius:24px;font:16px Arial}

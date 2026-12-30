@@ -96,3 +96,7 @@
 - [DPDPA 2023 SME Security Checklist | SatyaDigi](https://satyadigi.com/guides/dpdpa-2023-sme-checklist)
 - [Privacy & Cookie Policy | SatyaDigi](https://satyadigi.com/privacy)
 - [Terms of Engagement | SatyaDigi Forensics](https://satyadigi.com/terms)
+
+## Website and security tools
+- [Change Guard](https://satyadigi.com/grow/change-guard): check a page after a website update. It does not run scripts or confirm delivery.
+- [Supplier security pack](https://satyadigi.com/secure/supplier-security-pack): record security answers and proof. Preparation only, not certification.
