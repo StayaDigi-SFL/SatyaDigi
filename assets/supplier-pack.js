@@ -1,15 +1,63 @@
 (() => {
   const KEY = 'sd-supplier-pack';
+  // Our own wording, based on NCSC Requirements for IT Infrastructure v3.3. Source: docs/plans/cyber-essentials-questionnaire.md
   const AREAS = {
-    'Firewalls': ['Is a firewall turned on for your office network and every work laptop?', 'Have the default router and device passwords been changed?'],
-    'Secure setup': ['Do you remove software and accounts you no longer use?', 'Do all devices lock and need a PIN, password or biometric to open?'],
-    'Updates': ['Are security updates installed within 14 days?', 'Is every operating system and app still supported by its maker?'],
-    'Access': ['Does each person have their own account?', 'Is multi-factor authentication on for email and cloud services?', 'Are administrator accounts used only for administration?', 'Is access removed promptly when someone leaves?'],
-    'Malware': ['Is anti-malware protection, or an approved-apps control, active on every device?'],
-    'Data and response': ['Are important files backed up, and has a restore been tested?', 'Do staff know how to report a suspicious email or lost device?', 'Do you have a written plan for a security incident?'],
+    "Your business and scope": [
+      ["Have you decided the scope: the whole organisation, or a justified part of it?", "A partial scope must be clearly separated and justified, and agreed with the certification body"],
+      ["Have you listed all laptops, desktops, phones, tablets, servers, routers and firewalls used for work?", "End-user devices cannot be left out"],
+      ["Have you listed every cloud service holding business data (for example Microsoft 365, Google Workspace, accounts, CRM)?", "Cloud services cannot be left out"],
+      ["Have you listed all personal devices used for work data, or confirmed there are none?", "Those devices are in scope. Use only for calls, texts or MFA codes is not"],
+      ["Have you recorded who works from home or away, and who supplied their router?", "A router you supplied is in scope. Otherwise the device's own firewall must do the job"],
+      ["Have you listed the accounts that suppliers or an IT provider use, or confirmed there are none?", "Those accounts are in scope"],
+    ],
+    "Firewalls": [
+      ["Is every device in scope protected by a firewall?", "Boundary firewall or the device's software firewall"],
+      ["Is the software firewall on for devices used on public or untrusted networks?", "On"],
+      ["Have default administrator passwords on routers and firewalls been changed, or remote administration turned off?", "Strong, unique password or no remote access"],
+      ["Is the firewall's admin page closed to the internet?", "If open: a documented business need, plus MFA or a small IP allow list with a properly managed password"],
+      ["Are unexpected incoming connections blocked by default?", "Yes"],
+      ["Is each inbound rule approved, documented with its reason, and removed when no longer needed?", "Yes"],
+    ],
+    "Secure settings": [
+      ["Have unused accounts, including guest and spare admin accounts, been removed or disabled?", "Yes"],
+      ["Have default or guessable passwords been changed?", "Yes"],
+      ["Have unnecessary apps, tools and services been removed or disabled?", "Yes"],
+      ["Is automatic running of downloaded or removable-media files turned off?", "No file runs without the user allowing it"],
+      ["Must users sign in before reaching business data or services?", "Always"],
+      ["Does every device unlock only with a biometric, password or PIN?", "At least 6 characters if used only to unlock"],
+      ["Are repeated unlock guesses limited?", "No more than 10 guesses in 5 minutes, or lock after no more than 10 failures. If it cannot be set, the maker's default"],
+    ],
+    "Security updates": [
+      ["Is all software, including operating systems, extensions and router firmware, licensed and still supported?", "Yes"],
+      ["Is unsupported software removed, or isolated from all internet traffic?", "Removed or in a separated part outside scope"],
+      ["Are automatic updates on wherever possible?", "Yes"],
+      ["Are important fixes installed within 14 days of release?", "Vendor \"critical\" or \"high risk\", CVSS v3 score 7 or above, or severity not stated"],
+    ],
+    "User access": [
+      ["Is there a process to request and approve new accounts?", "Yes"],
+      ["Does each person have their own sign-in?", "Unique credentials"],
+      ["Are accounts removed or disabled when people leave or stop using them?", "Yes"],
+      ["Is MFA on for every cloud service?", "Always for cloud services, and elsewhere where available"],
+      ["Do administrators use a separate admin account, with no email or web browsing on it?", "Yes"],
+      ["Are special access rights removed when a role changes?", "Yes"],
+      ["Are password guesses limited?", "MFA, or increasing delays (no more than 10 guesses in 5 minutes), or lock after no more than 10 failures"],
+      ["Are password length rules met?", "With MFA: at least 8. Without: at least 12, or at least 8 with common passwords blocked. No maximum length"],
+      ["Are staff helped to use unique passwords, with a password manager or secure storage, without forced expiry or complexity rules?", "Yes"],
+      ["Is there a way to change passwords quickly after a suspected compromise?", "Yes"],
+    ],
+    "Malware protection": [
+      ["Does every device in scope use anti-malware (Windows or macOS) or application allow-listing (any device)?", "At least one, active"],
+      ["If anti-malware: is it updated, blocking malware and malicious code, and blocking malicious websites?", "All of these"],
+      ["If allow-listing: are apps approved before use, the list kept current, and unsigned apps blocked?", "All of these"],
+    ],
+    "Good practice (not required for certification)": [
+      ["Are important files backed up automatically, and has a restore been tested?", ""],
+      ["Do staff know how to report a suspicious email or lost device?", ""],
+      ["Is there a written incident plan?", ""],
+    ],
   };
   const ANSWERS = ['Not answered', 'Yes', 'Partly', 'No', 'Not sure', 'Not applicable'];
-  const items = Object.entries(AREAS).flatMap(([area, list]) => list.map(q => ({area, q})));
+  const items = Object.entries(AREAS).flatMap(([area, list]) => list.map(([q, need]) => ({area, q, need})));
   const $ = id => document.getElementById(id);
   const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
   let saved = {};
@@ -28,7 +76,7 @@
   function render() {
     const root = $('questions'); root.replaceChildren();
     let area = '';
-    for (const {area:name, q} of items) {
+    for (const {area:name, q, need} of items) {
       if (name !== area) root.append(el('h3', area = name));
       const entry = saved[q] || {};
       const field = (label, node, key) => {
@@ -41,7 +89,7 @@
       };
       const select = el('select'); select.append(...ANSWERS.map(a => el('option', a)));
       const proof = el('input'); proof.maxLength = 500; proof.placeholder = 'For example: screenshot in shared drive, Security folder';
-      const set = el('fieldset'); set.append(el('legend', q), field('Answer', select, 'answer'), field('Proof and where it is kept', proof, 'proof'));
+      const set = el('fieldset'); set.append(el('legend', q), ...(need ? [el('p', 'What is needed: ' + need)] : []), field('Answer', select, 'answer'), field('Proof and where it is kept', proof, 'proof'));
       root.append(set);
     }
     showGaps();
