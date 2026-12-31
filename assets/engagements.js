@@ -187,17 +187,26 @@ function createEngagements(root,admin,headers){
     if(action==='quote'){
       $('[name=currency]').value=q?.currency||r.service.match(/\((USD|GBP|EUR|INR)\)$/)?.[1]||(r.source==='Security audit'?'INR':'USD');
       $('[name=term]').value=q?.term||'One time';
-      const plan=$('[name=plan]'), currency=$('[name=currency]');
-      plan.onchange=currency.onchange=()=>{
-        const p=window.sdOffers[plan.value];
-        if(!p)return;
-        $('[name=amount]').value=p[currency.value].replace(/[^0-9.]/g,'');
-        $('[name=term]').value=p.unit==='per month'?'Monthly':'One time';
-        const scope=$('[name=scope]');
-        if(!scope.value||scope.value===scope.dataset.suggestion)scope.value=p.title;
-        scope.dataset.suggestion=p.title;
+      const plan=$('[name=plan]'), currency=$('[name=currency]'), scope=$('[name=scope]');
+      const matchedKey=planList.find(([,p])=>p.title===scope.value)?.[0]||'';
+      if(matchedKey)plan.value=matchedKey;
+      let scopeEdited=Boolean(scope.value && !matchedKey);
+      scope.oninput=()=>{scopeEdited=Boolean(scope.value.trim());};
+      const renderPlanOptions=()=>{
+        const cur=currency.value, current=plan.value;
+        plan.innerHTML=`<option value="">Custom terms</option>`+planList.map(([k,p])=>`<option value="${k}">${e(p.title)} · ${e(p[cur]||'')} (${e(p.unit)})</option>`).join('');
+        plan.value=current;
       };
-
+      const applyPlan=(fromPlanChange)=>{
+        const p=window.sdOffers?.[plan.value];
+        if(!p)return;
+        $('[name=amount]').value=String(p[currency.value]||'').replace(/[^0-9.]/g,'');
+        $('[name=term]').value=p.unit==='per month'?'Monthly':'One time';
+        if(fromPlanChange && !scopeEdited)scope.value=p.title;
+      };
+      renderPlanOptions();
+      plan.onchange=()=>applyPlan(true);
+      currency.onchange=()=>{renderPlanOptions();applyPlan(false);};
     }
     $('.wf-editor').scrollIntoView({block:'nearest'});
   }

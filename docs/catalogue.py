@@ -7,17 +7,17 @@ ROOT = Path(__file__).resolve().parents[1]
 # Key, title, scope, USD, INR, billing basis. India audit rates match the DSA intake.
 grow = [
  ('launch','Website development','Mobile-friendly pages, enquiry forms, basic search setup and backups.',499,39999,'per site'),
- ('seo','SEO & AI visibility','Improve how search engines and AI assistants interpret your pages.',149,11999,'per month'),
- ('ads','Performance marketing','Campaign setup, conversion tracking and ongoing optimisation.',199,15999,'per month'),
- ('fix','One-time technical support','Troubleshoot a broken form, redirect or delivery issue and retest the fix.',49,3999,'per task'),
- ('maintenance','Monthly technical support','Website maintenance, backup checks, broken links and form testing.',79,6399,'per month'),
- ('care','Grow + Protect','Monthly site care, search visibility, ad management and account reviews.',199,15999,'per month'),
+ ('seo','SEO & AI visibility','SEO services that help customers find your business on Google, including local searches and AI assistant answers.',149,11999,'per month'),
+ ('ads','Performance marketing','PPC and Google Ads management: campaign setup, conversion tracking and ongoing optimisation.',199,15999,'per month'),
+ ('fix','One-time technical support','One-off website support: fix a broken contact form, redirect or email delivery issue, then retest it.',49,3999,'per task'),
+ ('maintenance','Monthly technical support','Monthly website maintenance: updates, backup checks, broken links and contact form testing.',79,6399,'per month'),
+ ('care','Grow + Protect','A monthly plan for website care, SEO, ad management and account security reviews.',199,15999,'per month'),
 ]
 secure = [
- ('audit','Digital security audit','Review access, active sessions and two-factor authentication for up to three accounts.',149,11999,'one time'),
- ('email','Email & domain security','Review SPF, DKIM and DMARC and agree on changes with your email provider.',99,7999,'per domain'),
- ('business','Business audit','Review staff accounts, administrator privileges and shared access.',399,34999,'one time'),
- ('managed','Managed cyber hygiene','Monthly account reviews, staff guidance and a written health report. Three-month minimum.',149,9999,'per month'),
+ ('audit','Digital security audit','A small business cyber security check of access, active sessions and two-factor authentication for up to three accounts.',149,11999,'one time'),
+ ('email','Email & domain security','Business email security: harden SPF, DKIM, DMARC and BIMI for Google Workspace or Microsoft 365 to reduce spoofing and support delivery.',99,7999,'per domain'),
+ ('business','Business audit','A security audit of staff accounts, administrator privileges and shared access.',399,34999,'one time'),
+ ('managed','Managed cyber hygiene','Ongoing cyber security support: monthly account reviews, staff guidance and a written health report. Three-month minimum.',149,9999,'per month'),
 ]
 cases = [
  ('forensics','Digital forensics','Device imaging, examination and recovery.'),

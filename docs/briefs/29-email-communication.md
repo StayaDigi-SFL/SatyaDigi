@@ -1,6 +1,6 @@
 # 29. Email communication, sign-up to account deletion
 
-Status: implemented locally on 2026-12-28, not deployed. Sending waits on the owner setup below.
+Status: live. On 2026-12-31 the owner reported setup updated, and the live public-config showed email access on. A real delivery (welcome, acknowledgement, alert) is not yet confirmed.
 
 ## Where things are
 - All wording: `netlify/functions/_emails.js`. Samples: `mockups/email-samples.html`.
